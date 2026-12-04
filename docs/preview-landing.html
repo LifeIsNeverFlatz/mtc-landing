@@ -1,0 +1,2337 @@
+<!doctype html>
+<html lang="id">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<meta name="color-scheme" content="light dark" />
+	<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
+	<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121114" />
+	<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23db0812'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' font-weight='600' fill='%23ffffff' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E" />
+	<script>
+		try {
+			var savedScheme = localStorage.getItem("mtc-lr-scheme");
+			if (savedScheme === "light" || savedScheme === "dark") {
+				document.querySelector('meta[name="color-scheme"]').content = savedScheme;
+			}
+		} catch (e) {}
+	</script>
+	<title>MTC Internasional — Sekolah Vokasi Perhotelan &amp; Spa</title>
+	<meta name="description" content="LPK Mitra Training Center Internasional Bali — Kuliah Singkat, Cepat Kerja. Pelatihan vokasi perhotelan, kuliner, bartending, dan spa dengan jalur resmi karir internasional." />
+	<!-- Editorial serif (Source Serif 4) + grotesque sans (Inter) + mono labels, self-hosted -->
+	<link rel="preload" href="assets/fonts/SourceSerif4-500-normal.woff2" as="font" type="font/woff2" crossorigin />
+	<link rel="preload" href="assets/fonts/Inter-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+	<link rel="preload" href="assets/fonts/Inter-600-normal.woff2" as="font" type="font/woff2" crossorigin />
+	<link rel="stylesheet" href="assets/fonts.css" />
+
+	<style>
+		/* =====================================================================
+		 * SWISS HOSPITALITY DESIGN TOKENS
+		 * - Charcoal Ink (#2F2D32)
+		 * - Crimson Accent (#DB0812)
+		 * - Architectural Soft Grey (#F2F2F2 / #ECECEC)
+		 * - Alpine Mist Blue (#E6F2F6 / #A7CAD4)
+		 * - Editorial Serif Display + Clean Grotesque Sans + Crisp Squared Grid
+		 * ===================================================================== */
+		@layer base {
+			:root {
+				color-scheme: light dark;
+
+				/* Core Surfaces & Text */
+				--lr-bg: light-dark(#ffffff, #121114);
+				--lr-surface: light-dark(#ffffff, #1a191d);
+				--lr-grey: light-dark(#f2f2f2, #1b1a1f);
+				--lr-grey-strong: light-dark(#e6e6e6, #26252b);
+				--lr-blue-soft: light-dark(#e6f2f6, #16242b);
+				--lr-blue-accent: light-dark(#a7cad4, #3d6270);
+				--lr-charcoal: #2f2d32;
+				--lr-charcoal-deep: #222024;
+				--lr-on-charcoal: #f7f6f8;
+				--lr-on-charcoal-muted: #c2bfc7;
+
+				--lr-ink: light-dark(#2f2d32, #f3f2f5);
+				--lr-ink-secondary: light-dark(#59565e, #b5b2bc);
+				--lr-ink-muted: light-dark(#67636c, #9a96a2);
+				--lr-border: light-dark(#e0dfe3, #2e2c33);
+				--lr-border-strong: light-dark(#c6c4cb, #45424d);
+
+				/* Accent — change these three to retheme the whole page. */
+				--lr-crimson: light-dark(#db0812, #f23841);
+				--lr-crimson-hover: light-dark(#b3060e, #ff575f);
+				--lr-on-crimson: #ffffff;
+				--lr-focus-ring: color-mix(in srgb, var(--lr-crimson) 24%, transparent);
+
+				/* Accent tones used on dark surfaces and tinted panels */
+				--lr-accent-on-dark: #ff858b;
+				--lr-accent-soft: light-dark(#ff6b72, #ff8d92);
+				--lr-blue-ink: var(--lr-ink);
+
+				/* Typography */
+				--font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+				--font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+				--font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+				/* Layout & Rhythm */
+				--container: min(100% - 2 * clamp(1.25rem, 4vw, 3rem), 1260px);
+				--section-y: clamp(3.75rem, 2.5rem + 3.5vw, 6rem);
+				--radius-none: 0px;
+				--radius-xs: 2px;
+				--radius-sm: 4px;
+				--ease: cubic-bezier(0.22, 1, 0.36, 1);
+				--t-fast: 180ms var(--ease);
+				--t-base: 320ms var(--ease);
+
+				/* Hero fold — keeps the fact strip above the fold on 720p projection. */
+				--hero-min-h: clamp(420px, 60vh, 600px);
+			}
+
+			:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+				color-scheme: dark;
+			}
+			:root:has(> head > meta[name="color-scheme"][content="light"]) {
+				color-scheme: light;
+			}
+
+			@supports not (color: light-dark(#000, #fff)) {
+				:root {
+					color-scheme: light;
+					--lr-bg: #ffffff;
+					--lr-surface: #ffffff;
+					--lr-grey: #f2f2f2;
+					--lr-grey-strong: #e6e6e6;
+					--lr-blue-soft: #e6f2f6;
+					--lr-blue-accent: #a7cad4;
+					--lr-ink: #2f2d32;
+					--lr-ink-secondary: #59565e;
+					--lr-ink-muted: #76727c;
+					--lr-border: #e0dfe3;
+					--lr-border-strong: #c6c4cb;
+					--lr-crimson: #db0812;
+					--lr-crimson-hover: #b3060e;
+				}
+			}
+		}
+
+
+		/* Small utilities extracted from former inline styles */
+		.kicker--on-dark { color: var(--lr-accent-soft); }
+		.kicker--muted { color: var(--lr-ink-muted); }
+		.section-header--tight { margin-bottom: 2rem; }
+		.leadership-caption { margin-top: 0.75rem; font-size: 0.85rem; }
+		.leadership-caption__role { color: var(--lr-ink-muted); }
+		.visit-box__title { font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.25rem); }
+		.visit-box__text { font-size: 0.9rem; color: var(--lr-ink-secondary); }
+		.visit-box__link { margin-top: 0.5rem; }
+		.events-strip__head { padding-block: 1.5rem 0.5rem; }
+		.form-box__intro { font-size: 0.875rem; color: var(--lr-ink-secondary); }
+		.wordmark__title--footer { color: var(--lr-on-charcoal); }
+		.wordmark__sub--footer { color: var(--lr-on-charcoal-muted); }
+		.footer-about {
+			margin-top: 1rem;
+			font-size: 0.875rem;
+			color: var(--lr-on-charcoal-muted);
+			max-width: 34ch;
+		}
+
+		/* =====================================================================
+		 * RESET & BASE
+		 * ===================================================================== */
+		*, *::before, *::after { box-sizing: border-box; }
+		body, h1, h2, h3, h4, p, ul, ol, figure, blockquote { margin: 0; }
+		ul, ol { padding: 0; list-style: none; }
+
+		html {
+			scroll-behavior: smooth;
+			-webkit-text-size-adjust: 100%;
+		}
+		:target { scroll-margin-block-start: 5.5rem; }
+
+		body {
+			font-family: var(--font-sans);
+			font-size: 1rem;
+			line-height: 1.6;
+			color: var(--lr-ink);
+			background: var(--lr-bg);
+			-webkit-font-smoothing: antialiased;
+			-moz-osx-font-smoothing: grayscale;
+		}
+
+		img {
+			max-width: 100%;
+			height: auto;
+			display: block;
+		}
+
+		a {
+			color: inherit;
+			text-decoration: none;
+		}
+
+		:focus-visible {
+			outline: 2px solid var(--lr-crimson);
+			outline-offset: 2px;
+		}
+
+		.skip-link {
+			position: fixed;
+			top: 0.75rem;
+			inset-inline-start: 0.75rem;
+			z-index: 300;
+			padding: 0.6rem 1.1rem;
+			background: var(--lr-crimson);
+			color: var(--lr-on-crimson);
+			font-size: 0.875rem;
+			font-weight: 600;
+			translate: 0 -200%;
+			transition: translate var(--t-fast);
+		}
+		.skip-link:focus-visible { translate: 0 0; }
+
+		.wrap {
+			width: var(--container);
+			margin-inline: auto;
+		}
+
+		.section { padding-block: var(--section-y); }
+		.section--grey { background: var(--lr-grey); }
+		.section--blue { background: var(--lr-blue-soft); }
+		.section--charcoal {
+			background: var(--lr-charcoal);
+			color: var(--lr-on-charcoal);
+		}
+
+		/* Editorial Typography Helpers */
+		.kicker {
+			display: inline-flex;
+			align-items: center;
+			gap: 0.65rem;
+			font-family: var(--font-sans);
+			font-size: 0.75rem;
+			font-weight: 600;
+			letter-spacing: 0.14em;
+			text-transform: uppercase;
+			color: var(--lr-crimson);
+		}
+		.kicker::before {
+			content: "";
+			inline-size: 1.5rem;
+			block-size: 2px;
+			background: currentColor;
+			flex-shrink: 0;
+		}
+		.section--charcoal .kicker { color: var(--lr-accent-soft); }
+
+		.heading-serif {
+			font-family: var(--font-serif);
+			font-weight: 500;
+			line-height: 1.12;
+			letter-spacing: -0.02em;
+			text-wrap: balance;
+		}
+		.h2 {
+			font-size: clamp(2rem, 1.45rem + 1.9vw, 3rem);
+		}
+		.h3 {
+			font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.55rem);
+		}
+		.lead {
+			font-size: clamp(1rem, 0.95rem + 0.35vw, 1.15rem);
+			line-height: 1.65;
+			color: var(--lr-ink-secondary);
+			max-width: 58ch;
+		}
+		.section--charcoal .lead { color: var(--lr-on-charcoal-muted); }
+
+		/* Crisp Swiss Buttons */
+		.btn {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			gap: 0.65rem;
+			min-height: 3rem;
+			padding: 0.75rem 1.5rem;
+			border: 1px solid transparent;
+			border-radius: var(--radius-xs);
+			background: var(--lr-crimson);
+			color: var(--lr-on-crimson);
+			font-family: var(--font-sans);
+			font-size: 0.875rem;
+			font-weight: 600;
+			letter-spacing: 0.03em;
+			cursor: pointer;
+			white-space: nowrap;
+			transition: background-color var(--t-fast), border-color var(--t-fast), color var(--t-fast), translate var(--t-fast);
+		}
+		.btn:hover { background: var(--lr-crimson-hover); }
+		.btn svg {
+			width: 16px;
+			height: 16px;
+			transition: translate var(--t-fast);
+		}
+		.btn:hover svg { translate: 3px 0; }
+
+		.btn--outline {
+			background: transparent;
+			border-color: var(--lr-border-strong);
+			color: var(--lr-ink);
+		}
+		.btn--outline:hover {
+			background: var(--lr-ink);
+			border-color: var(--lr-ink);
+			color: var(--lr-bg);
+		}
+
+		.btn--outline-light {
+			background: transparent;
+			border-color: rgb(255 255 255 / 0.45);
+			color: #ffffff;
+		}
+		.btn--outline-light:hover {
+			background: var(--lr-bg);
+			border-color: var(--lr-bg);
+			color: var(--lr-charcoal);
+		}
+
+		.btn--sm {
+			min-height: 2.35rem;
+			padding: 0.45rem 1.05rem;
+			font-size: 0.8125rem;
+		}
+
+		.text-link {
+			display: inline-flex;
+			align-items: center;
+			gap: 0.45rem;
+			font-size: 0.875rem;
+			font-weight: 600;
+			color: var(--lr-ink);
+			border-bottom: 1.5px solid var(--lr-crimson);
+			padding-bottom: 2px;
+			transition: color var(--t-fast), gap var(--t-fast);
+		}
+		.text-link:hover {
+			color: var(--lr-crimson);
+			gap: 0.65rem;
+		}
+		.text-link svg { width: 15px; height: 15px; }
+
+		/* Media container with architectural sharp crop & subtle dot fallback */
+		.media-frame {
+			position: relative;
+			overflow: hidden;
+			background-color: var(--lr-grey-strong);
+			background-image: radial-gradient(circle, var(--lr-border-strong) 1px, transparent 1.5px);
+			background-size: 16px 16px;
+		}
+		.media-frame img {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			transition: scale 600ms var(--ease);
+		}
+
+		/* =====================================================================
+		 * 1. UTILITY BAR + MAIN HEADER
+		 * ===================================================================== */
+		.topbar {
+			background: var(--lr-charcoal);
+			color: var(--lr-on-charcoal-muted);
+			font-size: 0.75rem;
+			border-bottom: 1px solid rgb(255 255 255 / 0.08);
+		}
+		.topbar__inner {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			flex-wrap: wrap;
+			gap: 0.5rem 1.5rem;
+			padding-block: 0.5rem;
+		}
+		.topbar__items {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: 0.5rem 1.25rem;
+		}
+		.topbar a { color: var(--lr-on-charcoal); }
+		.topbar a:hover { color: var(--lr-accent-on-dark); text-decoration: underline; }
+
+		.site-header {
+			position: sticky;
+			top: 0;
+			z-index: 60;
+			background: color-mix(in srgb, var(--lr-bg) 94%, transparent);
+			backdrop-filter: blur(12px);
+			-webkit-backdrop-filter: blur(12px);
+			border-bottom: 1px solid var(--lr-border);
+		}
+		.site-header__inner {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 1.5rem;
+			min-height: 4.75rem;
+			padding-block: 0.5rem;
+		}
+
+		.wordmark {
+			display: inline-flex;
+			align-items: center;
+			gap: 0.75rem;
+			flex-shrink: 0;
+		}
+		.wordmark__crest {
+			display: grid;
+			place-items: center;
+			width: 2.15rem;
+			height: 2.15rem;
+			background: var(--lr-crimson);
+			color: var(--lr-on-crimson);
+			font-family: var(--font-serif);
+			font-size: 1.15rem;
+			font-weight: 600;
+		}
+		.wordmark__text {
+			display: grid;
+			line-height: 1.1;
+		}
+		.wordmark__title {
+			font-family: var(--font-serif);
+			font-size: 1.15rem;
+			font-weight: 600;
+			letter-spacing: 0.01em;
+			color: var(--lr-ink);
+		}
+		.wordmark__sub {
+			font-size: 0.65rem;
+			font-weight: 600;
+			letter-spacing: 0.14em;
+			text-transform: uppercase;
+			color: var(--lr-ink-muted);
+		}
+
+		.site-nav ul {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: 0.25rem 0.4rem;
+		}
+		.site-nav a {
+			display: block;
+			padding: 0.45rem 0.75rem;
+			font-size: 0.875rem;
+			font-weight: 500;
+			color: var(--lr-ink-secondary);
+			border-bottom: 2px solid transparent;
+			transition: color var(--t-fast), border-color var(--t-fast);
+		}
+		.site-nav a:hover { color: var(--lr-ink); }
+		.site-nav a[aria-current="page"] {
+			color: var(--lr-ink);
+			font-weight: 600;
+			border-bottom-color: var(--lr-crimson);
+		}
+
+		.header-actions {
+			display: flex;
+			align-items: center;
+			gap: 0.6rem;
+		}
+
+		/* =====================================================================
+		 * 2. HERO — FULL-BLEED CINEMATIC SWISS HOSPITALITY
+		 * ===================================================================== */
+		.hero {
+			position: relative;
+			min-height: var(--hero-min-h);
+			display: grid;
+			align-items: end;
+			background: var(--lr-charcoal-deep);
+			color: var(--lr-on-charcoal);
+			overflow: hidden;
+		}
+		.hero__bg {
+			position: absolute;
+			inset: 0;
+			z-index: 0;
+		}
+		.hero__bg img {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			object-position: 62% 22%;
+			opacity: 0.56;
+		}
+		.hero__bg::after {
+			content: "";
+			position: absolute;
+			inset: 0;
+			background: linear-gradient(
+				105deg,
+				rgb(24 22 27 / 0.88) 0%,
+				rgb(24 22 27 / 0.62) 52%,
+				rgb(24 22 27 / 0.38) 100%
+			);
+		}
+		.hero__content {
+			position: relative;
+			z-index: 1;
+			padding-block: clamp(2.5rem, 4vw, 4rem) clamp(1.75rem, 3vw, 2.5rem);
+			display: grid;
+			gap: clamp(1.25rem, 2vw, 1.75rem);
+		}
+		.hero__main {
+			max-width: 760px;
+			display: grid;
+			gap: clamp(0.85rem, 1.4vw, 1.15rem);
+		}
+		.hero__title {
+			font-family: var(--font-serif);
+			font-size: clamp(2.2rem, 1.6rem + 2.9vw, 3.9rem);
+			font-weight: 500;
+			line-height: 1.03;
+			letter-spacing: -0.025em;
+		}
+		.hero__title em {
+			font-style: italic;
+			font-weight: 400;
+			color: #e6f2f6;
+		}
+		.hero__lead {
+			font-size: clamp(0.95rem, 0.9rem + 0.3vw, 1.1rem);
+			line-height: 1.65;
+			color: rgb(255 255 255 / 0.86);
+			max-width: 56ch;
+		}
+		.hero__ctas {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 0.85rem;
+			margin-top: 0.35rem;
+		}
+
+		.hero__strip {
+			display: grid;
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+			border-top: 1px solid rgb(255 255 255 / 0.22);
+			padding-top: 1rem;
+			gap: 1.5rem;
+		}
+		.hero__fact {
+			display: grid;
+			gap: 0.2rem;
+		}
+		.hero__fact-num {
+			font-family: var(--font-serif);
+			font-size: 1.5rem;
+			font-weight: 500;
+			font-variant-numeric: tabular-nums;
+		}
+		.hero__fact-label {
+			font-size: 0.78rem;
+			color: rgb(255 255 255 / 0.76);
+		}
+
+		/* =====================================================================
+		 * 3. OUR ACCREDITATION & VERIFICATION
+		 * ===================================================================== */
+		.accred-grid {
+			display: grid;
+			grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+			gap: clamp(2rem, 4vw, 4.5rem);
+			align-items: center;
+		}
+		.accred-copy {
+			display: grid;
+			gap: 1.15rem;
+		}
+		.accred-cards {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 1px;
+			background: var(--lr-border);
+			border: 1px solid var(--lr-border);
+		}
+		.accred-tile {
+			background: var(--lr-surface);
+			padding: 1.5rem;
+			display: grid;
+			gap: 0.4rem;
+		}
+		.accred-tile__tag {
+			font-family: var(--font-mono);
+			font-size: 0.6875rem;
+			letter-spacing: 0.08em;
+			text-transform: uppercase;
+			color: var(--lr-crimson);
+		}
+		.accred-tile__name {
+			font-family: var(--font-serif);
+			font-size: 1.2rem;
+			font-weight: 600;
+		}
+		.accred-tile__desc {
+			font-size: 0.8125rem;
+			color: var(--lr-ink-secondary);
+		}
+
+		/* Partner marquee — motion is opt-in, and a visible pause control always
+		   accompanies the moving content (WCAG 2.2.2 Pause, Stop, Hide). */
+		.partner-marquee {
+			margin-top: 2.5rem;
+			padding-top: 2rem;
+			border-top: 1px solid var(--lr-border);
+		}
+		.partner-marquee__head {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			flex-wrap: wrap;
+			gap: 0.75rem 1.25rem;
+			margin-bottom: 1.25rem;
+		}
+		.partner-marquee__toggle {
+			display: inline-flex;
+			align-items: center;
+			gap: 0.45rem;
+			min-height: 1.9rem;
+			padding: 0.25rem 0.7rem;
+			border: 1px solid var(--lr-border-strong);
+			background: transparent;
+			color: var(--lr-ink-secondary);
+			font-family: var(--font-mono);
+			font-size: 0.6875rem;
+			letter-spacing: 0.08em;
+			text-transform: uppercase;
+			cursor: pointer;
+			transition: color var(--t-fast), border-color var(--t-fast);
+		}
+		.partner-marquee__toggle:hover {
+			color: var(--lr-ink);
+			border-color: var(--lr-ink);
+		}
+		.partner-marquee__viewport { position: relative; }
+		.partner-marquee__track {
+			display: flex;
+			align-items: center;
+			width: max-content;
+			max-width: 100%;
+		}
+		.partner-marquee__set {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: 0.85rem;
+			padding-inline-end: 0.85rem;
+		}
+		/* The duplicate set only exists to close the loop while the track moves. */
+		.partner-marquee__set--clone { display: none; }
+
+		@media (prefers-reduced-motion: no-preference) {
+			.partner-marquee__viewport {
+				overflow: hidden;
+				mask-image: linear-gradient(
+					to right,
+					transparent 0,
+					#000 5rem,
+					#000 calc(100% - 5rem),
+					transparent 100%
+				);
+			}
+			.partner-marquee__track { max-width: none; }
+			.partner-marquee__set { flex-wrap: nowrap; }
+			.partner-marquee__set--clone { display: flex; }
+
+			.partner-marquee__track {
+				animation: partner-marquee 40s linear infinite;
+			}
+			/* Pause in place rather than removing the animation, so resuming
+			   continues from the same offset instead of snapping to the start. */
+			.partner-marquee[data-playing="false"] .partner-marquee__track,
+			.partner-marquee__viewport:hover .partner-marquee__track,
+			.partner-marquee__viewport:focus-within .partner-marquee__track {
+				animation-play-state: paused;
+			}
+
+			@keyframes partner-marquee {
+				from { translate: 0 0; }
+				to { translate: -50% 0; }
+			}
+		}
+
+		/* Without motion there is nothing to pause, so the control would be noise. */
+		@media (prefers-reduced-motion: reduce) {
+			.partner-marquee__toggle { display: none; }
+		}
+
+		.logo-chip {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			height: 44px;
+			padding: 6px 14px;
+			background: var(--lr-grey-strong);
+			border: 1px solid var(--lr-border);
+		}
+		.logo-chip img {
+			max-height: 28px;
+			width: auto;
+			object-fit: contain;
+		}
+
+		/* =====================================================================
+		 * 4. OUR PROGRAMS — ARCHITECTURAL GREY BAND
+		 * ===================================================================== */
+		.section-header {
+			display: flex;
+			align-items: flex-end;
+			justify-content: space-between;
+			flex-wrap: wrap;
+			gap: 1.5rem;
+			margin-bottom: 2.75rem;
+		}
+		.section-header__left {
+			display: grid;
+			gap: 0.75rem;
+			max-width: 640px;
+		}
+
+		.programs-grid {
+			display: grid;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: 1.5rem;
+		}
+		.program-card {
+			position: relative;
+			display: flex;
+			flex-direction: column;
+			background: var(--lr-surface);
+			border: 1px solid var(--lr-border);
+			transition: border-color var(--t-fast), translate var(--t-base);
+		}
+		.program-card::before {
+			content: "";
+			position: absolute;
+			inset-block-start: 0;
+			inset-inline: 0;
+			height: 3px;
+			background: var(--lr-crimson);
+			scale: 0 1;
+			transform-origin: left;
+			transition: scale var(--t-base);
+			z-index: 2;
+		}
+		.program-card:hover {
+			border-color: var(--lr-border-strong);
+			translate: 0 -3px;
+		}
+		.program-card:hover::before { scale: 1 1; }
+		.program-card:hover .media-frame img { scale: 1.04; }
+
+		.program-card__media { aspect-ratio: 16 / 10; }
+		.program-card__body {
+			display: flex;
+			flex-direction: column;
+			flex: 1;
+			gap: 0.85rem;
+			padding: 1.5rem;
+		}
+		.program-card__eyebrow {
+			font-family: var(--font-mono);
+			font-size: 0.72rem;
+			letter-spacing: 0.08em;
+			text-transform: uppercase;
+			color: var(--lr-ink-muted);
+			font-variant-numeric: tabular-nums;
+		}
+		.program-card__title {
+			font-family: var(--font-serif);
+			font-size: 1.45rem;
+			font-weight: 500;
+			line-height: 1.2;
+		}
+		.program-card__desc {
+			font-size: 0.9rem;
+			color: var(--lr-ink-secondary);
+			line-height: 1.6;
+		}
+		.program-card__roles {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 0.4rem;
+			margin-top: 0.25rem;
+		}
+		.tag {
+			display: inline-block;
+			padding: 0.2rem 0.6rem;
+			background: var(--lr-grey);
+			font-size: 0.75rem;
+			font-weight: 500;
+			color: var(--lr-ink-secondary);
+		}
+		.program-card__foot {
+			margin-top: auto;
+			padding-top: 1rem;
+			border-top: 1px solid var(--lr-border);
+		}
+
+		/* =====================================================================
+		 * 5. EUROPEAN PATHWAY SPOTLIGHT — ALPINE BLUE BAND (Casa College Cyprus)
+		 * ===================================================================== */
+		.pathway-grid {
+			display: grid;
+			grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+			gap: clamp(2rem, 4vw, 4rem);
+			align-items: center;
+		}
+		.pathway-copy {
+			display: grid;
+			gap: 1.25rem;
+		}
+		.pathway-steps {
+			display: grid;
+			gap: 0.9rem;
+			margin-block: 0.5rem;
+		}
+		.pathway-step {
+			display: grid;
+			grid-template-columns: 2.25rem minmax(0, 1fr);
+			gap: 0.75rem;
+			align-items: baseline;
+			padding-bottom: 0.9rem;
+			border-bottom: 1px solid color-mix(in srgb, var(--lr-blue-accent) 45%, transparent);
+		}
+		.pathway-step:last-child { border-bottom: 0; padding-bottom: 0; }
+		.pathway-step__num {
+			font-family: var(--font-mono);
+			font-size: 0.8125rem;
+			font-weight: 600;
+			color: var(--lr-crimson);
+		}
+		.pathway-step__title {
+			font-weight: 600;
+			font-size: 0.95rem;
+		}
+		.pathway-step__desc {
+			font-size: 0.85rem;
+			color: var(--lr-ink-secondary);
+			margin-top: 0.15rem;
+		}
+		.pathway-media {
+			aspect-ratio: 4 / 3;
+			border: 1px solid color-mix(in srgb, var(--lr-blue-accent) 55%, transparent);
+		}
+
+		/* =====================================================================
+		 * 6. OUR RANKINGS, DATA & LEADERSHIP
+		 * ===================================================================== */
+		.rankings-grid {
+			display: grid;
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+			border-block: 1px solid var(--lr-border);
+		}
+		.ranking-cell {
+			padding: 2.25rem 1.5rem;
+			border-inline-end: 1px solid var(--lr-border);
+			display: grid;
+			gap: 0.4rem;
+		}
+		.ranking-cell:last-child { border-inline-end: 0; }
+		.ranking-cell__num {
+			font-family: var(--font-serif);
+			font-size: clamp(2.5rem, 1.8rem + 2.2vw, 3.75rem);
+			font-weight: 500;
+			line-height: 1;
+			color: var(--lr-crimson);
+			font-variant-numeric: tabular-nums;
+		}
+		.ranking-cell__title {
+			font-size: 0.95rem;
+			font-weight: 600;
+		}
+		.ranking-cell__sub {
+			font-size: 0.8125rem;
+			color: var(--lr-ink-secondary);
+		}
+
+		.leadership-split {
+			margin-top: 3.5rem;
+			display: grid;
+			grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+			gap: clamp(2rem, 4vw, 4rem);
+			align-items: center;
+		}
+		.ceo-portrait { aspect-ratio: 4 / 5; }
+		.ceo-portrait img { object-position: top center; }
+		.ceo-quote-wrap {
+			display: grid;
+			gap: 1.5rem;
+		}
+		.ceo-quote {
+			font-family: var(--font-serif);
+			font-size: clamp(1.35rem, 1.1rem + 0.9vw, 1.85rem);
+			line-height: 1.4;
+			color: var(--lr-ink);
+		}
+		.safety-triangle {
+			display: grid;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: 1.25rem;
+			padding-top: 1.5rem;
+			border-top: 1px solid var(--lr-border);
+		}
+		.safety-item { display: grid; gap: 0.3rem; }
+		.safety-item__k {
+			font-family: var(--font-mono);
+			font-size: 0.72rem;
+			color: var(--lr-crimson);
+		}
+		.safety-item__t { font-size: 0.9rem; font-weight: 600; }
+		.safety-item__d { font-size: 0.8125rem; color: var(--lr-ink-secondary); }
+
+		/* =====================================================================
+		 * 7. "LET'S GET STARTED" CHARCOAL BAND
+		 * ===================================================================== */
+		.cta-band__inner {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			flex-wrap: wrap;
+			gap: 2rem;
+		}
+		.cta-band__copy {
+			display: grid;
+			gap: 0.75rem;
+			max-width: 620px;
+		}
+		.cta-band__actions {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 0.85rem;
+		}
+
+		/* =====================================================================
+		 * 8. LIFE ON CAMPUS & VISIT CAMPUS
+		 * ===================================================================== */
+		.campus-watermark {
+			font-family: var(--font-serif);
+			font-size: clamp(2.5rem, 1.5rem + 4.5vw, 5.25rem);
+			font-weight: 500;
+			line-height: 0.98;
+			letter-spacing: -0.03em;
+			color: var(--lr-blue-accent);
+			margin-bottom: 1.75rem;
+		}
+		.filter-bar {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 0.5rem;
+		}
+		.filter-btn {
+			padding: 0.45rem 0.95rem;
+			border: 1px solid var(--lr-border-strong);
+			background: var(--lr-surface);
+			color: var(--lr-ink-secondary);
+			font-family: var(--font-sans);
+			font-size: 0.8125rem;
+			font-weight: 500;
+			cursor: pointer;
+			transition: background-color var(--t-fast), color var(--t-fast), border-color var(--t-fast);
+		}
+		.filter-btn:hover {
+			border-color: var(--lr-ink);
+			color: var(--lr-ink);
+		}
+		.filter-btn[aria-pressed="true"] {
+			background: var(--lr-charcoal);
+			border-color: var(--lr-charcoal);
+			color: var(--lr-on-crimson);
+		}
+
+		.gallery-grid {
+			display: grid;
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+			gap: 1rem;
+		}
+		.gallery-card { display: grid; gap: 0.5rem; }
+		.gallery-card[hidden] { display: none; }
+		.gallery-card__media { aspect-ratio: 4 / 3; }
+		.gallery-card:hover .media-frame img { scale: 1.04; }
+		.gallery-card__cap {
+			font-size: 0.8125rem;
+			color: var(--lr-ink-secondary);
+		}
+
+		.visit-box {
+			margin-top: 3rem;
+			display: grid;
+			grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+			background: var(--lr-blue-soft);
+			border: 1px solid color-mix(in srgb, var(--lr-blue-accent) 45%, transparent);
+		}
+		.visit-box__info {
+			padding: clamp(1.75rem, 3vw, 3rem);
+			display: grid;
+			gap: 1rem;
+			align-content: center;
+		}
+		.visit-box__map iframe {
+			width: 100%;
+			height: 100%;
+			min-height: 300px;
+			border: 0;
+			display: block;
+		}
+
+		/* =====================================================================
+		 * 9. WHY COMPANIES HIRE + ALUMNI VOICES
+		 * ===================================================================== */
+		.alumni-grid {
+			display: grid;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: 1.5rem;
+		}
+		.alumni-card {
+			display: flex;
+			flex-direction: column;
+			justify-content: space-between;
+			gap: 1.5rem;
+			padding: 1.75rem;
+			background: var(--lr-surface);
+			border: 1px solid var(--lr-border);
+		}
+		.alumni-card__quote {
+			font-family: var(--font-serif);
+			font-size: 1.1rem;
+			line-height: 1.6;
+			color: var(--lr-ink);
+		}
+		.alumni-card__foot {
+			display: flex;
+			align-items: center;
+			gap: 0.85rem;
+			padding-top: 1.1rem;
+			border-top: 1px solid var(--lr-border);
+		}
+		.alumni-avatar {
+			width: 44px;
+			height: 44px;
+			border-radius: 50%;
+			overflow: hidden;
+			flex-shrink: 0;
+			background: var(--lr-grey-strong);
+		}
+		.alumni-avatar img { width: 100%; height: 100%; object-fit: cover; }
+		.alumni-meta { display: grid; gap: 1px; }
+		.alumni-name { font-size: 0.9rem; font-weight: 600; }
+		.alumni-role { font-size: 0.78rem; color: var(--lr-ink-secondary); }
+		.alumni-badge {
+			margin-inline-start: auto;
+			border: 1px solid var(--lr-border);
+			font-family: var(--font-mono);
+			font-size: 0.7rem;
+			text-transform: uppercase;
+			letter-spacing: 0.06em;
+			padding: 0.2rem 0.55rem;
+			background: var(--lr-blue-soft);
+			color: var(--lr-ink);
+		}
+
+		/* =====================================================================
+		 * 10. LATEST NEWS & UPCOMING EVENTS
+		 * ===================================================================== */
+		.news-grid {
+			display: grid;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: 1.5rem;
+		}
+		.news-card {
+			display: flex;
+			flex-direction: column;
+			background: var(--lr-surface);
+			border: 1px solid var(--lr-border);
+		}
+		.news-card:hover .media-frame img { scale: 1.04; }
+		.news-card__media { aspect-ratio: 16 / 10; }
+		.news-card__body {
+			display: flex;
+			flex-direction: column;
+			flex: 1;
+			gap: 0.65rem;
+			padding: 1.5rem;
+		}
+		.news-card__meta {
+			font-family: var(--font-mono);
+			font-size: 0.72rem;
+			text-transform: uppercase;
+			letter-spacing: 0.06em;
+			color: var(--lr-ink-muted);
+		}
+		.news-card__title {
+			font-family: var(--font-serif);
+			font-size: 1.25rem;
+			font-weight: 500;
+			line-height: 1.3;
+		}
+		.news-card__title a:hover { color: var(--lr-crimson); }
+		.news-card__excerpt {
+			font-size: 0.875rem;
+			color: var(--lr-ink-secondary);
+			display: -webkit-box;
+			-webkit-line-clamp: 3;
+			-webkit-box-orient: vertical;
+			overflow: hidden;
+		}
+		.news-card__foot {
+			margin-top: auto;
+			padding-top: 1rem;
+		}
+
+		.events-strip {
+			margin-top: 3.5rem;
+			border-top: 2px solid var(--lr-ink);
+		}
+		.event-item {
+			display: grid;
+			grid-template-columns: 165px minmax(0, 1fr) auto;
+			align-items: center;
+			gap: 1.5rem;
+			padding-block: 1.35rem;
+			border-bottom: 1px solid var(--lr-border);
+		}
+		.event-item__date {
+			font-family: var(--font-mono);
+			font-size: 0.85rem;
+			font-weight: 600;
+			font-variant-numeric: tabular-nums;
+		}
+		.event-item__time {
+			display: block;
+			font-size: 0.75rem;
+			font-weight: 400;
+			color: var(--lr-ink-muted);
+			margin-top: 2px;
+		}
+		.event-item__title {
+			font-family: var(--font-serif);
+			font-size: 1.15rem;
+			font-weight: 500;
+		}
+		.event-item__desc {
+			font-size: 0.85rem;
+			color: var(--lr-ink-secondary);
+			margin-top: 0.2rem;
+		}
+
+		/* =====================================================================
+		 * 11. FAQ ACCORDION (Native <details>, MWG Compliant) + CONTACT FORM
+		 * ===================================================================== */
+		.contact-faq-grid {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+			gap: clamp(2rem, 4vw, 4.5rem);
+			align-items: start;
+		}
+		.accordion {
+			margin-top: 1.5rem;
+			border-top: 1px solid var(--lr-border-strong);
+		}
+		.accordion details {
+			border-bottom: 1px solid var(--lr-border);
+		}
+		.accordion summary {
+			list-style: none;
+			display: flex;
+			align-items: center;
+			gap: 0.75rem;
+			padding-block: 1.15rem;
+			font-size: 0.95rem;
+			font-weight: 600;
+			cursor: pointer;
+			transition: color var(--t-fast);
+		}
+		.accordion summary::-webkit-details-marker { display: none; }
+		.accordion summary:hover { color: var(--lr-crimson); }
+		.accordion summary::before {
+			content: "";
+			inline-size: 0.95rem;
+			block-size: 0.95rem;
+			flex-shrink: 0;
+			background-color: var(--lr-crimson);
+			mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat center / contain;
+			-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat center / contain;
+			rotate: -90deg;
+		}
+		.accordion details[open] > summary::before { rotate: 0deg; }
+		.accordion details::details-content {
+			interpolate-size: allow-keywords;
+			overflow: clip;
+			contain: layout;
+		}
+		.accordion details:not([open])::details-content { block-size: 0; }
+		.accordion__body {
+			padding-inline-start: 1.7rem;
+			padding-block-end: 1.25rem;
+			font-size: 0.875rem;
+			line-height: 1.65;
+			color: var(--lr-ink-secondary);
+		}
+
+		@media (prefers-reduced-motion: no-preference) {
+			.accordion summary::before { transition: rotate 200ms var(--ease); }
+			.accordion details::details-content {
+				transition: block-size, content-visibility, display;
+				transition-duration: 260ms;
+				transition-timing-function: var(--ease);
+				transition-behavior: allow-discrete;
+			}
+		}
+
+		.form-box {
+			background: var(--lr-surface);
+			border: 1px solid var(--lr-border);
+			border-top: 3px solid var(--lr-crimson);
+			padding: clamp(1.5rem, 3vw, 2.5rem);
+			display: grid;
+			gap: 1.15rem;
+		}
+		.form-row {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 1rem;
+		}
+		.field { display: grid; gap: 0.4rem; }
+		.field label {
+			font-size: 0.78rem;
+			font-weight: 600;
+			letter-spacing: 0.02em;
+			color: var(--lr-ink);
+		}
+		.field input,
+		.field select,
+		.field textarea {
+			width: 100%;
+			min-height: 2.75rem;
+			padding: 0.6rem 0.85rem;
+			border: 1px solid var(--lr-border-strong);
+			border-radius: var(--radius-xs);
+			background: var(--lr-bg);
+			color: var(--lr-ink);
+			font-family: var(--font-sans);
+			font-size: 0.9rem;
+			transition: border-color var(--t-fast), box-shadow var(--t-fast);
+		}
+		.field textarea { min-height: 6.5rem; resize: vertical; }
+		.field input:focus,
+		.field select:focus,
+		.field textarea:focus {
+			outline: 2px solid transparent;
+			border-color: var(--lr-crimson);
+			box-shadow: 0 0 0 3px var(--lr-focus-ring);
+		}
+		.form-msg {
+			padding: 0.85rem 1rem;
+			background: var(--lr-blue-soft);
+			font-size: 0.85rem;
+			color: var(--lr-ink);
+		}
+
+		/* =====================================================================
+		 * 12. EXECUTIVE CHARCOAL FOOTER
+		 * ===================================================================== */
+		.site-footer {
+			background: var(--lr-charcoal);
+			color: var(--lr-on-charcoal);
+		}
+		.footer-grid {
+			display: grid;
+			grid-template-columns: minmax(0, 1.7fr) repeat(3, minmax(0, 1fr));
+			gap: 2.5rem;
+			padding-block: 4rem 3rem;
+		}
+		.footer-col h2 {
+			font-family: var(--font-mono);
+			font-size: 0.72rem;
+			letter-spacing: 0.12em;
+			text-transform: uppercase;
+			color: var(--lr-on-charcoal-muted);
+			margin-bottom: 1.1rem;
+		}
+		.footer-links { display: grid; gap: 0.65rem; }
+		.footer-links a {
+			font-size: 0.875rem;
+			color: var(--lr-on-charcoal);
+			opacity: 0.86;
+			transition: opacity var(--t-fast), color var(--t-fast);
+		}
+		.footer-links a:hover { opacity: 1; color: #ff858b; }
+
+		.footer-bottom {
+			border-top: 1px solid rgb(255 255 255 / 0.12);
+			padding-block: 1.25rem;
+		}
+		.footer-bottom__inner {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			flex-wrap: wrap;
+			gap: 1rem;
+			font-size: 0.78rem;
+			color: var(--lr-on-charcoal-muted);
+		}
+		.scheme-group {
+			display: inline-flex;
+			gap: 2px;
+			padding: 3px;
+			background: rgb(255 255 255 / 0.08);
+		}
+		.scheme-group button {
+			padding: 0.25rem 0.65rem;
+			border: 0;
+			background: transparent;
+			color: var(--lr-on-charcoal-muted);
+			font-family: var(--font-mono);
+			font-size: 0.7rem;
+			cursor: pointer;
+		}
+		.scheme-group button[aria-pressed="true"] {
+			background: var(--lr-bg);
+			color: var(--lr-charcoal);
+		}
+
+		/* Preview-only affordance for destinations built in the next phase. */
+		.preview-toast {
+			position: fixed;
+			inset-block-end: 1.25rem;
+			inset-inline: 1.25rem;
+			z-index: 400;
+			margin-inline: auto;
+			max-width: 32rem;
+			padding: 0.85rem 1.1rem;
+			border: 1px solid var(--lr-border-strong);
+			background: var(--lr-surface);
+			color: var(--lr-ink);
+			font-size: 0.875rem;
+			line-height: 1.5;
+			box-shadow: 0 12px 32px rgb(0 0 0 / 0.16);
+		}
+		.preview-toast[hidden] { display: none; }
+
+		/* =====================================================================
+		 * RESPONSIVE
+		 * ===================================================================== */
+		@media (max-width: 1024px) {
+			.programs-grid,
+			.alumni-grid,
+			.news-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+			.rankings-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+			.ranking-cell:nth-child(2) { border-inline-end: 0; }
+			.ranking-cell:nth-child(1),
+			.ranking-cell:nth-child(2) { border-bottom: 1px solid var(--lr-border); }
+			.gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+		}
+
+		@media (max-width: 1080px) {
+			.site-header__inner { flex-wrap: wrap; row-gap: 0.35rem; padding-block: 0.6rem; }
+			.site-nav { order: 3; flex-basis: 100%; margin-inline-start: -0.75rem; }
+			.site-nav a { padding-block: 0.35rem; }
+		}
+
+		@media (max-width: 880px) {
+			.accred-grid,
+			.pathway-grid,
+			.leadership-split,
+			.visit-box,
+			.contact-faq-grid { grid-template-columns: minmax(0, 1fr); }
+			.hero__strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+			.safety-triangle { grid-template-columns: minmax(0, 1fr); }
+			.footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+		}
+
+		@media (max-width: 680px) {
+			.site-header { position: relative; }
+			.site-header__inner { flex-wrap: wrap; row-gap: 0.5rem; padding-block: 0.75rem; }
+			.site-nav { order: 3; flex-basis: 100%; margin-inline-start: -0.75rem; }
+			.programs-grid,
+			.alumni-grid,
+			.news-grid,
+			.accred-cards,
+			.form-row,
+			.footer-grid { grid-template-columns: minmax(0, 1fr); }
+			.event-item { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
+		}
+
+		/* Print / PDF handoff: keep the editorial hierarchy, drop the interactive chrome. */
+		@media print {
+			:root { color-scheme: light; }
+			.skip-link, .topbar, .scheme-group, .partner-marquee__toggle, .preview-toast { display: none; }
+			.site-header { position: static; background: none; backdrop-filter: none; }
+			.section--charcoal {
+				background: none;
+				color: var(--lr-ink);
+				border-block: 1px solid var(--lr-border);
+			}
+			.section--charcoal .kicker { color: var(--lr-crimson); }
+			.section--charcoal .lead { color: var(--lr-ink-secondary); }
+			.btn--outline-light {
+				border-color: var(--lr-border-strong);
+				color: var(--lr-ink);
+				background: var(--lr-bg);
+			}
+			.hero__bg img { opacity: 0.9; }
+			.hero__bg::after { background: rgb(24 22 27 / 0.45); }
+			.partner-marquee__viewport { overflow: visible; mask-image: none; }
+			.partner-marquee__set { flex-wrap: wrap; }
+			.partner-marquee__set--clone { display: none; }
+			.partner-marquee__track { animation: none; }
+			.visit-box__map iframe { min-height: 220px; }
+			.section { padding-block: 1.75rem; }
+			a { text-decoration: none; }
+			* { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+		}
+
+		@media (forced-colors: active) {
+			.site-nav a[aria-current="page"],
+			.filter-btn[aria-pressed="true"],
+			.scheme-group button[aria-pressed="true"] {
+				border: 1px solid CanvasText;
+			}
+		}
+
+		@media (prefers-reduced-motion: reduce) {
+			html { scroll-behavior: auto; }
+			*, *::before, *::after {
+				transition-duration: 0.01ms !important;
+				animation-duration: 0.01ms !important;
+			}
+		}
+	</style>
+</head>
+<body>
+	<a href="#main" class="skip-link">Lewati ke konten utama</a>
+
+	<!-- Utility Bar -->
+	<div class="topbar">
+		<div class="wrap topbar__inner">
+			<div class="topbar__items">
+				<span>LPK Mitra Training Center Internasional • Denpasar, Bali</span>
+				<span>Jalur Resmi P3MI</span>
+			</div>
+			<div class="topbar__items">
+				<a href="https://wa.me/6282342496889" target="_blank" rel="noopener noreferrer">WA: 0823-4249-6889</a>
+				<a href="mailto:info@mtcinternasional.com">info@mtcinternasional.com</a>
+			</div>
+		</div>
+	</div>
+
+	<!-- Sticky Main Header -->
+	<header class="site-header">
+		<div class="wrap site-header__inner">
+			<a href="#top" class="wordmark">
+				<span class="wordmark__crest" aria-hidden="true">M</span>
+				<span class="wordmark__text">
+					<span class="wordmark__title">MTC Internasional</span>
+					<span class="wordmark__sub">Hospitality &amp; Spa Bali</span>
+				</span>
+			</a>
+
+			<nav class="site-nav" aria-label="Navigasi utama">
+				<ul>
+					<li><a href="#top" aria-current="page">Home</a></li>
+					<li><a href="#akreditasi">Kemitraan</a></li>
+					<li><a href="#program">Program</a></li>
+					<li><a href="#pathway">Jalur Eropa</a></li>
+					<li><a href="#kampus">Kampus</a></li>
+					<li><a href="#berita">Berita</a></li>
+					<li><a href="#kontak">Kontak</a></li>
+				</ul>
+			</nav>
+
+			<div class="header-actions">
+				<a href="https://wa.me/6282342496889" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--sm">Konsultasi</a>
+				<a href="#kontak" class="btn btn--sm">Daftar Online</a>
+			</div>
+		</div>
+	</header>
+
+	<main id="main" tabindex="-1">
+		<!-- ===============================================================
+		     1. FULL-BLEED CINEMATIC HERO
+		     =============================================================== -->
+		<section id="top" class="hero" aria-labelledby="hero-title">
+			<div class="hero__bg" aria-hidden="true">
+				<img
+					src="assets/img/hero-1280.webp"
+					srcset="assets/img/hero-1280.webp 1280w, assets/img/hero-1920.webp 1920w"
+					sizes="100vw"
+					alt=""
+					width="1920"
+					height="1080"
+					fetchpriority="high"
+					decoding="async"
+				/>
+			</div>
+
+			<div class="wrap hero__content">
+				<div class="hero__main">
+					<p class="kicker kicker--on-dark">Kuliah Singkat, Cepat Kerja • Denpasar, Bali</p>
+					<h1 id="hero-title" class="hero__title">
+						Gerbang Karir Global<br />
+						<em>Perhotelan &amp; Spa</em>
+					</h1>
+					<p class="hero__lead">
+						MTC Internasional membentuk kamu menjadi tenaga profesional siap kerja melalui pelatihan vokasi praktik intensif, penguasaan bahasa asing, dan penempatan luar negeri yang resmi serta terverifikasi.
+					</p>
+					<div class="hero__ctas">
+						<a href="#kontak" class="btn">
+							Daftar Online
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+						</a>
+						<a href="#program" class="btn btn--outline-light">Jelajahi 5 Program</a>
+					</div>
+				</div>
+
+				<div class="hero__strip">
+					<div class="hero__fact">
+						<span class="hero__fact-num">5 Program</span>
+						<span class="hero__fact-label">Housekeeping, F&amp;B, Bartending, Culinary &amp; Spa</span>
+					</div>
+					<div class="hero__fact">
+						<span class="hero__fact-num">120+ Alumni</span>
+						<span class="hero__fact-label">Angkatan 2023–2025, data internal MTC</span>
+					</div>
+					<div class="hero__fact">
+						<span class="hero__fact-num">4 Negara</span>
+						<span class="hero__fact-label">Jejaring Turki, Montenegro, Australia &amp; Cyprus</span>
+					</div>
+					<div class="hero__fact">
+						<span class="hero__fact-num">Jalur Resmi</span>
+						<span class="hero__fact-label">Penempatan melalui P3MI &amp; verifikasi langsung user asing</span>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- ===============================================================
+		     2. OUR ACCREDITATION & VERIFICATION
+		     =============================================================== -->
+		<section id="akreditasi" class="section" aria-labelledby="accred-title">
+			<div class="wrap">
+				<div class="accred-grid">
+					<div class="accred-copy">
+						<p class="kicker">Verifikasi &amp; Kemitraan Resmi</p>
+						<h2 id="accred-title" class="heading-serif h2">Dipercaya mitra industri internasional dan P3MI resmi.</h2>
+						<p class="lead">
+							Sejak berdiri pada 15 September 2023 di Denpasar Selatan, MTC Internasional aktif menerima kunjungan verifikasi kualitas langsung dari delegasi pemerintah, grup hotel bintang 5 luar negeri, serta institusi pendidikan hospitality Eropa.
+						</p>
+						<div>
+							<a href="#berita" class="text-link">
+								Lihat dokumentasi verifikasi resmi
+								<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+							</a>
+						</div>
+					</div>
+
+					<div class="accred-cards">
+						<div class="accred-tile">
+							<span class="accred-tile__tag">Kampus Mitra Eropa</span>
+							<h3 class="accred-tile__name">Casa College Cyprus</h3>
+							<p class="accred-tile__desc">Jalur pendidikan hospitality berbasis European Credit Transfer System (ECTS) &amp; Cruise Operations.</p>
+						</div>
+						<div class="accred-tile">
+							<span class="accred-tile__tag">User Hotel Bintang 5</span>
+							<h3 class="accred-tile__name">Tayga Group Turki</h3>
+							<p class="accred-tile__desc">Audit langsung kurikulum &amp; fasilitas praktik di kampus MTC oleh General Manager Tayga Group.</p>
+						</div>
+						<div class="accred-tile">
+							<span class="accred-tile__tag">Hiring Partner Eropa</span>
+							<h3 class="accred-tile__name">Zenz Global Montenegro</h3>
+							<p class="accred-tile__desc">Seleksi Final Interview langsung di kampus untuk penempatan hotel mewah kawasan Balkan.</p>
+						</div>
+						<div class="accred-tile">
+							<span class="accred-tile__tag">Payung Hukum P3MI</span>
+							<h3 class="accred-tile__name">PT Dwi Citra Putra Mandiri</h3>
+							<p class="accred-tile__desc">Mitra eksklusif P3MI resmi memastikan dokumen, kontrak kerja, dan visa legal tercatat negara.</p>
+						</div>
+					</div>
+				</div>
+
+				<div class="partner-marquee" id="partner-marquee" data-playing="true" aria-labelledby="partner-marquee-title">
+					<div class="partner-marquee__head">
+						<span class="kicker kicker--muted" id="partner-marquee-title">Jejaring Mitra MTC Internasional</span>
+						<button type="button" class="partner-marquee__toggle" id="partner-marquee-toggle" aria-controls="partner-marquee-track">Jeda</button>
+					</div>
+					<div class="partner-marquee__viewport">
+						<div class="partner-marquee__track" id="partner-marquee-track">
+							<div class="partner-marquee__set">
+								<div class="logo-chip"><img src="assets/img/1-1.png" width="82" height="54" alt="Logo mitra MTC 1" loading="lazy" /></div>
+								<div class="logo-chip"><img src="assets/img/2.png" width="82" height="54" alt="Logo mitra MTC 2" loading="lazy" /></div>
+								<div class="logo-chip"><img src="assets/img/3-1.png" width="82" height="54" alt="Logo mitra MTC 3" loading="lazy" /></div>
+								<div class="logo-chip"><img src="assets/img/4.png" width="82" height="54" alt="Logo mitra MTC 4" loading="lazy" /></div>
+								<div class="logo-chip"><img src="assets/img/5.png" width="82" height="54" alt="Logo mitra MTC 5" loading="lazy" /></div>
+								<div class="logo-chip"><img src="assets/img/6.png" width="82" height="54" alt="Logo mitra MTC 6" loading="lazy" /></div>
+								<div class="logo-chip"><img src="assets/img/7-1.png" width="82" height="54" alt="Logo mitra MTC 7" loading="lazy" /></div>
+								<div class="logo-chip"><img src="assets/img/8.png" width="82" height="54" alt="Logo mitra MTC 8" loading="lazy" /></div>
+							</div>
+							<div class="partner-marquee__set partner-marquee__set--clone" aria-hidden="true">
+								<div class="logo-chip"><img src="assets/img/1-1.png" width="82" height="54" alt="" loading="lazy" /></div>
+								<div class="logo-chip"><img src="assets/img/2.png" width="82" height="54" alt="" loading="lazy" /></div>
+								<div class="logo-chip"><img src="assets/img/3-1.png" width="82" height="54" alt="" loading="lazy" /></div>
+								<div class="logo-chip"><img src="assets/img/4.png" width="82" height="54" alt="" loading="lazy" /></div>
+								<div class="logo-chip"><img src="assets/img/5.png" width="82" height="54" alt="" loading="lazy" /></div>
+								<div class="logo-chip"><img src="assets/img/6.png" width="82" height="54" alt="" loading="lazy" /></div>
+								<div class="logo-chip"><img src="assets/img/7-1.png" width="82" height="54" alt="" loading="lazy" /></div>
+								<div class="logo-chip"><img src="assets/img/8.png" width="82" height="54" alt="" loading="lazy" /></div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- ===============================================================
+		     3. OUR PROGRAMS — ARCHITECTURAL GREY BAND
+		     =============================================================== -->
+		<section id="program" class="section section--grey" aria-labelledby="programs-title">
+			<div class="wrap">
+				<div class="section-header">
+					<div class="section-header__left">
+						<p class="kicker">Our Programs</p>
+						<h2 id="programs-title" class="heading-serif h2">Lima Program Pelatihan Vokasi Siap Kerja</h2>
+						<p class="lead">Dirancang dengan porsi praktik laboratorium intensif, pembiasaan bahasa asing, dan standar pelayanan hotel bintang lima maupun kapal pesiar.</p>
+					</div>
+					<a href="#kontak" class="text-link">
+						Konsultasi pilih jurusan
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+					</a>
+				</div>
+
+				<div class="programs-grid">
+					<article class="program-card">
+						<div class="media-frame program-card__media">
+							<img src="assets/img/prog-housekeeping-400.webp" srcset="assets/img/prog-housekeeping-400.webp 400w, assets/img/prog-housekeeping-800.webp 800w" alt="Praktik tata graha Housekeeping MTC Internasional" width="800" height="400" loading="lazy" decoding="async" />
+						</div>
+						<div class="program-card__body">
+							<span class="program-card__eyebrow">Program 01 • 3 Bulan Intensif</span>
+							<h3 class="program-card__title">Housekeeping</h3>
+							<p class="program-card__desc">Kuasai standar tata graha, estetika kamar, dan perawatan area publik untuk hotel bintang lima, resort mewah, villa, hingga kapal pesiar.</p>
+							<div class="program-card__roles">
+								<span class="tag">Room Attendant</span>
+								<span class="tag">Public Area</span>
+								<span class="tag">HK Supervisor</span>
+							</div>
+							<div class="program-card__foot">
+								<a href="#program" class="text-link" data-preview="Halaman detail program akan tersedia pada versi final.">Pelajari program <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+							</div>
+						</div>
+					</article>
+
+					<article class="program-card">
+						<div class="media-frame program-card__media">
+							<img src="assets/img/prog-fnb-400.webp" srcset="assets/img/prog-fnb-400.webp 400w, assets/img/prog-fnb-800.webp 800w" alt="Praktik pelayanan restoran Food and Beverage Service MTC Internasional" width="800" height="400" loading="lazy" decoding="async" />
+						</div>
+						<div class="program-card__body">
+							<span class="program-card__eyebrow">Program 02 • 3 Bulan Intensif</span>
+							<h3 class="program-card__title">Food &amp; Beverage Service</h3>
+							<p class="program-card__desc">Bentuk kepribadian menarik, penguasaan table service, serta keterampilan penyajian makanan dan minuman berstandar restoran global.</p>
+							<div class="program-card__roles">
+								<span class="tag">Waiter / Waitress</span>
+								<span class="tag">Banquet Server</span>
+								<span class="tag">F&amp;B Captain</span>
+							</div>
+							<div class="program-card__foot">
+								<a href="#program" class="text-link" data-preview="Halaman detail program akan tersedia pada versi final.">Pelajari program <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+							</div>
+						</div>
+					</article>
+
+					<article class="program-card">
+						<div class="media-frame program-card__media">
+							<img src="assets/img/prog-bartending-400.webp" srcset="assets/img/prog-bartending-400.webp 400w, assets/img/prog-bartending-800.webp 800w" alt="Praktik Bartending dan Mixology MTC Internasional" width="800" height="400" loading="lazy" decoding="async" />
+						</div>
+						<div class="program-card__body">
+							<span class="program-card__eyebrow">Program 03 • 3 Bulan Intensif</span>
+							<h3 class="program-card__title">Bartending</h3>
+							<p class="program-card__desc">Pelajari teknik mixology, pengetahuan minuman internasional, dan kecepatan layanan bar untuk berkarir sebagai bartender profesional.</p>
+							<div class="program-card__roles">
+								<span class="tag">Bartender</span>
+								<span class="tag">Mixologist</span>
+								<span class="tag">Barista</span>
+							</div>
+							<div class="program-card__foot">
+								<a href="#program" class="text-link" data-preview="Halaman detail program akan tersedia pada versi final.">Pelajari program <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+							</div>
+						</div>
+					</article>
+
+					<article class="program-card">
+						<div class="media-frame program-card__media">
+							<img src="assets/img/prog-culinary-400.webp" srcset="assets/img/prog-culinary-400.webp 400w, assets/img/prog-culinary-800.webp 800w" alt="Praktik dapur Culinary MTC Internasional" width="800" height="400" loading="lazy" decoding="async" />
+						</div>
+						<div class="program-card__body">
+							<span class="program-card__eyebrow">Program 04 • 3 Bulan Intensif</span>
+							<h3 class="program-card__title">Culinary</h3>
+							<p class="program-card__desc">Kuasai tata boga, food production, manajemen dapur, dan food presentation bersama instruktur dapur berpengalaman internasional.</p>
+							<div class="program-card__roles">
+								<span class="tag">Commis Chef</span>
+								<span class="tag">Line Cook</span>
+								<span class="tag">Chef de Partie</span>
+							</div>
+							<div class="program-card__foot">
+								<a href="#program" class="text-link" data-preview="Halaman detail program akan tersedia pada versi final.">Pelajari program <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+							</div>
+						</div>
+					</article>
+
+					<article class="program-card">
+						<div class="media-frame program-card__media">
+							<img src="assets/img/prog-spa-400.webp" srcset="assets/img/prog-spa-400.webp 400w, assets/img/prog-spa-800.webp 800w" alt="Praktik terapi wellness Spa Therapist MTC Internasional" width="800" height="400" loading="lazy" decoding="async" />
+						</div>
+						<div class="program-card__body">
+							<span class="program-card__eyebrow">Program 05 • 3 Bulan Intensif</span>
+							<h3 class="program-card__title">Spa Therapist</h3>
+							<p class="program-card__desc">Pelatihan terapi tubuh dan wellness bersertifikasi dengan standar mutu spa resort internasional dan kapal pesiar mewah.</p>
+							<div class="program-card__roles">
+								<span class="tag">Spa Therapist</span>
+								<span class="tag">Esthetician</span>
+								<span class="tag">Spa Supervisor</span>
+							</div>
+							<div class="program-card__foot">
+								<a href="#program" class="text-link" data-preview="Halaman detail program akan tersedia pada versi final.">Pelajari program <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+							</div>
+						</div>
+					</article>
+				</div>
+			</div>
+		</section>
+
+		<!-- ===============================================================
+		     4. EUROPEAN PATHWAY — ALPINE BLUE BAND (Casa College Cyprus)
+		     =============================================================== -->
+		<section id="pathway" class="section section--blue" aria-labelledby="pathway-title">
+			<div class="wrap pathway-grid">
+				<div class="pathway-copy">
+					<p class="kicker">International Pathway Education</p>
+					<h2 id="pathway-title" class="heading-serif h2">MTC Bali × Casa College Cyprus</h2>
+					<p class="lead">
+						Selain jalur kerja cepat, kamu juga bisa menempuh jalur pendidikan hospitality Eropa melalui kemitraan resmi dengan Casa College (Nicosia, Cyprus) berbasis European Credit Transfer System (ECTS) dan akses mobilitas Erasmus+.
+					</p>
+
+					<div class="pathway-steps">
+						<div class="pathway-step">
+							<span class="pathway-step__num">01</span>
+							<div>
+								<div class="pathway-step__title">Training in Bali — MTC Internasional</div>
+								<div class="pathway-step__desc">F&amp;B Service, Housekeeping, Barista, Hospitality English, Cruise Preparation, dan Personality Development.</div>
+							</div>
+						</div>
+						<div class="pathway-step">
+							<span class="pathway-step__num">02</span>
+							<div>
+								<div class="pathway-step__title">European Pathway — Casa College Cyprus</div>
+								<div class="pathway-step__desc">Pilihan Cruise Ship Hospitality Operations (1 Tahun / 60 ECTS) atau BSc Hotel Administration (4 Tahun / 240 ECTS).</div>
+							</div>
+						</div>
+						<div class="pathway-step">
+							<span class="pathway-step__num">03</span>
+							<div>
+								<div class="pathway-step__title">Global Industry Exposure</div>
+								<div class="pathway-step__desc">Magang industri &amp; paparan karier ke hotel bintang lima, fine dining, serta jaringan kapal pesiar internasional.</div>
+							</div>
+						</div>
+					</div>
+
+					<div>
+						<a href="https://wa.me/6282342496889" target="_blank" rel="noopener noreferrer" class="btn">
+							Tanya Jalur Casa College
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+						</a>
+					</div>
+				</div>
+
+				<div class="media-frame pathway-media">
+					<img src="assets/img/pathway-casa-600.webp" srcset="assets/img/pathway-casa-600.webp 600w, assets/img/pathway-casa-1200.webp 1200w" alt="Penandatanganan kerja sama MTC Internasional Bali dan Casa College Cyprus" width="1200" height="600" loading="lazy" decoding="async" />
+				</div>
+			</div>
+		</section>
+
+		<!-- ===============================================================
+		     5. OUR RANKINGS, DATA & LEADERSHIP
+		     =============================================================== -->
+		<section class="section" aria-labelledby="rankings-title">
+			<div class="wrap">
+				<div class="section-header">
+					<div class="section-header__left">
+						<p class="kicker">Biarkan Data yang Berbicara</p>
+						<h2 id="rankings-title" class="heading-serif h2">Standar Kualitas &amp; Segitiga Pengaman Karir</h2>
+					</div>
+				</div>
+
+				<div class="rankings-grid">
+					<div class="ranking-cell">
+						<span class="ranking-cell__num">120+</span>
+						<span class="ranking-cell__title">Alumni Terlatih</span>
+						<span class="ranking-cell__sub">Terserap di hotel, resort &amp; spa internasional</span>
+					</div>
+					<div class="ranking-cell">
+						<span class="ranking-cell__num">3 Bln</span>
+						<span class="ranking-cell__title">Durasi Pelatihan</span>
+						<span class="ranking-cell__sub">Praktik intensif per angkatan sebelum seleksi industri</span>
+					</div>
+					<div class="ranking-cell">
+						<span class="ranking-cell__num">4+</span>
+						<span class="ranking-cell__title">Negara Kemitraan</span>
+						<span class="ranking-cell__sub">Turki, Montenegro, Australia &amp; Cyprus</span>
+					</div>
+					<div class="ranking-cell">
+						<span class="ranking-cell__num">P3MI</span>
+						<span class="ranking-cell__title">Payung Hukum</span>
+						<span class="ranking-cell__sub">Visa, dokumen &amp; kontrak kerja diproses mitra resmi</span>
+					</div>
+				</div>
+
+				<div class="leadership-split">
+					<figure>
+						<div class="media-frame ceo-portrait">
+							<img src="assets/img/ceo-450.webp" srcset="assets/img/ceo-450.webp 450w, assets/img/ceo-900.webp 900w" alt="I Putu Miasta, CEO MTC Internasional" width="900" height="1196" loading="lazy" decoding="async" />
+						</div>
+						<figcaption class="leadership-caption">
+							<strong>I Putu Miasta</strong><br />
+							<span class="leadership-caption__role">CEO MTC Internasional • Denpasar, Bali</span>
+						</figcaption>
+					</figure>
+
+					<div class="ceo-quote-wrap">
+						<p class="kicker">Pesan Pimpinan</p>
+						<blockquote class="ceo-quote">
+							“Kami tidak ingin kamu sekadar berangkat—kami ingin kamu berangkat dengan keterampilan berstandar global, kepala tegak, rasa aman, dan kepastian karir melalui jalur yang resmi serta bermartabat.”
+						</blockquote>
+
+						<div class="safety-triangle">
+							<div class="safety-item">
+								<span class="safety-item__k">01 / KUALITAS</span>
+								<h3 class="safety-item__t">MTC Internasional</h3>
+								<p class="safety-item__d">Kurikulum praktik intensif yang selaras dengan kebutuhan industri global.</p>
+							</div>
+							<div class="safety-item">
+								<span class="safety-item__k">02 / PENGGUNA</span>
+								<h3 class="safety-item__t">User Hotel Bintang 5</h3>
+								<p class="safety-item__d">Verifikasi langsung oleh grup hotel bonafide &amp; hiring partner Eropa.</p>
+							</div>
+							<div class="safety-item">
+								<span class="safety-item__k">03 / PAYUNG HUKUM</span>
+								<h3 class="safety-item__t">P3MI Resmi</h3>
+								<p class="safety-item__d">Setiap dokumen, visa, dan kontrak kerja terlindungi undang-undang.</p>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- ===============================================================
+		     6. "LET'S GET STARTED" CHARCOAL ACTION BAND
+		     =============================================================== -->
+		<section class="section section--charcoal" aria-labelledby="cta-title">
+			<div class="wrap cta-band__inner">
+				<div class="cta-band__copy">
+					<p class="kicker">Let's Get Started</p>
+					<h2 id="cta-title" class="heading-serif h2">Siap memulai langkah menuju karir global kamu?</h2>
+					<p class="lead">Diskusikan pilihan program, jadwal gelombang terdekat, dan alur penempatan resmi bersama tim konsultan MTC Internasional.</p>
+				</div>
+				<div class="cta-band__actions">
+					<a href="#kontak" class="btn">
+						Daftar Online Sekarang
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+					</a>
+					<a href="https://wa.me/6282342496889" target="_blank" rel="noopener noreferrer" class="btn btn--outline-light">WA: 0823-4249-6889</a>
+				</div>
+			</div>
+		</section>
+
+		<!-- ===============================================================
+		     7. LIFE ON CAMPUS & VISIT OUR CAMPUS
+		     =============================================================== -->
+		<section id="kampus" class="section" aria-labelledby="campus-title">
+			<div class="wrap">
+				<p class="campus-watermark" aria-hidden="true">Life on campus</p>
+
+				<div class="section-header section-header--tight">
+					<div class="section-header__left">
+						<p class="kicker">Cek Keseruan Kami</p>
+						<h2 id="campus-title" class="heading-serif h2">Praktik Nyata di Laboratorium Kampus Bali</h2>
+					</div>
+					<div class="filter-bar" role="group" aria-label="Filter dokumentasi praktik">
+						<button type="button" class="filter-btn" data-filter="all" aria-pressed="true">Semua</button>
+						<button type="button" class="filter-btn" data-filter="housekeeping" aria-pressed="false">Housekeeping</button>
+						<button type="button" class="filter-btn" data-filter="fb" aria-pressed="false">F&amp;B &amp; Bar</button>
+						<button type="button" class="filter-btn" data-filter="culinary" aria-pressed="false">Culinary</button>
+						<button type="button" class="filter-btn" data-filter="spa" aria-pressed="false">Spa</button>
+					</div>
+				</div>
+
+				<div class="gallery-grid" id="gallery-grid">
+					<figure class="gallery-card" data-album="housekeeping">
+						<div class="media-frame gallery-card__media"><img src="assets/img/gal-bed-320.webp" srcset="assets/img/gal-bed-320.webp 320w, assets/img/gal-bed-640.webp 640w" alt="Praktik membuat tempat tidur sesuai standar hotel di MTC Internasional" width="640" height="320" loading="lazy" decoding="async" /></div>
+						<figcaption class="gallery-card__cap">Standar Tata Graha Kamar</figcaption>
+					</figure>
+					<figure class="gallery-card" data-album="fb">
+						<div class="media-frame gallery-card__media"><img src="assets/img/gal-table-320.webp" srcset="assets/img/gal-table-320.webp 320w, assets/img/gal-table-640.webp 640w" alt="Simulasi penyajian meja restoran pada kelas F&B Service" width="640" height="320" loading="lazy" decoding="async" /></div>
+						<figcaption class="gallery-card__cap">Table Set-Up F&amp;B Service</figcaption>
+					</figure>
+					<figure class="gallery-card" data-album="culinary">
+						<div class="media-frame gallery-card__media"><img src="assets/img/gal-kitchen-320.webp" srcset="assets/img/gal-kitchen-320.webp 320w, assets/img/gal-kitchen-640.webp 640w" alt="Praktik di dapur profesional kelas Culinary MTC" width="640" height="320" loading="lazy" decoding="async" /></div>
+						<figcaption class="gallery-card__cap">Dapur Praktik Culinary</figcaption>
+					</figure>
+					<figure class="gallery-card" data-album="spa">
+						<div class="media-frame gallery-card__media"><img src="assets/img/gal-spa-320.webp" srcset="assets/img/gal-spa-320.webp 320w, assets/img/gal-spa-640.webp 640w" alt="Sesi praktik perawatan tubuh kelas Spa Therapist" width="640" height="320" loading="lazy" decoding="async" /></div>
+						<figcaption class="gallery-card__cap">Laboratorium Spa &amp; Wellness</figcaption>
+					</figure>
+					<figure class="gallery-card" data-album="fb">
+						<div class="media-frame gallery-card__media"><img src="assets/img/gal-bar-320.webp" srcset="assets/img/gal-bar-320.webp 320w, assets/img/gal-bar-640.webp 640w" alt="Praktik Bartending dan Mixology di MTC" width="640" height="320" loading="lazy" decoding="async" /></div>
+						<figcaption class="gallery-card__cap">Bar &amp; Mixology Training</figcaption>
+					</figure>
+					<figure class="gallery-card" data-album="housekeeping">
+						<div class="media-frame gallery-card__media"><img src="assets/img/gal-inspect-320.webp" srcset="assets/img/gal-inspect-320.webp 320w, assets/img/gal-inspect-640.webp 640w" alt="Penerimaan penghargaan mitra pada kegiatan kampus MTC" width="640" height="320" loading="lazy" decoding="async" /></div>
+						<figcaption class="gallery-card__cap">Inspeksi Detail Kebersihan</figcaption>
+					</figure>
+					<figure class="gallery-card" data-album="culinary">
+						<div class="media-frame gallery-card__media"><img src="assets/img/gal-plating-320.webp" srcset="assets/img/gal-plating-320.webp 320w, assets/img/gal-plating-640.webp 640w" alt="Sesi plating hidangan siswa Culinary" width="640" height="320" loading="lazy" decoding="async" /></div>
+						<figcaption class="gallery-card__cap">Plating &amp; Food Presentation</figcaption>
+					</figure>
+					<figure class="gallery-card" data-album="spa">
+						<div class="media-frame gallery-card__media"><img src="assets/img/gal-eval-320.webp" srcset="assets/img/gal-eval-320.webp 320w, assets/img/gal-eval-640.webp 640w" alt="Evaluasi praktik Spa Therapist di MTC Internasional" width="640" height="320" loading="lazy" decoding="async" /></div>
+						<figcaption class="gallery-card__cap">Evaluasi Kompetensi Spa</figcaption>
+					</figure>
+				</div>
+
+				<!-- Visit Our Campus -->
+				<div class="visit-box">
+					<div class="visit-box__info">
+						<p class="kicker">Visit Our Campus</p>
+						<h3 class="heading-serif visit-box__title">Kunjungi Kampus MTC di Denpasar, Bali</h3>
+						<p class="visit-box__text">
+							Jl. Pulau Moyo Gg. Taman Suci, Pedungan, Denpasar Selatan, Kota Denpasar, Bali 80222. Kamu dan orang tua dapat meninjau langsung ruang kelas, fasilitas lab praktik, dan berdiskusi dengan tim kami.
+						</p>
+						<div class="visit-box__link">
+							<a href="https://maps.google.com/?q=MTC+INTERNASIONAL+Denpasar" target="_blank" rel="noopener noreferrer" class="text-link">
+								Buka petunjuk arah Google Maps
+								<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+							</a>
+						</div>
+					</div>
+					<div class="visit-box__map">
+						<iframe
+							title="Peta Lokasi Kampus MTC Internasional Denpasar, Bali"
+							src="https://maps.google.com/maps?q=MTC%20INTERNASIONAL%20Denpasar&t=m&z=14&output=embed"
+							loading="lazy"
+							referrerpolicy="no-referrer-when-downgrade"
+						></iframe>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- ===============================================================
+		     8. ALUMNI VOICES
+		     =============================================================== -->
+		<section class="section section--grey" aria-labelledby="alumni-title">
+			<div class="wrap">
+				<div class="section-header">
+					<div class="section-header__left">
+						<p class="kicker">Alumni Voices</p>
+						<h2 id="alumni-title" class="heading-serif h2">Mereka Telah Membuktikan</h2>
+						<p class="lead">Kisah nyata para lulusan MTC Internasional yang menembus standar kerja hotel dan spa global.</p>
+					</div>
+				</div>
+
+				<div class="alumni-grid">
+					<article class="alumni-card">
+						<blockquote class="alumni-card__quote">
+							“MTC is amazing! The housekeeping training provided me with incredible skills, and the facilities were top-notch. I even got the opportunity to work in Turkey, which was a true game-changer for my career!”
+						</blockquote>
+						<div class="alumni-card__foot">
+							<div class="alumni-avatar"><img src="assets/img/avatar-bisma-96.webp" alt="Foto alumni Bisma" width="96" height="96" loading="lazy" decoding="async" /></div>
+							<div class="alumni-meta">
+								<span class="alumni-name">Bisma</span>
+								<span class="alumni-role">Alumni Housekeeping</span>
+							</div>
+							<span class="alumni-badge">Turki</span>
+						</div>
+					</article>
+
+					<article class="alumni-card">
+						<blockquote class="alumni-card__quote">
+							“Lembaga pelatihan yang bagus bukan cuma ngasih sertifikat, tapi juga skill yang langsung bisa kamu pakai di dunia kerja. Belajar dari praktik nyata, bukan cuma teori doang. Di MTC semua itu ada.”
+						</blockquote>
+						<div class="alumni-card__foot">
+							<div class="alumni-avatar"><img src="assets/img/avatar-herkualianus-96.webp" alt="Foto alumni Herkualianus Jahung" width="96" height="96" loading="lazy" decoding="async" /></div>
+							<div class="alumni-meta">
+								<span class="alumni-name">Herkualianus Jahung</span>
+								<span class="alumni-role">Alumni Housekeeping</span>
+							</div>
+							<span class="alumni-badge">Praktik</span>
+						</div>
+					</article>
+
+					<article class="alumni-card">
+						<blockquote class="alumni-card__quote">
+							“Thanks to MTC Internasional Spa Therapist Training, I’ve gained amazing skills and had the chance to work in Turkey, taking my expertise to a whole new level in the global spa scene!”
+						</blockquote>
+						<div class="alumni-card__foot">
+							<div class="alumni-avatar"><img src="assets/img/avatar-ratih-96.webp" alt="Foto alumni Ratih Juliantini" width="96" height="96" loading="lazy" decoding="async" /></div>
+							<div class="alumni-meta">
+								<span class="alumni-name">Ratih Juliantini</span>
+								<span class="alumni-role">Alumni Spa Therapist</span>
+							</div>
+							<span class="alumni-badge">Turki</span>
+						</div>
+					</article>
+				</div>
+			</div>
+		</section>
+
+		<!-- ===============================================================
+		     9. LATEST NEWS & UPCOMING EVENTS
+		     =============================================================== -->
+		<section id="berita" class="section" aria-labelledby="news-title">
+			<div class="wrap">
+				<div class="section-header">
+					<div class="section-header__left">
+						<p class="kicker">Latest News</p>
+						<h2 id="news-title" class="heading-serif h2">MTC Event &amp; News</h2>
+					</div>
+					<a href="#berita" class="text-link" data-preview="Arsip berita lengkap akan tersedia pada versi final.">
+						Semua berita &amp; artikel
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+					</a>
+				</div>
+
+				<div class="news-grid">
+					<article class="news-card">
+						<div class="media-frame news-card__media">
+							<img src="assets/img/news-casa-400.webp" srcset="assets/img/news-casa-400.webp 400w, assets/img/news-casa-800.webp 800w" alt="Penandatanganan kerja sama MTC International Bali dan Casa College Cyprus" width="800" height="472" loading="lazy" decoding="async" />
+						</div>
+						<div class="news-card__body">
+							<span class="news-card__meta">28 Mei 2026 • Kemitraan Global</span>
+							<h3 class="news-card__title"><a href="#pathway">MTC International Bali × Casa College Cyprus: Global Career Pathway</a></h3>
+							<p class="news-card__excerpt">Hadirkan sistem pendidikan hospitality Eropa berbasis ECTS, magang industri, dan program Cruise Ship Hospitality.</p>
+							<div class="news-card__foot">
+								<a href="#pathway" class="text-link">Baca selengkapnya <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+							</div>
+						</div>
+					</article>
+
+					<article class="news-card">
+						<div class="media-frame news-card__media">
+							<img src="assets/img/news-darwin-400.webp" srcset="assets/img/news-darwin-400.webp 400w, assets/img/news-darwin-800.webp 800w" alt="Kunjungan User dan Delegasi Walikota Darwin Australia ke MTC Internasional" width="800" height="400" loading="lazy" decoding="async" />
+						</div>
+						<div class="news-card__body">
+							<span class="news-card__meta">29 Des 2025 • Kunjungan Resmi</span>
+							<h3 class="news-card__title"><a href="#berita" data-preview="Halaman artikel lengkap akan tersedia pada versi final.">Kunjungan Strategis User &amp; Delegasi Walikota Darwin ke MTC</a></h3>
+							<p class="news-card__excerpt">Tinjauan lapangan langsung untuk memverifikasi kurikulum, fasilitas praktik, dan kedisiplinan guna membuka peluang rekrutmen Australia.</p>
+							<div class="news-card__foot">
+								<a href="#berita" class="text-link" data-preview="Halaman artikel lengkap akan tersedia pada versi final.">Baca selengkapnya <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+							</div>
+						</div>
+					</article>
+
+					<article class="news-card">
+						<div class="media-frame news-card__media">
+							<img src="assets/img/news-tayga-400.webp" srcset="assets/img/news-tayga-400.webp 400w, assets/img/news-tayga-800.webp 800w" alt="Verifikasi resmi GM Tayga Group Turki dan P3MI di MTC Internasional" width="800" height="400" loading="lazy" decoding="async" />
+						</div>
+						<div class="news-card__body">
+							<span class="news-card__meta">29 Des 2025 • Seleksi &amp; Penempatan</span>
+							<h3 class="news-card__title"><a href="#berita" data-preview="Halaman artikel lengkap akan tersedia pada versi final.">GM Tayga Group Turki &amp; P3MI Lakukan Verifikasi Resmi di MTC</a></h3>
+							<p class="news-card__excerpt">Memastikan segitiga pengaman antara pelatihan berkualitas, hotel bintang lima bonafide di Turki, dan legalitas penuh P3MI.</p>
+							<div class="news-card__foot">
+								<a href="#berita" class="text-link" data-preview="Halaman artikel lengkap akan tersedia pada versi final.">Baca selengkapnya <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+							</div>
+						</div>
+					</article>
+				</div>
+
+				<!-- Meet MTC / Upcoming Events -->
+				<div class="events-strip">
+					<div class="events-strip__head">
+						<p class="kicker">Meet MTC • Upcoming Events</p>
+					</div>
+					<article class="event-item">
+						<div class="event-item__date">
+							Jadwal Menyusul
+							<span class="event-item__time">Gelombang berikutnya</span>
+						</div>
+						<div>
+							<h3 class="event-item__title">Turkish Program — Speaking &amp; Presentation</h3>
+							<p class="event-item__desc">Praktik percakapan bahasa Turki lanjutan dengan simulasi presentasi dan wawancara kerja hospitality.</p>
+						</div>
+						<span class="tag">Kampus Denpasar</span>
+					</article>
+					<article class="event-item">
+						<div class="event-item__date">
+							Berkala
+							<span class="event-item__time">Sesuai Gelombang</span>
+						</div>
+						<div>
+							<h3 class="event-item__title">Final Interview Eropa &amp; Timur Tengah</h3>
+							<p class="event-item__desc">Seleksi langsung bersama mitra resmi Zenz Global Montenegro &amp; Tayga Group Turki didampingi P3MI.</p>
+						</div>
+						<span class="tag">Rekrutmen Resmi</span>
+					</article>
+				</div>
+			</div>
+		</section>
+
+		<!-- ===============================================================
+		     10. FAQ & CONSULTATION FORM (Grey Architectural Band)
+		     =============================================================== -->
+		<section id="kontak" class="section section--grey" aria-labelledby="contact-title">
+			<div class="wrap contact-faq-grid">
+				<div>
+					<p class="kicker">Frequently Asked Questions</p>
+					<h2 id="contact-title" class="heading-serif h2">Pertanyaan Umum</h2>
+					<p class="lead">Jawaban ringkas untuk membantu kamu dan orang tua mengambil keputusan dengan tenang.</p>
+
+					<div class="accordion">
+						<details open>
+							<summary>Apakah penempatan kerja ke luar negeri di MTC legal dan resmi?</summary>
+							<div class="accordion__body">
+								Ya. MTC bekerja sama langsung dengan P3MI resmi (termasuk PT Dwi Citra Putra Mandiri) dan user hotel luar negeri yang melakukan verifikasi langsung ke kampus. Semua visa dan kontrak kerja diproses secara legal sesuai regulasi negara.
+							</div>
+						</details>
+						<details>
+							<summary>Berapa lama durasi pelatihan hingga siap seleksi kerja?</summary>
+							<div class="accordion__body">
+								Program vokasi dirancang padat dan berbasis praktik lapangan mulai dari 3 bulan intensif, sehingga peserta dapat segera mengikuti seleksi Final Interview sesuai kesiapan kompetensi dan bahasa.
+							</div>
+						</details>
+						<details>
+							<summary>Apakah lulusan SMA/SMK tanpa dasar perhotelan bisa mendaftar?</summary>
+							<div class="accordion__body">
+								Bisa. Pembelajaran dimulai dari fondasi keterampilan operasional, bahasa Inggris hospitality, hingga pembentukan attitude kerja standar hotel bintang lima.
+							</div>
+						</details>
+						<details>
+							<summary>Bagaimana cara mengikuti jalur Casa College Cyprus?</summary>
+							<div class="accordion__body">
+								Peserta memulai persiapan praktik dan bahasa di MTC Bali, lalu mengikuti asesmen wawancara serta persyaratan akademik untuk melanjutkan program 60 ECTS (Cruise Ship Hospitality) atau 240 ECTS (BSc Hotel Administration) di Casa College Cyprus.
+							</div>
+						</details>
+					</div>
+				</div>
+
+				<form class="form-box" id="contact-form" novalidate>
+					<p class="kicker">Get In Touch</p>
+					<h3 class="heading-serif h3">Konsultasi &amp; Pendaftaran Online</h3>
+					<p class="form-box__intro">
+						Mimpi besar kamu dimulai dari satu langkah kecil. Isi data di bawah agar tim konsultan MTC dapat menghubungi kamu.
+					</p>
+
+					<div class="form-row">
+						<div class="field">
+							<label for="f-first">Nama Depan</label>
+							<input id="f-first" name="firstName" type="text" autocomplete="given-name" required placeholder="Contoh: Putu" />
+						</div>
+						<div class="field">
+							<label for="f-last">Nama Belakang</label>
+							<input id="f-last" name="lastName" type="text" autocomplete="family-name" required placeholder="Contoh: Pratama" />
+						</div>
+					</div>
+
+					<div class="form-row">
+						<div class="field">
+							<label for="f-phone">Nomor WhatsApp</label>
+							<input id="f-phone" name="phone" type="tel" autocomplete="tel" required placeholder="08xx-xxxx-xxxx" />
+						</div>
+						<div class="field">
+							<label for="f-email">Email</label>
+							<input id="f-email" name="email" type="email" autocomplete="email" required placeholder="nama@email.com" />
+						</div>
+					</div>
+
+					<div class="field">
+						<label for="f-program">Program Pilihan</label>
+						<select id="f-program" name="program">
+							<option value="housekeeping">Housekeeping</option>
+							<option value="fb-service">Food &amp; Beverage Service</option>
+							<option value="bartending">Bartending</option>
+							<option value="culinary">Culinary</option>
+							<option value="spa-therapist">Spa Therapist</option>
+							<option value="casa-college">Jalur Eropa — Casa College Cyprus</option>
+						</select>
+					</div>
+
+					<div class="field">
+						<label for="f-msg">Pesan Kamu</label>
+						<textarea id="f-msg" name="message" required placeholder="Tanyakan jadwal gelombang terdekat, biaya, atau jalur penempatan luar negeri..."></textarea>
+					</div>
+
+					<button type="submit" class="btn">
+						Kirim Pesan
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+					</button>
+
+					<p id="form-msg" class="form-msg" role="status" aria-live="polite" hidden></p>
+				</form>
+			</div>
+		</section>
+	</main>
+
+	<!-- =================================================================
+	     EXECUTIVE CHARCOAL FOOTER
+	     ================================================================= -->
+	<footer class="site-footer">
+		<div class="wrap footer-grid">
+			<div>
+				<a href="#top" class="wordmark">
+					<span class="wordmark__crest" aria-hidden="true">M</span>
+					<span class="wordmark__text">
+						<span class="wordmark__title wordmark__title--footer">MTC Internasional</span>
+						<span class="wordmark__sub wordmark__sub--footer">Hospitality &amp; Spa Bali</span>
+					</span>
+				</a>
+				<p class="footer-about">
+					LPK Mitra Training Center Internasional — Kuliah Singkat, Cepat Kerja. Berdiri 15 September 2023 di Pedungan, Denpasar Selatan, Bali.
+				</p>
+			</div>
+
+			<nav class="footer-col" aria-labelledby="f-exp">
+				<h2 id="f-exp">Eksplorasi</h2>
+				<ul class="footer-links">
+					<li><a href="#akreditasi">Kemitraan &amp; Verifikasi</a></li>
+					<li><a href="#program">Program Pelatihan</a></li>
+					<li><a href="#pathway">Jalur Casa College Cyprus</a></li>
+					<li><a href="#kampus">Galeri &amp; Kampus</a></li>
+					<li><a href="#berita">Berita &amp; Agenda</a></li>
+				</ul>
+			</nav>
+
+			<nav class="footer-col" aria-labelledby="f-prog">
+				<h2 id="f-prog">Program Vokasi</h2>
+				<ul class="footer-links">
+					<li><a href="#program">Housekeeping</a></li>
+					<li><a href="#program">Food &amp; Beverage Service</a></li>
+					<li><a href="#program">Bartending</a></li>
+					<li><a href="#program">Culinary</a></li>
+					<li><a href="#program">Spa Therapist</a></li>
+				</ul>
+			</nav>
+
+			<div class="footer-col">
+				<h2>Kontak Resmi</h2>
+				<ul class="footer-links">
+					<li><a href="https://wa.me/6282342496889" target="_blank" rel="noopener noreferrer">WA: 0823-4249-6889</a></li>
+					<li><a href="mailto:info@mtcinternasional.com">info@mtcinternasional.com</a></li>
+					<li><a href="#kampus">Jl. Pulau Moyo Gg. Taman Suci, Denpasar, Bali 80222</a></li>
+				</ul>
+			</div>
+		</div>
+
+		<div class="footer-bottom">
+			<div class="wrap footer-bottom__inner">
+				<span>© 2026 MTC Internasional. All Rights Reserved.</span>
+				<div class="scheme-group" role="group" aria-label="Mode warna halaman">
+					<button type="button" data-scheme-btn="light" aria-pressed="false">Light</button>
+					<button type="button" data-scheme-btn="dark" aria-pressed="false">Dark</button>
+					<button type="button" data-scheme-btn="system" aria-pressed="true">System</button>
+				</div>
+			</div>
+		</div>
+	</footer>
+
+	<div id="preview-toast" class="preview-toast" role="status" aria-live="polite" hidden></div>
+	<script>
+		(function () {
+			/* Color scheme override synced to <meta name="color-scheme"> */
+			var metaScheme = document.querySelector('meta[name="color-scheme"]');
+			var schemeBtns = document.querySelectorAll("[data-scheme-btn]");
+
+			function applyScheme(mode, persist) {
+				var content = mode === "light" || mode === "dark" ? mode : "light dark";
+				if (metaScheme) metaScheme.content = content;
+				schemeBtns.forEach(function (btn) {
+					btn.setAttribute("aria-pressed", String(btn.dataset.schemeBtn === mode));
+				});
+				if (persist) {
+					try {
+						if (mode === "system") localStorage.removeItem("mtc-lr-scheme");
+						else localStorage.setItem("mtc-lr-scheme", mode);
+					} catch (e) {}
+				}
+			}
+
+			var initMode = "system";
+			try {
+				var stored = localStorage.getItem("mtc-lr-scheme");
+				if (stored === "light" || stored === "dark") initMode = stored;
+			} catch (e) {}
+			applyScheme(initMode, false);
+
+			schemeBtns.forEach(function (btn) {
+				btn.addEventListener("click", function () {
+					applyScheme(btn.dataset.schemeBtn, true);
+				});
+			});
+
+			window.addEventListener("storage", function (e) {
+				if (e.key === "mtc-lr-scheme") {
+					var val = e.newValue === "light" || e.newValue === "dark" ? e.newValue : "system";
+					applyScheme(val, false);
+				}
+			});
+
+			/* Partner marquee pause control */
+			var marquee = document.getElementById("partner-marquee");
+			var marqueeToggle = document.getElementById("partner-marquee-toggle");
+			if (marquee && marqueeToggle) {
+				marqueeToggle.addEventListener("click", function () {
+					var playing = marquee.dataset.playing === "true";
+					marquee.dataset.playing = String(!playing);
+					marqueeToggle.textContent = playing ? "Mainkan" : "Jeda";
+				});
+			}
+
+			/* Gallery album filter */
+			var filterBtns = document.querySelectorAll("[data-filter]");
+			var items = document.querySelectorAll("#gallery-grid .gallery-card");
+			filterBtns.forEach(function (btn) {
+				btn.addEventListener("click", function () {
+					var target = btn.dataset.filter;
+					filterBtns.forEach(function (b) {
+						b.setAttribute("aria-pressed", String(b === btn));
+					});
+					items.forEach(function (item) {
+						item.hidden = target !== "all" && item.dataset.album !== target;
+					});
+				});
+			});
+
+			/* Preview-only links: say what will happen instead of scrolling somewhere wrong. */
+			var toast = document.getElementById("preview-toast");
+			var toastTimer;
+			document.querySelectorAll("[data-preview]").forEach(function (link) {
+				link.addEventListener("click", function (event) {
+					event.preventDefault();
+					if (!toast) return;
+					toast.textContent = link.dataset.preview;
+					toast.hidden = false;
+					clearTimeout(toastTimer);
+					toastTimer = setTimeout(function () { toast.hidden = true; }, 4000);
+				});
+			});
+
+			/* Demo contact form handler */
+			var form = document.getElementById("contact-form");
+			var msg = document.getElementById("form-msg");
+			if (form && msg) {
+				form.addEventListener("submit", function (e) {
+					e.preventDefault();
+					if (!form.reportValidity()) return;
+					msg.textContent = "Terima kasih, " + (form.firstName.value || "kamu") + "! Tim konsultan MTC Internasional akan menghubungi kamu melalui WhatsApp pada jam kerja.";
+					msg.hidden = false;
+					form.reset();
+				});
+			}
+		})();
+	</script>
+</body>
+</html>

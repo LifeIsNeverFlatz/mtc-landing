@@ -82,6 +82,14 @@
 
 				/* Hero fold — keeps the fact strip above the fold on 720p projection. */
 				--hero-min-h: clamp(420px, 60vh, 600px);
+
+				/* Partner rail — logos grow on wide screens so the loop stays dense. */
+				--logo-h: clamp(1.9rem, 1.2rem + 0.8vw, 2.9rem);
+				--logo-max-w: clamp(5rem, 2.5rem + 5.5vw, 9.5rem);
+				--logo-plate-w: clamp(4.5rem, 3rem + 3vw, 8rem);
+				--logo-block-h: calc(var(--logo-h) + 0.9rem);
+				--logo-gap: clamp(1.25rem, 0.75rem + 1.8vw, 3.5rem);
+				--logo-shadow: light-dark(0 1px 2px rgb(0 0 0 / 0.14), 0 1px 2px rgb(0 0 0 / 0.5));
 			}
 
 			:root:has(> head > meta[name="color-scheme"][content="dark"]) {
@@ -574,8 +582,9 @@
 			color: var(--lr-ink-secondary);
 		}
 
-		/* Partner marquee — motion is opt-in, and a visible pause control always
-		   accompanies the moving content (WCAG 2.2.2 Pause, Stop, Hide). */
+		/* Partner marquee — full-bleed, transparent PNG logos, right to left.
+		   Motion is opt-in and always ships with a visible pause control
+		   (WCAG 2.2.2 Pause, Stop, Hide). */
 		.partner-marquee {
 			margin-top: 2.5rem;
 			padding-top: 2rem;
@@ -587,7 +596,7 @@
 			justify-content: space-between;
 			flex-wrap: wrap;
 			gap: 0.75rem 1.25rem;
-			margin-bottom: 1.25rem;
+			margin-bottom: 1.5rem;
 		}
 		.partner-marquee__toggle {
 			display: inline-flex;
@@ -609,40 +618,59 @@
 			color: var(--lr-ink);
 			border-color: var(--lr-ink);
 		}
-		.partner-marquee__viewport { position: relative; }
+
+		/* Full-bleed track: the marquee sits beside .wrap, so it spans the page
+		   without 100vw maths (which overflows when a scrollbar is present). */
+		.partner-marquee__viewport {
+			position: relative;
+			inline-size: 100%;
+			max-inline-size: 100%;
+			overflow: hidden;
+		}
 		.partner-marquee__track {
 			display: flex;
 			align-items: center;
-			width: max-content;
-			max-width: 100%;
+			inline-size: max-content;
 		}
-		.partner-marquee__set {
+		.partner-marquee__group {
 			display: flex;
-			flex-wrap: wrap;
 			align-items: center;
-			gap: 0.85rem;
-			padding-inline-end: 0.85rem;
+			gap: var(--logo-gap);
+			padding-inline-end: var(--logo-gap);
 		}
-		/* The duplicate set only exists to close the loop while the track moves. */
-		.partner-marquee__set--clone { display: none; }
+		.partner-marquee__group--clone { display: none; }
+
+		.logo-plate {
+			display: grid;
+			place-items: center;
+			flex: 0 0 auto;
+			min-inline-size: var(--logo-plate-w);
+			block-size: var(--logo-block-h);
+		}
+		.logo-plate img {
+			display: block;
+			inline-size: auto;
+			block-size: auto;
+			max-block-size: var(--logo-h);
+			max-inline-size: var(--logo-max-w);
+			object-fit: contain;
+			filter: drop-shadow(var(--logo-shadow));
+		}
 
 		@media (prefers-reduced-motion: no-preference) {
 			.partner-marquee__viewport {
-				overflow: hidden;
 				mask-image: linear-gradient(
 					to right,
 					transparent 0,
-					#000 5rem,
-					#000 calc(100% - 5rem),
+					#000 clamp(1.5rem, 6vw, 6rem),
+					#000 calc(100% - clamp(1.5rem, 6vw, 6rem)),
 					transparent 100%
 				);
 			}
-			.partner-marquee__track { max-width: none; }
-			.partner-marquee__set { flex-wrap: nowrap; }
-			.partner-marquee__set--clone { display: flex; }
+			.partner-marquee__group--clone { display: flex; }
 
 			.partner-marquee__track {
-				animation: partner-marquee 40s linear infinite;
+				animation: partner-marquee var(--marquee-duration, 40s) linear infinite;
 			}
 			/* Pause in place rather than removing the animation, so resuming
 			   continues from the same offset instead of snapping to the start. */
@@ -651,31 +679,18 @@
 			.partner-marquee__viewport:focus-within .partner-marquee__track {
 				animation-play-state: paused;
 			}
+		}
 
-			@keyframes partner-marquee {
-				from { translate: 0 0; }
-				to { translate: -50% 0; }
-			}
+		@keyframes partner-marquee {
+			from { translate: 0 0; }
+			to { translate: -50% 0; }
 		}
 
 		/* Without motion there is nothing to pause, so the control would be noise. */
 		@media (prefers-reduced-motion: reduce) {
 			.partner-marquee__toggle { display: none; }
-		}
-
-		.logo-chip {
-			display: inline-flex;
-			align-items: center;
-			justify-content: center;
-			height: 44px;
-			padding: 6px 14px;
-			background: var(--lr-grey-strong);
-			border: 1px solid var(--lr-border);
-		}
-		.logo-chip img {
-			max-height: 28px;
-			width: auto;
-			object-fit: contain;
+			.partner-marquee__viewport { padding-inline: var(--frame-padding, 1rem); }
+			.partner-marquee__group { flex-wrap: wrap; }
 		}
 
 		/* =====================================================================
@@ -1380,8 +1395,8 @@
 			.hero__bg img { opacity: 0.9; }
 			.hero__bg::after { background: rgb(24 22 27 / 0.45); }
 			.partner-marquee__viewport { overflow: visible; mask-image: none; }
-			.partner-marquee__set { flex-wrap: wrap; }
-			.partner-marquee__set--clone { display: none; }
+			.partner-marquee__group { flex-wrap: wrap; }
+			.partner-marquee__group--clone { display: none; }
 			.partner-marquee__track { animation: none; }
 			.visit-box__map iframe { min-height: 220px; }
 			.section { padding-block: 1.75rem; }
@@ -1554,38 +1569,38 @@
 						</div>
 					</div>
 				</div>
+			</div>
 
-				<div class="partner-marquee" id="partner-marquee" data-playing="true" aria-labelledby="partner-marquee-title">
-					<div class="partner-marquee__head">
+			<div class="partner-marquee" id="partner-marquee" data-playing="true" aria-labelledby="partner-marquee-title">
+					<div class="wrap partner-marquee__head">
 						<span class="kicker kicker--muted" id="partner-marquee-title">Jejaring Mitra MTC Internasional</span>
 						<button type="button" class="partner-marquee__toggle" id="partner-marquee-toggle" aria-controls="partner-marquee-track">Jeda</button>
 					</div>
 					<div class="partner-marquee__viewport">
 						<div class="partner-marquee__track" id="partner-marquee-track">
-							<div class="partner-marquee__set">
-								<div class="logo-chip"><img src="assets/img/1-1.png" width="82" height="54" alt="Logo mitra MTC 1" loading="lazy" /></div>
-								<div class="logo-chip"><img src="assets/img/2.png" width="82" height="54" alt="Logo mitra MTC 2" loading="lazy" /></div>
-								<div class="logo-chip"><img src="assets/img/3-1.png" width="82" height="54" alt="Logo mitra MTC 3" loading="lazy" /></div>
-								<div class="logo-chip"><img src="assets/img/4.png" width="82" height="54" alt="Logo mitra MTC 4" loading="lazy" /></div>
-								<div class="logo-chip"><img src="assets/img/5.png" width="82" height="54" alt="Logo mitra MTC 5" loading="lazy" /></div>
-								<div class="logo-chip"><img src="assets/img/6.png" width="82" height="54" alt="Logo mitra MTC 6" loading="lazy" /></div>
-								<div class="logo-chip"><img src="assets/img/7-1.png" width="82" height="54" alt="Logo mitra MTC 7" loading="lazy" /></div>
-								<div class="logo-chip"><img src="assets/img/8.png" width="82" height="54" alt="Logo mitra MTC 8" loading="lazy" /></div>
+							<div class="partner-marquee__group">
+							<div class="logo-plate"><img src="assets/logos/1-1.png" srcset="assets/logos/1-1.png 1x, assets/logos/1-1@2x.png 2x" alt="Logo mitra MTC Internasional" width="82" height="54" loading="lazy" decoding="async" /></div>
+							<div class="logo-plate"><img src="assets/logos/2.png" srcset="assets/logos/2.png 1x, assets/logos/2@2x.png 2x" alt="Logo Tayga Group Turki" width="82" height="54" loading="lazy" decoding="async" /></div>
+							<div class="logo-plate"><img src="assets/logos/3-1.png" srcset="assets/logos/3-1.png 1x, assets/logos/3-1@2x.png 2x" alt="Logo PT Dwi Citra Putra Mandiri" width="82" height="54" loading="lazy" decoding="async" /></div>
+							<div class="logo-plate"><img src="assets/logos/4.png" srcset="assets/logos/4.png 1x, assets/logos/4@2x.png 2x" alt="Logo Casa College Cyprus" width="82" height="54" loading="lazy" decoding="async" /></div>
+							<div class="logo-plate"><img src="assets/logos/5.png" srcset="assets/logos/5.png 1x, assets/logos/5@2x.png 2x" alt="Logo CAS Recruitment Group" width="82" height="54" loading="lazy" decoding="async" /></div>
+							<div class="logo-plate"><img src="assets/logos/6.png" srcset="assets/logos/6.png 1x, assets/logos/6@2x.png 2x" alt="Logo Zenz Global Montenegro" width="82" height="54" loading="lazy" decoding="async" /></div>
+							<div class="logo-plate"><img src="assets/logos/7-1.png" srcset="assets/logos/7-1.png 1x, assets/logos/7-1@2x.png 2x" alt="Logo mitra hotel internasional" width="82" height="54" loading="lazy" decoding="async" /></div>
+							<div class="logo-plate"><img src="assets/logos/8.png" srcset="assets/logos/8.png 1x, assets/logos/8@2x.png 2x" alt="Logo mitra pendidikan internasional" width="82" height="54" loading="lazy" decoding="async" /></div>
 							</div>
-							<div class="partner-marquee__set partner-marquee__set--clone" aria-hidden="true">
-								<div class="logo-chip"><img src="assets/img/1-1.png" width="82" height="54" alt="" loading="lazy" /></div>
-								<div class="logo-chip"><img src="assets/img/2.png" width="82" height="54" alt="" loading="lazy" /></div>
-								<div class="logo-chip"><img src="assets/img/3-1.png" width="82" height="54" alt="" loading="lazy" /></div>
-								<div class="logo-chip"><img src="assets/img/4.png" width="82" height="54" alt="" loading="lazy" /></div>
-								<div class="logo-chip"><img src="assets/img/5.png" width="82" height="54" alt="" loading="lazy" /></div>
-								<div class="logo-chip"><img src="assets/img/6.png" width="82" height="54" alt="" loading="lazy" /></div>
-								<div class="logo-chip"><img src="assets/img/7-1.png" width="82" height="54" alt="" loading="lazy" /></div>
-								<div class="logo-chip"><img src="assets/img/8.png" width="82" height="54" alt="" loading="lazy" /></div>
+							<div class="partner-marquee__group partner-marquee__group--clone" aria-hidden="true">
+							<div class="logo-plate"><img src="assets/logos/1-1.png" srcset="assets/logos/1-1.png 1x, assets/logos/1-1@2x.png 2x" alt="" width="82" height="54" loading="lazy" decoding="async" /></div>
+							<div class="logo-plate"><img src="assets/logos/2.png" srcset="assets/logos/2.png 1x, assets/logos/2@2x.png 2x" alt="" width="82" height="54" loading="lazy" decoding="async" /></div>
+							<div class="logo-plate"><img src="assets/logos/3-1.png" srcset="assets/logos/3-1.png 1x, assets/logos/3-1@2x.png 2x" alt="" width="82" height="54" loading="lazy" decoding="async" /></div>
+							<div class="logo-plate"><img src="assets/logos/4.png" srcset="assets/logos/4.png 1x, assets/logos/4@2x.png 2x" alt="" width="82" height="54" loading="lazy" decoding="async" /></div>
+							<div class="logo-plate"><img src="assets/logos/5.png" srcset="assets/logos/5.png 1x, assets/logos/5@2x.png 2x" alt="" width="82" height="54" loading="lazy" decoding="async" /></div>
+							<div class="logo-plate"><img src="assets/logos/6.png" srcset="assets/logos/6.png 1x, assets/logos/6@2x.png 2x" alt="" width="82" height="54" loading="lazy" decoding="async" /></div>
+							<div class="logo-plate"><img src="assets/logos/7-1.png" srcset="assets/logos/7-1.png 1x, assets/logos/7-1@2x.png 2x" alt="" width="82" height="54" loading="lazy" decoding="async" /></div>
+							<div class="logo-plate"><img src="assets/logos/8.png" srcset="assets/logos/8.png 1x, assets/logos/8@2x.png 2x" alt="" width="82" height="54" loading="lazy" decoding="async" /></div>
 							</div>
 						</div>
 					</div>
 				</div>
-			</div>
 		</section>
 
 		<!-- ===============================================================
@@ -2279,15 +2294,29 @@
 				}
 			});
 
-			/* Partner marquee pause control */
+			/* Partner marquee: constant pixel speed regardless of logo count,
+			   plus the pause control WCAG 2.2.2 requires for moving content. */
 			var marquee = document.getElementById("partner-marquee");
 			var marqueeToggle = document.getElementById("partner-marquee-toggle");
-			if (marquee && marqueeToggle) {
-				marqueeToggle.addEventListener("click", function () {
-					var playing = marquee.dataset.playing === "true";
-					marquee.dataset.playing = String(!playing);
-					marqueeToggle.textContent = playing ? "Mainkan" : "Jeda";
-				});
+			var marqueeTrack = document.getElementById("partner-marquee-track");
+			if (marquee && marqueeTrack) {
+				var PX_PER_SECOND = 44;
+				var setDuration = function () {
+					var group = marqueeTrack.querySelector(".partner-marquee__group");
+					if (!group) return;
+					var seconds = Math.max(18, group.getBoundingClientRect().width / PX_PER_SECOND);
+					marquee.style.setProperty("--marquee-duration", seconds.toFixed(1) + "s");
+				};
+				setDuration();
+				if ("requestAnimationFrame" in window) requestAnimationFrame(setDuration);
+
+				if (marqueeToggle) {
+					marqueeToggle.addEventListener("click", function () {
+						var playing = marquee.dataset.playing === "true";
+						marquee.dataset.playing = String(!playing);
+						marqueeToggle.textContent = playing ? "Mainkan" : "Jeda";
+					});
+				}
 			}
 
 			/* Gallery album filter */

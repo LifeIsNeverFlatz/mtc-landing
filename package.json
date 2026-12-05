@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "emdash": {
-    "label": "Blog",
+    "label": "MTC Internasional",
     "seed": "seed/seed.json"
   },
   "browserslist": ["defaults", "Safari >= 16", "iOS >= 16"],

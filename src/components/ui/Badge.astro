@@ -1,0 +1,12 @@
+---
+interface Props {
+	variant?: "neutral" | "mist" | "mono";
+	class?: string;
+}
+
+const { variant = "neutral", class: className } = Astro.props;
+---
+
+<span class:list={["mtc-badge", `mtc-badge--${variant}`, className]}>
+	<slot />
+</span>

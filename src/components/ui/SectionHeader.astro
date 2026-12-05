@@ -1,0 +1,63 @@
+---
+interface Props {
+	kicker?: string | null;
+	title: string;
+	lead?: string | null;
+	titleId?: string;
+	headingLevel?: 1 | 2 | 3;
+	actionLabel?: string | null;
+	actionHref?: string | null;
+	class?: string;
+}
+
+const {
+	kicker,
+	title,
+	lead,
+	titleId,
+	headingLevel = 2,
+	actionLabel,
+	actionHref,
+	class: className,
+} = Astro.props;
+
+const Heading = `h${headingLevel}` as const;
+const headingSizeClass =
+	headingLevel === 1 ? "mtc-h1" : headingLevel === 3 ? "mtc-h3" : "mtc-h2";
+const hasActionSlot = Astro.slots.has("actions");
+---
+
+<div class:list={["mtc-section-head", className]}>
+	<div class="mtc-section-head__group">
+		{kicker && <p class="mtc-kicker">{kicker}</p>}
+		<Heading id={titleId} class:list={["mtc-heading", headingSizeClass]}>
+			{title}
+		</Heading>
+		{lead && <p class="mtc-lead">{lead}</p>}
+	</div>
+
+	{
+		hasActionSlot ? (
+			<slot name="actions" />
+		) : (
+			actionLabel &&
+			actionHref && (
+				<a href={actionHref} class="mtc-text-link">
+					{actionLabel}
+					<svg
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						aria-hidden="true"
+					>
+						<path d="M5 12h14" />
+						<path d="m12 5 7 7-7 7" />
+					</svg>
+				</a>
+			)
+		)
+	}
+</div>

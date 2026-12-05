@@ -26,6 +26,13 @@ export default defineConfig({
 	fonts: [
 		{
 			provider: fontProviders.google(),
+			name: "Source Serif 4",
+			cssVariable: "--font-heading",
+			weights: [400, 500, 600],
+			fallbacks: ["Georgia", "serif"],
+		},
+		{
+			provider: fontProviders.google(),
 			name: "Inter",
 			cssVariable: "--font-body",
 			weights: [400, 500, 600, 700],

@@ -31,4 +31,39 @@
 */
 
 :root {
+	/* MTC brand primary — official HSL triplet. Do not substitute another accent. */
+	--primary: 217.5 57.8% 32.5%;
+	--primary-hover: 217.5 57.8% 25.5%;
+	--primary-dark: 217.5 78% 72%;
+	--primary-dark-hover: 217.5 82% 79%;
+
+	--color-brand: light-dark(hsl(var(--primary)), hsl(var(--primary-dark)));
+	--color-brand-hover: light-dark(hsl(var(--primary-hover)), hsl(var(--primary-dark-hover)));
+	--color-on-brand: light-dark(#ffffff, #0a0a0a);
+	--color-brand-ring: color-mix(in srgb, var(--color-brand) 30%, transparent);
+
+	/* Permukaan arsitektural Swiss Hospitality (Les Roches taste x MTC Royal Blue) */
+	--surface-grey: light-dark(#f2f2f2, #1b1a1f);
+	--surface-mist: light-dark(hsl(217.5 45% 95%), hsl(217.5 32% 14%));
+	--surface-mist-border: light-dark(hsl(217.5 34% 80%), hsl(217.5 28% 28%));
+	--surface-charcoal: light-dark(#2f2d32, #1c1b1f);
+	--surface-charcoal-deep: #222024;
+	--on-charcoal: #f7f6f8;
+	--on-charcoal-muted: #c2bfc7;
+
+	/* Humanist editorial serif heading (Source Serif 4) — bobot diturunkan per AGENTS.md */
+	--font-weight-heading: 500;
+	--font-weight-display: 500;
+}
+
+@supports not (color: light-dark(#000, #fff)) {
+	:root {
+		--color-brand: hsl(217.5 57.8% 32.5%);
+		--color-brand-hover: hsl(217.5 57.8% 25.5%);
+		--color-on-brand: #ffffff;
+		--surface-grey: #f2f2f2;
+		--surface-mist: hsl(217.5 45% 95%);
+		--surface-mist-border: hsl(217.5 34% 80%);
+		--surface-charcoal: #2f2d32;
+	}
 }

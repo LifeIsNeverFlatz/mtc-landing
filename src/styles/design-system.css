@@ -1,0 +1,608 @@
+/*
+  design-system.css -- Universal Swiss Editorial Hospitality Design System
+  for MTC Internasional (Les Roches visual architecture x MTC Royal Blue).
+
+  Imported once globally in src/layouts/Base.astro so every page, route, and
+  feature module shares identical tokens, surfaces, typography, buttons, cards,
+  grids, native accordions, and form controls.
+
+  All selectors are scoped with `.mtc-*` to stay cleanly isolated from EmDash
+  admin and packaged `.emdash-*` / `.ec-*` styles.
+*/
+
+/* ============================================================================
+ * 1. CONTAINERS & ARCHITECTURAL SURFACE BANDS
+ * ============================================================================ */
+
+.mtc-wrap {
+	width: min(100% - 2 * clamp(1.25rem, 4vw, 3rem), 1260px);
+	margin-inline: auto;
+}
+
+.mtc-section {
+	position: relative;
+	padding-block: clamp(3.5rem, 2.4rem + 3.2vw, 5.5rem);
+	background: var(--color-surface);
+	color: var(--color-text);
+}
+
+.mtc-section--compact {
+	padding-block: clamp(1.75rem, 1.25rem + 1.2vw, 2.75rem);
+}
+
+.mtc-section--grey {
+	background: var(--surface-grey);
+}
+
+.mtc-section--mist {
+	background: var(--surface-mist);
+}
+
+.mtc-section--charcoal {
+	background: var(--surface-charcoal);
+	color: var(--on-charcoal);
+}
+
+.mtc-section--charcoal :is(h1, h2, h3, h4) {
+	color: var(--on-charcoal);
+}
+
+/* ============================================================================
+ * 2. EDITORIAL TYPOGRAPHY PRIMITIVES
+ * ============================================================================ */
+
+.mtc-kicker {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.65rem;
+	font-family: var(--font-body);
+	font-size: var(--font-size-label);
+	font-weight: 600;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--color-brand);
+}
+
+.mtc-kicker::before {
+	content: "";
+	inline-size: 1.5rem;
+	block-size: 2px;
+	background: currentColor;
+	flex-shrink: 0;
+}
+
+.mtc-section--charcoal .mtc-kicker {
+	color: hsl(217.5 80% 76%);
+}
+
+.mtc-heading {
+	font-family: var(--font-heading);
+	font-weight: var(--font-weight-heading);
+	line-height: 1.12;
+	letter-spacing: -0.02em;
+	text-wrap: balance;
+	overflow-wrap: break-word;
+}
+
+.mtc-h1 {
+	font-size: clamp(2.35rem, 1.65rem + 2.8vw, 4.25rem);
+	line-height: 1.04;
+	letter-spacing: -0.025em;
+}
+
+.mtc-h2 {
+	font-size: clamp(1.85rem, 1.35rem + 1.7vw, 2.75rem);
+}
+
+.mtc-h3 {
+	font-size: clamp(1.25rem, 1.08rem + 0.5vw, 1.5rem);
+	line-height: 1.22;
+}
+
+.mtc-lead {
+	font-size: clamp(1rem, 0.95rem + 0.3vw, 1.125rem);
+	line-height: 1.65;
+	color: var(--color-text-secondary);
+	max-width: 58ch;
+}
+
+.mtc-section--charcoal .mtc-lead {
+	color: var(--on-charcoal-muted);
+}
+
+.mtc-mono {
+	font-family: var(--font-mono);
+	font-size: var(--font-size-label);
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--color-muted);
+	font-variant-numeric: tabular-nums;
+}
+
+/* ============================================================================
+ * 3. SECTION HEADER
+ * ============================================================================ */
+
+.mtc-section-head {
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: var(--spacing-6);
+	margin-bottom: var(--spacing-10);
+}
+
+.mtc-section-head__group {
+	display: grid;
+	gap: var(--spacing-3);
+	max-width: 640px;
+}
+
+/* ============================================================================
+ * 4. BUTTONS, LINKS & FILTER CONTROLS
+ * ============================================================================ */
+
+.mtc-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.6rem;
+	min-height: 2.9rem;
+	padding: 0.7rem 1.45rem;
+	border: 1px solid transparent;
+	border-radius: 2px;
+	background: var(--color-brand);
+	color: var(--color-on-brand);
+	font-family: var(--font-body);
+	font-size: var(--font-size-sm);
+	font-weight: 600;
+	letter-spacing: 0.02em;
+	line-height: 1;
+	text-decoration: none;
+	white-space: nowrap;
+	cursor: pointer;
+	transition:
+		background-color var(--transition-fast),
+		border-color var(--transition-fast),
+		color var(--transition-fast),
+		scale var(--transition-fast);
+}
+
+.mtc-btn:hover {
+	background: var(--color-brand-hover);
+	text-decoration: none;
+}
+
+.mtc-btn:active {
+	scale: 0.98;
+}
+
+.mtc-btn svg {
+	width: 16px;
+	height: 16px;
+	flex-shrink: 0;
+	transition: translate var(--transition-fast);
+}
+
+.mtc-btn:hover svg {
+	translate: 3px 0;
+}
+
+.mtc-btn--outline {
+	background: transparent;
+	border-color: var(--color-border-strong);
+	color: var(--color-text);
+}
+
+.mtc-btn--outline:hover {
+	background: var(--color-text);
+	border-color: var(--color-text);
+	color: var(--color-bg);
+}
+
+.mtc-btn--outline-light {
+	background: transparent;
+	border-color: rgb(255 255 255 / 0.45);
+	color: #ffffff;
+}
+
+.mtc-btn--outline-light:hover {
+	background: #ffffff;
+	border-color: #ffffff;
+	color: var(--surface-charcoal-deep);
+}
+
+.mtc-btn--sm {
+	min-height: 2.25rem;
+	padding: 0.45rem 1rem;
+	font-size: var(--font-size-xs);
+}
+
+.mtc-text-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45rem;
+	font-size: var(--font-size-sm);
+	font-weight: 600;
+	color: var(--color-text);
+	text-decoration: none;
+	border-bottom: 1.5px solid var(--color-brand);
+	padding-bottom: 2px;
+	white-space: nowrap;
+	transition:
+		color var(--transition-fast),
+		gap var(--transition-fast);
+}
+
+.mtc-text-link:hover {
+	color: var(--color-brand);
+	gap: 0.65rem;
+	text-decoration: none;
+}
+
+.mtc-section--charcoal .mtc-text-link {
+	color: var(--on-charcoal);
+	border-bottom-color: hsl(217.5 80% 76%);
+}
+
+.mtc-section--charcoal .mtc-text-link:hover {
+	color: hsl(217.5 80% 76%);
+}
+
+.mtc-text-link svg {
+	width: 15px;
+	height: 15px;
+	flex-shrink: 0;
+}
+
+.mtc-filter-bar {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--spacing-2);
+}
+
+.mtc-filter-btn {
+	padding: 0.45rem 0.95rem;
+	border: 1px solid var(--color-border-strong);
+	border-radius: 2px;
+	background: var(--color-surface);
+	color: var(--color-text-secondary);
+	font-family: var(--font-body);
+	font-size: var(--font-size-xs);
+	font-weight: 500;
+	text-decoration: none;
+	cursor: pointer;
+	transition:
+		background-color var(--transition-fast),
+		color var(--transition-fast),
+		border-color var(--transition-fast);
+}
+
+.mtc-filter-btn:hover {
+	border-color: var(--color-text);
+	color: var(--color-text);
+	text-decoration: none;
+}
+
+.mtc-filter-btn[aria-pressed="true"],
+.mtc-filter-btn[aria-current="page"] {
+	background: var(--color-brand);
+	border-color: var(--color-brand);
+	color: var(--color-on-brand);
+}
+
+/* ============================================================================
+ * 5. ARCHITECTURAL CARDS, BADGES & MEDIA FRAMES
+ * ============================================================================ */
+
+.mtc-card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	background: var(--color-surface);
+	border: 1px solid var(--color-border);
+	transition:
+		border-color var(--transition-fast),
+		translate var(--transition-base);
+}
+
+.mtc-card--interactive::before {
+	content: "";
+	position: absolute;
+	inset-block-start: 0;
+	inset-inline: 0;
+	height: 3px;
+	background: var(--color-brand);
+	scale: 0 1;
+	transform-origin: left;
+	transition: scale var(--transition-base);
+	z-index: 2;
+}
+
+.mtc-card--interactive:hover {
+	border-color: var(--color-border-strong);
+	translate: 0 -3px;
+}
+
+.mtc-card--interactive:hover::before {
+	scale: 1 1;
+}
+
+.mtc-card--interactive:hover .mtc-media :global(img),
+.mtc-card--interactive:hover .mtc-media img {
+	scale: 1.04;
+}
+
+.mtc-card--accent-top {
+	border-top: 3px solid var(--color-brand);
+}
+
+.mtc-badge {
+	display: inline-flex;
+	align-items: center;
+	padding: 0.22rem 0.6rem;
+	font-size: var(--font-size-xs);
+	font-weight: 500;
+	line-height: 1.3;
+	white-space: nowrap;
+}
+
+.mtc-badge--neutral {
+	background: var(--surface-grey);
+	color: var(--color-text-secondary);
+}
+
+.mtc-badge--mist {
+	background: var(--surface-mist);
+	color: var(--color-text);
+}
+
+.mtc-badge--mono {
+	font-family: var(--font-mono);
+	font-size: 0.7rem;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	background: var(--surface-mist);
+	color: var(--color-text);
+}
+
+.mtc-media {
+	position: relative;
+	display: block;
+	overflow: hidden;
+	background-color: var(--color-fill);
+	background-image: radial-gradient(
+		circle,
+		var(--color-border-strong) 1px,
+		transparent 1.5px
+	);
+	background-size: 16px 16px;
+}
+
+.mtc-media--16x10 {
+	aspect-ratio: 16 / 10;
+}
+
+.mtc-media--4x3 {
+	aspect-ratio: 4 / 3;
+}
+
+.mtc-media--4x5 {
+	aspect-ratio: 4 / 5;
+}
+
+.mtc-media :global(img),
+.mtc-media img {
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	max-height: none;
+	object-fit: cover;
+	transition: scale 600ms var(--ease-out);
+}
+
+/* ============================================================================
+ * 6. RESPONSIVE GRIDS
+ * ============================================================================ */
+
+.mtc-grid-2 {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--spacing-6);
+}
+
+.mtc-grid-3 {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: var(--spacing-6);
+}
+
+.mtc-grid-4 {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: var(--spacing-4);
+}
+
+/* ============================================================================
+ * 7. NATIVE ACCORDION (MWG-compliant <details> / <summary>)
+ * ============================================================================ */
+
+.mtc-accordion {
+	border-top: 1px solid var(--color-border-strong);
+}
+
+.mtc-accordion details {
+	border-bottom: 1px solid var(--color-border);
+}
+
+.mtc-accordion summary {
+	list-style: none;
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	padding-block: var(--spacing-5);
+	font-size: var(--font-size-base);
+	font-weight: 600;
+	color: var(--color-text);
+	cursor: pointer;
+	transition: color var(--transition-fast);
+}
+
+.mtc-accordion summary::-webkit-details-marker {
+	display: none;
+}
+
+.mtc-accordion summary:hover {
+	color: var(--color-brand);
+}
+
+.mtc-accordion summary::before {
+	content: "";
+	inline-size: 0.95rem;
+	block-size: 0.95rem;
+	flex-shrink: 0;
+	background-color: var(--color-brand);
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+		no-repeat center / contain;
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+		no-repeat center / contain;
+	rotate: -90deg;
+}
+
+.mtc-accordion details[open] > summary::before {
+	rotate: 0deg;
+}
+
+.mtc-accordion details::details-content {
+	interpolate-size: allow-keywords;
+	overflow: clip;
+	contain: layout;
+}
+
+.mtc-accordion details:not([open])::details-content {
+	block-size: 0;
+}
+
+.mtc-accordion__body {
+	padding-inline-start: 1.7rem;
+	padding-block-end: var(--spacing-5);
+	font-size: var(--font-size-sm);
+	line-height: var(--leading-relaxed);
+	color: var(--color-text-secondary);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.mtc-accordion summary::before {
+		transition: rotate 200ms var(--ease-out);
+	}
+
+	.mtc-accordion details::details-content {
+		transition: block-size, content-visibility, display;
+		transition-duration: 250ms;
+		transition-timing-function: var(--ease-out);
+		transition-behavior: allow-discrete;
+	}
+}
+
+/* ============================================================================
+ * 8. FORM CONTROLS
+ * ============================================================================ */
+
+.mtc-form-box {
+	background: var(--color-surface);
+	border: 1px solid var(--color-border);
+	border-top: 3px solid var(--color-brand);
+	padding: clamp(1.5rem, 3vw, 2.5rem);
+	display: grid;
+	gap: var(--spacing-5);
+}
+
+.mtc-form-row {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--spacing-4);
+}
+
+.mtc-field {
+	display: grid;
+	gap: var(--spacing-2);
+}
+
+.mtc-field label {
+	font-size: var(--font-size-xs);
+	font-weight: 600;
+	color: var(--color-text);
+}
+
+.mtc-field input,
+.mtc-field select,
+.mtc-field textarea {
+	width: 100%;
+	min-height: 2.75rem;
+	padding: 0.6rem 0.85rem;
+	border: 1px solid var(--color-border-strong);
+	border-radius: 2px;
+	background: var(--color-bg);
+	color: var(--color-text);
+	font-family: var(--font-body);
+	font-size: var(--font-size-sm);
+	transition:
+		border-color var(--transition-fast),
+		box-shadow var(--transition-fast);
+}
+
+.mtc-field textarea {
+	min-height: 6.5rem;
+	resize: vertical;
+}
+
+.mtc-field input:focus,
+.mtc-field select:focus,
+.mtc-field textarea:focus {
+	outline: 2px solid transparent;
+	border-color: var(--color-brand);
+	box-shadow: 0 0 0 3px var(--color-brand-ring);
+}
+
+.mtc-form-msg {
+	padding: var(--spacing-3) var(--spacing-4);
+	background: var(--surface-mist);
+	font-size: var(--font-size-sm);
+	color: var(--color-text);
+}
+
+/* ============================================================================
+ * 9. EMDASH VISUAL EDITING & ACCESSIBILITY HELPERS
+ * ============================================================================ */
+
+[data-emdash-editing] {
+	display: block !important;
+	-webkit-line-clamp: unset !important;
+	overflow: visible !important;
+}
+
+@media (max-width: 1024px) {
+	.mtc-grid-3 {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.mtc-grid-4 {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 680px) {
+	.mtc-grid-2,
+	.mtc-grid-3,
+	.mtc-form-row {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@media (forced-colors: active) {
+	.mtc-filter-btn[aria-pressed="true"],
+	.mtc-filter-btn[aria-current="page"] {
+		border: 1px solid CanvasText;
+	}
+}

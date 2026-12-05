@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Shell(grep:*)",
+      "Shell(for:*)",
+      "Shell(do:*)",
+      "Shell(done:*)"
+    ],
+    "deny": [],
+    "defaultMode": "default"
+  }
+}

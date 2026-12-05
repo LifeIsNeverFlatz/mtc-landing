@@ -31,4 +31,22 @@
 */
 
 :root {
+	/* MTC brand primary — official HSL triplet. Do not substitute another accent. */
+	--primary: 217.5 57.8% 32.5%;
+	--primary-hover: 217.5 57.8% 25.5%;
+	--primary-dark: 217.5 78% 72%;
+	--primary-dark-hover: 217.5 82% 79%;
+
+	--color-brand: light-dark(hsl(var(--primary)), hsl(var(--primary-dark)));
+	--color-brand-hover: light-dark(hsl(var(--primary-hover)), hsl(var(--primary-dark-hover)));
+	--color-on-brand: light-dark(#ffffff, #0a0a0a);
+	--color-brand-ring: color-mix(in srgb, var(--color-brand) 30%, transparent);
+}
+
+@supports not (color: light-dark(#000, #fff)) {
+	:root {
+		--color-brand: hsl(217.5 57.8% 32.5%);
+		--color-brand-hover: hsl(217.5 57.8% 25.5%);
+		--color-on-brand: #ffffff;
+	}
 }

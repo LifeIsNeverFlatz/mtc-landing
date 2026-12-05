@@ -6,7 +6,7 @@
 	<meta name="color-scheme" content="light dark" />
 	<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
 	<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121114" />
-	<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23db0812'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' font-weight='600' fill='%23ffffff' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E" />
+	<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23234783'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' font-weight='600' fill='%23ffffff' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E" />
 	<script>
 		try {
 			var savedScheme = localStorage.getItem("mtc-lr-scheme");
@@ -27,9 +27,9 @@
 		/* =====================================================================
 		 * SWISS HOSPITALITY DESIGN TOKENS
 		 * - Charcoal Ink (#2F2D32)
-		 * - Crimson Accent (#DB0812)
+		 * - MTC Royal Blue — --primary: 217.5 57.8% 32.5% (#234783)
 		 * - Architectural Soft Grey (#F2F2F2 / #ECECEC)
-		 * - Alpine Mist Blue (#E6F2F6 / #A7CAD4)
+		 * - Tinted panels derived from hue 217.5
 		 * - Editorial Serif Display + Clean Grotesque Sans + Crisp Squared Grid
 		 * ===================================================================== */
 		@layer base {
@@ -41,9 +41,7 @@
 				--lr-surface: light-dark(#ffffff, #1a191d);
 				--lr-grey: light-dark(#f2f2f2, #1b1a1f);
 				--lr-grey-strong: light-dark(#e6e6e6, #26252b);
-				--lr-blue-soft: light-dark(#e6f2f6, #16242b);
-				--lr-blue-accent: light-dark(#a7cad4, #3d6270);
-				--lr-charcoal: #2f2d32;
+								--lr-charcoal: #2f2d32;
 				--lr-charcoal-deep: #222024;
 				--lr-on-charcoal: #f7f6f8;
 				--lr-on-charcoal-muted: #c2bfc7;
@@ -54,15 +52,33 @@
 				--lr-border: light-dark(#e0dfe3, #2e2c33);
 				--lr-border-strong: light-dark(#c6c4cb, #45424d);
 
-				/* Accent — change these three to retheme the whole page. */
-				--lr-crimson: light-dark(#db0812, #f23841);
-				--lr-crimson-hover: light-dark(#b3060e, #ff575f);
-				--lr-on-crimson: #ffffff;
-				--lr-focus-ring: color-mix(in srgb, var(--lr-crimson) 24%, transparent);
+				/* ============================================================
+				 * OFFICIAL MTC BRANDING — do not substitute another accent.
+				 *   --primary: 217.5 57.8% 32.5%   (#234783, MTC Royal Blue)
+				 * Every accent on this page derives from hue 217.5 only.
+				 * ============================================================ */
+				--primary: 217.5 57.8% 32.5%;
+				--primary-hover: 217.5 57.8% 25.5%;
+				--primary-dark: 217.5 78% 72%;
+				--primary-dark-hover: 217.5 82% 79%;
 
-				/* Accent tones used on dark surfaces and tinted panels */
-				--lr-accent-on-dark: #ff858b;
-				--lr-accent-soft: light-dark(#ff6b72, #ff8d92);
+				/* EmDash-compatible aliases so the same tokens port to theme.css */
+				--color-brand: hsl(var(--primary));
+				--color-brand-hover: hsl(var(--primary-hover));
+				--color-on-brand: #ffffff;
+
+				--lr-primary: light-dark(hsl(var(--primary)), hsl(var(--primary-dark)));
+				--lr-primary-hover: light-dark(hsl(var(--primary-hover)), hsl(var(--primary-dark-hover)));
+				--lr-on-primary: light-dark(var(--color-on-brand), #0a0a0a);
+				--lr-focus-ring: color-mix(in srgb, var(--lr-primary) 30%, transparent);
+
+				/* Accent tones on dark surfaces and tinted panels (hue 217.5) */
+				--lr-accent-on-dark: hsl(217.5 72% 72%);
+				--lr-accent-soft: light-dark(hsl(217.5 65% 42%), hsl(217.5 70% 70%));
+
+				/* Tinted panel (was Alpine mist): low-chroma tint of the same hue */
+				--lr-blue-soft: light-dark(hsl(217.5 32% 96%), hsl(217.5 30% 14%));
+				--lr-blue-accent: light-dark(hsl(217.5 38% 74%), hsl(217.5 35% 45%));
 				--lr-blue-ink: var(--lr-ink);
 
 				/* Typography */
@@ -106,22 +122,22 @@
 					--lr-surface: #ffffff;
 					--lr-grey: #f2f2f2;
 					--lr-grey-strong: #e6e6e6;
-					--lr-blue-soft: #e6f2f6;
-					--lr-blue-accent: #a7cad4;
+					--lr-blue-soft: hsl(217.5 32% 96%);
+					--lr-blue-accent: hsl(217.5 38% 74%);
 					--lr-ink: #2f2d32;
 					--lr-ink-secondary: #59565e;
 					--lr-ink-muted: #76727c;
 					--lr-border: #e0dfe3;
 					--lr-border-strong: #c6c4cb;
-					--lr-crimson: #db0812;
-					--lr-crimson-hover: #b3060e;
+					--lr-primary: hsl(217.5 57.8% 32.5%);
+					--lr-primary-hover: hsl(217.5 57.8% 25.5%);
+					--lr-on-primary: #ffffff;
 				}
 			}
 		}
 
 
 		/* Small utilities extracted from former inline styles */
-		.kicker--on-dark { color: var(--lr-accent-soft); }
 		.kicker--muted { color: var(--lr-ink-muted); }
 		.section-header--tight { margin-bottom: 2rem; }
 		.leadership-caption { margin-top: 0.75rem; font-size: 0.85rem; }
@@ -175,7 +191,7 @@
 		}
 
 		:focus-visible {
-			outline: 2px solid var(--lr-crimson);
+			outline: 2px solid var(--lr-primary);
 			outline-offset: 2px;
 		}
 
@@ -185,8 +201,8 @@
 			inset-inline-start: 0.75rem;
 			z-index: 300;
 			padding: 0.6rem 1.1rem;
-			background: var(--lr-crimson);
-			color: var(--lr-on-crimson);
+			background: var(--lr-primary);
+			color: var(--lr-on-primary);
 			font-size: 0.875rem;
 			font-weight: 600;
 			translate: 0 -200%;
@@ -217,7 +233,7 @@
 			font-weight: 600;
 			letter-spacing: 0.14em;
 			text-transform: uppercase;
-			color: var(--lr-crimson);
+			color: var(--lr-primary);
 		}
 		.kicker::before {
 			content: "";
@@ -226,7 +242,8 @@
 			background: currentColor;
 			flex-shrink: 0;
 		}
-		.section--charcoal .kicker { color: var(--lr-accent-soft); }
+		.kicker--on-dark { color: var(--lr-accent-on-dark); }
+		.section--charcoal .kicker { color: var(--lr-accent-on-dark); }
 
 		.heading-serif {
 			font-family: var(--font-serif);
@@ -259,8 +276,8 @@
 			padding: 0.75rem 1.5rem;
 			border: 1px solid transparent;
 			border-radius: var(--radius-xs);
-			background: var(--lr-crimson);
-			color: var(--lr-on-crimson);
+			background: var(--lr-primary);
+			color: var(--lr-on-primary);
 			font-family: var(--font-sans);
 			font-size: 0.875rem;
 			font-weight: 600;
@@ -269,7 +286,7 @@
 			white-space: nowrap;
 			transition: background-color var(--t-fast), border-color var(--t-fast), color var(--t-fast), translate var(--t-fast);
 		}
-		.btn:hover { background: var(--lr-crimson-hover); }
+		.btn:hover { background: var(--lr-primary-hover); }
 		.btn svg {
 			width: 16px;
 			height: 16px;
@@ -291,12 +308,14 @@
 		.btn--outline-light {
 			background: transparent;
 			border-color: rgb(255 255 255 / 0.45);
-			color: #ffffff;
+			color: var(--lr-on-primary);
 		}
+		/* On the dark hero scrim the hover fill must stay translucent, otherwise
+		   the token-driven background turns solid white in dark mode. */
 		.btn--outline-light:hover {
-			background: var(--lr-bg);
-			border-color: var(--lr-bg);
-			color: var(--lr-charcoal);
+			background: rgb(255 255 255 / 0.16);
+			border-color: #ffffff;
+			color: var(--lr-on-primary);
 		}
 
 		.btn--sm {
@@ -312,12 +331,12 @@
 			font-size: 0.875rem;
 			font-weight: 600;
 			color: var(--lr-ink);
-			border-bottom: 1.5px solid var(--lr-crimson);
+			border-bottom: 1.5px solid var(--lr-primary);
 			padding-bottom: 2px;
 			transition: color var(--t-fast), gap var(--t-fast);
 		}
 		.text-link:hover {
-			color: var(--lr-crimson);
+			color: var(--lr-primary);
 			gap: 0.65rem;
 		}
 		.text-link svg { width: 15px; height: 15px; }
@@ -392,8 +411,8 @@
 			place-items: center;
 			width: 2.15rem;
 			height: 2.15rem;
-			background: var(--lr-crimson);
-			color: var(--lr-on-crimson);
+			background: var(--lr-primary);
+			color: var(--lr-on-primary);
 			font-family: var(--font-serif);
 			font-size: 1.15rem;
 			font-weight: 600;
@@ -436,7 +455,7 @@
 		.site-nav a[aria-current="page"] {
 			color: var(--lr-ink);
 			font-weight: 600;
-			border-bottom-color: var(--lr-crimson);
+			border-bottom-color: var(--lr-primary);
 		}
 
 		.header-actions {
@@ -502,7 +521,7 @@
 		.hero__title em {
 			font-style: italic;
 			font-weight: 400;
-			color: #e6f2f6;
+			color: var(--lr-blue-soft);
 		}
 		.hero__lead {
 			font-size: clamp(0.95rem, 0.9rem + 0.3vw, 1.1rem);
@@ -570,7 +589,7 @@
 			font-size: 0.6875rem;
 			letter-spacing: 0.08em;
 			text-transform: uppercase;
-			color: var(--lr-crimson);
+			color: var(--lr-primary);
 		}
 		.accred-tile__name {
 			font-family: var(--font-serif);
@@ -729,7 +748,7 @@
 			inset-block-start: 0;
 			inset-inline: 0;
 			height: 3px;
-			background: var(--lr-crimson);
+			background: var(--lr-primary);
 			scale: 0 1;
 			transform-origin: left;
 			transition: scale var(--t-base);
@@ -820,7 +839,7 @@
 			font-family: var(--font-mono);
 			font-size: 0.8125rem;
 			font-weight: 600;
-			color: var(--lr-crimson);
+			color: var(--lr-primary);
 		}
 		.pathway-step__title {
 			font-weight: 600;
@@ -856,7 +875,7 @@
 			font-size: clamp(2.5rem, 1.8rem + 2.2vw, 3.75rem);
 			font-weight: 500;
 			line-height: 1;
-			color: var(--lr-crimson);
+			color: var(--lr-primary);
 			font-variant-numeric: tabular-nums;
 		}
 		.ranking-cell__title {
@@ -898,7 +917,7 @@
 		.safety-item__k {
 			font-family: var(--font-mono);
 			font-size: 0.72rem;
-			color: var(--lr-crimson);
+			color: var(--lr-primary);
 		}
 		.safety-item__t { font-size: 0.9rem; font-weight: 600; }
 		.safety-item__d { font-size: 0.8125rem; color: var(--lr-ink-secondary); }
@@ -959,7 +978,7 @@
 		.filter-btn[aria-pressed="true"] {
 			background: var(--lr-charcoal);
 			border-color: var(--lr-charcoal);
-			color: var(--lr-on-crimson);
+			color: var(--lr-on-primary);
 		}
 
 		.gallery-grid {
@@ -1087,7 +1106,7 @@
 			font-weight: 500;
 			line-height: 1.3;
 		}
-		.news-card__title a:hover { color: var(--lr-crimson); }
+		.news-card__title a:hover { color: var(--lr-primary); }
 		.news-card__excerpt {
 			font-size: 0.875rem;
 			color: var(--lr-ink-secondary);
@@ -1165,13 +1184,13 @@
 			transition: color var(--t-fast);
 		}
 		.accordion summary::-webkit-details-marker { display: none; }
-		.accordion summary:hover { color: var(--lr-crimson); }
+		.accordion summary:hover { color: var(--lr-primary); }
 		.accordion summary::before {
 			content: "";
 			inline-size: 0.95rem;
 			block-size: 0.95rem;
 			flex-shrink: 0;
-			background-color: var(--lr-crimson);
+			background-color: var(--lr-primary);
 			mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat center / contain;
 			-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat center / contain;
 			rotate: -90deg;
@@ -1204,7 +1223,7 @@
 		.form-box {
 			background: var(--lr-surface);
 			border: 1px solid var(--lr-border);
-			border-top: 3px solid var(--lr-crimson);
+			border-top: 3px solid var(--lr-primary);
 			padding: clamp(1.5rem, 3vw, 2.5rem);
 			display: grid;
 			gap: 1.15rem;
@@ -1240,7 +1259,7 @@
 		.field select:focus,
 		.field textarea:focus {
 			outline: 2px solid transparent;
-			border-color: var(--lr-crimson);
+			border-color: var(--lr-primary);
 			box-shadow: 0 0 0 3px var(--lr-focus-ring);
 		}
 		.form-msg {
@@ -1278,7 +1297,7 @@
 			opacity: 0.86;
 			transition: opacity var(--t-fast), color var(--t-fast);
 		}
-		.footer-links a:hover { opacity: 1; color: #ff858b; }
+		.footer-links a:hover { opacity: 1; color: var(--lr-accent-on-dark); }
 
 		.footer-bottom {
 			border-top: 1px solid rgb(255 255 255 / 0.12);
@@ -1385,7 +1404,7 @@
 				color: var(--lr-ink);
 				border-block: 1px solid var(--lr-border);
 			}
-			.section--charcoal .kicker { color: var(--lr-crimson); }
+			.section--charcoal .kicker { color: var(--lr-primary); }
 			.section--charcoal .lead { color: var(--lr-ink-secondary); }
 			.btn--outline-light {
 				border-color: var(--lr-border-strong);

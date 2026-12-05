@@ -70,41 +70,64 @@ Semua token warna menggunakan fungsi CSS `light-dark(<light>, <dark>)` sehingga 
 | `--color-ring` | `rgb(0 0 0 / 0.07)` | `rgb(255 255 255 / 0.09)` | Ring 1px luar kartu |
 | `--color-media-outline` | `rgb(0 0 0 / 0.1)` | `rgb(255 255 255 / 0.1)` | Outline inset 1px di sekeliling foto |
 
-### 3.2. Token Aksen Tunggal (`--color-brand` di `src/styles/theme.css`)
+### 3.2. Warna Branding Resmi & Token Aksen Tunggal (`--primary` → `--color-brand` di `src/styles/theme.css`)
 
-Mengacu pada `AGENTS.md`, jika situs memakai warna brand, **ketiga token berikut wajib diset bersamaan** (plus fallback untuk browser tanpa `light-dark()`):
+Warna primary resmi branding **MTC Internasional** ditetapkan menggunakan triplet HSL:
+- **`--primary: 217.5 57.8% 32.5%;`** (`hsl(217.5 57.8% 32.5%)` / **`#234783`** / `rgb(35, 71, 131)` — *MTC Royal Blue*).
 
-#### Rekomendasi Default: **Deep Hospitality Navy** *(Paling Berwibawa — Selaras EHL/Les Roches)*
+Mengacu pada `AGENTS.md`, seluruh identitas warna di EmDash digerakkan melalui satu grup token `--color-brand` dengan `light-dark()` di `src/styles/theme.css` (**ketiga token `--color-brand`, `--color-brand-hover`, dan `--color-on-brand` wajib diset bersamaan**, plus fallback untuk browser tanpa `light-dark()`):
+
+| Token | Light Mode | Dark Mode (Hue `217.5` selaras) | Kontras WCAG |
+| --- | --- | --- | --- |
+| `--primary` *(source brand token)* | `217.5 57.8% 32.5%` (`#234783`) | `217.5 78% 72%` (`#80aaef`) | — |
+| `--color-brand` | `hsl(217.5 57.8% 32.5%)` (`#234783`) | `hsl(217.5 78% 72%)` (`#80aaef`) | Light vs `#ffffff`: **9.13:1 (AAA)** • vs `#fafafa`: **8.75:1 (AAA)**; Dark vs `#0a0a0a`: **8.40:1 (AAA)** • vs `#141414`: **7.82:1 (AAA)** |
+| `--color-brand-hover` | `hsl(217.5 57.8% 25.5%)` (`#1b3867`) | `hsl(217.5 82% 79%)` (`#9ebef5`) | Light vs `#ffffff`: **11.61:1 (AAA)** |
+| `--color-on-brand` | `#ffffff` | `#0a0a0a` | Seluruh tombol `.btn` & badge aktif lolos AAA |
+
 ```css
+/* src/styles/theme.css */
 :root {
-	--color-brand: light-dark(#162c46, #93c5fd);
-	--color-brand-hover: light-dark(#0f1f33, #bfdbfe);
+	/* Brand primary resmi MTC Internasional (HSL triplet) */
+	--primary: 217.5 57.8% 32.5%;
+	--primary-hover: 217.5 57.8% 25.5%;
+	--primary-dark: 217.5 78% 72%;
+	--primary-dark-hover: 217.5 82% 79%;
+
+	/* Integrasi ke token EmDash */
+	--color-brand: light-dark(hsl(var(--primary)), hsl(var(--primary-dark)));
+	--color-brand-hover: light-dark(hsl(var(--primary-hover)), hsl(var(--primary-dark-hover)));
 	--color-on-brand: light-dark(#ffffff, #0a0a0a);
 }
 
 @supports not (color: light-dark(#000, #fff)) {
 	:root {
-		--color-brand: #162c46;
-		--color-brand-hover: #0f1f33;
+		--color-brand: hsl(217.5 57.8% 32.5%);
+		--color-brand-hover: hsl(217.5 57.8% 25.5%);
 		--color-on-brand: #ffffff;
 	}
 }
 ```
-- **Kontras WCAG AAA/AA:** `#ffffff` di atas `#162c46` (> 13:1, Light Mode) dan `#0a0a0a` di atas `#93c5fd` (> 10:1, Dark Mode).
-- **Area Pemakaian `--color-brand`:** Tombol utama `.btn` (`Daftar Online`), tautan inline, focus ring (`:focus-visible`, `--color-brand-ring`), dan monogram brand fallback.
-- **Alternatif Resmi (jika pemilik brand memilih nuansa lain):**
-  - *Balinese Deep Teal:* `--color-brand: light-dark(#0f5c55, #5eead4)` / `--color-brand-hover: light-dark(#0b4741, #99f6e4)` / `--color-on-brand: light-dark(#ffffff, #0a0a0a)`.
-  - *Pure Editorial Monochrome (Default Bawaan):* tidak perlu override warna; biarkan `#171717` / `#fafafa`.
+
+- **Area Pemakaian `--color-brand`:** Tombol utama `.btn` (`Daftar Online`), tautan inline, garis aksen/hover kartu, focus ring (`:focus-visible`, `--color-brand-ring`), angka sorotan, dan monogram brand fallback.
+- **Aturan Penggunaan:** Jangan menambahkan warna aksen kedua di luar turunan hue `217.5` ini (sesuai aturan single-brand accent di `AGENTS.md`).
 
 ---
 
 ## 4. Sistem Tipografi
 
-### 4.1. Keluarga Font (`astro.config.mjs`)
-- **Utama & Judul (`--font-body`, `--font-heading`):** `Inter` (weights: `400, 500, 600, 700`) — bersih, netral, tinggi keterbacaan pada layar desktop & mobile.
-- **Label, Meta & Kode (`--font-mono`):** `JetBrains Mono` (weights: `400, 500`) — dipakai khusus untuk `.eyebrow`, indeks angka langkah (`01`, `02`), durasi/chip meta teknis, tanggal agenda, dan shortcut `⌘K`.
+### 4.1. Keluarga Font & Pipeline (`astro.config.mjs` & `Base.astro`)
+- **Utama & Judul (`--font-body`, `--font-heading`):** `Inter` (`weights: [400, 500, 600, 700]`, `fallbacks: ["sans-serif"]`) — bersih, netral, tinggi keterbacaan pada layar desktop & mobile. Dimuat dengan `<Font cssVariable="--font-body" preload />` di `src/layouts/Base.astro`.
+- **Label, Meta & Kode (`--font-mono`):** `JetBrains Mono` (`weights: [400, 500]`, `fallbacks: ["monospace"]`) — dipakai khusus untuk `.eyebrow`, indeks angka langkah (`01`, `02`), durasi/chip meta teknis, tanggal agenda, dan shortcut `⌘K`. Dimuat dengan `<Font cssVariable="--font-mono" />` di `src/layouts/Base.astro`.
+- **Pipeline Pemuatan:** Webfont dikonfigurasi melalui Astro Font API (`fontProviders.google()`) pada blok `fonts:` di `astro.config.mjs` (bukan `<link>` Google Fonts manual di `Base.astro`).
 
-### 4.2. Skala Tipografi & Penggunaan
+### 4.2. Aturan Penggantian & Kustomisasi Font (Mengacu ke `AGENTS.md`)
+- **Larangan:** Jangan mengganti `Inter` dengan display sans sensasional (*Bebas, Anton*, dsb.)—hierarki judul harus bertumpu pada ukuran dan bobot.
+- **Ganti Font Body (Sans):** Ubah properti `name:` pada entri `cssVariable: "--font-body"` di `astro.config.mjs`. Alternatif yang direkomendasikan: `Geist`, `IBM Plex Sans`, `Söhne` (jika berlisensi), atau `Public Sans`.
+- **Gunakan Humanist Serif (Opsional — mis. nuansa editorial *Source Serif*, *Crimson Pro*, atau *Lora*):**
+  - Jika hanya untuk judul tanpa mengubah pipeline body: override `--font-heading` di `src/styles/theme.css` dan **turunkan `--font-weight-heading` serta `--font-weight-display`** dari default `600` (mis. `500`) agar judul tetap halus dan tidak terlalu tebal.
+  - Jika serif juga dipakai untuk teks body: ganti `--font-body` di `astro.config.mjs` **dan wajib naikkan `--font-size-base` ke `1.0625rem`** di `src/styles/theme.css` demi keterbacaan.
+
+### 4.3. Skala Tipografi & Penggunaan
 
 | Role | Token / Kelas | Ukuran | Weight | Line Height | Tracking | Penggunaan di MTC |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -118,7 +141,7 @@ Mengacu pada `AGENTS.md`, jika situs memakai warna brand, **ketiga token berikut
 | **Eyebrow / Mono Label** | `.eyebrow` | `--font-size-label` (`0.75rem`) | `500` | `1.3` | `0.08em` (`--tracking-wider`), `uppercase` | Label atas section (`KULIAH SINGKAT, CEPAT KERJA`), nomor urutan, status |
 | **Meta / Chip** | `.chip`, `.post__meta` | `--font-size-xs` (`0.8125rem`) | `500` | `1.375rem` | normal | Tanggal, durasi program, tag negara penempatan, estimasi baca |
 
-### 4.3. Aturan Tipografi Tambahan
+### 4.4. Aturan Tipografi Tambahan
 - **Angka Tabular:** Terapkan `font-variant-numeric: tabular-nums` pada angka statistik (`120+`), tanggal agenda (`20 Jan 2026`), nomor urutan (`01`–`04`), dan nomor telepon.
 - **Panjang Baris Baca:** Batasi paragraf pengantar pada `max-width: 60ch`, judul display pada `max-width: 22ch`, dan badan artikel `.prose` pada `--content-width` (`680px`).
 - **Konsistensi Suara Teks (*Content Voice Guardrail*):** Seluruh copy UI dan konten CMS menggunakan sapaan **"kamu"** secara konsisten (menghilangkan pencampuran *"kamu"* vs *"Anda"* dari website lama).

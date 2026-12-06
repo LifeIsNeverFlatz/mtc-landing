@@ -1,0 +1,85 @@
+---
+import type { PageSectionsCtaBannerBlock } from "../../../../../emdash-env";
+import Band from "../../../../components/ui/Band.astro";
+import Button from "../../../../components/ui/Button.astro";
+import { buildWhatsappHref, isExternalHref } from "../../utils";
+
+interface Props {
+	block: PageSectionsCtaBannerBlock;
+	whatsappNumber: string;
+	registrationUrl: string;
+}
+
+const { block, whatsappNumber, registrationUrl } = Astro.props;
+
+const primaryHref = block.primary_cta_url || registrationUrl;
+const primaryLabel = block.primary_cta_label || "Daftar Online Sekarang";
+const showWhatsapp = block.show_whatsapp_cta ?? true;
+const whatsappHref = buildWhatsappHref(
+	whatsappNumber,
+	"Halo MTC Internasional, saya ingin konsultasi pendaftaran program vokasi.",
+);
+const isWaExternal = isExternalHref(whatsappHref);
+---
+
+<Band id="mulai-karir" surface="charcoal" labelledBy="cta-banner-heading">
+	<div class="cta-banner">
+		<div class="cta-banner__copy">
+			<p class="mtc-kicker">{block.eyebrow || "Let's Get Started"}</p>
+			<h2 id="cta-banner-heading" class="mtc-heading mtc-h2 cta-banner__title">
+				{block.heading}
+			</h2>
+			{block.lead && <p class="mtc-lead cta-banner__lead">{block.lead}</p>}
+		</div>
+
+		<div class="cta-banner__actions">
+			<Button
+				href={primaryHref}
+				external={isExternalHref(primaryHref)}
+				arrow
+			>
+				{primaryLabel}
+			</Button>
+			{
+				showWhatsapp && (
+					<Button
+						href={whatsappHref}
+						variant="outline-light"
+						external={isWaExternal}
+					>
+						Konsultasi WhatsApp
+					</Button>
+				)
+			}
+		</div>
+	</div>
+</Band>
+
+<style>
+	.cta-banner {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--spacing-8);
+	}
+
+	.cta-banner__copy {
+		display: grid;
+		gap: var(--spacing-3);
+		max-width: 40rem;
+	}
+
+	.cta-banner__actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--spacing-3);
+	}
+
+	.cta-banner__actions :global(a:focus-visible),
+	.cta-banner__actions :global(button:focus-visible) {
+		outline: 2px solid #ffffff;
+		outline-offset: 3px;
+	}
+</style>

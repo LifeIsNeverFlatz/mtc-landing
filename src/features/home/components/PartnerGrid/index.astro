@@ -1,0 +1,313 @@
+---
+import { Image } from "emdash/ui";
+import type { PageSectionsPartnerShowcaseBlock } from "../../../../../emdash-env";
+import Band from "../../../../components/ui/Band.astro";
+import Badge from "../../../../components/ui/Badge.astro";
+import type { PartnerEntry } from "../../types";
+import { isExternalHref } from "../../utils";
+
+interface Props {
+	block: PageSectionsPartnerShowcaseBlock;
+	partners: PartnerEntry[];
+}
+
+const { block, partners } = Astro.props;
+
+const PARTNER_TYPE_LABELS: Record<PartnerEntry["data"]["partner_type"], string> =
+	{
+		education: "Kampus Eropa",
+		employer: "Mitra Industri",
+		p3mi: "P3MI Resmi",
+		industry: "Jejaring Industri",
+	};
+
+const primaryPartners = partners
+	.filter((p) => p.data.partner_type !== "industry")
+	.slice(0, 4);
+
+const industryPartners = partners.filter(
+	(p) => p.data.partner_type === "industry",
+);
+---
+
+<Band id="kemitraan" surface="white" labelledBy="partners-heading">
+	<div class="partners-split">
+		<div class="partners-intro">
+			{block.eyebrow && <p class="mtc-kicker">{block.eyebrow}</p>}
+			<h2 id="partners-heading" class="mtc-heading mtc-h2">
+				{block.heading}
+			</h2>
+			{block.intro && <p class="mtc-lead">{block.intro}</p>}
+			{
+				block.cta_label && block.cta_url && (
+					<div class="partners-intro__action">
+						<a
+							href={block.cta_url}
+							target={isExternalHref(block.cta_url) ? "_blank" : undefined}
+							rel={
+								isExternalHref(block.cta_url)
+									? "noopener noreferrer"
+									: undefined
+							}
+							class="mtc-text-link"
+						>
+							{block.cta_label}
+							<svg
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="2"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								aria-hidden="true"
+							>
+								<path d="M5 12h14" />
+								<path d="m12 5 7 7-7 7" />
+							</svg>
+						</a>
+					</div>
+				)
+			}
+		</div>
+
+		<div class="partners-main">
+			{
+				primaryPartners.length > 0 ? (
+					<div class="mtc-grid-2 partners-grid">
+						{primaryPartners.map((partner) => {
+							const typeLabel =
+								PARTNER_TYPE_LABELS[partner.data.partner_type] ?? "Mitra";
+							return (
+								<article class="mtc-card partner-card">
+									<div class="partner-card__head">
+										{partner.data.logo ? (
+											<div class="partner-card__logo" {...partner.edit.logo}>
+												<Image
+													image={partner.data.logo}
+													sizes="120px"
+												/>
+											</div>
+										) : (
+											<div class="partner-card__logo partner-card__logo--empty">
+												<span class="mtc-mono">{partner.data.name.slice(0, 3)}</span>
+											</div>
+										)}
+										<div class="partner-card__badges">
+											<Badge variant="mist">{typeLabel}</Badge>
+											{partner.data.country && (
+												<Badge variant="mono">{partner.data.country}</Badge>
+											)}
+										</div>
+									</div>
+
+									<h3
+										class="mtc-heading mtc-h3 partner-card__name"
+										{...partner.edit.name}
+									>
+										{partner.data.website_url ? (
+											<a
+												href={partner.data.website_url}
+												target="_blank"
+												rel="noopener noreferrer"
+												class="partner-card__link"
+											>
+												{partner.data.name}
+											</a>
+										) : (
+											partner.data.name
+										)}
+									</h3>
+
+									{partner.data.summary && (
+										<p class="partner-card__summary" {...partner.edit.summary}>
+											{partner.data.summary}
+										</p>
+									)}
+								</article>
+							);
+						})}
+					</div>
+				) : (
+					<div class="mtc-card partner-empty">
+						<p class="partner-card__summary">
+							Data mitra resmi belum tersedia. Tambahkan entri pada koleksi Partners di admin EmDash.
+						</p>
+					</div>
+				)
+			}
+		</div>
+	</div>
+
+	{
+		industryPartners.length > 0 && (
+			<div class="industry-strip" aria-label="Mitra industri perhotelan">
+				<p class="mtc-mono industry-strip__label">
+					Jejaring Mitra Industri &amp; Penempatan Global
+				</p>
+				<ul class="industry-strip__list">
+					{industryPartners.map((partner) => (
+						<li class="industry-strip__item" {...partner.edit.name}>
+							{partner.data.logo ? (
+								<div class="industry-strip__logo">
+									<Image
+										image={partner.data.logo}
+										sizes="140px"
+									/>
+								</div>
+							) : (
+								<span class="industry-strip__text">{partner.data.name}</span>
+							)}
+						</li>
+					))}
+				</ul>
+			</div>
+		)
+	}
+</Band>
+
+<style>
+	.partners-split {
+		display: grid;
+		grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.35fr);
+		align-items: start;
+		gap: clamp(2rem, 4vw, 4rem);
+	}
+
+	.partners-intro {
+		display: grid;
+		gap: var(--spacing-4);
+	}
+
+	.partners-intro__action {
+		padding-top: var(--spacing-2);
+	}
+
+	.partner-card {
+		padding: var(--spacing-6);
+		gap: var(--spacing-3);
+	}
+
+	.partner-card__head {
+		display: flex;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: var(--spacing-3);
+		flex-wrap: wrap;
+	}
+
+	.partner-card__logo {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 5.5rem;
+		height: 3.25rem;
+		padding: 0.4rem 0.6rem;
+		background: #ffffff;
+		border: 1px solid var(--color-border-subtle);
+		border-radius: 2px;
+		overflow: hidden;
+		flex-shrink: 0;
+	}
+
+	.partner-card__logo :global(img) {
+		width: 100%;
+		height: 100%;
+		max-width: none;
+		max-height: none;
+		object-fit: contain;
+	}
+
+	.partner-card__logo--empty {
+		background: var(--surface-mist);
+	}
+
+	.partner-card__badges {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--spacing-1);
+		justify-content: flex-end;
+	}
+
+	.partner-card__name {
+		font-size: var(--font-size-lg);
+		color: var(--color-text);
+	}
+
+	.partner-card__link {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.partner-card__link:hover {
+		color: var(--color-brand);
+		text-decoration: underline;
+		text-underline-offset: 0.18em;
+	}
+
+	.partner-card__summary {
+		font-size: var(--font-size-sm);
+		line-height: var(--leading-relaxed);
+		color: var(--color-text-secondary);
+	}
+
+	.partner-empty {
+		padding: var(--spacing-6);
+	}
+
+	/* Industry Logo Strip */
+	.industry-strip {
+		margin-top: clamp(2.5rem, 4vw, 3.5rem);
+		padding-top: var(--spacing-8);
+		border-top: 1px solid var(--color-border);
+		display: grid;
+		gap: var(--spacing-5);
+	}
+
+	.industry-strip__list {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+		gap: var(--spacing-4);
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.industry-strip__item {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		min-height: 4.5rem;
+		padding: var(--spacing-3) var(--spacing-4);
+		background: #ffffff;
+		border: 1px solid var(--color-border);
+	}
+
+	.industry-strip__logo {
+		width: 100%;
+		height: 2.75rem;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+
+	.industry-strip__logo :global(img) {
+		width: auto;
+		height: 100%;
+		max-width: 100%;
+		max-height: 2.75rem;
+		object-fit: contain;
+	}
+
+	.industry-strip__text {
+		font-size: var(--font-size-xs);
+		font-weight: 600;
+		color: #171717;
+		text-align: center;
+	}
+
+	@media (max-width: 960px) {
+		.partners-split {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+</style>

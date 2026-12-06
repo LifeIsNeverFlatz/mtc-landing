@@ -1,0 +1,641 @@
+---
+import type { MenuItem } from "emdash";
+import type { MediaReference } from "../../utils/site-identity";
+
+interface Props {
+	siteTitle: string;
+	siteLogo: MediaReference | null;
+	monogram: string;
+	address: string;
+	phoneDisplay: string;
+	whatsappNumber: string;
+	email: string;
+	officeHours: string;
+	mapsDirectionsUrl: string;
+	copyrightText: string;
+	year: number;
+	exploreItems: MenuItem[];
+	programItems: MenuItem[];
+}
+
+const {
+	siteTitle,
+	siteLogo,
+	monogram,
+	address,
+	phoneDisplay,
+	whatsappNumber,
+	email,
+	officeHours,
+	mapsDirectionsUrl,
+	copyrightText,
+	year,
+	exploreItems,
+	programItems,
+} = Astro.props;
+
+const waDigits = whatsappNumber.replace(/\D/g, "");
+const whatsappHref = waDigits ? `https://wa.me/${waDigits}` : undefined;
+---
+
+<footer class="site-footer">
+	<div class="mtc-wrap site-footer__grid">
+		<div class="site-footer__brand">
+			<h2 class="sr-only">Tentang {siteTitle}</h2>
+			<a href="/" class="wordmark wordmark--footer">
+				{
+					siteLogo ? (
+						<img
+							src={siteLogo.url}
+							alt={siteLogo.alt || siteTitle}
+							class="wordmark__logo"
+						/>
+					) : (
+						<>
+							{monogram && (
+								<span class="wordmark__crest" aria-hidden="true">
+									{monogram}
+								</span>
+							)}
+							<span class="wordmark__text">
+								<span class="wordmark__title">{siteTitle}</span>
+								<span class="wordmark__sub">Hospitality &amp; Spa Bali</span>
+							</span>
+						</>
+					)
+				}
+			</a>
+
+			{address && <address class="site-footer__address">{address}</address>}
+
+			<div class="site-footer__widgets">
+				<slot name="widgets" />
+			</div>
+		</div>
+
+		<nav class="site-footer__col" aria-labelledby="footer-explore">
+			<h2 id="footer-explore" class="site-footer__heading">
+				Eksplorasi
+			</h2>
+			<ul class="site-footer__links">
+				{
+					exploreItems.map((item) => (
+						<li>
+							<a
+								href={item.url}
+								target={item.target || undefined}
+								rel={
+									item.target === "_blank"
+										? "noopener noreferrer"
+										: undefined
+								}
+							>
+								{item.label}
+							</a>
+						</li>
+					))
+				}
+				<li>
+					<a href="/rss.xml">
+						<svg
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="1.75"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"
+						>
+							<path d="M4 11a9 9 0 0 1 9 9" />
+							<path d="M4 4a16 16 0 0 1 16 16" />
+							<circle cx="5" cy="19" r="1" />
+						</svg>
+						RSS Feed
+					</a>
+				</li>
+			</ul>
+		</nav>
+
+		<nav class="site-footer__col" aria-labelledby="footer-programs">
+			<h2 id="footer-programs" class="site-footer__heading">
+				Program Vokasi
+			</h2>
+			{
+				programItems.length > 0 && (
+					<ul class="site-footer__links">
+						{programItems.map((item) => (
+							<li>
+								<a
+									href={item.url}
+									target={item.target || undefined}
+									rel={
+										item.target === "_blank"
+											? "noopener noreferrer"
+											: undefined
+									}
+								>
+									{item.label}
+								</a>
+							</li>
+						))}
+					</ul>
+				)
+			}
+		</nav>
+
+		<div class="site-footer__col">
+			<h2 class="site-footer__heading">Kontak Resmi</h2>
+			<ul class="site-footer__links">
+				{
+					whatsappHref && (
+						<li>
+							<a href={whatsappHref} target="_blank" rel="noopener noreferrer">
+								WA: {phoneDisplay}
+							</a>
+						</li>
+					)
+				}
+				{
+					email && (
+						<li>
+							<a href={`mailto:${email}`}>{email}</a>
+						</li>
+					)
+				}
+				{
+					officeHours && (
+						<li>
+							<span class="site-footer__text">{officeHours}</span>
+						</li>
+					)
+				}
+				{
+					mapsDirectionsUrl && (
+						<li>
+							<a
+								href={mapsDirectionsUrl}
+								target="_blank"
+								rel="noopener noreferrer"
+							>
+								Google Maps Kampus
+							</a>
+						</li>
+					)
+				}
+			</ul>
+		</div>
+	</div>
+
+	<div class="site-footer__bottom">
+		<div class="mtc-wrap site-footer__bottom-inner">
+			<p class="site-footer__meta">
+				{`© ${year} ${copyrightText}`}
+			</p>
+			<div class="theme-switcher" role="group" aria-label="Mode warna halaman">
+				<button
+					type="button"
+					class="theme-btn"
+					data-theme="light"
+					aria-pressed="false"
+				>
+					<svg
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="1.75"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						aria-hidden="true"
+					>
+						<circle cx="12" cy="12" r="4" />
+						<path
+							d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+						/>
+					</svg>
+					<span>Light</span>
+				</button>
+				<button
+					type="button"
+					class="theme-btn"
+					data-theme="dark"
+					aria-pressed="false"
+				>
+					<svg
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="1.75"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						aria-hidden="true"
+					>
+						<path
+							d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"
+						/>
+					</svg>
+					<span>Dark</span>
+				</button>
+				<button
+					type="button"
+					class="theme-btn active"
+					data-theme="system"
+					aria-pressed="true"
+				>
+					<svg
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="1.75"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						aria-hidden="true"
+					>
+						<rect x="2" y="3" width="20" height="14" rx="2" />
+						<path d="M8 21h8M12 17v4" />
+					</svg>
+					<span>System</span>
+				</button>
+			</div>
+		</div>
+	</div>
+</footer>
+
+<script>
+	type ThemeMode = "light" | "dark" | "system";
+
+	const STORAGE_KEY = "mtc-theme";
+	const metaScheme = document.querySelector<HTMLMetaElement>(
+		'meta[name="color-scheme"]',
+	);
+	const themeBtns = document.querySelectorAll<HTMLButtonElement>(".theme-btn");
+
+	function readStoredTheme(): ThemeMode {
+		try {
+			const value = localStorage.getItem(STORAGE_KEY);
+			if (value === "light" || value === "dark") {
+				return value;
+			}
+		} catch {
+			// Storage access may be blocked; default to system
+		}
+		return "system";
+	}
+
+	function applyTheme(mode: ThemeMode, persist: boolean) {
+		if (metaScheme) {
+			metaScheme.setAttribute(
+				"content",
+				mode === "light" || mode === "dark" ? mode : "light dark",
+			);
+		}
+
+		themeBtns.forEach((btn) => {
+			const active = btn.dataset.theme === mode;
+			btn.classList.toggle("active", active);
+			btn.setAttribute("aria-pressed", String(active));
+		});
+
+		if (persist) {
+			try {
+				if (mode === "system") {
+					localStorage.removeItem(STORAGE_KEY);
+				} else {
+					localStorage.setItem(STORAGE_KEY, mode);
+				}
+			} catch {
+				// Ignore storage errors so UI override still applies in-memory
+			}
+		}
+	}
+
+	applyTheme(readStoredTheme(), false);
+
+	themeBtns.forEach((btn) => {
+		btn.addEventListener("click", () => {
+			const candidate = btn.dataset.theme;
+			const mode: ThemeMode =
+				candidate === "light" || candidate === "dark" ? candidate : "system";
+			applyTheme(mode, true);
+		});
+	});
+
+	window.addEventListener("storage", (e) => {
+		if (e.key !== STORAGE_KEY && e.key !== null) return;
+		applyTheme(readStoredTheme(), false);
+	});
+</script>
+
+<style>
+	.site-footer {
+		background: var(--surface-charcoal);
+		color: var(--on-charcoal);
+		border-top: 1px solid rgb(255 255 255 / 0.08);
+	}
+
+	.site-footer__grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1.75fr) repeat(3, minmax(0, 1fr));
+		gap: var(--spacing-10);
+		padding-block: var(--spacing-16) var(--spacing-12);
+	}
+
+	.wordmark--footer {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.7rem;
+		text-decoration: none;
+		color: var(--on-charcoal);
+	}
+
+	.wordmark--footer:hover {
+		text-decoration: none;
+	}
+
+	.wordmark--footer:focus-visible {
+		outline: 2px solid var(--on-charcoal);
+		outline-offset: 3px;
+		border-radius: 2px;
+	}
+
+	.wordmark__logo {
+		height: 36px;
+		width: auto;
+		max-width: 180px;
+		object-fit: contain;
+	}
+
+	.wordmark__crest {
+		display: grid;
+		place-items: center;
+		flex-shrink: 0;
+		width: 2.15rem;
+		height: 2.15rem;
+		border-radius: 2px;
+		background: hsl(217.5 57.8% 32.5%);
+		color: #ffffff;
+		border: 1px solid rgb(255 255 255 / 0.22);
+		font-family: var(--font-heading);
+		font-size: 1.125rem;
+		font-weight: 600;
+		line-height: 1;
+	}
+
+	.wordmark__text {
+		display: grid;
+		gap: 0.1rem;
+		line-height: 1.1;
+	}
+
+	.wordmark__title {
+		font-family: var(--font-heading);
+		font-size: 1.1rem;
+		font-weight: 600;
+		letter-spacing: -0.01em;
+		color: var(--on-charcoal);
+	}
+
+	.wordmark__sub {
+		font-family: var(--font-body);
+		font-size: 0.625rem;
+		font-weight: 600;
+		letter-spacing: 0.13em;
+		text-transform: uppercase;
+		color: var(--on-charcoal-muted);
+	}
+
+	.site-footer__address {
+		margin-top: var(--spacing-5);
+		max-width: 38ch;
+		font-style: normal;
+		font-size: var(--font-size-sm);
+		line-height: var(--leading-relaxed);
+		color: var(--on-charcoal-muted);
+	}
+
+	.site-footer__widgets {
+		margin-top: var(--spacing-5);
+		max-width: 40ch;
+	}
+
+	.site-footer__widgets :global(.widget-area) {
+		display: grid;
+		gap: var(--spacing-4);
+	}
+
+	.site-footer__widgets :global(.widget__title) {
+		margin-bottom: var(--spacing-2);
+		font-family: var(--font-mono);
+		font-size: var(--font-size-label);
+		font-weight: 500;
+		letter-spacing: var(--tracking-wider);
+		text-transform: uppercase;
+		color: var(--on-charcoal);
+	}
+
+	.site-footer__widgets :global(.widget__content) {
+		font-size: var(--font-size-sm);
+		line-height: var(--leading-relaxed);
+		color: var(--on-charcoal-muted);
+	}
+
+	.site-footer__widgets :global(.widget__content a) {
+		color: var(--on-charcoal);
+		text-decoration-color: rgb(255 255 255 / 0.35);
+	}
+
+	.site-footer__widgets :global(.widget__content a:hover) {
+		color: hsl(217.5 80% 76%);
+	}
+
+	.site-footer__widgets :global(.widget__content a:focus-visible) {
+		outline: 2px solid var(--on-charcoal);
+		outline-offset: 2px;
+	}
+
+	.site-footer__widgets :global(.widget__content ul) {
+		display: grid;
+		gap: var(--spacing-2);
+		list-style: none;
+	}
+
+	.site-footer__heading {
+		margin-bottom: var(--spacing-4);
+		font-family: var(--font-mono);
+		font-size: var(--font-size-label);
+		font-weight: 500;
+		letter-spacing: var(--tracking-wider);
+		text-transform: uppercase;
+		color: var(--on-charcoal-muted);
+	}
+
+	.site-footer__links {
+		display: grid;
+		gap: var(--spacing-3);
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.site-footer__links a {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--spacing-2);
+		font-size: var(--font-size-sm);
+		color: var(--on-charcoal);
+		text-decoration: none;
+		overflow-wrap: anywhere;
+		transition: color var(--transition-fast);
+	}
+
+	.site-footer__links a:hover {
+		color: hsl(217.5 80% 76%);
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+
+	.site-footer__links a:focus-visible {
+		outline: 2px solid var(--on-charcoal);
+		outline-offset: 2px;
+		border-radius: 2px;
+	}
+
+	.site-footer__links svg {
+		width: 15px;
+		height: 15px;
+		flex-shrink: 0;
+	}
+
+	.site-footer__text {
+		font-size: var(--font-size-sm);
+		color: var(--on-charcoal-muted);
+		line-height: var(--leading-normal);
+	}
+
+	/* Bottom Bar */
+	.site-footer__bottom {
+		background: var(--surface-charcoal-deep);
+		border-top: 1px solid rgb(255 255 255 / 0.1);
+	}
+
+	.site-footer__bottom-inner {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--spacing-4);
+		padding-block: var(--spacing-5);
+	}
+
+	.site-footer__meta {
+		font-size: var(--font-size-xs);
+		color: var(--on-charcoal-muted);
+	}
+
+	.theme-switcher {
+		display: inline-flex;
+		align-items: center;
+		gap: 2px;
+		padding: 3px;
+		border-radius: 2px;
+		background: rgb(255 255 255 / 0.06);
+		border: 1px solid rgb(255 255 255 / 0.14);
+	}
+
+	.theme-btn {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
+		min-height: 1.85rem;
+		padding: 0.25rem 0.65rem;
+		border: 1px solid transparent;
+		border-radius: 2px;
+		background: transparent;
+		color: var(--on-charcoal-muted);
+		font-family: var(--font-mono);
+		font-size: 0.7rem;
+		letter-spacing: 0.04em;
+		line-height: 1;
+		cursor: pointer;
+		transition:
+			color var(--transition-fast),
+			background-color var(--transition-fast);
+	}
+
+	.theme-btn:hover {
+		color: var(--on-charcoal);
+		background: rgb(255 255 255 / 0.08);
+	}
+
+	.theme-btn.active,
+	.theme-btn[aria-pressed="true"] {
+		background: var(--on-charcoal);
+		color: var(--surface-charcoal-deep);
+	}
+
+	.theme-btn:focus-visible {
+		outline: 2px solid var(--on-charcoal);
+		outline-offset: 2px;
+	}
+
+	.theme-btn svg {
+		width: 14px;
+		height: 14px;
+		flex-shrink: 0;
+	}
+
+	@media (forced-colors: active) {
+		.theme-btn.active,
+		.theme-btn[aria-pressed="true"] {
+			border: 1px solid CanvasText;
+			outline: 1px solid CanvasText;
+		}
+	}
+
+	@media (max-width: 960px) {
+		.site-footer__grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: var(--spacing-8);
+			padding-block: var(--spacing-12) var(--spacing-10);
+		}
+
+		.site-footer__brand {
+			grid-column: 1 / -1;
+		}
+	}
+
+	@media (max-width: 560px) {
+		.site-footer__grid {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+
+	@media print {
+		.site-footer {
+			background: none;
+			color: var(--color-text);
+			border-top: 1px solid var(--color-border);
+		}
+
+		.wordmark--footer,
+		.wordmark__title,
+		.wordmark__sub,
+		.site-footer__address,
+		.site-footer__heading,
+		.site-footer__links a,
+		.site-footer__text,
+		.site-footer__meta,
+		.site-footer__widgets :global(.widget__title),
+		.site-footer__widgets :global(.widget__content) {
+			color: var(--color-text);
+		}
+
+		.site-footer__bottom {
+			background: none;
+			border-top-color: var(--color-border);
+		}
+
+		.theme-switcher {
+			display: none;
+		}
+	}
+</style>

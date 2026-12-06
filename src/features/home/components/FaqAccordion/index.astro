@@ -1,0 +1,27 @@
+---
+import { PortableText } from "emdash/ui";
+import type { FaqEntry } from "../../types";
+
+interface Props {
+	faqs: FaqEntry[];
+	openFirst?: boolean;
+	class?: string;
+}
+
+const { faqs, openFirst = false, class: className } = Astro.props;
+---
+
+<div class:list={["mtc-accordion", className]}>
+	{
+		faqs.map((faq, index) => (
+			<details open={openFirst && index === 0 ? true : undefined}>
+				<summary {...faq.edit.question}>
+					<span>{faq.data.question}</span>
+				</summary>
+				<div class="mtc-accordion__body" {...faq.edit.answer}>
+					<PortableText value={faq.data.answer} />
+				</div>
+			</details>
+		))
+	}
+</div>

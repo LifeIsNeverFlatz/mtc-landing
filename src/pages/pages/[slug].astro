@@ -1,14 +1,26 @@
 ---
 import {
+	decodeSlug,
 	getEmDashEntry,
 	getSeoMeta,
-	decodeSlug,
-	getSiteSettings,
+	getSiteSettingsWithCacheHint,
 } from "emdash";
 import { PortableText } from "emdash/ui";
+import CtaBanner from "../../components/shared/CtaBanner/index.astro";
+import EditorialPageHeader from "../../components/shared/EditorialPageHeader/index.astro";
+import Band from "../../components/ui/Band.astro";
+import SectionHeader from "../../components/ui/SectionHeader.astro";
 import Base from "../../layouts/Base.astro";
+import { resolveSiteConfig } from "../../utils/site-config";
 import { resolveBlogSiteIdentity } from "../../utils/site-identity";
 import "../../styles/prose.css";
+
+const CANONICAL_PAGE_REDIRECTS: Record<string, string> = {
+	home: "/",
+	"about-us": "/about-us",
+	gallery: "/gallery",
+	"contact-us": "/contact-us",
+};
 
 const slug = decodeSlug(Astro.params.slug);
 
@@ -16,19 +28,49 @@ if (!slug) {
 	return Astro.rewrite("/404");
 }
 
-const { entry: page, cacheHint } = await getEmDashEntry("pages", slug);
+const canonicalTarget = CANONICAL_PAGE_REDIRECTS[slug];
+if (canonicalTarget) {
+	return Astro.redirect(canonicalTarget, 301);
+}
 
+const [pageResult, siteConfigResult, siteSettingsResult] = await Promise.all([
+	getEmDashEntry("pages", slug),
+	getEmDashEntry("site_config", "main"),
+	getSiteSettingsWithCacheHint(),
+]);
+
+const page = pageResult.entry;
 if (!page) {
 	return Astro.rewrite("/404");
 }
 
-if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
-const { siteTitle } = resolveBlogSiteIdentity(await getSiteSettings());
+if (Astro.cache?.enabled) {
+	const cacheHints = [
+		pageResult.cacheHint,
+		siteConfigResult.cacheHint,
+		siteSettingsResult.cacheHint,
+	];
+	for (const hint of cacheHints) {
+		if (hint) {
+			Astro.cache.set(hint);
+		}
+	}
+}
+
+const siteConfig = resolveSiteConfig(siteConfigResult.entry?.data);
+const { siteTitle } = resolveBlogSiteIdentity(siteSettingsResult.data);
 const seo = getSeoMeta(page, {
 	siteTitle,
 	siteUrl: Astro.url.origin,
 	path: Astro.url.pathname.replace(/\/$/, ""),
+	defaultTitle: page.data.title,
+	defaultDescription: page.data.subtitle || undefined,
 });
+
+const sections = page.data.sections ?? [];
+const headerBlock = sections.find((s) => s._type === "page_header");
+const bodySections = sections.filter((s) => s._type !== "page_header");
+const hasContent = Boolean(page.data.content && page.data.content.length > 0);
 ---
 
 <Base
@@ -39,46 +81,102 @@ const seo = getSeoMeta(page, {
 	robots={seo.robots}
 	content={{ collection: "pages", id: page.data.id, slug }}
 >
-	<article class="band page">
-		<div class="frame page__layout">
-			<header class="page__header">
-				<h1 class="page__title" {...page.edit.title}>{page.data.title}</h1>
-			</header>
+	<EditorialPageHeader
+		breadcrumbs={[{ label: "Home", href: "/" }, { label: page.data.title }]}
+		eyebrow={headerBlock && headerBlock._type === "page_header"
+			? headerBlock.eyebrow
+			: "Informasi Resmi"}
+		heading={headerBlock && headerBlock._type === "page_header"
+			? headerBlock.heading
+			: page.data.title}
+		lead={headerBlock && headerBlock._type === "page_header"
+			? (headerBlock.lead ?? page.data.subtitle)
+			: page.data.subtitle}
+		theme={headerBlock && headerBlock._type === "page_header"
+			? (headerBlock.theme ?? "white")
+			: "white"}
+		backgroundImage={headerBlock && headerBlock._type === "page_header"
+			? headerBlock.background_image
+			: null}
+		headingEdit={page.edit.title}
+		leadEdit={page.edit.subtitle}
+	/>
 
-			<div class="prose page__body" {...page.edit.content}>
-				<PortableText value={page.data.content} />
-			</div>
-		</div>
-	</article>
+	{
+		hasContent && (
+			<Band surface="white">
+				<div class="prose page-prose" {...page.edit.content}>
+					<PortableText value={page.data.content} />
+				</div>
+			</Band>
+		)
+	}
+
+	{
+		!hasContent &&
+			bodySections.map((block) => {
+				if (block._type === "rich_text_section") {
+					return (
+						<Band
+							surface="white"
+							labelledBy={block.heading ? `page-rt-${block._key}` : undefined}
+						>
+							{block.heading && (
+								<SectionHeader
+									kicker={block.eyebrow}
+									title={block.heading}
+									titleId={`page-rt-${block._key}`}
+								/>
+							)}
+							<div class="prose page-prose">
+								<PortableText value={block.body} />
+							</div>
+						</Band>
+					);
+				}
+
+				if (block._type === "cta_banner") {
+					return (
+						<CtaBanner
+							block={block}
+							whatsappNumber={siteConfig.whatsappNumber}
+							registrationUrl={siteConfig.registrationUrl}
+						/>
+					);
+				}
+
+				if (block._type === "institution_intro" && block.body) {
+					return (
+						<Band surface="white" labelledBy={`page-intro-${block._key}`}>
+							<SectionHeader
+								kicker={block.eyebrow}
+								title={block.heading}
+								titleId={`page-intro-${block._key}`}
+							/>
+							<div class="prose page-prose">
+								<PortableText value={block.body} />
+							</div>
+						</Band>
+					);
+				}
+
+				return null;
+			})
+	}
+
+	{
+		!hasContent && bodySections.length === 0 && (
+			<Band surface="white">
+				<div class="prose page-prose">
+					<p>Konten halaman ini sedang dalam proses pembaruan.</p>
+				</div>
+			</Band>
+		)
+	}
 </Base>
 
 <style>
-	.page {
-		padding-block: clamp(3rem, 2rem + 4vw, 5.5rem) clamp(4rem, 3rem + 4vw, 7rem);
-	}
-
-	.page__layout {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr);
-		gap: var(--spacing-8);
-	}
-
-	.page__title {
-		font-size: var(--font-size-display);
-		line-height: 1.05;
-		max-width: 22ch;
-	}
-
-	@media (min-width: 960px) {
-		.page__layout {
-			grid-template-columns: minmax(14rem, 1fr) minmax(0, var(--content-width));
-			column-gap: clamp(2rem, 1rem + 4vw, 6rem);
-		}
-
-		.page__header {
-			position: sticky;
-			top: calc(var(--nav-height) + var(--spacing-8));
-			align-self: start;
-		}
+	.page-prose {
+		max-width: var(--content-width);
 	}
 </style>

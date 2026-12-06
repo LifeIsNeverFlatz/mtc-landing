@@ -6,13 +6,13 @@ import type {
 } from "../../../../../emdash-env";
 import Band from "../../../../components/ui/Band.astro";
 import Button from "../../../../components/ui/Button.astro";
-import type { HomeSiteConfig } from "../../types";
-import { getInitials, isExternalHref } from "../../utils";
+import type { SiteConfigData } from "../../../../utils/site-config";
+import { getInitials, isExternalHref } from "../../../../utils/site-config";
 
 interface Props {
 	statsBlock?: PageSectionsStatsCtaBlock | null;
 	introBlock?: PageSectionsInstitutionIntroBlock | null;
-	siteConfig: HomeSiteConfig;
+	siteConfig: SiteConfigData;
 }
 
 const { statsBlock, introBlock, siteConfig } = Astro.props;

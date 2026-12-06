@@ -1,11 +1,11 @@
 ---
+import type { ContentEntry, InferCollectionData } from "emdash";
 import { Image } from "emdash/ui";
-import Badge from "../../../../components/ui/Badge.astro";
-import type { TestimonialEntry } from "../../types";
-import { getInitials } from "../../utils";
+import Badge from "../../ui/Badge.astro";
+import { getInitials } from "../../../utils/site-config";
 
 interface Props {
-	testimonial: TestimonialEntry;
+	testimonial: ContentEntry<InferCollectionData<"testimonials">>;
 }
 
 const { testimonial } = Astro.props;

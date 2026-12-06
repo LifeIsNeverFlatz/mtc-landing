@@ -1,0 +1,44 @@
+---
+import {
+	getEmDashCollection,
+	getEmDashEntry,
+	getSiteSettingsWithCacheHint,
+} from "emdash";
+import Base from "../../layouts/Base.astro";
+import ProgramListModule from "../../features/programs/components/ProgramListModule/index.astro";
+import { resolveSiteConfig } from "../../utils/site-config";
+import { resolveBlogSiteIdentity } from "../../utils/site-identity";
+
+const [programsResult, siteConfigResult, siteSettingsResult] =
+	await Promise.all([
+		getEmDashCollection("programs", { orderBy: { display_order: "asc" } }),
+		getEmDashEntry("site_config", "main"),
+		getSiteSettingsWithCacheHint(),
+	]);
+
+if (Astro.cache?.enabled) {
+	const cacheHints = [
+		programsResult.cacheHint,
+		siteConfigResult.cacheHint,
+		siteSettingsResult.cacheHint,
+	];
+	for (const hint of cacheHints) {
+		if (hint) {
+			Astro.cache.set(hint);
+		}
+	}
+}
+
+const siteConfig = resolveSiteConfig(siteConfigResult.entry?.data);
+const { siteTitle } = resolveBlogSiteIdentity(siteSettingsResult.data);
+---
+
+<Base
+	title="Program Pelatihan Vokasi"
+	description={`Lima program pelatihan vokasi perhotelan dan spa siap kerja di ${siteTitle}: Housekeeping, F&B Service, Bartending, Culinary, dan Spa Therapist.`}
+>
+	<ProgramListModule
+		programs={programsResult.entries}
+		siteConfig={siteConfig}
+	/>
+</Base>

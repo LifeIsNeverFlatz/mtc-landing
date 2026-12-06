@@ -1,10 +1,10 @@
 ---
+import type { ContentEntry, InferCollectionData } from "emdash";
 import { Image } from "emdash/ui";
-import Badge from "../../../../components/ui/Badge.astro";
-import type { ProgramEntry } from "../../types";
+import Badge from "../../ui/Badge.astro";
 
 interface Props {
-	program: ProgramEntry;
+	program: ContentEntry<InferCollectionData<"programs">>;
 	index?: number;
 	headingLevel?: 2 | 3;
 }

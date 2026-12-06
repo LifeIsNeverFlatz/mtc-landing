@@ -5,14 +5,15 @@ import type { PageSectionsGalleryShowcaseBlock } from "../../../../../emdash-env
 import Band from "../../../../components/ui/Band.astro";
 import Button from "../../../../components/ui/Button.astro";
 import SectionHeader from "../../../../components/ui/SectionHeader.astro";
-import type { HomeGalleryItem, HomeSiteConfig } from "../../types";
-import { buildWhatsappHref, isExternalHref } from "../../utils";
+import type { SiteConfigData } from "../../../../utils/site-config";
+import { buildWhatsappHref, isExternalHref } from "../../../../utils/site-config";
+import type { HomeGalleryItem } from "../../types";
 
 interface Props {
 	block: PageSectionsGalleryShowcaseBlock;
 	items: HomeGalleryItem[];
 	albumTerms: TaxonomyTerm[];
-	siteConfig: HomeSiteConfig;
+	siteConfig: SiteConfigData;
 }
 
 const { block, items, albumTerms, siteConfig } = Astro.props;

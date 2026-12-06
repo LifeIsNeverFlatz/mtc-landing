@@ -1,0 +1,353 @@
+---
+import type { ContentEntry, InferCollectionData } from "emdash";
+import CtaBanner from "../../../../components/shared/CtaBanner/index.astro";
+import EditorialPageHeader from "../../../../components/shared/EditorialPageHeader/index.astro";
+import Badge from "../../../../components/ui/Badge.astro";
+import Band from "../../../../components/ui/Band.astro";
+import Button from "../../../../components/ui/Button.astro";
+import SectionHeader from "../../../../components/ui/SectionHeader.astro";
+import ProgramCard from "../../../../components/shared/ProgramCard/index.astro";
+import type { SiteConfigData } from "../../../../utils/site-config";
+
+type ProgramEntry = ContentEntry<InferCollectionData<"programs">>;
+
+interface Props {
+	programs: ProgramEntry[];
+	siteConfig: SiteConfigData;
+}
+
+const { programs, siteConfig } = Astro.props;
+---
+
+<EditorialPageHeader
+	breadcrumbs={[{ label: "Home", href: "/" }, { label: "Program" }]}
+	eyebrow="Akademik & Vokasi • Denpasar, Bali"
+	heading="Program Pelatihan Vokasi"
+	lead="Lima jurusan hospitality dan spa dengan porsi praktik laboratorium intensif, pembiasaan bahasa asing, serta kesiapan seleksi industri hotel bintang lima dan kapal pesiar."
+	theme="charcoal"
+/>
+
+<Band id="daftar-program" surface="grey" labelledBy="programs-list-heading">
+	<SectionHeader
+		kicker="5 Jurusan Siap Kerja"
+		title="Pilih Bidang Keahlian Kamu"
+		lead="Setiap program dirancang untuk membentuk kompetensi praktis yang terukur dan siap diuji langsung oleh user hotel luar negeri."
+		titleId="programs-list-heading"
+	/>
+
+	{
+		programs.length > 0 ? (
+			<div class="mtc-grid-3">
+				{programs.map((program, idx) => (
+					<ProgramCard program={program} index={idx} headingLevel={3} />
+				))}
+			</div>
+		) : (
+			<div class="mtc-card programs-empty">
+				<p>Daftar program pelatihan belum tersedia. Tambahkan entri pada koleksi Programs di admin EmDash.</p>
+			</div>
+		)
+	}
+</Band>
+
+<Band id="perbandingan-program" surface="white" labelledBy="programs-comparison-heading">
+	<SectionHeader
+		kicker="Perbandingan Program"
+		title="Matriks Kurikulum & Penempatan"
+		lead="Bandingkan durasi pelatihan, metode praktik, sertifikasi, negara tujuan, dan prospek karir untuk menemukan jurusan paling sesuai."
+		titleId="programs-comparison-heading"
+	/>
+
+	{
+		programs.length > 0 ? (
+			<div
+				class="programs-table-wrap"
+				role="region"
+				aria-labelledby="programs-comparison-heading"
+				tabindex="0"
+			>
+				<table class="programs-table">
+					<caption class="sr-only">
+						Tabel perbandingan program pelatihan vokasi MTC Internasional meliputi durasi, metode belajar, sertifikasi, destinasi industri, dan prospek karir.
+					</caption>
+					<thead>
+						<tr>
+							<th scope="col">Program</th>
+							<th scope="col">Durasi</th>
+							<th scope="col">Metode Belajar</th>
+							<th scope="col">Sertifikasi</th>
+							<th scope="col">Target Destinasi</th>
+							<th scope="col">Prospek Karir</th>
+							<th scope="col">
+								<span class="sr-only">Detail Silabus</span>
+							</th>
+						</tr>
+					</thead>
+					<tbody>
+						{programs.map((program) => {
+							const prospects = (program.data.career_prospects ?? [])
+								.slice(0, 2)
+								.map((item) => item.role)
+								.join(", ");
+							return (
+								<tr>
+									<th scope="row">
+										<a href={`/programs/${program.id}`} class="programs-table__name">
+											{program.data.title}
+										</a>
+									</th>
+									<td class="programs-table__nowrap">
+										{program.data.duration || "3 Bulan Intensif"}
+									</td>
+									<td>
+										{program.data.learning_mode || "Praktik Laboratorium & Simulasi"}
+									</td>
+									<td>
+										{program.data.certification || "Sertifikat Kompetensi LPK MTC"}
+									</td>
+									<td>
+										{program.data.target_destinations || "Hotel Bintang 5 & Kapal Pesiar"}
+									</td>
+									<td>{prospects || "Industri Hospitality & Spa"}</td>
+									<td class="programs-table__action">
+										<a href={`/programs/${program.id}`} class="mtc-text-link">
+											Lihat detail
+											<svg
+												viewBox="0 0 24 24"
+												fill="none"
+												stroke="currentColor"
+												stroke-width="2"
+												stroke-linecap="round"
+												stroke-linejoin="round"
+												aria-hidden="true"
+											>
+												<path d="M5 12h14" />
+												<path d="m12 5 7 7-7 7" />
+											</svg>
+										</a>
+									</td>
+								</tr>
+							);
+						})}
+					</tbody>
+				</table>
+			</div>
+		) : (
+			<div class="mtc-card programs-empty">
+				<p>Data perbandingan akan muncul setelah program ditambahkan.</p>
+			</div>
+		)
+	}
+</Band>
+
+<Band id="jalur-eropa" surface="mist" labelledBy="programs-pathway-heading">
+	<div class="pathway-panel">
+		<div class="pathway-panel__intro">
+			<p class="mtc-kicker">International Pathway Education</p>
+			<h2 id="programs-pathway-heading" class="mtc-heading mtc-h2">
+				Jalur Pendidikan Eropa — Casa College Cyprus
+			</h2>
+			<p class="mtc-lead">
+				Selain jalur kerja cepat, lulusan MTC Internasional Bali berkesempatan melanjutkan studi hospitality di Nicosia, Cyprus berbasis European Credit Transfer System (ECTS) dengan akses mobilitas Erasmus+.
+			</p>
+			<div class="pathway-panel__actions">
+				<Button href="/posts/mtc-international-bali-x-casa-college-cyprus" arrow>
+					Pelajari Jalur Casa College
+				</Button>
+			</div>
+			<p class="pathway-panel__notice">
+				MTC Internasional merupakan lembaga pelatihan vokasi &amp; persiapan jalur internasional; program kualifikasi akademik diselenggarakan oleh institusi mitra sesuai regulasi negara tujuan.
+			</p>
+		</div>
+
+		<div class="pathway-panel__tracks">
+			<article class="mtc-card mtc-card--accent-top pathway-track">
+				<div class="pathway-track__head">
+					<Badge variant="mono">60 ECTS</Badge>
+					<span class="mtc-mono pathway-track__dur">1 Tahun</span>
+				</div>
+				<h3 class="mtc-heading mtc-h3">Cruise Ship Hospitality Operations</h3>
+				<p class="pathway-track__desc">
+					Sertifikat spesialisasi operasional perhotelan dan layanan tamu untuk industri kapal pesiar internasional.
+				</p>
+			</article>
+
+			<article class="mtc-card mtc-card--accent-top pathway-track">
+				<div class="pathway-track__head">
+					<Badge variant="mono">240 ECTS</Badge>
+					<span class="mtc-mono pathway-track__dur">4 Tahun</span>
+				</div>
+				<h3 class="mtc-heading mtc-h3">BSc Hotel Administration</h3>
+				<p class="pathway-track__desc">
+					Jalur sarjana manajemen perhotelan Eropa dengan paparan magang industri hotel bintang lima &amp; peluang mobilitas Erasmus+.
+				</p>
+			</article>
+		</div>
+	</div>
+</Band>
+
+<CtaBanner
+	id="konsultasi-jurusan"
+	eyebrow="Konsultasi Akademik"
+	heading="Belum yakin pilih jurusan? Konsultasi gratis via WhatsApp."
+	lead="Ceritakan minat dan target karir kamu. Tim konsultan MTC Internasional siap membantu memilih program vokasi yang paling tepat bersama orang tua."
+	primaryCtaLabel={siteConfig.registrationCtaLabel}
+	primaryCtaUrl={siteConfig.registrationUrl}
+	showWhatsappCta={true}
+	whatsappNumber={siteConfig.whatsappNumber}
+	registrationUrl={siteConfig.registrationUrl}
+	whatsappMessage="Halo MTC Internasional, saya belum yakin memilih jurusan dan ingin konsultasi gratis."
+/>
+
+<style>
+	.programs-empty {
+		padding: var(--spacing-6);
+		color: var(--color-text-secondary);
+	}
+
+	/* Accessible Comparison Table */
+	.programs-table-wrap {
+		overflow-x: auto;
+		border: 1px solid var(--color-border);
+		background: var(--color-surface);
+	}
+
+	.programs-table-wrap:focus-visible {
+		outline: 2px solid var(--color-brand);
+		outline-offset: 2px;
+	}
+
+	.programs-table {
+		width: 100%;
+		min-width: 54rem;
+		border-collapse: collapse;
+		text-align: start;
+		font-size: var(--font-size-sm);
+		font-variant-numeric: tabular-nums;
+	}
+
+	.programs-table thead th {
+		padding: var(--spacing-4) var(--spacing-5);
+		border-bottom: 2px solid var(--color-border-strong);
+		background: var(--surface-grey);
+		font-family: var(--font-mono);
+		font-size: var(--font-size-label);
+		font-weight: 500;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--color-text-secondary);
+		white-space: nowrap;
+	}
+
+	.programs-table tbody tr {
+		border-bottom: 1px solid var(--color-border);
+		transition: background-color var(--transition-fast);
+	}
+
+	.programs-table tbody tr:last-child {
+		border-bottom: 0;
+	}
+
+	.programs-table tbody tr:hover {
+		background: var(--color-fill);
+	}
+
+	.programs-table tbody th,
+	.programs-table tbody td {
+		padding: var(--spacing-5);
+		vertical-align: top;
+		line-height: var(--leading-normal);
+		color: var(--color-text-secondary);
+	}
+
+	.programs-table tbody th {
+		font-weight: 600;
+		color: var(--color-text);
+	}
+
+	.programs-table__name {
+		font-family: var(--font-heading);
+		font-size: var(--font-size-base);
+		font-weight: 600;
+		color: var(--color-text);
+		text-decoration: none;
+		white-space: nowrap;
+	}
+
+	.programs-table__name:hover {
+		color: var(--color-brand);
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+
+	.programs-table__nowrap {
+		white-space: nowrap;
+		font-weight: 500;
+		color: var(--color-text);
+	}
+
+	.programs-table__action {
+		white-space: nowrap;
+		text-align: end;
+	}
+
+	/* Casa College Mist Panel */
+	.pathway-panel {
+		display: grid;
+		grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+		align-items: start;
+		gap: clamp(2rem, 4vw, 4rem);
+	}
+
+	.pathway-panel__intro {
+		display: grid;
+		gap: var(--spacing-4);
+	}
+
+	.pathway-panel__actions {
+		padding-top: var(--spacing-2);
+	}
+
+	.pathway-panel__notice {
+		font-size: var(--font-size-xs);
+		line-height: var(--leading-relaxed);
+		color: var(--color-text-secondary);
+		max-width: 58ch;
+		padding-top: var(--spacing-2);
+		border-top: 1px solid var(--surface-mist-border);
+	}
+
+	.pathway-panel__tracks {
+		display: grid;
+		gap: var(--spacing-4);
+	}
+
+	.pathway-track {
+		padding: var(--spacing-6);
+		gap: var(--spacing-3);
+	}
+
+	.pathway-track__head {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--spacing-3);
+	}
+
+	.pathway-track__dur {
+		color: var(--color-brand);
+		font-weight: 600;
+	}
+
+	.pathway-track__desc {
+		font-size: var(--font-size-sm);
+		line-height: var(--leading-relaxed);
+		color: var(--color-text-secondary);
+	}
+
+	@media (max-width: 960px) {
+		.pathway-panel {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+</style>

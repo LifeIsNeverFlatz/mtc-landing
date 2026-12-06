@@ -5,16 +5,31 @@ import type { FaqEntry } from "../../types";
 interface Props {
 	faqs: FaqEntry[];
 	openFirst?: boolean;
+	enableItemAnchors?: boolean;
 	class?: string;
 }
 
-const { faqs, openFirst = false, class: className } = Astro.props;
+const {
+	faqs,
+	openFirst = false,
+	enableItemAnchors = false,
+	class: className,
+} = Astro.props;
+
+function resolveFaqAnchorId(faq: FaqEntry): string | undefined {
+	if (!enableItemAnchors) return undefined;
+	const raw = faq.data.id || faq.id;
+	return raw.startsWith("faq-") ? raw : `faq-${raw}`;
+}
 ---
 
 <div class:list={["mtc-accordion", className]}>
 	{
 		faqs.map((faq, index) => (
-			<details open={openFirst && index === 0 ? true : undefined}>
+			<details
+				id={resolveFaqAnchorId(faq)}
+				open={openFirst && index === 0 ? true : undefined}
+			>
 				<summary {...faq.edit.question}>
 					<span>{faq.data.question}</span>
 				</summary>

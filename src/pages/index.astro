@@ -13,9 +13,8 @@ import HomeLandingModule from "../features/home/components/HomeLandingModule/ind
 import type {
 	HomeGalleryItem,
 	HomePostItem,
-	HomeSiteConfig,
 } from "../features/home/types";
-import { DEFAULT_HOME_SITE_CONFIG } from "../features/home/utils";
+import { resolveSiteConfig } from "../utils/site-config";
 import { resolveBlogSiteIdentity } from "../utils/site-identity";
 
 const [
@@ -78,38 +77,7 @@ if (Astro.cache?.enabled) {
 }
 
 const homePage = homePageResult.entry;
-const rawConfig = siteConfigResult.entry?.data;
-
-const siteConfig: HomeSiteConfig = {
-	institutionName:
-		rawConfig?.institution_name || DEFAULT_HOME_SITE_CONFIG.institutionName,
-	foundedDate: rawConfig?.founded_date || DEFAULT_HOME_SITE_CONFIG.foundedDate,
-	ceoName: rawConfig?.ceo_name || DEFAULT_HOME_SITE_CONFIG.ceoName,
-	ceoTitle: rawConfig?.ceo_title || DEFAULT_HOME_SITE_CONFIG.ceoTitle,
-	ceoPhoto: rawConfig?.ceo_photo ?? null,
-	address: rawConfig?.address || DEFAULT_HOME_SITE_CONFIG.address,
-	phoneDisplay:
-		rawConfig?.phone_display || DEFAULT_HOME_SITE_CONFIG.phoneDisplay,
-	phoneTel: rawConfig?.phone_tel || DEFAULT_HOME_SITE_CONFIG.phoneTel,
-	whatsappNumber:
-		rawConfig?.whatsapp_number || DEFAULT_HOME_SITE_CONFIG.whatsappNumber,
-	email: rawConfig?.email || DEFAULT_HOME_SITE_CONFIG.email,
-	officeHours: rawConfig?.office_hours || DEFAULT_HOME_SITE_CONFIG.officeHours,
-	registrationUrl:
-		rawConfig?.registration_url || DEFAULT_HOME_SITE_CONFIG.registrationUrl,
-	registrationCtaLabel:
-		rawConfig?.registration_cta_label ||
-		DEFAULT_HOME_SITE_CONFIG.registrationCtaLabel,
-	mapsEmbedUrl:
-		rawConfig?.maps_embed_url || DEFAULT_HOME_SITE_CONFIG.mapsEmbedUrl,
-	mapsDirectionsUrl:
-		rawConfig?.maps_directions_url ||
-		DEFAULT_HOME_SITE_CONFIG.mapsDirectionsUrl,
-	stats:
-		rawConfig?.stats && rawConfig.stats.length > 0
-			? rawConfig.stats
-			: DEFAULT_HOME_SITE_CONFIG.stats,
-};
+const siteConfig = resolveSiteConfig(siteConfigResult.entry?.data);
 
 const galleryItems: HomeGalleryItem[] = galleryResult.entries.map((entry) => ({
 	entry,

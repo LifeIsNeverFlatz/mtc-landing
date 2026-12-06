@@ -13,6 +13,7 @@ import {
 import { createPublicPageContext } from "emdash/page";
 import { Font } from "astro:assets";
 import { getSiteLocale } from "../utils/locale";
+import { resolveSiteConfig } from "../utils/site-config";
 import { resolveBlogSiteIdentity } from "../utils/site-identity";
 import TopBar from "../components/layout/TopBar.astro";
 import SiteHeader from "../components/layout/SiteHeader.astro";
@@ -80,41 +81,7 @@ if (Astro.cache?.enabled) {
 	}
 }
 
-const DEFAULT_SITE_CONFIG = {
-	institution_name: "LPK Mitra Training Center Internasional",
-	address:
-		"Jl. Pulau Moyo Gg. Taman Suci, Pedungan, Denpasar Selatan, Kota Denpasar, Bali 80222",
-	phone_display: "0823-4249-6889",
-	whatsapp_number: "6282342496889",
-	email: "info@mtcinternasional.com",
-	office_hours: "Senin – Sabtu, 08:00 – 17:00 WITA",
-	registration_url: "https://forms.gle/J7xnLrJRk5d6ZJRD9",
-	registration_cta_label: "Daftar Online",
-	maps_directions_url:
-		"https://maps.google.com/?q=MTC+INTERNASIONAL+Denpasar",
-	copyright_text: "MTC Internasional. All Rights Reserved.",
-} as const;
-
-const rawConfig = siteConfigResult.entry?.data;
-const siteConfig = {
-	institutionName:
-		rawConfig?.institution_name || DEFAULT_SITE_CONFIG.institution_name,
-	address: rawConfig?.address || DEFAULT_SITE_CONFIG.address,
-	phoneDisplay: rawConfig?.phone_display || DEFAULT_SITE_CONFIG.phone_display,
-	whatsappNumber:
-		rawConfig?.whatsapp_number || DEFAULT_SITE_CONFIG.whatsapp_number,
-	email: rawConfig?.email || DEFAULT_SITE_CONFIG.email,
-	officeHours: rawConfig?.office_hours || DEFAULT_SITE_CONFIG.office_hours,
-	registrationUrl:
-		rawConfig?.registration_url || DEFAULT_SITE_CONFIG.registration_url,
-	registrationCtaLabel:
-		rawConfig?.registration_cta_label ||
-		DEFAULT_SITE_CONFIG.registration_cta_label,
-	mapsDirectionsUrl:
-		rawConfig?.maps_directions_url || DEFAULT_SITE_CONFIG.maps_directions_url,
-	copyrightText:
-		rawConfig?.copyright_text || DEFAULT_SITE_CONFIG.copyright_text,
-};
+const siteConfig = resolveSiteConfig(siteConfigResult.entry?.data);
 
 const { siteTitle, siteTagline, siteLogo } = resolveBlogSiteIdentity(
 	settingsResult.data,

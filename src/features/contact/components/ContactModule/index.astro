@@ -1,0 +1,430 @@
+---
+import type { ContentEntry, InferCollectionData } from "emdash";
+import type {
+	PageSectionsBlock,
+	PageSectionsContactSectionBlock,
+	PageSectionsFaqShowcaseBlock,
+	PageSectionsPageHeaderBlock,
+} from "../../../../../emdash-env";
+import EditorialPageHeader from "../../../../components/shared/EditorialPageHeader/index.astro";
+import Band from "../../../../components/ui/Band.astro";
+import Button from "../../../../components/ui/Button.astro";
+import SectionHeader from "../../../../components/ui/SectionHeader.astro";
+import {
+	buildWhatsappHref,
+	isExternalHref,
+	type SiteConfigData,
+} from "../../../../utils/site-config";
+import FaqAccordion from "../../../home/components/FaqAccordion/index.astro";
+import ContactForm from "./ContactForm.astro";
+
+type ProgramEntry = ContentEntry<InferCollectionData<"programs">>;
+type FaqEntry = ContentEntry<InferCollectionData<"faqs">>;
+type FaqTopic = FaqEntry["data"]["topic"];
+
+interface Props {
+	sections: PageSectionsBlock[];
+	programs: ProgramEntry[];
+	faqs: FaqEntry[];
+	siteConfig: SiteConfigData;
+}
+
+const { sections, programs, faqs, siteConfig } = Astro.props;
+
+const headerBlock = sections.find(
+	(s): s is PageSectionsPageHeaderBlock => s._type === "page_header",
+);
+const contactBlock = sections.find(
+	(s): s is PageSectionsContactSectionBlock => s._type === "contact_section",
+);
+const faqBlock = sections.find(
+	(s): s is PageSectionsFaqShowcaseBlock => s._type === "faq_showcase",
+);
+
+const whatsappHref = buildWhatsappHref(
+	siteConfig.whatsappNumber,
+	"Halo MTC Internasional, saya ingin konsultasi pendaftaran program vokasi.",
+);
+
+const FAQ_TOPICS: Array<{ topic: FaqTopic; code: string; label: string }> = [
+	{
+		topic: "pendaftaran",
+		code: "01",
+		label: "Pendaftaran & Persyaratan",
+	},
+	{
+		topic: "program",
+		code: "02",
+		label: "Program Pelatihan Vokasi",
+	},
+	{
+		topic: "penempatan-luar-negeri",
+		code: "03",
+		label: "Penempatan Luar Negeri & Pathway",
+	},
+	{
+		topic: "biaya-durasi",
+		code: "04",
+		label: "Biaya & Durasi Pelatihan",
+	},
+	{
+		topic: "legalitas",
+		code: "05",
+		label: "Legalitas & Payung Hukum P3MI",
+	},
+];
+
+const topicFilter = faqBlock?.topic_filter;
+const activeTopics =
+	topicFilter && topicFilter !== "all"
+		? FAQ_TOPICS.filter((item) => item.topic === topicFilter)
+		: FAQ_TOPICS;
+
+const groupedFaqs = activeTopics
+	.map((group) => ({
+		...group,
+		items: faqs.filter((faq) => faq.data.topic === group.topic),
+	}))
+	.filter((group) => group.items.length > 0);
+---
+
+<EditorialPageHeader
+	breadcrumbs={[{ label: "Home", href: "/" }, { label: "Contact Us" }]}
+	eyebrow={headerBlock?.eyebrow || "Come & Join Us"}
+	heading={headerBlock?.heading || "Rancang Masa Depan Karir Global Kamu"}
+	lead={headerBlock?.lead ||
+		"Mimpi besar kamu untuk bekerja di luar negeri dimulai dari satu langkah kecil. Kami siap mendengarkan aspirasi kamu dan menjawab semua pertanyaan kamu bersama orang tua."}
+	theme={headerBlock?.theme ?? "charcoal"}
+	backgroundImage={headerBlock?.background_image}
+/>
+
+<Band id="konsultasi" surface="white" labelledBy="contact-heading">
+	<div class="contact-split">
+		<aside class="contact-info" aria-labelledby="contact-info-heading">
+			<div class="contact-info__head">
+				<p class="mtc-kicker">Kontak Resmi Kampus</p>
+				<h2 id="contact-info-heading" class="mtc-heading mtc-h2">
+					{siteConfig.institutionName}
+				</h2>
+				<p class="mtc-lead">
+					Hubungi langsung tim admisi dan konsultan kami atau jadwalkan kunjungan kampus bersama orang tua.
+				</p>
+			</div>
+
+			<dl class="contact-info__list">
+				<div class="contact-info__item">
+					<dt class="mtc-mono">Alamat Kampus</dt>
+					<dd>
+						<address class="contact-info__address">{siteConfig.address}</address>
+					</dd>
+				</div>
+
+				<div class="contact-info__item">
+					<dt class="mtc-mono">WhatsApp &amp; Telepon</dt>
+					<dd class="contact-info__links">
+						<a
+							href={whatsappHref}
+							target={isExternalHref(whatsappHref) ? "_blank" : undefined}
+							rel={isExternalHref(whatsappHref) ? "noopener noreferrer" : undefined}
+							class="mtc-text-link"
+						>
+							WhatsApp: {siteConfig.phoneDisplay}
+						</a>
+						<a href={`tel:${siteConfig.phoneTel}`} class="contact-info__tel">
+							Telepon langsung ({siteConfig.phoneDisplay})
+						</a>
+					</dd>
+				</div>
+
+				<div class="contact-info__item">
+					<dt class="mtc-mono">Email Resmi</dt>
+					<dd>
+						<a href={`mailto:${siteConfig.email}`} class="mtc-text-link">
+							{siteConfig.email}
+						</a>
+					</dd>
+				</div>
+
+				{
+					siteConfig.officeHours && (
+						<div class="contact-info__item">
+							<dt class="mtc-mono">Jam Operasional</dt>
+							<dd>{siteConfig.officeHours}</dd>
+						</div>
+					)
+				}
+			</dl>
+
+			<div class="contact-info__actions">
+				<Button
+					href={siteConfig.registrationUrl}
+					external={isExternalHref(siteConfig.registrationUrl)}
+					arrow
+				>
+					{siteConfig.registrationCtaLabel || "Daftar Online"}
+				</Button>
+				<Button
+					href={whatsappHref}
+					variant="outline"
+					external={isExternalHref(whatsappHref)}
+				>
+					Chat WhatsApp
+				</Button>
+			</div>
+		</aside>
+
+		<ContactForm
+			programs={programs}
+			whatsappNumber={siteConfig.whatsappNumber}
+			eyebrow={contactBlock?.eyebrow || "Get In Touch"}
+			heading={contactBlock?.heading || "Formulir Konsultasi & Pendaftaran"}
+			intro={contactBlock?.intro ||
+				"Isi data kamu di bawah atau hubungi langsung WhatsApp resmi kami untuk respons lebih cepat."}
+			submitLabel={contactBlock?.submit_label || "Kirim Pesan"}
+			headingId="contact-heading"
+			idPrefix="contact-page"
+		/>
+	</div>
+</Band>
+
+<Band id="lokasi-kampus" surface="mist" labelledBy="campus-map-heading">
+	<SectionHeader
+		kicker="Lokasi Kampus Denpasar"
+		title="Kunjungi Kampus MTC Internasional"
+		lead={siteConfig.address}
+		titleId="campus-map-heading"
+	>
+		{
+			siteConfig.mapsDirectionsUrl && (
+				<Button
+					slot="actions"
+					href={siteConfig.mapsDirectionsUrl}
+					external={isExternalHref(siteConfig.mapsDirectionsUrl)}
+					arrow
+				>
+					Petunjuk Arah Google Maps
+				</Button>
+			)
+		}
+	</SectionHeader>
+
+	<div class="campus-map-frame">
+		{
+			siteConfig.mapsEmbedUrl ? (
+				<iframe
+					title="Peta Lokasi Kampus MTC Internasional Denpasar"
+					src={siteConfig.mapsEmbedUrl}
+					loading="lazy"
+					referrerpolicy="no-referrer-when-downgrade"
+					allowfullscreen
+				/>
+			) : (
+				<div class="campus-map-fallback">
+					<p class="mtc-mono">Pedungan, Denpasar Selatan, Bali</p>
+					<p>{siteConfig.address}</p>
+				</div>
+			)
+		}
+	</div>
+</Band>
+
+<Band id="faq" surface="grey" labelledBy="faq-heading">
+	<SectionHeader
+		kicker={faqBlock?.eyebrow || "Pertanyaan Umum"}
+		title={faqBlock?.heading || "Hal yang Sering Ditanyakan"}
+		lead={faqBlock?.intro ||
+			"Jawaban lengkap mengenai legalitas P3MI, durasi pelatihan, syarat pendaftaran, dan jalur Casa College Cyprus."}
+		titleId="faq-heading"
+	/>
+
+	{
+		groupedFaqs.length > 0 ? (
+			<div class="faq-topics" data-faq-topics>
+				{groupedFaqs.map((group, groupIndex) => (
+					<section
+						id={`faq-topic-${group.topic}`}
+						class="faq-topic"
+						aria-labelledby={`faq-topic-heading-${group.topic}`}
+					>
+						<div class="faq-topic__aside">
+							<span class="mtc-mono faq-topic__code">{group.code}</span>
+							<h3
+								id={`faq-topic-heading-${group.topic}`}
+								class="mtc-heading mtc-h3 faq-topic__title"
+							>
+								{group.label}
+							</h3>
+						</div>
+
+						<FaqAccordion
+							faqs={group.items}
+							openFirst={groupIndex === 0}
+							enableItemAnchors
+						/>
+					</section>
+				))}
+			</div>
+		) : (
+			<div class="mtc-card faq-empty">
+				<p>Daftar pertanyaan umum belum tersedia saat ini.</p>
+			</div>
+		)
+	}
+</Band>
+
+<script>
+	// Expand targeted <details> element when navigating directly via URL fragment (e.g. from /search)
+	function openTargetedFaq() {
+		const rawHash = window.location.hash.slice(1);
+		if (!rawHash) return;
+		const target = document.getElementById(decodeURIComponent(rawHash));
+		if (target instanceof HTMLDetailsElement) {
+			target.open = true;
+		}
+	}
+
+	openTargetedFaq();
+	window.addEventListener("hashchange", openTargetedFaq);
+</script>
+
+<style>
+	.contact-split {
+		display: grid;
+		grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+		align-items: start;
+		gap: clamp(2rem, 4vw, 4rem);
+	}
+
+	.contact-info {
+		display: grid;
+		gap: var(--spacing-6);
+	}
+
+	.contact-info__head {
+		display: grid;
+		gap: var(--spacing-3);
+	}
+
+	.contact-info__list {
+		display: grid;
+		gap: var(--spacing-5);
+		margin: 0;
+		padding-block: var(--spacing-5);
+		border-top: 1px solid var(--color-border-strong);
+		border-bottom: 1px solid var(--color-border);
+	}
+
+	.contact-info__item {
+		display: grid;
+		gap: 0.35rem;
+	}
+
+	.contact-info__item dt {
+		color: var(--color-brand);
+	}
+
+	.contact-info__item dd {
+		margin: 0;
+		font-size: var(--font-size-sm);
+		line-height: var(--leading-relaxed);
+		color: var(--color-text);
+	}
+
+	.contact-info__address {
+		font-style: normal;
+	}
+
+	.contact-info__links {
+		display: grid;
+		justify-items: start;
+		gap: var(--spacing-2);
+	}
+
+	.contact-info__tel {
+		font-size: var(--font-size-xs);
+		color: var(--color-text-secondary);
+		text-decoration: none;
+	}
+
+	.contact-info__tel:hover {
+		color: var(--color-brand);
+		text-decoration: underline;
+	}
+
+	.contact-info__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--spacing-3);
+	}
+
+	/* Map Frame */
+	.campus-map-frame {
+		border: 1px solid var(--surface-mist-border);
+		background: var(--color-surface);
+		min-height: 24rem;
+		overflow: hidden;
+	}
+
+	.campus-map-frame iframe {
+		display: block;
+		width: 100%;
+		height: 24rem;
+		border: 0;
+	}
+
+	.campus-map-fallback {
+		display: grid;
+		place-content: center;
+		gap: var(--spacing-2);
+		min-height: 24rem;
+		padding: var(--spacing-6);
+		text-align: center;
+		color: var(--color-text-secondary);
+	}
+
+	/* Grouped FAQ by 5 topics */
+	.faq-topics {
+		display: grid;
+		gap: var(--spacing-10);
+	}
+
+	.faq-topic {
+		display: grid;
+		grid-template-columns: minmax(0, 0.55fr) minmax(0, 1.45fr);
+		align-items: start;
+		gap: var(--spacing-6) clamp(2rem, 4vw, 4rem);
+		padding-top: var(--spacing-6);
+		border-top: 1px solid var(--color-border-strong);
+	}
+
+	.faq-topic:first-child {
+		padding-top: 0;
+		border-top: 0;
+	}
+
+	.faq-topic__aside {
+		display: grid;
+		gap: var(--spacing-2);
+	}
+
+	.faq-topic__code {
+		color: var(--color-brand);
+		font-weight: 600;
+	}
+
+	.faq-topic__title {
+		color: var(--color-text);
+	}
+
+	.faq-empty {
+		padding: var(--spacing-6);
+		color: var(--color-text-secondary);
+	}
+
+	@media (max-width: 960px) {
+		.contact-split,
+		.faq-topic {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+</style>

@@ -1,0 +1,788 @@
+---
+import type { ContentEntry, InferCollectionData } from "emdash";
+import { Image, PortableText } from "emdash/ui";
+import CtaBanner from "../../../../components/shared/CtaBanner/index.astro";
+import ProgramCard from "../../../../components/shared/ProgramCard/index.astro";
+import TestimonialCard from "../../../../components/shared/TestimonialCard/index.astro";
+import Band from "../../../../components/ui/Band.astro";
+import Button from "../../../../components/ui/Button.astro";
+import SectionHeader from "../../../../components/ui/SectionHeader.astro";
+import {
+	buildWhatsappHref,
+	isExternalHref,
+	type SiteConfigData,
+} from "../../../../utils/site-config";
+import "../../../../styles/prose.css";
+
+type ProgramEntry = ContentEntry<InferCollectionData<"programs">>;
+type TestimonialEntry = ContentEntry<InferCollectionData<"testimonials">>;
+
+interface Props {
+	program: ProgramEntry;
+	otherPrograms: ProgramEntry[];
+	testimonials: TestimonialEntry[];
+	isProgramSpecificTestimonials: boolean;
+	siteConfig: SiteConfigData;
+}
+
+const {
+	program,
+	otherPrograms,
+	testimonials,
+	isProgramSpecificTestimonials,
+	siteConfig,
+} = Astro.props;
+
+const registerHref = program.data.registration_url || siteConfig.registrationUrl;
+const whatsappMessage = `Halo MTC Internasional, saya tertarik dengan program ${program.data.title}. Mohon informasi jadwal gelombang terdekat dan persyaratannya.`;
+const whatsappHref = buildWhatsappHref(siteConfig.whatsappNumber, whatsappMessage);
+
+const keyFacts = [
+	{
+		label: "Durasi Pelatihan",
+		value: program.data.duration || "3 Bulan Intensif",
+		edit: program.edit.duration,
+	},
+	{
+		label: "Metode Belajar",
+		value: program.data.learning_mode || "Praktik Laboratorium & Simulasi",
+		edit: program.edit.learning_mode,
+	},
+	{
+		label: "Sertifikasi",
+		value: program.data.certification || "Sertifikat Kompetensi LPK MTC",
+		edit: program.edit.certification,
+	},
+	{
+		label: "Target Industri / Negara",
+		value: program.data.target_destinations || "Hotel Bintang 5 & Kapal Pesiar",
+		edit: program.edit.target_destinations,
+	},
+];
+
+const curriculum = (program.data.curriculum_highlights ?? []).slice(0, 6);
+const careerProspects = program.data.career_prospects ?? [];
+const requirements = program.data.requirements ?? [];
+const galleryPhotos = (program.data.gallery ?? []).filter((item) => item.image);
+---
+
+<section class="program-hero" aria-labelledby="program-hero-title">
+	<div class="mtc-wrap program-hero__inner">
+		<div class="program-hero__split">
+			<div class="program-hero__copy">
+				<nav class="program-breadcrumbs" aria-label="Breadcrumb">
+					<ol class="program-breadcrumbs__list">
+						<li class="program-breadcrumbs__item">
+							<a href="/" class="program-breadcrumbs__link">Home</a>
+						</li>
+						<li class="program-breadcrumbs__item">
+							<span class="program-breadcrumbs__sep" aria-hidden="true">/</span>
+							<a href="/programs" class="program-breadcrumbs__link">Program</a>
+						</li>
+						<li class="program-breadcrumbs__item">
+							<span class="program-breadcrumbs__sep" aria-hidden="true">/</span>
+							<span aria-current="page" class="program-breadcrumbs__current">
+								{program.data.title}
+							</span>
+						</li>
+					</ol>
+				</nav>
+
+				{
+					program.data.eyebrow && (
+						<p class="mtc-kicker program-hero__kicker" {...program.edit.eyebrow}>
+							{program.data.eyebrow}
+						</p>
+					)
+				}
+
+				<h1
+					id="program-hero-title"
+					class="mtc-heading mtc-h1 program-hero__title"
+					{...program.edit.title}
+				>
+					{program.data.title}
+				</h1>
+
+				<p class="mtc-lead program-hero__desc" {...program.edit.short_description}>
+					{program.data.short_description}
+				</p>
+
+				<div class="program-hero__actions">
+					<Button
+						href={registerHref}
+						external={isExternalHref(registerHref)}
+						arrow
+					>
+						{siteConfig.registrationCtaLabel || "Daftar Program"}
+					</Button>
+					<Button
+						href={whatsappHref}
+						variant="outline-light"
+						external={isExternalHref(whatsappHref)}
+					>
+						Konsultasi Program via WA
+					</Button>
+				</div>
+			</div>
+
+			<div
+				class="mtc-media mtc-media--4x3 program-hero__media"
+				{...program.edit.featured_image}
+			>
+				{
+					program.data.featured_image && (
+						<Image
+							image={program.data.featured_image}
+							priority
+							sizes="(min-width: 960px) 540px, 100vw"
+						/>
+					)
+				}
+			</div>
+		</div>
+
+		<dl class="program-hero__facts" aria-label={`Fakta kunci ${program.data.title}`}>
+			{
+				keyFacts.map((fact) => (
+					<div class="program-hero__fact">
+						<dt class="program-hero__fact-label">{fact.label}</dt>
+						<dd class="program-hero__fact-value" {...fact.edit}>
+							{fact.value}
+						</dd>
+					</div>
+				))
+			}
+		</dl>
+	</div>
+</section>
+
+<Band id="silabus-program" surface="white" labelledBy="program-overview-heading">
+	<div class="overview-split">
+		<div class="overview-main">
+			<div class="overview-head">
+				<p class="mtc-kicker">Tentang Program</p>
+				<h2 id="program-overview-heading" class="mtc-heading mtc-h2">
+					Gambaran Pelatihan &amp; Kesiapan Industri
+				</h2>
+			</div>
+
+			<div class="prose overview-prose" {...program.edit.description}>
+				<PortableText value={program.data.description} />
+			</div>
+
+			{
+				requirements.length > 0 && (
+					<div class="overview-requirements">
+						<h3 class="mtc-heading mtc-h3">Persyaratan Pendaftaran</h3>
+						<ul class="requirements-list" {...program.edit.requirements}>
+							{requirements.map((req, index) => (
+								<li class="requirements-list__item">
+									<span class="mtc-mono requirements-list__num">
+										{String(index + 1).padStart(2, "0")}
+									</span>
+									<span>{req.item}</span>
+								</li>
+							))}
+						</ul>
+					</div>
+				)
+			}
+		</div>
+
+		<aside class="overview-aside" aria-labelledby="program-sticky-title">
+			<div class="mtc-card mtc-card--accent-top sticky-panel">
+				<p class="mtc-mono sticky-panel__eyebrow">Info Pendaftaran</p>
+				<h3 id="program-sticky-title" class="mtc-heading mtc-h3">
+					{program.data.title}
+				</h3>
+
+				<dl class="sticky-panel__list">
+					{
+						keyFacts.map((fact) => (
+							<div class="sticky-panel__row">
+								<dt class="mtc-mono">{fact.label}</dt>
+								<dd>{fact.value}</dd>
+							</div>
+						))
+					}
+					<div class="sticky-panel__row">
+						<dt class="mtc-mono">Lokasi Kampus</dt>
+						<dd>Pedungan, Denpasar Selatan, Bali</dd>
+					</div>
+					<div class="sticky-panel__row">
+						<dt class="mtc-mono">Jam Konsultasi</dt>
+						<dd>{siteConfig.officeHours}</dd>
+					</div>
+				</dl>
+
+				<div class="sticky-panel__actions">
+					<Button
+						href={registerHref}
+						external={isExternalHref(registerHref)}
+						arrow
+						class="sticky-panel__btn"
+					>
+						{siteConfig.registrationCtaLabel}
+					</Button>
+					<Button
+						href={whatsappHref}
+						variant="outline"
+						external={isExternalHref(whatsappHref)}
+						class="sticky-panel__btn"
+					>
+						Konsultasi WhatsApp
+					</Button>
+				</div>
+
+				<div class="sticky-panel__footer">
+					<a href="/programs" class="mtc-text-link">
+						Bandingkan 5 program
+						<svg
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"
+						>
+							<path d="M5 12h14" />
+							<path d="m12 5 7 7-7 7" />
+						</svg>
+					</a>
+				</div>
+			</div>
+		</aside>
+	</div>
+</Band>
+
+{
+	curriculum.length > 0 && (
+		<Band id="fokus-materi" surface="grey" labelledBy="curriculum-heading">
+			<SectionHeader
+				kicker="Fokus Materi & Praktik"
+				title="Kompetensi Inti yang Dipelajari"
+				lead="Kurikulum disusun langsung dari standar operasional industri perhotelan bintang lima, resort, dan kapal pesiar."
+				titleId="curriculum-heading"
+			/>
+
+			<div
+				class:list={[
+					curriculum.length === 2 || curriculum.length === 4
+						? "mtc-grid-2"
+						: "mtc-grid-3",
+				]}
+				{...program.edit.curriculum_highlights}
+			>
+				{curriculum.map((item, index) => (
+					<article class="mtc-card mtc-card--accent-top curriculum-card">
+						<span class="mtc-mono curriculum-card__num">
+							{String(index + 1).padStart(2, "0")}
+						</span>
+						<h3 class="mtc-heading mtc-h3 curriculum-card__title">
+							{item.topic}
+						</h3>
+						{item.detail && (
+							<p class="curriculum-card__detail">{item.detail}</p>
+						)}
+					</article>
+				))}
+			</div>
+		</Band>
+	)
+}
+
+{
+	(careerProspects.length > 0 || program.data.career_summary) && (
+		<Band id="prospek-karir" surface="mist" labelledBy="career-heading">
+			<SectionHeader
+				kicker="Peluang Karir Global"
+				title="Prospek Jabatan Lulusan"
+				lead={program.data.career_summary}
+				titleId="career-heading"
+			/>
+
+			{careerProspects.length > 0 && (
+				<div
+					class:list={[
+						careerProspects.length <= 2
+							? "mtc-grid-2"
+							: careerProspects.length === 4
+								? "mtc-grid-2"
+								: "mtc-grid-3",
+					]}
+					{...program.edit.career_prospects}
+				>
+					{careerProspects.map((prospect, index) => (
+						<article class="mtc-card career-card">
+							<span class="mtc-mono career-card__code">
+								Posisi {String(index + 1).padStart(2, "0")}
+							</span>
+							<h3 class="mtc-heading mtc-h3 career-card__role">
+								{prospect.role}
+							</h3>
+							{prospect.summary && (
+								<p class="career-card__summary">{prospect.summary}</p>
+							)}
+						</article>
+					))}
+				</div>
+			)}
+		</Band>
+	)
+}
+
+{
+	galleryPhotos.length > 0 && (
+		<Band id="galeri-praktik" surface="white" labelledBy="program-gallery-heading">
+			<SectionHeader
+				kicker="Dokumentasi Praktik"
+				title={`Aktivitas Laboratorium ${program.data.title}`}
+				actionLabel="Lihat galeri kampus lengkap"
+				actionHref="/gallery"
+				titleId="program-gallery-heading"
+			/>
+
+			<div
+				class:list={[
+					galleryPhotos.length === 1
+						? "program-gallery--single"
+						: galleryPhotos.length === 2
+							? "mtc-grid-2"
+							: "mtc-grid-3",
+				]}
+				{...program.edit.gallery}
+			>
+				{galleryPhotos.map((item, index) => (
+					<figure class="program-gallery-card">
+						<div class="mtc-media mtc-media--4x3 program-gallery-card__media">
+							<Image
+								image={item.image}
+								alt={
+									item.image.alt ||
+									item.caption ||
+									`Praktik ${program.data.title} ${index + 1}`
+								}
+								sizes="(min-width: 1024px) 560px, 100vw"
+							/>
+						</div>
+						{item.caption && (
+							<figcaption class="program-gallery-card__caption">
+								{item.caption}
+							</figcaption>
+						)}
+					</figure>
+				))}
+			</div>
+		</Band>
+	)
+}
+
+{
+	testimonials.length > 0 && (
+		<Band id="testimoni-program" surface="grey" labelledBy="program-testimonials-heading">
+			<SectionHeader
+				kicker="Alumni Voices"
+				title={
+					isProgramSpecificTestimonials
+						? `Cerita Alumni ${program.data.title}`
+						: "Mereka Telah Membuktikan"
+				}
+				lead={
+					isProgramSpecificTestimonials
+						? `Pengalaman nyata lulusan program ${program.data.title} MTC Internasional di industri perhotelan & spa global.`
+						: "Kisah nyata lulusan MTC Internasional yang menembus standar kerja hotel dan spa internasional."
+				}
+				titleId="program-testimonials-heading"
+			/>
+
+			<div class="program-testimonials-grid">
+				{testimonials.map((testimonial) => (
+					<TestimonialCard testimonial={testimonial} />
+				))}
+			</div>
+		</Band>
+	)
+}
+
+{
+	otherPrograms.length > 0 && (
+		<Band id="program-lainnya" surface="white" labelledBy="other-programs-heading">
+			<SectionHeader
+				kicker="Eksplorasi Jurusan"
+				title="Jelajahi Program Lainnya"
+				actionLabel="Bandingkan semua program"
+				actionHref="/programs"
+				titleId="other-programs-heading"
+			/>
+
+			<div class="mtc-grid-3">
+				{otherPrograms.map((other, idx) => (
+					<ProgramCard program={other} index={idx} headingLevel={3} />
+				))}
+			</div>
+		</Band>
+	)
+}
+
+<CtaBanner
+	id="daftar-program-ini"
+	eyebrow="Langkah Selanjutnya"
+	heading={`Siap mulai pelatihan ${program.data.title} di MTC Bali?`}
+	lead="Diskusikan jadwal gelombang terdekat, kesiapan dokumen, dan alur penempatan luar negeri resmi bersama konsultan kami."
+	primaryCtaLabel={siteConfig.registrationCtaLabel || "Daftar Online Sekarang"}
+	primaryCtaUrl={registerHref}
+	showWhatsappCta={true}
+	whatsappNumber={siteConfig.whatsappNumber}
+	registrationUrl={siteConfig.registrationUrl}
+	whatsappMessage={whatsappMessage}
+/>
+
+<style>
+	/* Band 1: Charcoal Hero Split */
+	.program-hero {
+		background: var(--surface-charcoal-deep);
+		color: var(--on-charcoal);
+		padding-block: clamp(2.5rem, 4vw, 4.5rem) clamp(2rem, 3vw, 3rem);
+	}
+
+	.program-hero__inner {
+		display: grid;
+		gap: clamp(2rem, 4vw, 3.5rem);
+	}
+
+	.program-hero__split {
+		display: grid;
+		grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+		align-items: center;
+		gap: clamp(2rem, 4vw, 4rem);
+	}
+
+	.program-hero__copy {
+		display: grid;
+		gap: var(--spacing-4);
+	}
+
+	.program-breadcrumbs__list {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.35rem 0.55rem;
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		font-family: var(--font-mono);
+		font-size: var(--font-size-label);
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--on-charcoal-muted);
+	}
+
+	.program-breadcrumbs__item {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.55rem;
+	}
+
+	.program-breadcrumbs__sep {
+		opacity: 0.55;
+	}
+
+	.program-breadcrumbs__link {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.program-breadcrumbs__link:hover {
+		color: hsl(217.5 85% 80%);
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+
+	.program-breadcrumbs__current {
+		color: #ffffff;
+		font-weight: 500;
+	}
+
+	.program-hero__kicker {
+		color: hsl(217.5 85% 78%);
+	}
+
+	.program-hero__title {
+		color: #ffffff;
+	}
+
+	.program-hero__desc {
+		color: #e2dfe7;
+		max-width: 56ch;
+	}
+
+	.program-hero__actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--spacing-3);
+		padding-top: var(--spacing-2);
+	}
+
+	.program-hero__actions :global(a:focus-visible),
+	.program-hero__actions :global(button:focus-visible) {
+		outline: 2px solid #ffffff;
+		outline-offset: 3px;
+	}
+
+	.program-hero__media {
+		border: 1px solid rgb(255 255 255 / 0.16);
+	}
+
+	.program-hero__facts {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		margin: 0;
+		border-top: 1px solid rgb(255 255 255 / 0.2);
+		background: rgb(255 255 255 / 0.04);
+	}
+
+	.program-hero__fact {
+		display: grid;
+		gap: var(--spacing-2);
+		padding: var(--spacing-5);
+		border-inline-end: 1px solid rgb(255 255 255 / 0.14);
+	}
+
+	.program-hero__fact:last-child {
+		border-inline-end: 0;
+	}
+
+	.program-hero__fact-label {
+		font-family: var(--font-mono);
+		font-size: var(--font-size-label);
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: hsl(217.5 85% 78%);
+	}
+
+	.program-hero__fact-value {
+		margin: 0;
+		font-size: var(--font-size-sm);
+		font-weight: 500;
+		line-height: 1.45;
+		color: #ffffff;
+	}
+
+	/* Band 2: Overview Split + Sticky Info Panel */
+	.overview-split {
+		display: grid;
+		grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+		align-items: start;
+		gap: clamp(2rem, 4vw, 4rem);
+	}
+
+	.overview-main {
+		display: grid;
+		gap: var(--spacing-6);
+	}
+
+	.overview-head {
+		display: grid;
+		gap: var(--spacing-3);
+	}
+
+	.overview-prose {
+		font-size: var(--font-size-base);
+	}
+
+	.overview-requirements {
+		display: grid;
+		gap: var(--spacing-4);
+		padding-top: var(--spacing-4);
+		border-top: 1px solid var(--color-border);
+	}
+
+	.requirements-list {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		border-top: 1px solid var(--color-border);
+	}
+
+	.requirements-list__item {
+		display: grid;
+		grid-template-columns: 2.5rem minmax(0, 1fr);
+		gap: var(--spacing-3);
+		padding-block: var(--spacing-4);
+		border-bottom: 1px solid var(--color-border);
+		font-size: var(--font-size-sm);
+		line-height: var(--leading-relaxed);
+		color: var(--color-text-secondary);
+		align-items: baseline;
+	}
+
+	.requirements-list__num {
+		color: var(--color-brand);
+		font-weight: 600;
+	}
+
+	.overview-aside {
+		position: sticky;
+		top: calc(var(--header-height, var(--nav-height)) + var(--spacing-6));
+	}
+
+	.sticky-panel {
+		padding: var(--spacing-6);
+		gap: var(--spacing-4);
+	}
+
+	.sticky-panel__eyebrow {
+		color: var(--color-brand);
+		font-weight: 600;
+	}
+
+	.sticky-panel__list {
+		display: grid;
+		gap: var(--spacing-3);
+		margin: 0;
+		padding-block: var(--spacing-4);
+		border-top: 1px solid var(--color-border);
+		border-bottom: 1px solid var(--color-border);
+	}
+
+	.sticky-panel__row {
+		display: grid;
+		gap: 0.2rem;
+	}
+
+	.sticky-panel__row dt {
+		color: var(--color-muted);
+	}
+
+	.sticky-panel__row dd {
+		margin: 0;
+		font-size: var(--font-size-sm);
+		line-height: var(--leading-normal);
+		color: var(--color-text);
+	}
+
+	.sticky-panel__actions {
+		display: grid;
+		gap: var(--spacing-2);
+	}
+
+	.sticky-panel__actions :global(.sticky-panel__btn) {
+		width: 100%;
+	}
+
+	.sticky-panel__footer {
+		padding-top: var(--spacing-1);
+	}
+
+	/* Band 3: Curriculum Cards */
+	.curriculum-card {
+		padding: var(--spacing-6);
+		gap: var(--spacing-3);
+	}
+
+	.curriculum-card__num {
+		color: var(--color-brand);
+		font-weight: 600;
+	}
+
+	.curriculum-card__title {
+		color: var(--color-text);
+	}
+
+	.curriculum-card__detail {
+		font-size: var(--font-size-sm);
+		line-height: var(--leading-relaxed);
+		color: var(--color-text-secondary);
+	}
+
+	/* Band 4: Career Prospects */
+	.career-card {
+		padding: var(--spacing-6);
+		gap: var(--spacing-3);
+		border-color: var(--surface-mist-border);
+	}
+
+	.career-card__code {
+		color: var(--color-brand);
+		font-weight: 600;
+	}
+
+	.career-card__role {
+		color: var(--color-text);
+	}
+
+	.career-card__summary {
+		font-size: var(--font-size-sm);
+		line-height: var(--leading-relaxed);
+		color: var(--color-text-secondary);
+	}
+
+	/* Band 5: Sharp 4/3 Program Gallery */
+	.program-gallery--single {
+		display: grid;
+		grid-template-columns: minmax(0, 38rem);
+	}
+
+	.program-gallery-card {
+		margin: 0;
+		border: 1px solid var(--color-border);
+		background: var(--color-surface);
+	}
+
+	.program-gallery-card__caption {
+		padding: var(--spacing-3) var(--spacing-4);
+		border-top: 1px solid var(--color-border-subtle);
+		font-size: var(--font-size-sm);
+		font-weight: 500;
+		color: var(--color-text-secondary);
+	}
+
+	/* Band 6: Testimonials Grid */
+	.program-testimonials-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+		gap: var(--spacing-6);
+	}
+
+	@media (max-width: 960px) {
+		.program-hero__split,
+		.overview-split {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.overview-aside {
+			position: static;
+		}
+
+		.program-hero__facts {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.program-hero__fact:nth-child(2n) {
+			border-inline-end: 0;
+		}
+
+		.program-hero__fact:nth-child(-n + 2) {
+			border-bottom: 1px solid rgb(255 255 255 / 0.14);
+		}
+	}
+
+	@media (max-width: 560px) {
+		.program-hero__facts {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.program-hero__fact {
+			border-inline-end: 0;
+			border-bottom: 1px solid rgb(255 255 255 / 0.14);
+			padding: var(--spacing-4);
+		}
+
+		.program-hero__fact:last-child {
+			border-bottom: 0;
+		}
+	}
+</style>

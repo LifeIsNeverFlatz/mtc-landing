@@ -3,15 +3,19 @@ import { Image } from "emdash/ui";
 import type { PageSectionsPartnerShowcaseBlock } from "../../../../../emdash-env";
 import Band from "../../../../components/ui/Band.astro";
 import Badge from "../../../../components/ui/Badge.astro";
+import SectionHeader from "../../../../components/ui/SectionHeader.astro";
 import type { PartnerEntry } from "../../types";
-import { isExternalHref } from "../../utils";
+import { isExternalHref } from "../../../../utils/site-config";
 
 interface Props {
 	block: PageSectionsPartnerShowcaseBlock;
 	partners: PartnerEntry[];
+	surface?: "white" | "grey" | "mist";
 }
 
-const { block, partners } = Astro.props;
+const { block, partners, surface = "white" } = Astro.props;
+
+const mode = block.mode ?? "accreditation";
 
 const PARTNER_TYPE_LABELS: Record<PartnerEntry["data"]["partner_type"], string> =
 	{
@@ -21,6 +25,17 @@ const PARTNER_TYPE_LABELS: Record<PartnerEntry["data"]["partner_type"], string> 
 		industry: "Jejaring Industri",
 	};
 
+const GROUPED_CATEGORIES: Array<{
+	type: PartnerEntry["data"]["partner_type"];
+	code: string;
+	title: string;
+}> = [
+	{ type: "education", code: "01", title: "Kampus Mitra Eropa" },
+	{ type: "employer", code: "02", title: "User / Grup Hotel" },
+	{ type: "p3mi", code: "03", title: "P3MI Resmi" },
+	{ type: "industry", code: "04", title: "Jejaring Industri Global" },
+];
+
 const primaryPartners = partners
 	.filter((p) => p.data.partner_type !== "industry")
 	.slice(0, 4);
@@ -28,104 +43,151 @@ const primaryPartners = partners
 const industryPartners = partners.filter(
 	(p) => p.data.partner_type === "industry",
 );
+
+const groupedPartners = GROUPED_CATEGORIES.map((category) => ({
+	...category,
+	items: partners.filter((p) => p.data.partner_type === category.type),
+})).filter((group) => group.items.length > 0);
 ---
 
-<Band id="kemitraan" surface="white" labelledBy="partners-heading">
-	<div class="partners-split">
-		<div class="partners-intro">
-			{block.eyebrow && <p class="mtc-kicker">{block.eyebrow}</p>}
-			<h2 id="partners-heading" class="mtc-heading mtc-h2">
-				{block.heading}
-			</h2>
-			{block.intro && <p class="mtc-lead">{block.intro}</p>}
-			{
-				block.cta_label && block.cta_url && (
-					<div class="partners-intro__action">
-						<a
-							href={block.cta_url}
-							target={isExternalHref(block.cta_url) ? "_blank" : undefined}
-							rel={
-								isExternalHref(block.cta_url)
-									? "noopener noreferrer"
-									: undefined
-							}
-							class="mtc-text-link"
-						>
-							{block.cta_label}
-							<svg
-								viewBox="0 0 24 24"
-								fill="none"
-								stroke="currentColor"
-								stroke-width="2"
-								stroke-linecap="round"
-								stroke-linejoin="round"
-								aria-hidden="true"
+<Band id="kemitraan" surface={surface} labelledBy="partners-heading">
+	{
+		mode === "grouped" ? (
+			<>
+				<SectionHeader
+					kicker={block.eyebrow}
+					title={block.heading}
+					lead={block.intro}
+					titleId="partners-heading"
+					actionLabel={block.cta_label}
+					actionHref={block.cta_url}
+				/>
+
+				{groupedPartners.length > 0 ? (
+					<div class="partner-groups">
+						{groupedPartners.map((group) => (
+							<section
+								class="partner-group"
+								aria-labelledby={`partner-group-${group.type}`}
 							>
-								<path d="M5 12h14" />
-								<path d="m12 5 7 7-7 7" />
-							</svg>
-						</a>
-					</div>
-				)
-			}
-		</div>
-
-		<div class="partners-main">
-			{
-				primaryPartners.length > 0 ? (
-					<div class="mtc-grid-2 partners-grid">
-						{primaryPartners.map((partner) => {
-							const typeLabel =
-								PARTNER_TYPE_LABELS[partner.data.partner_type] ?? "Mitra";
-							return (
-								<article class="mtc-card partner-card">
-									<div class="partner-card__head">
-										{partner.data.logo ? (
-											<div class="partner-card__logo" {...partner.edit.logo}>
-												<Image
-													image={partner.data.logo}
-													sizes="120px"
-												/>
-											</div>
-										) : (
-											<div class="partner-card__logo partner-card__logo--empty">
-												<span class="mtc-mono">{partner.data.name.slice(0, 3)}</span>
-											</div>
-										)}
-										<div class="partner-card__badges">
-											<Badge variant="mist">{typeLabel}</Badge>
-											{partner.data.country && (
-												<Badge variant="mono">{partner.data.country}</Badge>
-											)}
-										</div>
-									</div>
-
+								<div class="partner-group__head">
+									<span class="mtc-mono partner-group__code">
+										{group.code}
+									</span>
 									<h3
-										class="mtc-heading mtc-h3 partner-card__name"
-										{...partner.edit.name}
+										id={`partner-group-${group.type}`}
+										class="mtc-heading mtc-h3 partner-group__title"
 									>
-										{partner.data.website_url ? (
-											<a
-												href={partner.data.website_url}
-												target="_blank"
-												rel="noopener noreferrer"
-												class="partner-card__link"
-											>
-												{partner.data.name}
-											</a>
-										) : (
-											partner.data.name
-										)}
+										{group.title}
 									</h3>
+									<span class="mtc-mono partner-group__count">
+										{group.items.length} Mitra
+									</span>
+								</div>
 
-									{partner.data.summary && (
-										<p class="partner-card__summary" {...partner.edit.summary}>
-											{partner.data.summary}
-										</p>
-									)}
-								</article>
-							);
-						})}
+								{group.type === "industry" ? (
+									<ul class="mtc-grid-4 industry-group-grid">
+										{group.items.map((partner) => (
+											<li class="mtc-card industry-group-card">
+												{partner.data.logo ? (
+													<div
+														class="industry-group-card__logo"
+														{...partner.edit.logo}
+													>
+														<Image
+															image={partner.data.logo}
+															sizes="180px"
+														/>
+													</div>
+												) : (
+													<div class="industry-group-card__logo industry-group-card__logo--empty">
+														<span class="mtc-mono">
+															{partner.data.name.slice(0, 3)}
+														</span>
+													</div>
+												)}
+												<div class="industry-group-card__meta">
+													<span
+														class="industry-group-card__name"
+														{...partner.edit.name}
+													>
+														{partner.data.name}
+													</span>
+													{partner.data.country && (
+														<span class="mtc-mono industry-group-card__country">
+															{partner.data.country}
+														</span>
+													)}
+												</div>
+											</li>
+										))}
+									</ul>
+								) : (
+									<div class="mtc-grid-2 partners-grid">
+										{group.items.map((partner) => (
+											<article class="mtc-card mtc-card--accent-top partner-card">
+												<div class="partner-card__head">
+													{partner.data.logo ? (
+														<div
+															class="partner-card__logo"
+															{...partner.edit.logo}
+														>
+															<Image
+																image={partner.data.logo}
+																sizes="120px"
+															/>
+														</div>
+													) : (
+														<div class="partner-card__logo partner-card__logo--empty">
+															<span class="mtc-mono">
+																{partner.data.name.slice(0, 3)}
+															</span>
+														</div>
+													)}
+													<div class="partner-card__badges">
+														<Badge variant="mist">
+															{PARTNER_TYPE_LABELS[partner.data.partner_type]}
+														</Badge>
+														{partner.data.country && (
+															<Badge variant="mono">
+																{partner.data.country}
+															</Badge>
+														)}
+													</div>
+												</div>
+
+												<h4
+													class="mtc-heading mtc-h3 partner-card__name"
+													{...partner.edit.name}
+												>
+													{partner.data.website_url ? (
+														<a
+															href={partner.data.website_url}
+															target="_blank"
+															rel="noopener noreferrer"
+															class="partner-card__link"
+														>
+															{partner.data.name}
+														</a>
+													) : (
+														partner.data.name
+													)}
+												</h4>
+
+												{partner.data.summary && (
+													<p
+														class="partner-card__summary"
+														{...partner.edit.summary}
+													>
+														{partner.data.summary}
+													</p>
+												)}
+											</article>
+										))}
+									</div>
+								)}
+							</section>
+						))}
 					</div>
 				) : (
 					<div class="mtc-card partner-empty">
@@ -133,34 +195,143 @@ const industryPartners = partners.filter(
 							Data mitra resmi belum tersedia. Tambahkan entri pada koleksi Partners di admin EmDash.
 						</p>
 					</div>
-				)
-			}
-		</div>
-	</div>
+				)}
+			</>
+		) : (
+			<>
+				<div class="partners-split">
+					<div class="partners-intro">
+						{block.eyebrow && <p class="mtc-kicker">{block.eyebrow}</p>}
+						<h2 id="partners-heading" class="mtc-heading mtc-h2">
+							{block.heading}
+						</h2>
+						{block.intro && <p class="mtc-lead">{block.intro}</p>}
+						{
+							block.cta_label && block.cta_url && (
+								<div class="partners-intro__action">
+									<a
+										href={block.cta_url}
+										target={isExternalHref(block.cta_url) ? "_blank" : undefined}
+										rel={
+											isExternalHref(block.cta_url)
+												? "noopener noreferrer"
+												: undefined
+										}
+										class="mtc-text-link"
+									>
+										{block.cta_label}
+										<svg
+											viewBox="0 0 24 24"
+											fill="none"
+											stroke="currentColor"
+											stroke-width="2"
+											stroke-linecap="round"
+											stroke-linejoin="round"
+											aria-hidden="true"
+										>
+											<path d="M5 12h14" />
+											<path d="m12 5 7 7-7 7" />
+										</svg>
+									</a>
+								</div>
+							)
+						}
+					</div>
 
-	{
-		industryPartners.length > 0 && (
-			<div class="industry-strip" aria-label="Mitra industri perhotelan">
-				<p class="mtc-mono industry-strip__label">
-					Jejaring Mitra Industri &amp; Penempatan Global
-				</p>
-				<ul class="industry-strip__list">
-					{industryPartners.map((partner) => (
-						<li class="industry-strip__item" {...partner.edit.name}>
-							{partner.data.logo ? (
-								<div class="industry-strip__logo">
-									<Image
-										image={partner.data.logo}
-										sizes="140px"
-									/>
+					<div class="partners-main">
+						{
+							primaryPartners.length > 0 ? (
+								<div class="mtc-grid-2 partners-grid">
+									{primaryPartners.map((partner) => {
+										const typeLabel =
+											PARTNER_TYPE_LABELS[partner.data.partner_type] ?? "Mitra";
+										return (
+											<article class="mtc-card partner-card">
+												<div class="partner-card__head">
+													{partner.data.logo ? (
+														<div class="partner-card__logo" {...partner.edit.logo}>
+															<Image
+																image={partner.data.logo}
+																sizes="120px"
+															/>
+														</div>
+													) : (
+														<div class="partner-card__logo partner-card__logo--empty">
+															<span class="mtc-mono">{partner.data.name.slice(0, 3)}</span>
+														</div>
+													)}
+													<div class="partner-card__badges">
+														<Badge variant="mist">{typeLabel}</Badge>
+														{partner.data.country && (
+															<Badge variant="mono">{partner.data.country}</Badge>
+														)}
+													</div>
+												</div>
+
+												<h3
+													class="mtc-heading mtc-h3 partner-card__name"
+													{...partner.edit.name}
+												>
+													{partner.data.website_url ? (
+														<a
+															href={partner.data.website_url}
+															target="_blank"
+															rel="noopener noreferrer"
+															class="partner-card__link"
+														>
+															{partner.data.name}
+														</a>
+													) : (
+														partner.data.name
+													)}
+												</h3>
+
+												{partner.data.summary && (
+													<p class="partner-card__summary" {...partner.edit.summary}>
+														{partner.data.summary}
+													</p>
+												)}
+											</article>
+										);
+									})}
 								</div>
 							) : (
-								<span class="industry-strip__text">{partner.data.name}</span>
-							)}
-						</li>
-					))}
-				</ul>
-			</div>
+								<div class="mtc-card partner-empty">
+									<p class="partner-card__summary">
+										Data mitra resmi belum tersedia. Tambahkan entri pada koleksi Partners di admin EmDash.
+									</p>
+								</div>
+							)
+						}
+					</div>
+				</div>
+
+				{
+					industryPartners.length > 0 && (
+						<div class="industry-strip" aria-label="Mitra industri perhotelan">
+							<p class="mtc-mono industry-strip__label">
+								Jejaring Mitra Industri &amp; Penempatan Global
+							</p>
+							<ul class="industry-strip__list">
+								{industryPartners.map((partner) => (
+									<li class="industry-strip__item" {...partner.edit.name}>
+										{partner.data.logo ? (
+											<div class="industry-strip__logo">
+												<Image
+													image={partner.data.logo}
+													sizes="140px"
+												/>
+											</div>
+										) : (
+											<span class="industry-strip__text">{partner.data.name}</span>
+										)}
+									</li>
+								))}
+							</ul>
+						</div>
+					)
+				}
+			</>
 		)
 	}
 </Band>
@@ -180,6 +351,94 @@ const industryPartners = partners.filter(
 
 	.partners-intro__action {
 		padding-top: var(--spacing-2);
+	}
+
+	/* Grouped mode styles */
+	.partner-groups {
+		display: grid;
+		gap: var(--spacing-10);
+	}
+
+	.partner-group {
+		display: grid;
+		gap: var(--spacing-5);
+		padding-top: var(--spacing-6);
+		border-top: 1px solid var(--color-border);
+	}
+
+	.partner-group:first-child {
+		padding-top: 0;
+		border-top: 0;
+	}
+
+	.partner-group__head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: var(--spacing-3);
+	}
+
+	.partner-group__code {
+		color: var(--color-brand);
+		font-weight: 600;
+	}
+
+	.partner-group__title {
+		color: var(--color-text);
+	}
+
+	.partner-group__count {
+		margin-inline-start: auto;
+	}
+
+	.industry-group-grid {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.industry-group-card {
+		padding: var(--spacing-4);
+		gap: var(--spacing-3);
+		justify-content: space-between;
+	}
+
+	.industry-group-card__logo {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		height: 3.75rem;
+		padding: var(--spacing-2) var(--spacing-3);
+		background: #ffffff;
+		border: 1px solid var(--color-border-subtle);
+		border-radius: 2px;
+	}
+
+	.industry-group-card__logo :global(img) {
+		width: auto;
+		height: 100%;
+		max-width: 100%;
+		max-height: 2.75rem;
+		object-fit: contain;
+	}
+
+	.industry-group-card__logo--empty {
+		background: var(--surface-mist);
+	}
+
+	.industry-group-card__meta {
+		display: grid;
+		gap: 0.2rem;
+	}
+
+	.industry-group-card__name {
+		font-size: var(--font-size-sm);
+		font-weight: 600;
+		color: var(--color-text);
+	}
+
+	.industry-group-card__country {
+		font-size: 0.68rem;
 	}
 
 	.partner-card {

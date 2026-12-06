@@ -10,23 +10,23 @@ import type {
 } from "../../../../../emdash-env";
 import Band from "../../../../components/ui/Band.astro";
 import SectionHeader from "../../../../components/ui/SectionHeader.astro";
-import CtaBanner from "../CtaBanner/index.astro";
+import CtaBanner from "../../../../components/shared/CtaBanner/index.astro";
+import ProgramCard from "../../../../components/shared/ProgramCard/index.astro";
+import TestimonialCard from "../../../../components/shared/TestimonialCard/index.astro";
 import FaqAccordion from "../FaqAccordion/index.astro";
 import PartnerGrid from "../PartnerGrid/index.astro";
-import ProgramCard from "../ProgramCard/index.astro";
-import TestimonialCard from "../TestimonialCard/index.astro";
 import ContactFaqSection from "./ContactFaqSection.astro";
 import GalleryCampusSection from "./GalleryCampusSection.astro";
 import HeroBannerSection from "./HeroBannerSection.astro";
 import NewsEventsSection from "./NewsEventsSection.astro";
 import PathwaySpotlightSection from "./PathwaySpotlightSection.astro";
 import StatsLeadershipSection from "./StatsLeadershipSection.astro";
+import type { SiteConfigData } from "../../../../utils/site-config";
 import type {
 	EventEntry,
 	FaqEntry,
 	HomeGalleryItem,
 	HomePostItem,
-	HomeSiteConfig,
 	PartnerEntry,
 	ProgramEntry,
 	TestimonialEntry,
@@ -35,7 +35,7 @@ import { FALLBACK_HOME_SECTIONS } from "../../utils";
 
 interface Props {
 	sections: PageSectionsBlock[];
-	siteConfig: HomeSiteConfig;
+	siteConfig: SiteConfigData;
 	programs: ProgramEntry[];
 	partners: PartnerEntry[];
 	testimonials: TestimonialEntry[];

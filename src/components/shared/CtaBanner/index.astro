@@ -1,0 +1,109 @@
+---
+import type { PageSectionsCtaBannerBlock } from "../../../../emdash-env";
+import Band from "../../ui/Band.astro";
+import Button from "../../ui/Button.astro";
+import { buildWhatsappHref, isExternalHref } from "../../../utils/site-config";
+
+interface Props {
+	block?: PageSectionsCtaBannerBlock;
+	eyebrow?: string | null;
+	heading?: string | null;
+	lead?: string | null;
+	primaryCtaLabel?: string | null;
+	primaryCtaUrl?: string | null;
+	showWhatsappCta?: boolean | null;
+	whatsappNumber: string;
+	registrationUrl: string;
+	whatsappMessage?: string;
+	id?: string;
+	headingId?: string;
+}
+
+const {
+	block,
+	eyebrow,
+	heading,
+	lead,
+	primaryCtaLabel,
+	primaryCtaUrl,
+	showWhatsappCta,
+	whatsappNumber,
+	registrationUrl,
+	whatsappMessage = "Halo MTC Internasional, saya ingin konsultasi pendaftaran program vokasi.",
+	id = "mulai-karir",
+	headingId = "cta-banner-heading",
+} = Astro.props;
+
+const resolvedEyebrow = eyebrow ?? block?.eyebrow ?? "Let's Get Started";
+const resolvedHeading =
+	heading ?? block?.heading ?? "Siap memulai langkah menuju karir global kamu?";
+const resolvedLead = lead ?? block?.lead ?? null;
+const primaryHref = primaryCtaUrl || block?.primary_cta_url || registrationUrl;
+const primaryLabel =
+	primaryCtaLabel || block?.primary_cta_label || "Daftar Online Sekarang";
+const showWhatsapp = showWhatsappCta ?? block?.show_whatsapp_cta ?? true;
+const whatsappHref = buildWhatsappHref(whatsappNumber, whatsappMessage);
+const isWaExternal = isExternalHref(whatsappHref);
+---
+
+<Band id={id} surface="charcoal" labelledBy={headingId}>
+	<div class="cta-banner">
+		<div class="cta-banner__copy">
+			{resolvedEyebrow && <p class="mtc-kicker">{resolvedEyebrow}</p>}
+			<h2 id={headingId} class="mtc-heading mtc-h2 cta-banner__title">
+				{resolvedHeading}
+			</h2>
+			{resolvedLead && <p class="mtc-lead cta-banner__lead">{resolvedLead}</p>}
+		</div>
+
+		<div class="cta-banner__actions">
+			<Button
+				href={primaryHref}
+				external={isExternalHref(primaryHref)}
+				arrow
+			>
+				{primaryLabel}
+			</Button>
+			{
+				showWhatsapp && (
+					<Button
+						href={whatsappHref}
+						variant="outline-light"
+						external={isWaExternal}
+					>
+						Konsultasi WhatsApp
+					</Button>
+				)
+			}
+		</div>
+	</div>
+</Band>
+
+<style>
+	.cta-banner {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--spacing-8);
+	}
+
+	.cta-banner__copy {
+		display: grid;
+		gap: var(--spacing-3);
+		max-width: 40rem;
+	}
+
+	.cta-banner__actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--spacing-3);
+	}
+
+	.cta-banner__actions :global(a:focus-visible),
+	.cta-banner__actions :global(button:focus-visible) {
+		outline: 2px solid #ffffff;
+		outline-offset: 3px;
+	}
+</style>

@@ -1,0 +1,77 @@
+---
+import {
+	getEmDashCollection,
+	getEmDashEntry,
+	getSeoMeta,
+	getSiteSettingsWithCacheHint,
+} from "emdash";
+import Base from "../layouts/Base.astro";
+import ContactModule from "../features/contact/components/ContactModule/index.astro";
+import { resolveSiteConfig } from "../utils/site-config";
+import { resolveBlogSiteIdentity } from "../utils/site-identity";
+
+const [
+	contactPageResult,
+	siteConfigResult,
+	programsResult,
+	faqsResult,
+	siteSettingsResult,
+] = await Promise.all([
+	getEmDashEntry("pages", "contact-us"),
+	getEmDashEntry("site_config", "main"),
+	getEmDashCollection("programs", { orderBy: { display_order: "asc" } }),
+	getEmDashCollection("faqs", { orderBy: { display_order: "asc" } }),
+	getSiteSettingsWithCacheHint(),
+]);
+
+if (Astro.cache?.enabled) {
+	const cacheHints = [
+		contactPageResult.cacheHint,
+		siteConfigResult.cacheHint,
+		programsResult.cacheHint,
+		faqsResult.cacheHint,
+		siteSettingsResult.cacheHint,
+	];
+	for (const hint of cacheHints) {
+		if (hint) {
+			Astro.cache.set(hint);
+		}
+	}
+}
+
+const contactPage = contactPageResult.entry;
+const siteConfig = resolveSiteConfig(siteConfigResult.entry?.data);
+const { siteTitle, siteTagline } = resolveBlogSiteIdentity(
+	siteSettingsResult.data,
+);
+
+const seo = contactPage
+	? getSeoMeta(contactPage, {
+			siteTitle,
+			siteUrl: Astro.url.origin,
+			path: "/contact-us",
+			defaultTitle: contactPage.data.title || "Contact Us",
+			defaultDescription: contactPage.data.subtitle || siteTagline,
+		})
+	: null;
+---
+
+<Base
+	title={seo?.title ?? "Contact Us"}
+	pageTitle={seo?.ogTitle ?? contactPage?.data.title ?? "Contact Us"}
+	description={seo?.description ??
+		contactPage?.data.subtitle ??
+		"Hubungi MTC Internasional Denpasar, Bali untuk konsultasi program pelatihan vokasi dan pendaftaran online."}
+	canonical={seo?.canonical ?? null}
+	robots={seo?.robots ?? null}
+	content={contactPage
+		? { collection: "pages", id: contactPage.data.id, slug: "contact-us" }
+		: undefined}
+>
+	<ContactModule
+		sections={contactPage?.data.sections ?? []}
+		programs={programsResult.entries}
+		faqs={faqsResult.entries}
+		siteConfig={siteConfig}
+	/>
+</Base>

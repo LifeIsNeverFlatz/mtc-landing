@@ -63,7 +63,7 @@ const whatsappHref = buildWhatsappHref(
 		visibleItems.length > 0 ? (
 			<div class="gallery-explorer" data-gallery-root>
 				{showFilters && (
-					<div class="gallery-controls">
+					<div class="gallery-controls" data-reveal>
 						<div class="mtc-filter-bar" role="group" aria-label="Filter album galeri">
 							<button
 								type="button"
@@ -103,6 +103,7 @@ const whatsappHref = buildWhatsappHref(
 						return (
 							<figure
 								class="gallery-card"
+								data-reveal
 								data-gallery-card
 								data-albums={albumSlugs.join(",")}
 							>
@@ -121,6 +122,21 @@ const whatsappHref = buildWhatsappHref(
 											alt={altText}
 											sizes="(min-width: 1024px) 280px, (min-width: 680px) 44vw, 92vw"
 										/>
+										<span class="gallery-media__scrim" aria-hidden="true" />
+										<span class="gallery-media__badge" aria-hidden="true">
+											<svg
+												viewBox="0 0 24 24"
+												fill="none"
+												stroke="currentColor"
+												stroke-width="2"
+												stroke-linecap="round"
+												stroke-linejoin="round"
+											>
+												<path d="M15 3h6v6" />
+												<path d="M10 14 21 3" />
+												<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+											</svg>
+										</span>
 									</span>
 									<span class="gallery-card__caption">
 										{albumLabels && (
@@ -217,7 +233,7 @@ const whatsappHref = buildWhatsappHref(
 
 	{
 		showVisitCampus && (
-			<aside class="visit-campus" aria-labelledby="visit-campus-heading">
+			<aside class="visit-campus" aria-labelledby="visit-campus-heading" data-reveal>
 				<div class="visit-campus__info">
 					<p class="mtc-kicker">Visit Our Campus</p>
 					<h3 id="visit-campus-heading" class="mtc-heading mtc-h2 visit-campus__title">
@@ -326,7 +342,10 @@ const whatsappHref = buildWhatsappHref(
 				const albums = (card.dataset.albums || "").split(",").filter(Boolean);
 				const match = slug === "all" || albums.includes(slug);
 				card.hidden = !match;
-				if (match) shown += 1;
+				if (match) {
+					card.classList.add("is-revealed");
+					shown += 1;
+				}
 			});
 
 			filterButtons.forEach((btn) => {
@@ -466,19 +485,30 @@ const whatsappHref = buildWhatsappHref(
 
 	.gallery-header-wrap {
 		position: relative;
+		display: grid;
+		gap: var(--spacing-4);
 	}
 
 	.gallery-watermark {
-		margin: 0 0 -1.25rem;
+		margin: 0;
+		padding-bottom: var(--spacing-3);
+		border-bottom: 1px solid var(--color-border-subtle);
 		font-family: var(--font-heading);
-		font-size: clamp(2.85rem, 1.5rem + 5.8vw, 6.25rem);
+		font-size: clamp(2.1rem, 1.35rem + 3.2vw, 3.85rem);
 		font-weight: 400;
 		font-style: italic;
-		line-height: 0.95;
-		letter-spacing: -0.03em;
-		color: color-mix(in srgb, var(--color-text) 7%, transparent);
+		line-height: 1.05;
+		letter-spacing: -0.025em;
+		color: color-mix(in srgb, var(--color-text) 14%, transparent);
+		text-align: end;
 		user-select: none;
 		pointer-events: none;
+	}
+
+	@media (max-width: 680px) {
+		.gallery-watermark {
+			text-align: start;
+		}
 	}
 
 	.gallery-explorer {
@@ -504,11 +534,40 @@ const whatsappHref = buildWhatsappHref(
 	}
 
 	.gallery-card {
+		position: relative;
 		margin: 0;
 		display: flex;
+		height: 100%;
 		min-width: 0;
 		border: 1px solid var(--color-border);
 		background: var(--color-surface);
+		transition:
+			border-color var(--transition-fast),
+			translate var(--transition-base);
+	}
+
+	.gallery-card::before {
+		content: "";
+		position: absolute;
+		inset-block-start: 0;
+		inset-inline: 0;
+		height: 3px;
+		background: var(--color-brand);
+		scale: 0 1;
+		transform-origin: left;
+		transition: scale var(--transition-base);
+		z-index: 3;
+	}
+
+	.gallery-card:hover,
+	.gallery-card:focus-within {
+		border-color: var(--color-border-strong);
+		translate: 0 -2px;
+	}
+
+	.gallery-card:hover::before,
+	.gallery-card:focus-within::before {
+		scale: 1 1;
 	}
 
 	.gallery-card[hidden] {
@@ -519,6 +578,7 @@ const whatsappHref = buildWhatsappHref(
 		display: flex;
 		flex-direction: column;
 		width: 100%;
+		height: 100%;
 		padding: 0;
 		border: 0;
 		background: transparent;
@@ -537,15 +597,98 @@ const whatsappHref = buildWhatsappHref(
 		width: 100%;
 	}
 
-	.gallery-trigger:hover .gallery-media :global(img) {
-		scale: 1.04;
+	.gallery-media__scrim {
+		position: absolute;
+		inset: 0;
+		z-index: 1;
+		background: linear-gradient(
+			180deg,
+			rgb(20 19 24 / 0.32) 0%,
+			transparent 45%,
+			rgb(20 19 24 / 0.18) 100%
+		);
+		opacity: 0;
+		transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1);
+		pointer-events: none;
+	}
+
+	.gallery-media__badge {
+		position: absolute;
+		top: var(--spacing-3);
+		inset-inline-end: var(--spacing-3);
+		z-index: 2;
+		display: grid;
+		place-items: center;
+		width: 2rem;
+		height: 2rem;
+		border-radius: 2px;
+		background: rgb(20 19 24 / 0.78);
+		border: 1px solid rgb(255 255 255 / 0.28);
+		color: #ffffff;
+		opacity: 0;
+		transform: translate3d(0, 4px, 0);
+		transition:
+			opacity 280ms cubic-bezier(0.22, 1, 0.36, 1),
+			transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+		pointer-events: none;
+	}
+
+	.gallery-media__badge svg {
+		width: 15px;
+		height: 15px;
+	}
+
+	.gallery-trigger:hover .gallery-media :global(img),
+	.gallery-trigger:focus-visible .gallery-media :global(img) {
+		transform: scale(1.04);
+	}
+
+	.gallery-trigger:hover .gallery-media__scrim,
+	.gallery-trigger:focus-visible .gallery-media__scrim {
+		opacity: 1;
+	}
+
+	.gallery-trigger:hover .gallery-media__badge,
+	.gallery-trigger:focus-visible .gallery-media__badge {
+		opacity: 1;
+		transform: translate3d(0, 0, 0);
+	}
+
+	.gallery-trigger:hover .gallery-card__title,
+	.gallery-trigger:focus-visible .gallery-card__title {
+		color: var(--color-brand);
+	}
+
+	@media (hover: none) {
+		.gallery-media__badge {
+			opacity: 0.9;
+			transform: translate3d(0, 0, 0);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.gallery-card:hover,
+		.gallery-card:focus-within {
+			translate: none;
+		}
+
+		.gallery-trigger:hover .gallery-media :global(img),
+		.gallery-trigger:focus-visible .gallery-media :global(img),
+		.gallery-trigger:hover .gallery-media__badge,
+		.gallery-trigger:focus-visible .gallery-media__badge {
+			transform: none;
+		}
 	}
 
 	.gallery-card__caption {
-		display: grid;
-		gap: 0.2rem;
-		padding: var(--spacing-3) var(--spacing-4);
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		justify-content: flex-start;
+		gap: 0.3rem;
+		padding: var(--spacing-4);
 		border-top: 1px solid var(--color-border-subtle);
+		background: var(--color-surface);
 	}
 
 	.gallery-card__album {
@@ -558,6 +701,7 @@ const whatsappHref = buildWhatsappHref(
 		font-weight: 600;
 		line-height: 1.35;
 		color: var(--color-text);
+		transition: color var(--transition-fast);
 	}
 
 	.gallery-empty {

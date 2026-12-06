@@ -23,7 +23,7 @@ const fallbackWaHref = buildWhatsappHref(siteConfig.whatsappNumber);
 
 <Band id="konsultasi" surface="grey" labelledBy="contact-heading">
 	<div class="contact-grid">
-		<div class="contact-aside">
+		<div class="contact-aside" data-reveal>
 			{
 				showFaqBeside ? (
 					<>
@@ -84,7 +84,7 @@ const fallbackWaHref = buildWhatsappHref(siteConfig.whatsappNumber);
 			}
 		</div>
 
-		<div class="mtc-form-box">
+		<div class="mtc-form-box" data-reveal>
 			<div class="contact-form-head">
 				{block.eyebrow && <p class="mtc-kicker">{block.eyebrow}</p>}
 				<h2 id="contact-heading" class="mtc-heading mtc-h2">

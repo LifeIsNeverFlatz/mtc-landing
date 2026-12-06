@@ -13,6 +13,8 @@ interface Props {
 	headingLevel?: 2 | 3;
 	/** Load the image eagerly; use for the largest image above the fold. */
 	priority?: boolean;
+	/** Enable scroll-reveal transition via Base.astro observer. */
+	reveal?: boolean;
 }
 
 const {
@@ -21,6 +23,7 @@ const {
 	variant = "card",
 	headingLevel = 2,
 	priority = false,
+	reveal = false,
 } = Astro.props;
 
 const Heading = `h${headingLevel}` as const;
@@ -39,7 +42,10 @@ const sizes = {
 }[variant];
 ---
 
-<article class:list={["post", `post--${variant}`]}>
+<article
+	class:list={["post", `post--${variant}`]}
+	data-reveal={reveal ? "" : undefined}
+>
 	<a href={href} class="post__media" tabindex="-1" aria-hidden="true">
 		{
 			post.data.featured_image ? (

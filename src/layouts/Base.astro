@@ -146,6 +146,19 @@ const year = new Date().getFullYear();
 				} catch (e) {}
 			})();
 		</script>
+		<script is:inline>
+			// Enable progressive page-load and scroll-reveal animations only when motion is allowed.
+			(function () {
+				try {
+					if (
+						!window.matchMedia ||
+						!window.matchMedia("(prefers-reduced-motion: reduce)").matches
+					) {
+						document.documentElement.classList.add("mtc-anim");
+					}
+				} catch (e) {}
+			})();
+		</script>
 		<Font cssVariable="--font-heading" />
 		<Font cssVariable="--font-body" preload />
 		<Font cssVariable="--font-mono" />
@@ -735,6 +748,99 @@ const year = new Date().getFullYear();
 				}
 			}
 		</style>
+
+		<script is:inline>
+			(function () {
+				var root = document.documentElement;
+				var nodes = Array.prototype.slice.call(
+					document.querySelectorAll("[data-reveal]"),
+				);
+				if (!nodes.length) return;
+
+				function revealAll() {
+					for (var i = 0; i < nodes.length; i++) {
+						nodes[i].classList.add("is-revealed");
+					}
+				}
+
+				if (!root.classList.contains("mtc-anim")) {
+					revealAll();
+					return;
+				}
+
+				var siblingMap = new Map();
+				for (var i = 0; i < nodes.length; i++) {
+					var el = nodes[i];
+					var parent = el.parentElement;
+					var idx = siblingMap.get(parent) || 0;
+					siblingMap.set(parent, idx + 1);
+					var delay = Math.min(idx * 65, 320);
+					el.style.setProperty("--reveal-delay", delay + "ms");
+				}
+
+				var vh = window.innerHeight || root.clientHeight || 800;
+				var pending = [];
+				for (var j = 0; j < nodes.length; j++) {
+					var node = nodes[j];
+					if (node.hidden) {
+						pending.push(node);
+						continue;
+					}
+					var rect = node.getBoundingClientRect();
+					if (rect.top < vh * 0.98) {
+						if (rect.bottom < 0) {
+							node.style.setProperty("--reveal-delay", "0ms");
+						}
+						node.classList.add("is-revealed");
+					} else {
+						pending.push(node);
+					}
+				}
+
+				if (!pending.length) return;
+
+				if (!("IntersectionObserver" in window)) {
+					for (var k = 0; k < pending.length; k++) {
+						pending[k].classList.add("is-revealed");
+					}
+					return;
+				}
+
+				var observer = new IntersectionObserver(
+					function (entries) {
+						for (var m = 0; m < entries.length; m++) {
+							var entry = entries[m];
+							if (entry.isIntersecting) {
+								entry.target.classList.add("is-revealed");
+								observer.unobserve(entry.target);
+							}
+						}
+					},
+					{
+						threshold: 0.06,
+						rootMargin: "0px 0px -32px 0px",
+					},
+				);
+
+				for (var p = 0; p < pending.length; p++) {
+					observer.observe(pending[p]);
+				}
+
+				if (window.matchMedia) {
+					var motionMql = window.matchMedia("(prefers-reduced-motion: reduce)");
+					var onMotionChange = function (e) {
+						if (e.matches) {
+							root.classList.remove("mtc-anim");
+							revealAll();
+							observer.disconnect();
+						}
+					};
+					if (motionMql.addEventListener) {
+						motionMql.addEventListener("change", onMotionChange);
+					}
+				}
+			})();
+		</script>
 
 		<EmDashBodyEnd page={pageCtx} />
 	</body>

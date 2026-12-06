@@ -27,7 +27,7 @@ const headingSizeClass =
 const hasActionSlot = Astro.slots.has("actions");
 ---
 
-<div class:list={["mtc-section-head", className]}>
+<div class:list={["mtc-section-head", className]} data-reveal>
 	<div class="mtc-section-head__group">
 		{kicker && <p class="mtc-kicker">{kicker}</p>}
 		<Heading id={titleId} class:list={["mtc-heading", headingSizeClass]}>

@@ -16,7 +16,7 @@ const steps = (block.steps ?? []).slice(0, 3);
 <Band id="pathway" surface="mist" labelledBy="pathway-heading">
 	<div class="pathway-grid">
 		<div class="pathway-content">
-			<div class="pathway-head">
+			<div class="pathway-head" data-reveal>
 				{block.eyebrow && <p class="mtc-kicker">{block.eyebrow}</p>}
 				<h2 id="pathway-heading" class="mtc-heading mtc-h2">
 					{block.heading}
@@ -28,7 +28,7 @@ const steps = (block.steps ?? []).slice(0, 3);
 				steps.length > 0 && (
 					<ol class="pathway-steps">
 						{steps.map((step, index) => (
-							<li class="pathway-step">
+							<li class="pathway-step" data-reveal>
 								<span class="mtc-mono pathway-step__num">
 									{step.step_number || String(index + 1).padStart(2, "0")}
 								</span>
@@ -46,7 +46,7 @@ const steps = (block.steps ?? []).slice(0, 3);
 
 			{
 				block.cta_label && block.cta_url && (
-					<div class="pathway-actions">
+					<div class="pathway-actions" data-reveal>
 						<Button
 							href={block.cta_url}
 							external={isExternalHref(block.cta_url)}
@@ -59,7 +59,7 @@ const steps = (block.steps ?? []).slice(0, 3);
 			}
 		</div>
 
-		<div class="pathway-visual">
+		<div class="pathway-visual" data-reveal>
 			<div class="mtc-media mtc-media--4x3 pathway-media">
 				{
 					block.image && (

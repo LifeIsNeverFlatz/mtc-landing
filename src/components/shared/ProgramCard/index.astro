@@ -18,7 +18,7 @@ const eyebrowLabel = program.data.eyebrow || `Program ${fallbackNumber}`;
 const prospects = (program.data.career_prospects ?? []).slice(0, 3);
 ---
 
-<article class="mtc-card mtc-card--interactive program-card">
+<article class="mtc-card mtc-card--interactive program-card" data-reveal>
 	<div class="mtc-media mtc-media--16x10" {...program.edit.featured_image}>
 		{
 			program.data.featured_image && (

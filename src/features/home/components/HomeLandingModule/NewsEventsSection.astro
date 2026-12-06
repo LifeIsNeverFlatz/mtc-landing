@@ -51,6 +51,7 @@ const visibleEvents = events.slice(0, eventBlock?.limit && eventBlock.limit > 0 
 								tags={tags}
 								variant="card"
 								headingLevel={3}
+								reveal
 							/>
 						))}
 					</div>
@@ -66,7 +67,7 @@ const visibleEvents = events.slice(0, eventBlock?.limit && eventBlock.limit > 0 
 	{
 		eventBlock && (
 			<div class:list={["events-block", newsBlock && "events-block--divided"]}>
-				<div class="events-head">
+				<div class="events-head" data-reveal>
 					{eventBlock.eyebrow && <p class="mtc-kicker">{eventBlock.eyebrow}</p>}
 					{newsBlock ? (
 						<h3 class="mtc-heading mtc-h2">{eventBlock.heading}</h3>
@@ -84,7 +85,7 @@ const visibleEvents = events.slice(0, eventBlock?.limit && eventBlock.limit > 0 
 							const typeLabel =
 								EVENT_TYPE_LABELS[event.data.event_type] ?? event.data.event_type;
 							return (
-								<li class="event-row">
+								<li class="event-row" data-reveal>
 									<div class="event-row__date">
 										<time datetime={dateParts.isoAttr} class="event-row__date-box">
 											<span class="event-row__day">{dateParts.day}</span>

@@ -28,7 +28,7 @@ const ceoInitials = getInitials(siteConfig.ceoName || "PM");
 	{
 		statsBlock && (
 			<div class="stats-block">
-				<div class="stats-block__head">
+				<div class="stats-block__head" data-reveal>
 					{statsBlock.eyebrow && <p class="mtc-kicker">{statsBlock.eyebrow}</p>}
 					<h2 id="stats-leadership-heading" class="mtc-heading mtc-h2">
 						{statsBlock.heading}
@@ -38,7 +38,7 @@ const ceoInitials = getInitials(siteConfig.ceoName || "PM");
 				{hasStats && (
 					<dl class="stats-grid">
 						{stats.map((item) => (
-							<div class="stats-item">
+							<div class="stats-item" data-reveal>
 								<dt class="stats-item__label">{item.label}</dt>
 								<dd class="stats-item__value">{item.value}</dd>
 								{item.footnote && (
@@ -57,7 +57,7 @@ const ceoInitials = getInitials(siteConfig.ceoName || "PM");
 			<div class:list={["leadership-block", statsBlock && "leadership-block--divided"]}>
 				<div class:list={["leadership-split", !showCeo && "leadership-split--single"]}>
 					{showCeo && (
-						<figure class="leadership-figure">
+						<figure class="leadership-figure" data-reveal>
 							<div class="mtc-media mtc-media--4x5 leadership-photo">
 								{siteConfig.ceoPhoto ? (
 									<Image
@@ -87,7 +87,7 @@ const ceoInitials = getInitials(siteConfig.ceoName || "PM");
 						</figure>
 					)}
 
-					<div class="leadership-copy">
+					<div class="leadership-copy" data-reveal>
 						{introBlock.eyebrow && <p class="mtc-kicker">{introBlock.eyebrow}</p>}
 						{statsBlock ? (
 							<h3 class="mtc-heading mtc-h2">{introBlock.heading}</h3>
@@ -127,7 +127,7 @@ const ceoInitials = getInitials(siteConfig.ceoName || "PM");
 				{highlights.length > 0 && (
 					<div class="mtc-grid-3 highlights-grid" aria-label="Segitiga Pengaman Karir">
 						{highlights.map((item) => (
-							<article class="mtc-card highlight-card">
+							<article class="mtc-card highlight-card" data-reveal>
 								{item.code && (
 									<span class="mtc-mono highlight-card__code">{item.code}</span>
 								)}

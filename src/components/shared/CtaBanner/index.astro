@@ -48,7 +48,7 @@ const isWaExternal = isExternalHref(whatsappHref);
 
 <Band id={id} surface="charcoal" labelledBy={headingId}>
 	<div class="cta-banner">
-		<div class="cta-banner__copy">
+		<div class="cta-banner__copy" data-reveal>
 			{resolvedEyebrow && <p class="mtc-kicker">{resolvedEyebrow}</p>}
 			<h2 id={headingId} class="mtc-heading mtc-h2 cta-banner__title">
 				{resolvedHeading}
@@ -56,7 +56,7 @@ const isWaExternal = isExternalHref(whatsappHref);
 			{resolvedLead && <p class="mtc-lead cta-banner__lead">{resolvedLead}</p>}
 		</div>
 
-		<div class="cta-banner__actions">
+		<div class="cta-banner__actions" data-reveal>
 			<Button
 				href={primaryHref}
 				external={isExternalHref(primaryHref)}

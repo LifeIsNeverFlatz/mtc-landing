@@ -9,16 +9,28 @@ import ProgramListModule from "../../features/programs/components/ProgramListMod
 import { resolveSiteConfig } from "../../utils/site-config";
 import { resolveBlogSiteIdentity } from "../../utils/site-identity";
 
-const [programsResult, siteConfigResult, siteSettingsResult] =
-	await Promise.all([
-		getEmDashCollection("programs", { orderBy: { display_order: "asc" } }),
-		getEmDashEntry("site_config", "main"),
-		getSiteSettingsWithCacheHint(),
-	]);
+const [
+	programsResult,
+	galleryItemsResult,
+	homePageResult,
+	siteConfigResult,
+	siteSettingsResult,
+] = await Promise.all([
+	getEmDashCollection("programs", { orderBy: { display_order: "asc" } }),
+	getEmDashCollection("gallery_items", {
+		orderBy: { display_order: "asc" },
+		limit: 1,
+	}),
+	getEmDashEntry("pages", "home"),
+	getEmDashEntry("site_config", "main"),
+	getSiteSettingsWithCacheHint(),
+]);
 
 if (Astro.cache?.enabled) {
 	const cacheHints = [
 		programsResult.cacheHint,
+		galleryItemsResult.cacheHint,
+		homePageResult.cacheHint,
 		siteConfigResult.cacheHint,
 		siteSettingsResult.cacheHint,
 	];
@@ -28,6 +40,27 @@ if (Astro.cache?.enabled) {
 		}
 	}
 }
+
+const homeHeroSection = (homePageResult.entry?.data.sections ?? []).find(
+	(s) => s._type === "hero_banner",
+);
+const homeHeroImage =
+	homeHeroSection && homeHeroSection._type === "hero_banner"
+		? (homeHeroSection.hero_image ?? null)
+		: null;
+const culinaryProgram = programsResult.entries.find(
+	(p) => p.id === "culinary",
+);
+const fbProgram = programsResult.entries.find(
+	(p) => p.id === "food-and-beverage-service",
+);
+const bannerImage =
+	culinaryProgram?.data.featured_image ??
+	fbProgram?.data.featured_image ??
+	programsResult.entries[0]?.data.featured_image ??
+	galleryItemsResult.entries[0]?.data.image ??
+	homeHeroImage ??
+	null;
 
 const siteConfig = resolveSiteConfig(siteConfigResult.entry?.data);
 const { siteTitle } = resolveBlogSiteIdentity(siteSettingsResult.data);
@@ -40,5 +73,6 @@ const { siteTitle } = resolveBlogSiteIdentity(siteSettingsResult.data);
 	<ProgramListModule
 		programs={programsResult.entries}
 		siteConfig={siteConfig}
+		bannerImage={bannerImage}
 	/>
 </Base>

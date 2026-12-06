@@ -1,5 +1,5 @@
 ---
-import type { ContentEntry, InferCollectionData } from "emdash";
+import type { ContentEntry, ImageValue, InferCollectionData } from "emdash";
 import { PortableText } from "emdash/ui";
 import type { PageSectionsBlock } from "../../../../../emdash-env";
 import CtaBanner from "../../../../components/shared/CtaBanner/index.astro";
@@ -24,9 +24,17 @@ interface Props {
 	programs: ProgramEntry[];
 	partners: PartnerEntry[];
 	testimonials: TestimonialEntry[];
+	fallbackBackgroundImage?: ImageValue | null;
 }
 
-const { sections, siteConfig, programs, partners, testimonials } = Astro.props;
+const {
+	sections,
+	siteConfig,
+	programs,
+	partners,
+	testimonials,
+	fallbackBackgroundImage = null,
+} = Astro.props;
 
 const FALLBACK_ABOUT_SECTIONS: PageSectionsBlock[] = [
 	{
@@ -167,7 +175,7 @@ function getVisibleTestimonials(
 						heading={block.heading}
 						lead={block.lead}
 						theme={block.theme ?? "charcoal"}
-						backgroundImage={block.background_image}
+						backgroundImage={block.background_image ?? fallbackBackgroundImage}
 					/>
 				);
 

@@ -11,10 +11,10 @@ interface Props {
 	currentPath: string;
 	currentSearch: string;
 	currentOrigin: string;
+	isLoggedIn: boolean;
 	whatsappNumber: string;
 	registrationUrl: string;
 	registrationCtaLabel: string;
-	isLoggedIn: boolean;
 }
 
 const {
@@ -25,10 +25,10 @@ const {
 	currentPath,
 	currentSearch,
 	currentOrigin,
+	isLoggedIn,
 	whatsappNumber,
 	registrationUrl,
 	registrationCtaLabel,
-	isLoggedIn,
 } = Astro.props;
 
 const TRAILING_SLASH = /\/$/;
@@ -209,7 +209,7 @@ const isRegistrationExternal = /^https?:\/\//i.test(registrationUrl);
 				</a>
 				{
 					isLoggedIn && (
-						<a href="/_emdash/admin" class="mtc-btn mtc-btn--outline mtc-btn--sm">
+						<a href="/_emdash/admin" class="mtc-btn mtc-btn--outline mtc-btn--sm nav-admin">
 							Admin
 						</a>
 					)
@@ -280,15 +280,55 @@ const isRegistrationExternal = /^https?:\/\//i.test(registrationUrl);
 				</a>
 				{
 					isLoggedIn && (
-						<a
-							href="/_emdash/admin"
-							class="mtc-btn mtc-btn--outline mtc-btn--sm nav-admin"
-						>
+						<a href="/_emdash/admin" class="mtc-btn mtc-btn--outline mtc-btn--sm nav-admin">
 							Admin
 						</a>
 					)
 				}
 			</div>
+
+			<label class="theme-toggle" title="Aktifkan Mode Gelap" data-theme-toggle-label>
+				<input
+					type="checkbox"
+					role="switch"
+					class="sr-only"
+					aria-label="Aktifkan mode gelap"
+					data-theme-toggle
+				/>
+				<svg
+					class="theme-toggle__icon theme-toggle__icon--moon"
+					width="18"
+					height="18"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.85"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					aria-hidden="true"
+				>
+					<path
+						d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"
+					/>
+				</svg>
+				<svg
+					class="theme-toggle__icon theme-toggle__icon--sun"
+					width="18"
+					height="18"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.85"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					aria-hidden="true"
+				>
+					<circle cx="12" cy="12" r="4" />
+					<path
+						d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+					/>
+				</svg>
+			</label>
 
 			<button
 				type="button"
@@ -331,20 +371,40 @@ const isRegistrationExternal = /^https?:\/\//i.test(registrationUrl);
 </header>
 
 <script is:inline>
-	// Inline, so --header-height is set before the browser scrolls to a URL fragment
+	// Inline, so --header-height and initial theme radio state are set before first paint
 	(function () {
 		var header = document.querySelector(".site-header");
-		if (!header) return;
-		function setHeight() {
-			document.documentElement.style.setProperty(
-				"--header-height",
-				header.offsetHeight + "px",
-			);
+		if (header) {
+			function setHeight() {
+				document.documentElement.style.setProperty(
+					"--header-height",
+					header.offsetHeight + "px",
+				);
+			}
+			setHeight();
+			if (typeof ResizeObserver !== "undefined") {
+				new ResizeObserver(setHeight).observe(header);
+			}
 		}
-		setHeight();
-		if (typeof ResizeObserver !== "undefined") {
-			new ResizeObserver(setHeight).observe(header);
-		}
+
+		try {
+			var isDark = localStorage.getItem("mtc-theme") === "dark";
+			var toggle = document.querySelector("[data-theme-toggle]");
+			var toggleLabel = document.querySelector("[data-theme-toggle-label]");
+			if (toggle) {
+				toggle.checked = isDark;
+				toggle.setAttribute(
+					"aria-label",
+					isDark ? "Aktifkan mode terang" : "Aktifkan mode gelap",
+				);
+			}
+			if (toggleLabel) {
+				toggleLabel.setAttribute(
+					"title",
+					isDark ? "Aktifkan Mode Terang" : "Aktifkan Mode Gelap",
+				);
+			}
+		} catch (e) {}
 	})();
 </script>
 
@@ -556,6 +616,141 @@ const isRegistrationExternal = /^https?:\/\//i.test(registrationUrl);
 		e.preventDefault();
 		searchInput.focus();
 	});
+
+	// Theme Toggle (borderless 2-mode light/dark icon switch + View Transitions radial clip-path + cross-tab sync)
+	type ThemeMode = "light" | "dark";
+	const THEME_STORAGE_KEY = "mtc-theme";
+	const metaScheme = document.querySelector<HTMLMetaElement>(
+		'meta[name="color-scheme"]',
+	);
+	const themeToggle = document.querySelector<HTMLInputElement>(
+		"[data-theme-toggle]",
+	);
+	const themeToggleLabel = document.querySelector<HTMLLabelElement>(
+		"[data-theme-toggle-label]",
+	);
+
+	function readStoredTheme(): ThemeMode {
+		try {
+			return localStorage.getItem(THEME_STORAGE_KEY) === "dark"
+				? "dark"
+				: "light";
+		} catch {
+			return "light";
+		}
+	}
+
+	function applyTheme(mode: ThemeMode, persist: boolean) {
+		const isDark = mode === "dark";
+		if (metaScheme) {
+			metaScheme.setAttribute("content", mode);
+		}
+
+		if (themeToggle) {
+			themeToggle.checked = isDark;
+			themeToggle.setAttribute(
+				"aria-label",
+				isDark ? "Aktifkan mode terang" : "Aktifkan mode gelap",
+			);
+		}
+
+		if (themeToggleLabel) {
+			themeToggleLabel.title = isDark
+				? "Aktifkan Mode Terang"
+				: "Aktifkan Mode Gelap";
+		}
+
+		if (persist) {
+			try {
+				localStorage.setItem(THEME_STORAGE_KEY, mode);
+			} catch {
+				// Ignore storage errors so UI override still applies in-memory
+			}
+		}
+	}
+
+	let transitionToken = 0;
+
+	function applyThemeWithTransition(mode: ThemeMode, originEl?: HTMLElement | null) {
+		const root = document.documentElement;
+		const prefersReduced =
+			window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+		const canAnimate =
+			typeof document.startViewTransition === "function" && !prefersReduced;
+
+		if (!canAnimate) {
+			applyTheme(mode, true);
+			return;
+		}
+
+		const rectSource = originEl ?? themeToggleLabel;
+		const rect = rectSource?.getBoundingClientRect();
+		const x =
+			rect && rect.width > 0
+				? rect.left + rect.width / 2
+				: window.innerWidth / 2;
+		const y =
+			rect && rect.height > 0 ? rect.top + rect.height / 2 : 0;
+		const endRadius = Math.hypot(
+			Math.max(x, window.innerWidth - x),
+			Math.max(y, window.innerHeight - y),
+		);
+
+		const currentToken = ++transitionToken;
+		root.setAttribute("data-theme-transition", "");
+
+		let transition: ViewTransition;
+		try {
+			transition = document.startViewTransition(() => {
+				applyTheme(mode, true);
+			});
+		} catch {
+			if (transitionToken === currentToken) {
+				root.removeAttribute("data-theme-transition");
+			}
+			applyTheme(mode, true);
+			return;
+		}
+
+		transition.ready
+			.then(() => {
+				if (transitionToken !== currentToken) return;
+				document.documentElement.animate(
+					{
+						clipPath: [
+							`circle(0px at ${x}px ${y}px)`,
+							`circle(${endRadius}px at ${x}px ${y}px)`,
+						],
+					},
+					{
+						duration: 420,
+						easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+						pseudoElement: "::view-transition-new(root)",
+					},
+				);
+			})
+			.catch(() => {
+				// Gracefully ignore if browser cannot animate ::view-transition-new(root)
+			});
+
+		transition.finished.finally(() => {
+			if (transitionToken === currentToken) {
+				root.removeAttribute("data-theme-transition");
+			}
+		});
+	}
+
+	applyTheme(readStoredTheme(), false);
+
+	themeToggle?.addEventListener("change", () => {
+		const mode: ThemeMode = themeToggle.checked ? "dark" : "light";
+		applyThemeWithTransition(mode, themeToggleLabel);
+	});
+
+	window.addEventListener("storage", (e) => {
+		if (e.key !== THEME_STORAGE_KEY && e.key !== null) return;
+		applyTheme(readStoredTheme(), false);
+	});
 </script>
 
 <style>
@@ -595,9 +790,10 @@ const isRegistrationExternal = /^https?:\/\//i.test(registrationUrl);
 	}
 
 	.wordmark__logo {
-		height: 36px;
+		display: block;
+		height: 40px;
 		width: auto;
-		max-width: 180px;
+		max-width: 190px;
 		object-fit: contain;
 	}
 
@@ -963,6 +1159,93 @@ const isRegistrationExternal = /^https?:\/\//i.test(registrationUrl);
 		border-radius: 2px;
 	}
 
+	/* Borderless Icon-Only 2-Mode (Light/Dark) Theme Toggle */
+	.theme-toggle {
+		position: relative;
+		display: inline-grid;
+		place-items: center;
+		width: 2.25rem;
+		height: 2.25rem;
+		padding: 0;
+		border: 0;
+		background: transparent;
+		color: var(--color-text-secondary);
+		cursor: pointer;
+		flex-shrink: 0;
+		transition: color var(--transition-fast);
+	}
+
+	.theme-toggle:hover {
+		color: var(--color-brand);
+	}
+
+	.theme-toggle input:focus-visible {
+		outline: none;
+	}
+
+	.theme-toggle:has(> input:focus-visible) {
+		outline: 2px solid var(--color-brand);
+		outline-offset: 2px;
+		border-radius: 2px;
+	}
+
+	.theme-toggle__icon {
+		grid-area: 1 / 1;
+		width: 18px;
+		height: 18px;
+		flex-shrink: 0;
+	}
+
+	/* Default (light mode, unchecked): show moon icon to switch to dark */
+	.theme-toggle__icon--moon {
+		opacity: 1;
+		transform: rotate(0deg) scale(1);
+	}
+
+	.theme-toggle__icon--sun {
+		opacity: 0;
+		transform: rotate(-75deg) scale(0.5);
+	}
+
+	/* Dark mode (checked): show sun icon to switch back to light */
+	.theme-toggle:has(> input:checked) .theme-toggle__icon--moon {
+		opacity: 0;
+		transform: rotate(75deg) scale(0.5);
+	}
+
+	.theme-toggle:has(> input:checked) .theme-toggle__icon--sun {
+		opacity: 1;
+		transform: rotate(0deg) scale(1);
+	}
+
+	@supports not selector(:has(*)) {
+		.theme-toggle > input:checked ~ .theme-toggle__icon--moon {
+			opacity: 0;
+			transform: rotate(75deg) scale(0.5);
+		}
+
+		.theme-toggle > input:checked ~ .theme-toggle__icon--sun {
+			opacity: 1;
+			transform: rotate(0deg) scale(1);
+		}
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.theme-toggle__icon {
+			transition:
+				transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+				opacity 220ms cubic-bezier(0.22, 1, 0.36, 1);
+		}
+
+		.theme-toggle:hover .theme-toggle__icon--moon {
+			transform: rotate(-12deg) scale(1.12);
+		}
+
+		.theme-toggle:has(> input:checked):hover .theme-toggle__icon--sun {
+			transform: rotate(22deg) scale(1.12);
+		}
+	}
+
 	/* Mobile Nav Toggle */
 	.nav-toggle {
 		display: none;
@@ -1013,7 +1296,7 @@ const isRegistrationExternal = /^https?:\/\//i.test(registrationUrl);
 		}
 	}
 
-	@media (min-width: 1121px) and (max-width: 1200px) {
+	@media (min-width: 1121px) and (max-width: 1240px) {
 		.site-header__inner {
 			gap: var(--spacing-2);
 		}
@@ -1022,12 +1305,18 @@ const isRegistrationExternal = /^https?:\/\//i.test(registrationUrl);
 			gap: 0.5rem;
 		}
 
-		.wordmark__title {
+		.wordmark__crest {
+			width: 1.95rem;
+			height: 1.95rem;
 			font-size: 1rem;
 		}
 
+		.wordmark__title {
+			font-size: 0.96rem;
+		}
+
 		.wordmark__sub {
-			letter-spacing: 0.09em;
+			letter-spacing: 0.08em;
 		}
 
 		.site-nav__list {
@@ -1035,30 +1324,35 @@ const isRegistrationExternal = /^https?:\/\//i.test(registrationUrl);
 		}
 
 		.site-nav__link {
-			padding: 0.5rem 0.45rem;
+			padding: 0.5rem 0.42rem;
 			font-size: 0.8125rem;
 		}
 
 		.site-nav__submenu-toggle {
-			width: 1.5rem;
+			width: 1.45rem;
 		}
 
 		.site-search {
-			width: 128px;
+			width: 112px;
 		}
 
 		.site-header__actions {
-			gap: var(--spacing-1);
+			gap: 0.35rem;
 		}
 
 		.header-cta-group {
-			gap: var(--spacing-1);
+			gap: 0.35rem;
 		}
 
 		.header-cta-group :global(.mtc-btn) {
 			min-height: 2.15rem;
-			padding-inline: 0.6rem;
-			font-size: 0.75rem;
+			padding-inline: 0.55rem;
+			font-size: 0.725rem;
+		}
+
+		.theme-toggle {
+			width: 2rem;
+			height: 2rem;
 		}
 	}
 
@@ -1155,6 +1449,25 @@ const isRegistrationExternal = /^https?:\/\//i.test(registrationUrl);
 	}
 
 	@media (max-width: 640px) {
+		.site-header__inner {
+			gap: var(--spacing-2);
+		}
+
+		.site-header__actions {
+			gap: 0.35rem;
+		}
+
+		.site-search-link,
+		.nav-toggle {
+			width: 2.35rem;
+			height: 2.35rem;
+		}
+
+		.theme-toggle {
+			width: 2rem;
+			height: 2rem;
+		}
+
 		.header-cta-group {
 			display: none;
 		}
@@ -1174,21 +1487,29 @@ const isRegistrationExternal = /^https?:\/\//i.test(registrationUrl);
 		}
 
 		.wordmark {
+			gap: 0.5rem;
 			flex-shrink: 1;
 			min-width: 0;
 		}
 
+		.wordmark__crest {
+			width: 1.9rem;
+			height: 1.9rem;
+			font-size: 1rem;
+		}
+
 		.wordmark__logo {
-			max-width: min(160px, 100%);
+			height: 34px;
+			max-width: min(150px, 100%);
 		}
 
 		.wordmark__title {
-			font-size: 0.98rem;
+			font-size: 0.9rem;
 		}
 
 		.wordmark__sub {
 			font-size: 0.5625rem;
-			letter-spacing: 0.1em;
+			letter-spacing: 0.08em;
 			overflow: hidden;
 			text-overflow: ellipsis;
 		}
@@ -1200,6 +1521,14 @@ const isRegistrationExternal = /^https?:\/\//i.test(registrationUrl);
 		.site-nav__sublink[aria-current="page"] {
 			border-bottom: 2px solid LinkText;
 			outline: 1px solid CanvasText;
+		}
+
+		.theme-toggle {
+			color: ButtonText;
+		}
+
+		.theme-toggle:has(> input:focus-visible) {
+			outline: 2px solid Highlight;
 		}
 	}
 

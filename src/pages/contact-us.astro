@@ -12,12 +12,14 @@ import { resolveBlogSiteIdentity } from "../utils/site-identity";
 
 const [
 	contactPageResult,
+	homePageResult,
 	siteConfigResult,
 	programsResult,
 	faqsResult,
 	siteSettingsResult,
 ] = await Promise.all([
 	getEmDashEntry("pages", "contact-us"),
+	getEmDashEntry("pages", "home"),
 	getEmDashEntry("site_config", "main"),
 	getEmDashCollection("programs", { orderBy: { display_order: "asc" } }),
 	getEmDashCollection("faqs", { orderBy: { display_order: "asc" } }),
@@ -27,6 +29,7 @@ const [
 if (Astro.cache?.enabled) {
 	const cacheHints = [
 		contactPageResult.cacheHint,
+		homePageResult.cacheHint,
 		siteConfigResult.cacheHint,
 		programsResult.cacheHint,
 		faqsResult.cacheHint,
@@ -40,6 +43,17 @@ if (Astro.cache?.enabled) {
 }
 
 const contactPage = contactPageResult.entry;
+const homeSections = homePageResult.entry?.data.sections ?? [];
+const pathwaySection = homeSections.find((s) => s._type === "pathway_spotlight");
+const homeHeroSection = homeSections.find((s) => s._type === "hero_banner");
+const fallbackBannerImage =
+	(pathwaySection && pathwaySection._type === "pathway_spotlight"
+		? pathwaySection.image
+		: null) ??
+	(homeHeroSection && homeHeroSection._type === "hero_banner"
+		? homeHeroSection.hero_image
+		: null) ??
+	null;
 const siteConfig = resolveSiteConfig(siteConfigResult.entry?.data);
 const { siteTitle, siteTagline } = resolveBlogSiteIdentity(
 	siteSettingsResult.data,
@@ -73,5 +87,6 @@ const seo = contactPage
 		programs={programsResult.entries}
 		faqs={faqsResult.entries}
 		siteConfig={siteConfig}
+		fallbackBackgroundImage={fallbackBannerImage}
 	/>
 </Base>

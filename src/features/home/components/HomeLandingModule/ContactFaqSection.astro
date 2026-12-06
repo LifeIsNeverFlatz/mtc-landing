@@ -40,13 +40,13 @@ const fallbackWaHref = buildWhatsappHref(siteConfig.whatsappNumber);
 						{visibleFaqs.length > 0 ? (
 							<FaqAccordion faqs={visibleFaqs} openFirst />
 						) : (
-							<div class="mtc-card contact-aside__empty">
-								<p>Daftar FAQ belum tersedia saat ini.</p>
-							</div>
+							<p class="contact-aside__empty">
+								Daftar FAQ belum tersedia saat ini.
+							</p>
 						)}
 
 						<div class="contact-aside__link">
-							<a href="/contact-us" class="mtc-text-link">
+							<a href="/contact-us#faq" class="mtc-text-link">
 								Lihat seluruh FAQ &amp; kontak kampus
 								<svg
 									viewBox="0 0 24 24"
@@ -500,14 +500,14 @@ const fallbackWaHref = buildWhatsappHref(siteConfig.whatsappNumber);
 <style>
 	.contact-grid {
 		display: grid;
-		grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+		grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
 		align-items: start;
-		gap: clamp(2rem, 4vw, 4rem);
+		gap: clamp(2rem, 4vw, 3.5rem);
 	}
 
 	.contact-aside {
 		display: grid;
-		gap: var(--spacing-6);
+		gap: var(--spacing-5);
 	}
 
 	.contact-aside__head {
@@ -516,11 +516,14 @@ const fallbackWaHref = buildWhatsappHref(siteConfig.whatsappNumber);
 	}
 
 	.contact-aside__empty {
-		padding: var(--spacing-6);
+		padding-block: var(--spacing-4);
+		border-top: 1px solid var(--color-border);
 		color: var(--color-text-secondary);
 	}
 
 	.contact-aside__link {
+		display: flex;
+		align-items: center;
 		padding-top: var(--spacing-2);
 	}
 

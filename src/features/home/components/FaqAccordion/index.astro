@@ -30,8 +30,26 @@ function resolveFaqAnchorId(faq: FaqEntry): string | undefined {
 				id={resolveFaqAnchorId(faq)}
 				open={openFirst && index === 0 ? true : undefined}
 			>
-				<summary {...faq.edit.question}>
-					<span>{faq.data.question}</span>
+				<summary>
+					<span class="mtc-mono mtc-accordion__num" aria-hidden="true">
+						{String(index + 1).padStart(2, "0")}
+					</span>
+					<span class="mtc-accordion__question" {...faq.edit.question}>
+						{faq.data.question}
+					</span>
+					<span class="mtc-accordion__icon" aria-hidden="true">
+						<svg
+							viewBox="0 0 16 16"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="1.75"
+							stroke-linecap="round"
+							aria-hidden="true"
+						>
+							<path d="M3 8h10" />
+							<path class="mtc-accordion__icon-v" d="M8 3v10" />
+						</svg>
+					</span>
 				</summary>
 				<div class="mtc-accordion__body" {...faq.edit.answer}>
 					<PortableText value={faq.data.answer} />

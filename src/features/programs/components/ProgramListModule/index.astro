@@ -1,5 +1,5 @@
 ---
-import type { ContentEntry, InferCollectionData } from "emdash";
+import type { ContentEntry, ImageValue, InferCollectionData } from "emdash";
 import CtaBanner from "../../../../components/shared/CtaBanner/index.astro";
 import EditorialPageHeader from "../../../../components/shared/EditorialPageHeader/index.astro";
 import Badge from "../../../../components/ui/Badge.astro";
@@ -14,9 +14,10 @@ type ProgramEntry = ContentEntry<InferCollectionData<"programs">>;
 interface Props {
 	programs: ProgramEntry[];
 	siteConfig: SiteConfigData;
+	bannerImage?: ImageValue | null;
 }
 
-const { programs, siteConfig } = Astro.props;
+const { programs, siteConfig, bannerImage = null } = Astro.props;
 ---
 
 <EditorialPageHeader
@@ -25,6 +26,7 @@ const { programs, siteConfig } = Astro.props;
 	heading="Program Pelatihan Vokasi"
 	lead="Lima jurusan hospitality dan spa dengan porsi praktik laboratorium intensif, pembiasaan bahasa asing, serta kesiapan seleksi industri hotel bintang lima dan kapal pesiar."
 	theme="charcoal"
+	backgroundImage={bannerImage}
 />
 
 <Band id="daftar-program" surface="grey" labelledBy="programs-list-heading">

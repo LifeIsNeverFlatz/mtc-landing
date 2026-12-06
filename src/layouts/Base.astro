@@ -15,7 +15,6 @@ import { Font } from "astro:assets";
 import { getSiteLocale } from "../utils/locale";
 import { resolveSiteConfig } from "../utils/site-config";
 import { resolveBlogSiteIdentity } from "../utils/site-identity";
-import TopBar from "../components/layout/TopBar.astro";
 import SiteHeader from "../components/layout/SiteHeader.astro";
 import SiteFooter from "../components/layout/SiteFooter.astro";
 import "../styles/tokens.css";
@@ -113,9 +112,6 @@ const pageCtx = createPublicPageContext({
 	siteName: siteTitle,
 });
 
-// Check if user is logged in (for showing admin link)
-const isLoggedIn = !!Astro.locals.user;
-
 const TRAILING_SLASH = /\/$/;
 const currentPath = Astro.url.pathname.replace(TRAILING_SLASH, "") || "/";
 const currentSearch = Astro.url.search;
@@ -123,6 +119,7 @@ const currentOrigin = Astro.url.origin;
 
 const lang = getSiteLocale() ?? "id";
 const monogram = [...siteTitle.trim()][0]?.toUpperCase() ?? "M";
+const isLoggedIn = !!Astro.locals.user;
 const year = new Date().getFullYear();
 ---
 
@@ -131,17 +128,15 @@ const year = new Date().getFullYear();
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<meta name="color-scheme" content="light dark" />
+		<meta name="color-scheme" content="light" />
 		<script is:inline>
-			// Apply stored color-scheme preference before first paint to prevent FOUC.
+			// Apply stored light/dark preference before first paint (default: light).
 			(function () {
 				try {
 					var stored = localStorage.getItem("mtc-theme");
-					if (stored === "light" || stored === "dark") {
-						var meta = document.querySelector('meta[name="color-scheme"]');
-						if (meta) {
-							meta.setAttribute("content", stored);
-						}
+					var meta = document.querySelector('meta[name="color-scheme"]');
+					if (meta) {
+						meta.setAttribute("content", stored === "dark" ? "dark" : "light");
 					}
 				} catch (e) {}
 			})();
@@ -175,13 +170,6 @@ const year = new Date().getFullYear();
 		<EmDashBodyStart page={pageCtx} />
 		<a href="#main" class="skip-link">Lewati ke konten</a>
 
-		<TopBar
-			institutionName={siteConfig.institutionName}
-			phoneDisplay={siteConfig.phoneDisplay}
-			whatsappNumber={siteConfig.whatsappNumber}
-			email={siteConfig.email}
-		/>
-
 		<SiteHeader
 			siteTitle={siteTitle}
 			siteLogo={siteLogo}
@@ -190,10 +178,10 @@ const year = new Date().getFullYear();
 			currentPath={currentPath}
 			currentSearch={currentSearch}
 			currentOrigin={currentOrigin}
+			isLoggedIn={isLoggedIn}
 			whatsappNumber={siteConfig.whatsappNumber}
 			registrationUrl={siteConfig.registrationUrl}
 			registrationCtaLabel={siteConfig.registrationCtaLabel}
-			isLoggedIn={isLoggedIn}
 		/>
 
 		<main id="main" tabindex="-1">
@@ -257,8 +245,7 @@ const year = new Date().getFullYear();
 
 				/*
 				 * Reflect <meta name="color-scheme"> back onto :root so light-dark()
-				 * tokens and native UI follow explicit user overrides while defaulting
-				 * to `light dark` (system preference) in src/styles/tokens.css.
+				 * tokens and native UI default to light mode and switch cleanly to dark.
 				 */
 				@supports (color: light-dark(#000, #fff)) {
 					:root:has(> head > meta[name="color-scheme"][content="light"]) {
@@ -268,6 +255,20 @@ const year = new Date().getFullYear();
 					:root:has(> head > meta[name="color-scheme"][content="dark"]) {
 						color-scheme: dark;
 					}
+				}
+
+				:root[data-theme-transition]::view-transition-old(root),
+				:root[data-theme-transition]::view-transition-new(root) {
+					animation: none;
+					mix-blend-mode: normal;
+				}
+
+				:root[data-theme-transition]::view-transition-old(root) {
+					z-index: 1;
+				}
+
+				:root[data-theme-transition]::view-transition-new(root) {
+					z-index: 2;
 				}
 
 				html {
@@ -298,23 +299,6 @@ const year = new Date().getFullYear();
 					background: var(--color-bg);
 					-webkit-font-smoothing: antialiased;
 					-moz-osx-font-smoothing: grayscale;
-				}
-
-				/*
-				 * The frame rails: two hairlines that run the full height of
-				 * the page at the edges of the content frame. Fixed and behind
-				 * everything, so any surface with a background covers them.
-				 */
-				body::before {
-					content: "";
-					position: fixed;
-					inset-block: 0;
-					inset-inline: 0;
-					z-index: -1;
-					width: var(--frame-width);
-					margin-inline: auto;
-					border-inline: 1px solid var(--color-border);
-					pointer-events: none;
 				}
 
 				main {
@@ -396,6 +380,12 @@ const year = new Date().getFullYear();
 						animation-duration: 0.01ms !important;
 						animation-iteration-count: 1 !important;
 					}
+
+					::view-transition-group(*),
+					::view-transition-old(*),
+					::view-transition-new(*) {
+						animation: none !important;
+					}
 				}
 
 				/* Shared building blocks used by every page */
@@ -432,11 +422,10 @@ const year = new Date().getFullYear();
 					translate: 0 0;
 				}
 
-				/* Content frame: aligned with the rails */
+				/* Content frame: aligned with .mtc-wrap */
 				.frame {
-					width: var(--frame-width);
+					width: min(100% - 2 * clamp(1.25rem, 4vw, 3rem), 1260px);
 					margin-inline: auto;
-					padding-inline: var(--frame-padding);
 				}
 
 				/* A full-bleed horizontal section, ruled off with a hairline */
@@ -445,43 +434,8 @@ const year = new Date().getFullYear();
 					border-top: 1px solid var(--color-border);
 				}
 
-				/* Crosshairs where the band's rule meets the rails */
-				.band::before,
-				.band::after {
-					content: "";
-					position: absolute;
-					top: -5px;
-					width: 9px;
-					height: 9px;
-					background:
-						linear-gradient(
-								var(--color-border-strong),
-								var(--color-border-strong)
-							)
-							center / 1px 100% no-repeat,
-						linear-gradient(
-								var(--color-border-strong),
-								var(--color-border-strong)
-							)
-							center / 100% 1px no-repeat;
-					pointer-events: none;
-				}
-
-				.band::before {
-					inset-inline-start: calc((100% - var(--frame-width)) / 2 - 4px);
-				}
-
-				.band::after {
-					inset-inline-end: calc((100% - var(--frame-width)) / 2 - 4px);
-				}
-
 				main > .band:first-child {
 					border-top: 0;
-				}
-
-				main > .band:first-child::before,
-				main > .band:first-child::after {
-					content: none;
 				}
 
 				/* Vertical rhythm for content bands */

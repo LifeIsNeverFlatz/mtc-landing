@@ -12,6 +12,7 @@ import { resolveBlogSiteIdentity } from "../utils/site-identity";
 
 const [
 	aboutPageResult,
+	homePageResult,
 	siteConfigResult,
 	programsResult,
 	partnersResult,
@@ -19,6 +20,7 @@ const [
 	siteSettingsResult,
 ] = await Promise.all([
 	getEmDashEntry("pages", "about-us"),
+	getEmDashEntry("pages", "home"),
 	getEmDashEntry("site_config", "main"),
 	getEmDashCollection("programs", { orderBy: { display_order: "asc" } }),
 	getEmDashCollection("partners", { orderBy: { display_order: "asc" } }),
@@ -29,6 +31,7 @@ const [
 if (Astro.cache?.enabled) {
 	const cacheHints = [
 		aboutPageResult.cacheHint,
+		homePageResult.cacheHint,
 		siteConfigResult.cacheHint,
 		programsResult.cacheHint,
 		partnersResult.cacheHint,
@@ -43,6 +46,13 @@ if (Astro.cache?.enabled) {
 }
 
 const aboutPage = aboutPageResult.entry;
+const homeHeroSection = (homePageResult.entry?.data.sections ?? []).find(
+	(s) => s._type === "hero_banner",
+);
+const homeHeroImage =
+	homeHeroSection && homeHeroSection._type === "hero_banner"
+		? (homeHeroSection.hero_image ?? null)
+		: null;
 const siteConfig = resolveSiteConfig(siteConfigResult.entry?.data);
 const { siteTitle, siteTagline } = resolveBlogSiteIdentity(
 	siteSettingsResult.data,
@@ -70,7 +80,7 @@ function resolveOgImageUrl(img: typeof headerImg): string | undefined {
 		: undefined;
 }
 
-const defaultOgImage = resolveOgImageUrl(headerImg);
+const defaultOgImage = resolveOgImageUrl(headerImg ?? homeHeroImage);
 const seo = aboutPage
 	? getSeoMeta(aboutPage, {
 			siteTitle,
@@ -102,5 +112,6 @@ const seo = aboutPage
 		programs={programsResult.entries}
 		partners={partnersResult.entries}
 		testimonials={testimonialsResult.entries}
+		fallbackBackgroundImage={homeHeroImage}
 	/>
 </Base>

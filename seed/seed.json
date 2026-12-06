@@ -10,6 +10,10 @@
 	"settings": {
 		"title": "MTC Internasional",
 		"tagline": "Kuliah Singkat, Cepat Kerja — Gerbang Karir Global",
+		"logo": {
+			"url": "https://mtcinternasional.com/wp-content/uploads/2024/05/Untitled-design-15.png",
+			"alt": "MTC Internasional"
+		},
 		"timezone": "Asia/Makassar",
 		"dateFormat": "d MMMM yyyy",
 		"postsPerPage": 10,

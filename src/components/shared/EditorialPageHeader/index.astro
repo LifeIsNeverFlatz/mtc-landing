@@ -66,44 +66,52 @@ const hasSlot = Astro.slots.has("default");
 
 	<div class="mtc-wrap editorial-header__inner">
 		{
-			breadcrumbs.length > 0 && (
-				<nav class="editorial-breadcrumbs" aria-label="Breadcrumb">
-					<ol class="editorial-breadcrumbs__list">
-						{breadcrumbs.map((crumb, index) => {
-							const isCurrent = index === breadcrumbs.length - 1 || !crumb.href;
-							return (
-								<li class="editorial-breadcrumbs__item">
-									{index > 0 && (
-										<span class="editorial-breadcrumbs__sep" aria-hidden="true">
-											/
-										</span>
-									)}
-									{isCurrent ? (
-										<span aria-current="page" class="editorial-breadcrumbs__current">
-											{crumb.label}
-										</span>
-									) : (
-										<a href={crumb.href} class="editorial-breadcrumbs__link">
-											{crumb.label}
-										</a>
-									)}
-								</li>
-							);
-						})}
-					</ol>
-				</nav>
+			(breadcrumbs.length > 0 || watermark) && (
+				<div class="editorial-header__top">
+					{breadcrumbs.length > 0 && (
+						<nav class="editorial-breadcrumbs" aria-label="Breadcrumb">
+							<ol class="editorial-breadcrumbs__list">
+								{breadcrumbs.map((crumb, index) => {
+									const isCurrent =
+										index === breadcrumbs.length - 1 || !crumb.href;
+									return (
+										<li class="editorial-breadcrumbs__item">
+											{index > 0 && (
+												<span
+													class="editorial-breadcrumbs__sep"
+													aria-hidden="true"
+												>
+													/
+												</span>
+											)}
+											{isCurrent ? (
+												<span
+													aria-current="page"
+													class="editorial-breadcrumbs__current"
+												>
+													{crumb.label}
+												</span>
+											) : (
+												<a href={crumb.href} class="editorial-breadcrumbs__link">
+													{crumb.label}
+												</a>
+											)}
+										</li>
+									);
+								})}
+							</ol>
+						</nav>
+					)}
+					{watermark && (
+						<p class="editorial-header__watermark" aria-hidden="true">
+							{watermark}
+						</p>
+					)}
+				</div>
 			)
 		}
 
 		<div class="editorial-header__body">
-			{
-				watermark && (
-					<p class="editorial-header__watermark" aria-hidden="true">
-						{watermark}
-					</p>
-				)
-			}
-
 			<div class="editorial-header__copy">
 				{eyebrow && <p class="mtc-kicker">{eyebrow}</p>}
 				<h1
@@ -136,12 +144,22 @@ const hasSlot = Astro.slots.has("default");
 <style>
 	.editorial-header {
 		position: relative;
-		overflow-x: clip;
+		overflow: hidden;
 		padding-block: clamp(2.5rem, 1.8rem + 3vw, 4.25rem);
 	}
 
 	.editorial-header--charcoal {
-		background: var(--surface-charcoal-deep);
+		display: grid;
+		align-items: center;
+		min-height: clamp(19rem, 26vw, 24.5rem);
+		padding-block: clamp(3rem, 2.2rem + 3.4vw, 4.75rem);
+		background:
+			radial-gradient(
+				ellipse 70% 60% at 78% 24%,
+				hsl(217.5 45% 24% / 0.45),
+				transparent 70%
+			),
+			linear-gradient(135deg, #1b1a1f 0%, #2b2930 100%);
 	}
 
 	.editorial-header--bordered {
@@ -152,6 +170,7 @@ const hasSlot = Astro.slots.has("default");
 		position: absolute;
 		inset: 0;
 		z-index: 0;
+		pointer-events: none;
 	}
 
 	.editorial-header__backdrop :global(.editorial-header__bg-img),
@@ -162,18 +181,26 @@ const hasSlot = Astro.slots.has("default");
 		max-width: none;
 		max-height: none;
 		object-fit: cover;
+		object-position: center 22%;
 		display: block;
 	}
 
 	.editorial-header__scrim {
 		position: absolute;
 		inset: 0;
-		background: linear-gradient(
-			115deg,
-			rgb(20 19 24 / 0.92) 0%,
-			rgb(20 19 24 / 0.82) 55%,
-			rgb(20 19 24 / 0.72) 100%
-		);
+		background:
+			linear-gradient(
+				100deg,
+				rgb(20 19 24 / 0.92) 0%,
+				rgb(20 19 24 / 0.78) 50%,
+				rgb(20 19 24 / 0.46) 100%
+			),
+			linear-gradient(
+				180deg,
+				rgb(20 19 24 / 0.44) 0%,
+				rgb(20 19 24 / 0.2) 45%,
+				rgb(20 19 24 / 0.88) 100%
+			);
 	}
 
 	.editorial-header__inner {
@@ -181,6 +208,14 @@ const hasSlot = Astro.slots.has("default");
 		z-index: 1;
 		display: grid;
 		gap: var(--spacing-5);
+	}
+
+	.editorial-header__top {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: var(--spacing-2) var(--spacing-6);
 	}
 
 	.editorial-breadcrumbs__list {
@@ -229,6 +264,12 @@ const hasSlot = Astro.slots.has("default");
 		color: hsl(217.5 85% 80%);
 	}
 
+	.editorial-header--charcoal .editorial-breadcrumbs__link:focus-visible {
+		outline: 2px solid #ffffff;
+		outline-offset: 2px;
+		border-radius: 2px;
+	}
+
 	.editorial-breadcrumbs__current {
 		color: var(--color-text);
 		font-weight: 500;
@@ -246,28 +287,25 @@ const hasSlot = Astro.slots.has("default");
 
 	.editorial-header__watermark {
 		margin: 0;
-		padding-bottom: var(--spacing-3);
-		border-bottom: 1px solid var(--color-border-subtle);
+		margin-inline-start: auto;
 		font-family: var(--font-heading);
-		font-size: clamp(2.1rem, 1.35rem + 3.2vw, 3.85rem);
+		font-size: clamp(1.45rem, 1.05rem + 1.6vw, 2.25rem);
 		font-weight: 400;
 		font-style: italic;
 		line-height: 1.05;
-		letter-spacing: -0.025em;
-		color: color-mix(in srgb, var(--color-text) 14%, transparent);
-		text-align: end;
+		letter-spacing: -0.02em;
+		color: color-mix(in srgb, var(--color-text) 18%, transparent);
 		user-select: none;
 		pointer-events: none;
 	}
 
 	.editorial-header--charcoal .editorial-header__watermark {
-		border-bottom-color: rgb(255 255 255 / 0.12);
-		color: rgb(255 255 255 / 0.12);
+		color: rgb(255 255 255 / 0.28);
 	}
 
 	@media (max-width: 680px) {
 		.editorial-header__watermark {
-			text-align: start;
+			margin-inline-start: 0;
 		}
 	}
 
@@ -278,14 +316,119 @@ const hasSlot = Astro.slots.has("default");
 	}
 
 	.editorial-header__title {
-		max-width: 22ch;
+		max-width: 24ch;
 	}
 
 	.editorial-header__lead {
-		max-width: 60ch;
+		max-width: 58ch;
+	}
+
+	.editorial-header--charcoal .editorial-header__lead {
+		color: #e4e2ea;
 	}
 
 	.editorial-header__slot {
 		padding-top: var(--spacing-2);
+	}
+
+	.editorial-header--charcoal :global(.mtc-filter-btn) {
+		background: rgb(20 19 24 / 0.62);
+		border-color: rgb(255 255 255 / 0.34);
+		color: #f3f1f6;
+		backdrop-filter: blur(6px);
+		-webkit-backdrop-filter: blur(6px);
+	}
+
+	.editorial-header--charcoal :global(.mtc-filter-btn:hover) {
+		background: rgb(255 255 255 / 0.16);
+		border-color: rgb(255 255 255 / 0.72);
+		color: #ffffff;
+	}
+
+	.editorial-header--charcoal :global(.mtc-filter-btn[aria-pressed="true"]),
+	.editorial-header--charcoal :global(.mtc-filter-btn[aria-current="page"]) {
+		background: hsl(var(--primary));
+		border-color: hsl(217.5 85% 74%);
+		color: #ffffff;
+	}
+
+	.editorial-header--charcoal :global(.mtc-filter-btn:focus-visible) {
+		outline: 2px solid #ffffff;
+		outline-offset: 2px;
+	}
+
+	.editorial-header--charcoal :global(.gallery-filter-status) {
+		color: var(--on-charcoal-muted);
+	}
+
+	@media (forced-colors: active) {
+		.editorial-header--charcoal :global(.mtc-filter-btn) {
+			border: 1px solid ButtonText;
+			background: ButtonFace;
+			color: ButtonText;
+		}
+
+		.editorial-header--charcoal :global(.mtc-filter-btn[aria-pressed="true"]),
+		.editorial-header--charcoal :global(.mtc-filter-btn[aria-current="page"]) {
+			border: 2px solid Highlight;
+			background: Highlight;
+			color: HighlightText;
+		}
+	}
+
+	@keyframes editorial-enter {
+		from {
+			opacity: 0;
+			transform: translate3d(0, 14px, 0);
+		}
+		to {
+			opacity: 1;
+			transform: translate3d(0, 0, 0);
+		}
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		:global(html.mtc-anim) .editorial-breadcrumbs,
+		:global(html.mtc-anim) .editorial-header__watermark,
+		:global(html.mtc-anim) .editorial-header__copy > *,
+		:global(html.mtc-anim) .editorial-header__slot {
+			animation: editorial-enter 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+			animation-delay: var(--header-delay, 0ms);
+		}
+
+		:global(html.mtc-anim) .editorial-breadcrumbs {
+			--header-delay: 0ms;
+		}
+
+		:global(html.mtc-anim) .editorial-header__watermark {
+			--header-delay: 40ms;
+		}
+
+		:global(html.mtc-anim) .editorial-header__copy > *:nth-child(1) {
+			--header-delay: 60ms;
+		}
+
+		:global(html.mtc-anim) .editorial-header__copy > *:nth-child(2) {
+			--header-delay: 120ms;
+		}
+
+		:global(html.mtc-anim) .editorial-header__copy > *:nth-child(3) {
+			--header-delay: 180ms;
+		}
+
+		:global(html.mtc-anim) .editorial-header__slot {
+			--header-delay: 240ms;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.editorial-breadcrumbs,
+		.editorial-header__watermark,
+		.editorial-header__copy > *,
+		.editorial-header__slot {
+			opacity: 1 !important;
+			transform: none !important;
+			animation: none !important;
+		}
 	}
 </style>

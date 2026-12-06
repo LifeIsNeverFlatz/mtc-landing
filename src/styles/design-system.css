@@ -430,25 +430,37 @@
 }
 
 /* ============================================================================
- * 7. NATIVE ACCORDION (MWG-compliant <details> / <summary>)
+ * 7. NATIVE ACCORDION (MWG-compliant <details> / <summary> — clean, boxless)
  * ============================================================================ */
 
 .mtc-accordion {
+	display: block;
 	border-top: 1px solid var(--color-border-strong);
 }
 
 .mtc-accordion details {
+	background: transparent;
+	border: 0;
 	border-bottom: 1px solid var(--color-border);
+	border-radius: 0;
+	box-shadow: none;
+	transition: border-color var(--transition-fast);
+}
+
+.mtc-accordion details[open] {
+	border-bottom-color: var(--color-border-strong);
 }
 
 .mtc-accordion summary {
 	list-style: none;
-	display: flex;
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) 1.5rem;
 	align-items: center;
-	gap: 0.75rem;
-	padding-block: var(--spacing-5);
-	font-size: var(--font-size-base);
-	font-weight: 600;
+	gap: var(--spacing-4);
+	padding: var(--spacing-5) 0;
+	font-size: clamp(0.96875rem, 0.92rem + 0.16vw, 1.0625rem);
+	font-weight: 500;
+	line-height: var(--leading-snug);
 	color: var(--color-text);
 	cursor: pointer;
 	transition: color var(--transition-fast);
@@ -462,21 +474,64 @@
 	color: var(--color-brand);
 }
 
-.mtc-accordion summary::before {
-	content: "";
-	inline-size: 0.95rem;
-	block-size: 0.95rem;
-	flex-shrink: 0;
-	background-color: var(--color-brand);
-	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
-		no-repeat center / contain;
-	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
-		no-repeat center / contain;
-	rotate: -90deg;
+.mtc-accordion summary:focus-visible {
+	outline: 2px solid var(--color-brand);
+	outline-offset: 2px;
+	border-radius: 2px;
 }
 
-.mtc-accordion details[open] > summary::before {
-	rotate: 0deg;
+.mtc-accordion details[open] > summary {
+	color: var(--color-brand);
+}
+
+.mtc-accordion__num {
+	min-width: 1.5rem;
+	color: var(--color-muted);
+	font-weight: 500;
+	transition: color var(--transition-fast);
+}
+
+.mtc-accordion summary:hover .mtc-accordion__num,
+.mtc-accordion details[open] > summary .mtc-accordion__num {
+	color: var(--color-brand);
+}
+
+.mtc-accordion__question {
+	min-width: 0;
+	overflow-wrap: break-word;
+}
+
+.mtc-accordion__icon {
+	display: grid;
+	place-items: center;
+	width: 1.5rem;
+	height: 1.5rem;
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+	color: var(--color-text-secondary);
+	flex-shrink: 0;
+	transition: color var(--transition-fast);
+}
+
+.mtc-accordion__icon svg {
+	width: 15px;
+	height: 15px;
+}
+
+.mtc-accordion summary:hover .mtc-accordion__icon,
+.mtc-accordion details[open] .mtc-accordion__icon {
+	color: var(--color-brand);
+}
+
+.mtc-accordion__icon-v {
+	transform-box: fill-box;
+	transform-origin: center;
+}
+
+.mtc-accordion details[open] .mtc-accordion__icon-v {
+	opacity: 0;
+	transform: rotate(90deg) scaleY(0);
 }
 
 .mtc-accordion details::details-content {
@@ -490,16 +545,37 @@
 }
 
 .mtc-accordion__body {
-	padding-inline-start: 1.7rem;
-	padding-block-end: var(--spacing-5);
+	padding: 0 var(--spacing-8) var(--spacing-6) calc(1.5rem + var(--spacing-4));
+	max-width: 66ch;
 	font-size: var(--font-size-sm);
 	line-height: var(--leading-relaxed);
 	color: var(--color-text-secondary);
 }
 
+.mtc-accordion__body p + p {
+	margin-top: var(--spacing-3);
+}
+
+.mtc-accordion__body a {
+	color: var(--color-brand);
+}
+
+@media (max-width: 640px) {
+	.mtc-accordion summary {
+		gap: var(--spacing-3);
+		padding: var(--spacing-4) 0;
+	}
+
+	.mtc-accordion__body {
+		padding: 0 0 var(--spacing-5) 0;
+	}
+}
+
 @media (prefers-reduced-motion: no-preference) {
-	.mtc-accordion summary::before {
-		transition: rotate 200ms var(--ease-out);
+	.mtc-accordion__icon-v {
+		transition:
+			transform 200ms var(--ease-out),
+			opacity 160ms var(--ease-out);
 	}
 
 	.mtc-accordion details::details-content {
@@ -609,6 +685,18 @@
 	.mtc-filter-btn[aria-pressed="true"],
 	.mtc-filter-btn[aria-current="page"] {
 		border: 1px solid CanvasText;
+	}
+
+	.mtc-accordion {
+		border-top: 1px solid CanvasText;
+	}
+
+	.mtc-accordion details {
+		border-bottom: 1px solid CanvasText;
+	}
+
+	.mtc-accordion details[open] .mtc-accordion__icon {
+		color: Highlight;
 	}
 }
 

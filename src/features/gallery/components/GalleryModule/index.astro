@@ -1,5 +1,10 @@
 ---
-import type { ContentEntry, InferCollectionData, TaxonomyTerm } from "emdash";
+import type {
+	ContentEntry,
+	ImageValue,
+	InferCollectionData,
+	TaxonomyTerm,
+} from "emdash";
 import { Image } from "emdash/ui";
 import EditorialPageHeader from "../../../../components/shared/EditorialPageHeader/index.astro";
 import Band from "../../../../components/ui/Band.astro";
@@ -28,6 +33,8 @@ interface Props {
 	heading?: string | null;
 	lead?: string | null;
 	watermark?: string | null;
+	bannerImage?: ImageValue | null;
+	headerTheme?: "charcoal" | "white" | "grey" | null;
 }
 
 const {
@@ -41,7 +48,13 @@ const {
 	heading = "Galeri Praktik & Kegiatan MTC Internasional",
 	lead = "Dokumentasi nyata sesi praktik laboratorium housekeeping, layanan restoran, bartending, tata boga, dan spa therapist di Denpasar, Bali.",
 	watermark = "Life on campus",
+	bannerImage = null,
+	headerTheme = "charcoal",
 } = Astro.props;
+
+const visibleAlbumTerms = albumTerms.filter(
+	(term) => (albumCounts[term.slug] ?? 0) > 0 || activeAlbum?.slug === term.slug,
+);
 
 const whatsappHref = buildWhatsappHref(
 	siteConfig.whatsappNumber,
@@ -54,11 +67,12 @@ const whatsappHref = buildWhatsappHref(
 	eyebrow={eyebrow}
 	heading={heading || "Galeri Praktik & Kegiatan MTC Internasional"}
 	lead={lead}
-	theme="white"
+	theme={headerTheme ?? "charcoal"}
+	backgroundImage={bannerImage}
 	watermark={watermark}
 >
 	{
-		albumTerms.length > 0 && (
+		visibleAlbumTerms.length > 0 && (
 			<nav class="gallery-filter-nav" aria-label="Filter album galeri">
 				<div class="mtc-filter-bar">
 					<a
@@ -68,7 +82,7 @@ const whatsappHref = buildWhatsappHref(
 					>
 						Semua ({totalCount})
 					</a>
-					{albumTerms.map((term) => (
+					{visibleAlbumTerms.map((term) => (
 						<a
 							href={`/gallery?album=${encodeURIComponent(term.slug)}`}
 							class="mtc-filter-btn"
@@ -465,6 +479,10 @@ const whatsappHref = buildWhatsappHref(
 
 	.gallery-filter-status {
 		margin: 0;
+		color: var(--on-charcoal-muted);
+	}
+
+	:global(.editorial-header--bordered) .gallery-filter-status {
 		color: var(--color-text-secondary);
 	}
 

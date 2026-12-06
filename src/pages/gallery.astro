@@ -85,6 +85,19 @@ const galleryBlock =
 	gallerySection && gallerySection._type === "gallery_showcase"
 		? gallerySection
 		: null;
+const headerSection = (galleryPage?.data.sections ?? []).find(
+	(s) => s._type === "page_header",
+);
+const headerBlock =
+	headerSection && headerSection._type === "page_header"
+		? headerSection
+		: null;
+const bannerImage =
+	headerBlock?.background_image ??
+	allItems[1]?.entry.data.image ??
+	allItems[0]?.entry.data.image ??
+	null;
+const headerTheme = headerBlock?.theme ?? "charcoal";
 
 const siteConfig = resolveSiteConfig(siteConfigResult.entry?.data);
 const { siteTitle, siteTagline } = resolveBlogSiteIdentity(
@@ -127,5 +140,7 @@ const seo = galleryPage
 		heading={galleryBlock?.heading}
 		lead={galleryPage?.data.subtitle}
 		watermark={galleryBlock?.watermark}
+		bannerImage={bannerImage}
+		headerTheme={headerTheme}
 	/>
 </Base>

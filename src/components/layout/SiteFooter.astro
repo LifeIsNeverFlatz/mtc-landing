@@ -191,139 +191,9 @@ const whatsappHref = waDigits ? `https://wa.me/${waDigits}` : undefined;
 			<p class="site-footer__meta">
 				{`© ${year} ${copyrightText}`}
 			</p>
-			<div class="theme-switcher" role="group" aria-label="Mode warna halaman">
-				<button
-					type="button"
-					class="theme-btn"
-					data-theme="light"
-					aria-pressed="false"
-				>
-					<svg
-						viewBox="0 0 24 24"
-						fill="none"
-						stroke="currentColor"
-						stroke-width="1.75"
-						stroke-linecap="round"
-						stroke-linejoin="round"
-						aria-hidden="true"
-					>
-						<circle cx="12" cy="12" r="4" />
-						<path
-							d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
-						/>
-					</svg>
-					<span>Light</span>
-				</button>
-				<button
-					type="button"
-					class="theme-btn"
-					data-theme="dark"
-					aria-pressed="false"
-				>
-					<svg
-						viewBox="0 0 24 24"
-						fill="none"
-						stroke="currentColor"
-						stroke-width="1.75"
-						stroke-linecap="round"
-						stroke-linejoin="round"
-						aria-hidden="true"
-					>
-						<path
-							d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"
-						/>
-					</svg>
-					<span>Dark</span>
-				</button>
-				<button
-					type="button"
-					class="theme-btn active"
-					data-theme="system"
-					aria-pressed="true"
-				>
-					<svg
-						viewBox="0 0 24 24"
-						fill="none"
-						stroke="currentColor"
-						stroke-width="1.75"
-						stroke-linecap="round"
-						stroke-linejoin="round"
-						aria-hidden="true"
-					>
-						<rect x="2" y="3" width="20" height="14" rx="2" />
-						<path d="M8 21h8M12 17v4" />
-					</svg>
-					<span>System</span>
-				</button>
-			</div>
 		</div>
 	</div>
 </footer>
-
-<script>
-	type ThemeMode = "light" | "dark" | "system";
-
-	const STORAGE_KEY = "mtc-theme";
-	const metaScheme = document.querySelector<HTMLMetaElement>(
-		'meta[name="color-scheme"]',
-	);
-	const themeBtns = document.querySelectorAll<HTMLButtonElement>(".theme-btn");
-
-	function readStoredTheme(): ThemeMode {
-		try {
-			const value = localStorage.getItem(STORAGE_KEY);
-			if (value === "light" || value === "dark") {
-				return value;
-			}
-		} catch {
-			// Storage access may be blocked; default to system
-		}
-		return "system";
-	}
-
-	function applyTheme(mode: ThemeMode, persist: boolean) {
-		if (metaScheme) {
-			metaScheme.setAttribute(
-				"content",
-				mode === "light" || mode === "dark" ? mode : "light dark",
-			);
-		}
-
-		themeBtns.forEach((btn) => {
-			const active = btn.dataset.theme === mode;
-			btn.classList.toggle("active", active);
-			btn.setAttribute("aria-pressed", String(active));
-		});
-
-		if (persist) {
-			try {
-				if (mode === "system") {
-					localStorage.removeItem(STORAGE_KEY);
-				} else {
-					localStorage.setItem(STORAGE_KEY, mode);
-				}
-			} catch {
-				// Ignore storage errors so UI override still applies in-memory
-			}
-		}
-	}
-
-	applyTheme(readStoredTheme(), false);
-
-	themeBtns.forEach((btn) => {
-		btn.addEventListener("click", () => {
-			const candidate = btn.dataset.theme;
-			const mode: ThemeMode =
-				candidate === "light" || candidate === "dark" ? candidate : "system";
-			applyTheme(mode, true);
-		});
-	});
-
-	window.addEventListener("storage", (e) => {
-		if (e.key !== STORAGE_KEY && e.key !== null) return;
-		applyTheme(readStoredTheme(), false);
-	});
-</script>
 
 <style>
 	.site-footer {
@@ -358,9 +228,10 @@ const whatsappHref = waDigits ? `https://wa.me/${waDigits}` : undefined;
 	}
 
 	.wordmark__logo {
-		height: 36px;
+		display: block;
+		height: 42px;
 		width: auto;
-		max-width: 180px;
+		max-width: 200px;
 		object-fit: contain;
 	}
 
@@ -531,66 +402,6 @@ const whatsappHref = waDigits ? `https://wa.me/${waDigits}` : undefined;
 		color: var(--on-charcoal-muted);
 	}
 
-	.theme-switcher {
-		display: inline-flex;
-		align-items: center;
-		gap: 2px;
-		padding: 3px;
-		border-radius: 2px;
-		background: rgb(255 255 255 / 0.06);
-		border: 1px solid rgb(255 255 255 / 0.14);
-	}
-
-	.theme-btn {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.35rem;
-		min-height: 1.85rem;
-		padding: 0.25rem 0.65rem;
-		border: 1px solid transparent;
-		border-radius: 2px;
-		background: transparent;
-		color: var(--on-charcoal-muted);
-		font-family: var(--font-mono);
-		font-size: 0.7rem;
-		letter-spacing: 0.04em;
-		line-height: 1;
-		cursor: pointer;
-		transition:
-			color var(--transition-fast),
-			background-color var(--transition-fast);
-	}
-
-	.theme-btn:hover {
-		color: var(--on-charcoal);
-		background: rgb(255 255 255 / 0.08);
-	}
-
-	.theme-btn.active,
-	.theme-btn[aria-pressed="true"] {
-		background: var(--on-charcoal);
-		color: var(--surface-charcoal-deep);
-	}
-
-	.theme-btn:focus-visible {
-		outline: 2px solid var(--on-charcoal);
-		outline-offset: 2px;
-	}
-
-	.theme-btn svg {
-		width: 14px;
-		height: 14px;
-		flex-shrink: 0;
-	}
-
-	@media (forced-colors: active) {
-		.theme-btn.active,
-		.theme-btn[aria-pressed="true"] {
-			border: 1px solid CanvasText;
-			outline: 1px solid CanvasText;
-		}
-	}
-
 	@media (max-width: 960px) {
 		.site-footer__grid {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -632,10 +443,6 @@ const whatsappHref = waDigits ? `https://wa.me/${waDigits}` : undefined;
 		.site-footer__bottom {
 			background: none;
 			border-top-color: var(--color-border);
-		}
-
-		.theme-switcher {
-			display: none;
 		}
 	}
 </style>

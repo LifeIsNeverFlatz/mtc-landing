@@ -1,5 +1,5 @@
 ---
-import type { ContentEntry, InferCollectionData } from "emdash";
+import type { ContentEntry, ImageValue, InferCollectionData } from "emdash";
 import type {
 	PageSectionsBlock,
 	PageSectionsContactSectionBlock,
@@ -27,9 +27,16 @@ interface Props {
 	programs: ProgramEntry[];
 	faqs: FaqEntry[];
 	siteConfig: SiteConfigData;
+	fallbackBackgroundImage?: ImageValue | null;
 }
 
-const { sections, programs, faqs, siteConfig } = Astro.props;
+const {
+	sections,
+	programs,
+	faqs,
+	siteConfig,
+	fallbackBackgroundImage = null,
+} = Astro.props;
 
 const headerBlock = sections.find(
 	(s): s is PageSectionsPageHeaderBlock => s._type === "page_header",
@@ -95,7 +102,7 @@ const groupedFaqs = activeTopics
 	lead={headerBlock?.lead ||
 		"Mimpi besar kamu untuk bekerja di luar negeri dimulai dari satu langkah kecil. Kami siap mendengarkan aspirasi kamu dan menjawab semua pertanyaan kamu bersama orang tua."}
 	theme={headerBlock?.theme ?? "charcoal"}
-	backgroundImage={headerBlock?.background_image}
+	backgroundImage={headerBlock?.background_image ?? fallbackBackgroundImage}
 />
 
 <Band id="konsultasi" surface="white" labelledBy="contact-heading">
@@ -247,7 +254,13 @@ const groupedFaqs = activeTopics
 						aria-labelledby={`faq-topic-heading-${group.topic}`}
 					>
 						<div class="faq-topic__aside">
-							<span class="mtc-mono faq-topic__code">{group.code}</span>
+							<p class="mtc-mono faq-topic__meta">
+								<span class="faq-topic__code">{group.code}</span>
+								<span class="faq-topic__sep" aria-hidden="true">/</span>
+								<span class="faq-topic__count">
+									{group.items.length} Pertanyaan
+								</span>
+							</p>
 							<h3
 								id={`faq-topic-heading-${group.topic}`}
 								class="mtc-heading mtc-h3 faq-topic__title"
@@ -265,9 +278,7 @@ const groupedFaqs = activeTopics
 				))}
 			</div>
 		) : (
-			<div class="mtc-card faq-empty">
-				<p>Daftar pertanyaan umum belum tersedia saat ini.</p>
-			</div>
+			<p class="faq-empty">Daftar pertanyaan umum belum tersedia saat ini.</p>
 		)
 	}
 </Band>
@@ -382,19 +393,19 @@ const groupedFaqs = activeTopics
 		color: var(--color-text-secondary);
 	}
 
-	/* Grouped FAQ by 5 topics */
+	/* Grouped FAQ by 5 topics (clean, boxless editorial layout) */
 	.faq-topics {
 		display: grid;
-		gap: var(--spacing-10);
+		gap: var(--spacing-12);
 	}
 
 	.faq-topic {
 		display: grid;
 		grid-template-columns: minmax(0, 0.55fr) minmax(0, 1.45fr);
 		align-items: start;
-		gap: var(--spacing-6) clamp(2rem, 4vw, 4rem);
-		padding-top: var(--spacing-6);
-		border-top: 1px solid var(--color-border-strong);
+		gap: var(--spacing-6) clamp(2rem, 4vw, 4.5rem);
+		padding-top: var(--spacing-10);
+		border-top: 1px solid var(--color-border);
 	}
 
 	.faq-topic:first-child {
@@ -405,6 +416,22 @@ const groupedFaqs = activeTopics
 	.faq-topic__aside {
 		display: grid;
 		gap: var(--spacing-2);
+		padding-top: var(--spacing-1);
+	}
+
+	@media (min-width: 961px) {
+		.faq-topic__aside {
+			position: sticky;
+			top: calc(var(--header-height, var(--nav-height)) + var(--spacing-6));
+		}
+	}
+
+	.faq-topic__meta {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--spacing-2);
+		margin: 0;
+		color: var(--color-muted);
 	}
 
 	.faq-topic__code {
@@ -412,12 +439,22 @@ const groupedFaqs = activeTopics
 		font-weight: 600;
 	}
 
+	.faq-topic__sep {
+		color: var(--color-border-strong);
+	}
+
+	.faq-topic__count {
+		color: var(--color-muted);
+	}
+
 	.faq-topic__title {
 		color: var(--color-text);
+		max-width: 24ch;
 	}
 
 	.faq-empty {
-		padding: var(--spacing-6);
+		padding-block: var(--spacing-6);
+		border-top: 1px solid var(--color-border);
 		color: var(--color-text-secondary);
 	}
 
@@ -425,6 +462,10 @@ const groupedFaqs = activeTopics
 		.contact-split,
 		.faq-topic {
 			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.faq-topic__aside {
+			position: static;
 		}
 	}
 </style>

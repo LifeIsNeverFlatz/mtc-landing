@@ -1013,6 +1013,55 @@ const isRegistrationExternal = /^https?:\/\//i.test(registrationUrl);
 		}
 	}
 
+	@media (min-width: 1121px) and (max-width: 1200px) {
+		.site-header__inner {
+			gap: var(--spacing-2);
+		}
+
+		.wordmark {
+			gap: 0.5rem;
+		}
+
+		.wordmark__title {
+			font-size: 1rem;
+		}
+
+		.wordmark__sub {
+			letter-spacing: 0.09em;
+		}
+
+		.site-nav__list {
+			gap: 0;
+		}
+
+		.site-nav__link {
+			padding: 0.5rem 0.45rem;
+			font-size: 0.8125rem;
+		}
+
+		.site-nav__submenu-toggle {
+			width: 1.5rem;
+		}
+
+		.site-search {
+			width: 128px;
+		}
+
+		.site-header__actions {
+			gap: var(--spacing-1);
+		}
+
+		.header-cta-group {
+			gap: var(--spacing-1);
+		}
+
+		.header-cta-group :global(.mtc-btn) {
+			min-height: 2.15rem;
+			padding-inline: 0.6rem;
+			font-size: 0.75rem;
+		}
+	}
+
 	/* Collapsible Navigation Panel (<= 1120px) */
 	@media (max-width: 1120px) {
 		.nav-toggle {
@@ -1124,6 +1173,15 @@ const isRegistrationExternal = /^https?:\/\//i.test(registrationUrl);
 			min-height: 2.75rem;
 		}
 
+		.wordmark {
+			flex-shrink: 1;
+			min-width: 0;
+		}
+
+		.wordmark__logo {
+			max-width: min(160px, 100%);
+		}
+
 		.wordmark__title {
 			font-size: 0.98rem;
 		}
@@ -1131,6 +1189,8 @@ const isRegistrationExternal = /^https?:\/\//i.test(registrationUrl);
 		.wordmark__sub {
 			font-size: 0.5625rem;
 			letter-spacing: 0.1em;
+			overflow: hidden;
+			text-overflow: ellipsis;
 		}
 	}
 

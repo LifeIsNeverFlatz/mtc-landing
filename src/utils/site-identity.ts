@@ -12,8 +12,9 @@ export interface BlogSiteIdentitySettings {
 	favicon?: MediaReference;
 }
 
-const DEFAULT_SITE_TITLE = "My Blog";
-const DEFAULT_SITE_TAGLINE = "Thoughts, stories, and ideas.";
+const DEFAULT_SITE_TITLE = "MTC Internasional";
+const DEFAULT_SITE_TAGLINE =
+	"Kuliah Singkat, Cepat Kerja — Sekolah Vokasi Perhotelan & Spa Berstandar Internasional di Bali.";
 
 export function resolveBlogSiteIdentity(settings?: BlogSiteIdentitySettings) {
 	return {

@@ -1,17 +1,32 @@
 import type { APIRoute } from "astro";
-import { getEmDashCollection, getSiteSettings } from "emdash";
+import { getEmDashCollection, getSiteSettingsWithCacheHint } from "emdash";
 
 import { getSiteLocale } from "../utils/locale";
 import { resolveBlogSiteIdentity } from "../utils/site-identity";
 
-export const GET: APIRoute = async ({ site, url }) => {
+export const GET: APIRoute = async ({ site, url, cache }) => {
 	const siteUrl = site ?? new URL(url.origin);
-	const { siteTitle, siteTagline } = resolveBlogSiteIdentity(await getSiteSettings());
+	const [siteSettingsResult, postsResult] = await Promise.all([
+		getSiteSettingsWithCacheHint(),
+		getEmDashCollection("posts", {
+			orderBy: { published_at: "desc" },
+			limit: 20,
+		}),
+	]);
 
-	const { entries: posts } = await getEmDashCollection("posts", {
-		orderBy: { published_at: "desc" },
-		limit: 20,
-	});
+	if (cache?.enabled) {
+		if (siteSettingsResult.cacheHint) {
+			cache.set(siteSettingsResult.cacheHint);
+		}
+		if (postsResult.cacheHint) {
+			cache.set(postsResult.cacheHint);
+		}
+	}
+
+	const { siteTitle, siteTagline } = resolveBlogSiteIdentity(
+		siteSettingsResult.data,
+	);
+	const { entries: posts } = postsResult;
 
 	const items = posts
 		.map((post) => {
@@ -19,7 +34,7 @@ export const GET: APIRoute = async ({ site, url }) => {
 			const pubDate = post.data.publishedAt.toUTCString();
 
 			const postUrl = new URL(`/posts/${post.id}`, siteUrl).href;
-			const title = escapeXml(post.data.title || "Untitled");
+			const title = escapeXml(post.data.title || "Tanpa Judul");
 			const description = escapeXml(post.data.excerpt || "");
 
 			return `    <item>
@@ -38,9 +53,9 @@ export const GET: APIRoute = async ({ site, url }) => {
   <channel>
     <title>${escapeXml(siteTitle)}</title>
     <description>${escapeXml(siteTagline)}</description>
-	<link>${siteUrl.href}</link>
-	<atom:link href="${new URL("/rss.xml", siteUrl).href}" rel="self" type="application/rss+xml"/>
-    <language>${getSiteLocale() ?? "en-us"}</language>
+    <link>${siteUrl.href}</link>
+    <atom:link href="${new URL("/rss.xml", siteUrl).href}" rel="self" type="application/rss+xml"/>
+    <language>${getSiteLocale() ?? "id-ID"}</language>
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
 ${items}
   </channel>

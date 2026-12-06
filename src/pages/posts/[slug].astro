@@ -12,7 +12,7 @@ import Base from "../../layouts/Base.astro";
 import Byline from "../../components/Byline.astro";
 import PostCard from "../../components/PostCard.astro";
 import { formatDate } from "../../utils/locale";
-import { getReadingTime } from "../../utils/reading-time";
+import { formatReadingTime, getReadingTime } from "../../utils/reading-time";
 import { resolveBlogSiteIdentity } from "../../utils/site-identity";
 import "../../styles/prose.css";
 
@@ -146,7 +146,7 @@ const hasHeadings = (post.data.content ?? []).some(
 					</a>
 					{
 						tags.length > 0 && (
-							<ul class="chips post-header__tags" aria-label="Tags">
+							<ul class="chips post-header__tags" aria-label="Tag">
 								{tags.map((t) => (
 									<li>
 										<a href={`/tag/${t.slug}`} class="chip">
@@ -177,7 +177,7 @@ const hasHeadings = (post.data.content ?? []).some(
 									</time>
 								)
 							}
-							<span>{readingTime} menit baca</span>
+							<span>{formatReadingTime(readingTime)}</span>
 						</p>
 					</div>
 				</div>
@@ -230,7 +230,7 @@ const hasHeadings = (post.data.content ?? []).some(
 						}
 						<div class="post-fact">
 							<dt class="eyebrow">Waktu baca</dt>
-							<dd>{readingTime} menit</dd>
+							<dd>{formatReadingTime(readingTime)}</dd>
 						</div>
 					</dl>
 				</div>

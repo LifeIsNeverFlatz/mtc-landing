@@ -556,7 +556,7 @@ const fallbackWaHref = buildWhatsappHref(siteConfig.whatsappNumber);
 		margin: 0;
 		font-size: var(--font-size-xs);
 		font-weight: 500;
-		color: light-dark(#b42318, #fda29b);
+		color: var(--color-danger);
 	}
 
 	.contact-error[hidden] {
@@ -564,8 +564,8 @@ const fallbackWaHref = buildWhatsappHref(siteConfig.whatsappNumber);
 	}
 
 	:global(.mtc-field) :is(input, textarea).is-invalid {
-		border-color: light-dark(#b42318, #f97066);
-		background: light-dark(#fef3f2, rgb(180 35 24 / 0.16));
+		border-color: var(--color-danger-border);
+		background: var(--color-danger-bg);
 	}
 
 	/* Keep honeypot direction-safe outside visual flow without display:none */
@@ -597,8 +597,8 @@ const fallbackWaHref = buildWhatsappHref(siteConfig.whatsappNumber);
 	}
 
 	.contact-status--error {
-		border-inline-start-color: light-dark(#b42318, #f97066);
-		background: light-dark(#fef3f2, rgb(180 35 24 / 0.18));
+		border-inline-start-color: var(--color-danger-border);
+		background: var(--color-danger-bg);
 	}
 
 	.contact-status--success {

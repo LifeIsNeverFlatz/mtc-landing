@@ -72,7 +72,7 @@
 }
 
 .mtc-section--charcoal .mtc-kicker {
-	color: hsl(217.5 80% 76%);
+	color: var(--on-charcoal-link);
 }
 
 .mtc-heading {
@@ -150,7 +150,7 @@
 	min-height: 2.9rem;
 	padding: 0.7rem 1.45rem;
 	border: 1px solid transparent;
-	border-radius: 2px;
+	border-radius: var(--radius-sharp);
 	background: var(--color-brand);
 	color: var(--color-on-brand);
 	font-family: var(--font-body);
@@ -203,12 +203,12 @@
 .mtc-btn--outline-light {
 	background: transparent;
 	border-color: rgb(255 255 255 / 0.45);
-	color: #ffffff;
+	color: var(--on-charcoal);
 }
 
 .mtc-btn--outline-light:hover {
-	background: #ffffff;
-	border-color: #ffffff;
+	background: var(--on-charcoal);
+	border-color: var(--on-charcoal);
 	color: var(--surface-charcoal-deep);
 }
 
@@ -242,11 +242,11 @@
 
 .mtc-section--charcoal .mtc-text-link {
 	color: var(--on-charcoal);
-	border-bottom-color: hsl(217.5 80% 76%);
+	border-bottom-color: var(--on-charcoal-link);
 }
 
 .mtc-section--charcoal .mtc-text-link:hover {
-	color: hsl(217.5 80% 76%);
+	color: var(--on-charcoal-link);
 }
 
 .mtc-text-link svg {
@@ -264,7 +264,7 @@
 .mtc-filter-btn {
 	padding: 0.45rem 0.95rem;
 	border: 1px solid var(--color-border-strong);
-	border-radius: 2px;
+	border-radius: var(--radius-sharp);
 	background: var(--color-surface);
 	color: var(--color-text-secondary);
 	font-family: var(--font-body);
@@ -477,7 +477,7 @@
 .mtc-accordion summary:focus-visible {
 	outline: 2px solid var(--color-brand);
 	outline-offset: 2px;
-	border-radius: 2px;
+	border-radius: var(--radius-sharp);
 }
 
 .mtc-accordion details[open] > summary {
@@ -623,7 +623,7 @@
 	min-height: 2.75rem;
 	padding: 0.6rem 0.85rem;
 	border: 1px solid var(--color-border-strong);
-	border-radius: 2px;
+	border-radius: var(--radius-sharp);
 	background: var(--color-bg);
 	color: var(--color-text);
 	font-family: var(--font-body);

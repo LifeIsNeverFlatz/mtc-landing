@@ -156,10 +156,10 @@ const hasSlot = Astro.slots.has("default");
 		background:
 			radial-gradient(
 				ellipse 70% 60% at 78% 24%,
-				hsl(217.5 45% 24% / 0.45),
+				var(--hero-tint-soft),
 				transparent 70%
 			),
-			linear-gradient(135deg, #1b1a1f 0%, #2b2930 100%);
+			var(--hero-gradient);
 	}
 
 	.editorial-header--bordered {
@@ -261,13 +261,13 @@ const hasSlot = Astro.slots.has("default");
 	}
 
 	.editorial-header--charcoal .editorial-breadcrumbs__link:hover {
-		color: hsl(217.5 85% 80%);
+		color: var(--on-charcoal-accent);
 	}
 
 	.editorial-header--charcoal .editorial-breadcrumbs__link:focus-visible {
-		outline: 2px solid #ffffff;
+		outline: 2px solid var(--on-charcoal);
 		outline-offset: 2px;
-		border-radius: 2px;
+		border-radius: var(--radius-sharp);
 	}
 
 	.editorial-breadcrumbs__current {
@@ -324,7 +324,7 @@ const hasSlot = Astro.slots.has("default");
 	}
 
 	.editorial-header--charcoal .editorial-header__lead {
-		color: #e4e2ea;
+		color: var(--on-charcoal-secondary);
 	}
 
 	.editorial-header__slot {
@@ -334,7 +334,7 @@ const hasSlot = Astro.slots.has("default");
 	.editorial-header--charcoal :global(.mtc-filter-btn) {
 		background: rgb(20 19 24 / 0.62);
 		border-color: rgb(255 255 255 / 0.34);
-		color: #f3f1f6;
+		color: var(--on-charcoal);
 		backdrop-filter: blur(6px);
 		-webkit-backdrop-filter: blur(6px);
 	}
@@ -342,18 +342,18 @@ const hasSlot = Astro.slots.has("default");
 	.editorial-header--charcoal :global(.mtc-filter-btn:hover) {
 		background: rgb(255 255 255 / 0.16);
 		border-color: rgb(255 255 255 / 0.72);
-		color: #ffffff;
+		color: var(--on-charcoal);
 	}
 
 	.editorial-header--charcoal :global(.mtc-filter-btn[aria-pressed="true"]),
 	.editorial-header--charcoal :global(.mtc-filter-btn[aria-current="page"]) {
-		background: hsl(var(--primary));
-		border-color: hsl(217.5 85% 74%);
-		color: #ffffff;
+		background: var(--brand-fixed);
+		border-color: var(--on-charcoal-accent-border);
+		color: var(--on-brand-fixed);
 	}
 
 	.editorial-header--charcoal :global(.mtc-filter-btn:focus-visible) {
-		outline: 2px solid #ffffff;
+		outline: 2px solid var(--on-charcoal);
 		outline-offset: 2px;
 	}
 

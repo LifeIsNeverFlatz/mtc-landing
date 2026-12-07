@@ -435,10 +435,10 @@ const hasHeadings = (post.data.content ?? []).some(
 		background:
 			radial-gradient(
 				ellipse 70% 60% at 78% 24%,
-				hsl(217.5 45% 24% / 0.45),
+				var(--hero-tint-soft),
 				transparent 70%
 			),
-			linear-gradient(135deg, #1b1a1f 0%, #2b2930 100%);
+			var(--hero-gradient);
 	}
 
 	.post-banner__backdrop {
@@ -500,13 +500,13 @@ const hasHeadings = (post.data.content ?? []).some(
 	}
 
 	.back-link:hover {
-		color: #ffffff;
+		color: var(--on-charcoal);
 	}
 
 	.back-link:focus-visible {
-		outline: 2px solid #ffffff;
+		outline: 2px solid var(--on-charcoal);
 		outline-offset: 3px;
-		border-radius: 2px;
+		border-radius: var(--radius-sharp);
 	}
 
 	.back-link:hover svg {
@@ -532,7 +532,7 @@ const hasHeadings = (post.data.content ?? []).some(
 		min-height: 1.75rem;
 		padding: 0.2rem 0.65rem;
 		border: 1px solid rgb(255 255 255 / 0.28);
-		border-radius: 2px;
+		border-radius: var(--radius-sharp);
 		background: rgb(255 255 255 / 0.08);
 		font-family: var(--font-mono);
 		font-size: 0.72rem;
@@ -546,9 +546,9 @@ const hasHeadings = (post.data.content ?? []).some(
 	}
 
 	.post-banner__chip--category {
-		background: hsl(var(--primary) / 0.78);
-		border-color: hsl(217.5 85% 74% / 0.65);
-		color: #ffffff;
+		background: var(--on-charcoal-pill-bg);
+		border-color: var(--on-charcoal-accent-border-soft);
+		color: var(--on-charcoal);
 		font-weight: 600;
 	}
 
@@ -559,17 +559,17 @@ const hasHeadings = (post.data.content ?? []).some(
 	}
 
 	.post-banner__chip:focus-visible {
-		outline: 2px solid #ffffff;
+		outline: 2px solid var(--on-charcoal);
 		outline-offset: 2px;
 	}
 
 	.post-banner__title {
-		color: #ffffff;
+		color: var(--on-charcoal);
 		max-width: 24ch;
 	}
 
 	.post-banner__lead {
-		color: #e2dfe7;
+		color: var(--on-charcoal-secondary);
 		max-width: 62ch;
 	}
 
@@ -614,7 +614,7 @@ const hasHeadings = (post.data.content ?? []).some(
 		position: relative;
 		overflow: hidden;
 		aspect-ratio: 16 / 9;
-		border-radius: 2px;
+		border-radius: var(--radius-sharp);
 		border: 1px solid rgb(255 255 255 / 0.16);
 		background: var(--surface-charcoal);
 	}
@@ -665,7 +665,7 @@ const hasHeadings = (post.data.content ?? []).some(
 		background: var(--color-surface);
 		border: 1px solid var(--color-border);
 		border-top: 2px solid var(--color-brand);
-		border-radius: 2px;
+		border-radius: var(--radius-sharp);
 		padding: var(--spacing-4);
 	}
 
@@ -704,7 +704,7 @@ const hasHeadings = (post.data.content ?? []).some(
 		align-items: center;
 		padding: 0.15rem 0.45rem;
 		border: 1px solid var(--surface-mist-border);
-		border-radius: 2px;
+		border-radius: var(--radius-sharp);
 		background: var(--surface-mist);
 		font-size: 0.75rem;
 		font-weight: 500;
@@ -728,7 +728,7 @@ const hasHeadings = (post.data.content ?? []).some(
 	.post-widgets :global(.widget) {
 		background: var(--surface-grey);
 		border: 1px solid var(--color-border);
-		border-radius: 2px;
+		border-radius: var(--radius-sharp);
 		padding: var(--spacing-4);
 	}
 
@@ -891,7 +891,7 @@ const hasHeadings = (post.data.content ?? []).some(
 		height: 2.35rem;
 		padding: 0 var(--spacing-3);
 		border: 1px solid var(--color-border-strong);
-		border-radius: 2px;
+		border-radius: var(--radius-sharp);
 		background: var(--color-surface);
 		color: var(--color-text);
 		font: inherit;
@@ -922,7 +922,7 @@ const hasHeadings = (post.data.content ?? []).some(
 		height: 2.35rem;
 		padding-inline: var(--spacing-3);
 		border: 1px solid var(--color-brand);
-		border-radius: 2px;
+		border-radius: var(--radius-sharp);
 		background: var(--color-brand);
 		color: var(--color-on-brand);
 		font: inherit;
@@ -973,7 +973,7 @@ const hasHeadings = (post.data.content ?? []).some(
 		flex-shrink: 0;
 		padding: 0.12rem 0.4rem;
 		border: 1px solid var(--color-border);
-		border-radius: 2px;
+		border-radius: var(--radius-sharp);
 		background: var(--color-surface);
 		font-family: var(--font-mono);
 		font-size: 0.7rem;
@@ -1005,7 +1005,7 @@ const hasHeadings = (post.data.content ?? []).some(
 		min-height: 1.7rem;
 		padding: 0.2rem 0.55rem;
 		border: 1px solid var(--surface-mist-border);
-		border-radius: 2px;
+		border-radius: var(--radius-sharp);
 		background: var(--surface-mist);
 		font-size: var(--font-size-xs);
 		font-weight: 500;
@@ -1052,7 +1052,7 @@ const hasHeadings = (post.data.content ?? []).some(
 		grid-row: span 2;
 		width: 40px;
 		height: 40px;
-		border-radius: 2px;
+		border-radius: var(--radius-sharp);
 		object-fit: cover;
 		outline: 1px solid var(--color-media-outline);
 		outline-offset: -1px;
@@ -1091,7 +1091,7 @@ const hasHeadings = (post.data.content ?? []).some(
 
 	/* Related posts cards aligned with editorial 2px geometry */
 	.related-grid :global(.post--card) {
-		border-radius: 2px;
+		border-radius: var(--radius-sharp);
 		border: 1px solid var(--color-border);
 		box-shadow: none;
 	}
@@ -1106,7 +1106,7 @@ const hasHeadings = (post.data.content ?? []).some(
 	}
 
 	.related-grid :global(.post--card .chip) {
-		border-radius: 2px;
+		border-radius: var(--radius-sharp);
 	}
 
 	@media (min-width: 1100px) {

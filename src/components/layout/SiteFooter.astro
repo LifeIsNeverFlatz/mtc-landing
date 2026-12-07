@@ -224,7 +224,7 @@ const whatsappHref = waDigits ? `https://wa.me/${waDigits}` : undefined;
 	.wordmark--footer:focus-visible {
 		outline: 2px solid var(--on-charcoal);
 		outline-offset: 3px;
-		border-radius: 2px;
+		border-radius: var(--radius-sharp);
 	}
 
 	.wordmark__logo {
@@ -241,9 +241,9 @@ const whatsappHref = waDigits ? `https://wa.me/${waDigits}` : undefined;
 		flex-shrink: 0;
 		width: 2.15rem;
 		height: 2.15rem;
-		border-radius: 2px;
-		background: hsl(217.5 57.8% 32.5%);
-		color: #ffffff;
+		border-radius: var(--radius-sharp);
+		background: var(--brand-fixed);
+		color: var(--on-brand-fixed);
 		border: 1px solid rgb(255 255 255 / 0.22);
 		font-family: var(--font-heading);
 		font-size: 1.125rem;
@@ -315,7 +315,7 @@ const whatsappHref = waDigits ? `https://wa.me/${waDigits}` : undefined;
 	}
 
 	.site-footer__widgets :global(.widget__content a:hover) {
-		color: hsl(217.5 80% 76%);
+		color: var(--on-charcoal-link);
 	}
 
 	.site-footer__widgets :global(.widget__content a:focus-visible) {
@@ -359,7 +359,7 @@ const whatsappHref = waDigits ? `https://wa.me/${waDigits}` : undefined;
 	}
 
 	.site-footer__links a:hover {
-		color: hsl(217.5 80% 76%);
+		color: var(--on-charcoal-link);
 		text-decoration: underline;
 		text-underline-offset: 0.2em;
 	}
@@ -367,7 +367,7 @@ const whatsappHref = waDigits ? `https://wa.me/${waDigits}` : undefined;
 	.site-footer__links a:focus-visible {
 		outline: 2px solid var(--on-charcoal);
 		outline-offset: 2px;
-		border-radius: 2px;
+		border-radius: var(--radius-sharp);
 	}
 
 	.site-footer__links svg {

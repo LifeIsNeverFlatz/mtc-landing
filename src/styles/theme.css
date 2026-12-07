@@ -40,30 +40,61 @@
 	--color-brand: light-dark(hsl(var(--primary)), hsl(var(--primary-dark)));
 	--color-brand-hover: light-dark(hsl(var(--primary-hover)), hsl(var(--primary-dark-hover)));
 	--color-on-brand: light-dark(#ffffff, #0a0a0a);
+	--brand-fixed: hsl(var(--primary));
+	--on-brand-fixed: #ffffff;
 	--color-brand-ring: color-mix(in srgb, var(--color-brand) 30%, transparent);
 
-	/* Permukaan arsitektural Swiss Hospitality (Les Roches taste x MTC Royal Blue) */
+	/* Swiss Hospitality architectural surfaces */
 	--surface-grey: light-dark(#f2f2f2, #1b1a1f);
 	--surface-mist: light-dark(hsl(217.5 45% 95%), hsl(217.5 32% 14%));
 	--surface-mist-border: light-dark(hsl(217.5 34% 80%), hsl(217.5 28% 28%));
 	--surface-charcoal: light-dark(#2f2d32, #1c1b1f);
 	--surface-charcoal-deep: #222024;
+	--surface-logo-plate: #ffffff;
+	--on-logo-plate: #171717;
+
+	/* Charcoal surface typography & accents */
 	--on-charcoal: #f7f6f8;
+	--on-charcoal-secondary: #e2dfe7;
 	--on-charcoal-muted: #c2bfc7;
+	--on-charcoal-link: hsl(217.5 80% 76%);
+	--on-charcoal-accent: hsl(217.5 85% 78%);
+	--on-charcoal-accent-soft: hsl(217.5 85% 82%);
+	--on-charcoal-accent-border: hsl(217.5 85% 74%);
+	--on-charcoal-accent-border-soft: hsl(217.5 85% 74% / 0.65);
+	--on-charcoal-pill-bg: hsl(var(--primary) / 0.78);
+
+	/* Hero & banner atmospheric backdrop */
+	--hero-gradient: linear-gradient(135deg, #1b1a1f 0%, #2b2930 100%);
+	--hero-tint: hsl(217.5 45% 24% / 0.55);
+	--hero-tint-soft: hsl(217.5 45% 24% / 0.45);
+
+	/* Semantic validation & rating tokens */
+	--color-danger: light-dark(#b42318, #fda29b);
+	--color-danger-border: light-dark(#b42318, #f97066);
+	--color-danger-bg: light-dark(#fef3f2, rgb(180 35 24 / 0.16));
+	--color-rating: light-dark(#b45309, #f59e0b);
 
 	/* Humanist editorial serif heading (Source Serif 4) — bobot diturunkan per AGENTS.md */
 	--font-weight-heading: 500;
 	--font-weight-display: 500;
+
+	/* Crisp architectural corner token (without mutating prose --radius-sm / --radius) */
+	--radius-sharp: 2px;
 }
 
 @supports not (color: light-dark(#000, #fff)) {
 	:root {
-		--color-brand: hsl(217.5 57.8% 32.5%);
-		--color-brand-hover: hsl(217.5 57.8% 25.5%);
+		--color-brand: hsl(var(--primary));
+		--color-brand-hover: hsl(var(--primary-hover));
 		--color-on-brand: #ffffff;
 		--surface-grey: #f2f2f2;
 		--surface-mist: hsl(217.5 45% 95%);
 		--surface-mist-border: hsl(217.5 34% 80%);
 		--surface-charcoal: #2f2d32;
+		--color-danger: #b42318;
+		--color-danger-border: #b42318;
+		--color-danger-bg: #fef3f2;
+		--color-rating: #b45309;
 	}
 }

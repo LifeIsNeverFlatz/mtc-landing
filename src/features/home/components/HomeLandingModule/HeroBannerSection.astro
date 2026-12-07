@@ -126,10 +126,10 @@ const quickFacts = (block.quick_facts ?? []).slice(0, 4);
 		background:
 			radial-gradient(
 				ellipse 70% 60% at 75% 25%,
-				hsl(217.5 45% 24% / 0.55),
+				var(--hero-tint),
 				transparent 70%
 			),
-			linear-gradient(135deg, #1b1a1f 0%, #2b2930 100%);
+			var(--hero-gradient);
 	}
 
 	.hero__scrim {
@@ -165,11 +165,11 @@ const quickFacts = (block.quick_facts ?? []).slice(0, 4);
 	}
 
 	.hero__kicker {
-		color: hsl(217.5 85% 78%);
+		color: var(--on-charcoal-accent);
 	}
 
 	.hero__title {
-		color: #ffffff;
+		color: var(--on-charcoal);
 	}
 
 	.hero__title-line {
@@ -180,11 +180,11 @@ const quickFacts = (block.quick_facts ?? []).slice(0, 4);
 		display: block;
 		font-style: italic;
 		font-weight: 400;
-		color: hsl(217.5 85% 82%);
+		color: var(--on-charcoal-accent-soft);
 	}
 
 	.hero__desc {
-		color: #e2dfe7;
+		color: var(--on-charcoal-secondary);
 		max-width: 56ch;
 	}
 
@@ -198,7 +198,7 @@ const quickFacts = (block.quick_facts ?? []).slice(0, 4);
 
 	.hero__actions :global(a:focus-visible),
 	.hero__actions :global(button:focus-visible) {
-		outline: 2px solid #ffffff;
+		outline: 2px solid var(--on-charcoal);
 		outline-offset: 3px;
 	}
 
@@ -232,14 +232,14 @@ const quickFacts = (block.quick_facts ?? []).slice(0, 4);
 		font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.85rem);
 		font-weight: 500;
 		line-height: 1.1;
-		color: #ffffff;
+		color: var(--on-charcoal);
 		font-variant-numeric: tabular-nums;
 	}
 
 	.hero__fact-label {
 		font-size: var(--font-size-xs);
 		line-height: 1.45;
-		color: #d0ccd6;
+		color: var(--on-charcoal-muted);
 	}
 
 	@media (max-width: 960px) {

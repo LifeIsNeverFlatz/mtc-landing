@@ -157,8 +157,8 @@ export const FALLBACK_HOME_SECTIONS: PageSectionsBlock[] = [
 		heading: "Mereka Telah Membuktikan",
 		intro:
 			"Kisah nyata para lulusan MTC Internasional yang menembus standar kerja hotel dan spa global.",
-		only_featured: true,
-		limit: 3,
+		only_featured: false,
+		limit: 5,
 	},
 	{
 		_type: "news_showcase",

@@ -12,7 +12,7 @@ import Band from "../../../../components/ui/Band.astro";
 import SectionHeader from "../../../../components/ui/SectionHeader.astro";
 import CtaBanner from "../../../../components/shared/CtaBanner/index.astro";
 import ProgramCard from "../../../../components/shared/ProgramCard/index.astro";
-import TestimonialCard from "../../../../components/shared/TestimonialCard/index.astro";
+import TestimonialShowcase from "../../../../components/shared/TestimonialShowcase/index.astro";
 import FaqAccordion from "../FaqAccordion/index.astro";
 import PartnerGrid from "../PartnerGrid/index.astro";
 import ContactFaqSection from "./ContactFaqSection.astro";
@@ -157,7 +157,7 @@ function getVisibleTestimonials(
 		? testimonials.filter((t) => t.data.is_featured !== false)
 		: testimonials;
 	const pool = filtered.length > 0 ? filtered : testimonials;
-	return pool.slice(0, limit && limit > 0 ? limit : 3);
+	return pool.slice(0, limit && limit > 0 ? limit : 5);
 }
 
 function getVisibleFaqs(
@@ -287,11 +287,10 @@ function getVisibleFaqs(
 							titleId="testimonials-heading"
 						/>
 						{visibleTestimonials.length > 0 ? (
-							<div class="mtc-grid-3">
-								{visibleTestimonials.map((testimonial) => (
-									<TestimonialCard testimonial={testimonial} />
-								))}
-							</div>
+							<TestimonialShowcase
+								testimonials={visibleTestimonials}
+								idPrefix="home-testimonial"
+							/>
 						) : (
 							<div class="mtc-card home-empty-card">
 								<p>

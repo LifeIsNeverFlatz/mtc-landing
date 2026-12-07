@@ -3,7 +3,7 @@ import type { ContentEntry, InferCollectionData } from "emdash";
 import { Image, PortableText } from "emdash/ui";
 import CtaBanner from "../../../../components/shared/CtaBanner/index.astro";
 import ProgramCard from "../../../../components/shared/ProgramCard/index.astro";
-import TestimonialCard from "../../../../components/shared/TestimonialCard/index.astro";
+import TestimonialShowcase from "../../../../components/shared/TestimonialShowcase/index.astro";
 import Band from "../../../../components/ui/Band.astro";
 import Button from "../../../../components/ui/Button.astro";
 import SectionHeader from "../../../../components/ui/SectionHeader.astro";
@@ -409,11 +409,10 @@ const galleryPhotos = (program.data.gallery ?? []).filter((item) => item.image);
 				titleId="program-testimonials-heading"
 			/>
 
-			<div class="program-testimonials-grid">
-				{testimonials.map((testimonial) => (
-					<TestimonialCard testimonial={testimonial} />
-				))}
-			</div>
+			<TestimonialShowcase
+				testimonials={testimonials}
+				idPrefix="program-testimonial"
+			/>
 		</Band>
 	)
 }
@@ -795,13 +794,6 @@ const galleryPhotos = (program.data.gallery ?? []).filter((item) => item.image);
 		font-size: var(--font-size-sm);
 		font-weight: 500;
 		color: var(--color-text-secondary);
-	}
-
-	/* Band 6: Testimonials Grid */
-	.program-testimonials-grid {
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
-		gap: var(--spacing-6);
 	}
 
 	@media (max-width: 960px) {

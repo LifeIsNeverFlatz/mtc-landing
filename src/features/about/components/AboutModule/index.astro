@@ -5,7 +5,7 @@ import type { PageSectionsBlock } from "../../../../../emdash-env";
 import CtaBanner from "../../../../components/shared/CtaBanner/index.astro";
 import EditorialPageHeader from "../../../../components/shared/EditorialPageHeader/index.astro";
 import ProgramCard from "../../../../components/shared/ProgramCard/index.astro";
-import TestimonialCard from "../../../../components/shared/TestimonialCard/index.astro";
+import TestimonialShowcase from "../../../../components/shared/TestimonialShowcase/index.astro";
 import Band from "../../../../components/ui/Band.astro";
 import SectionHeader from "../../../../components/ui/SectionHeader.astro";
 import type { SiteConfigData } from "../../../../utils/site-config";
@@ -250,11 +250,10 @@ function getVisibleTestimonials(
 							titleId="about-testimonials-heading"
 						/>
 						{visibleTestimonials.length > 0 ? (
-							<div class="mtc-grid-3">
-								{visibleTestimonials.map((testimonial) => (
-									<TestimonialCard testimonial={testimonial} />
-								))}
-							</div>
+							<TestimonialShowcase
+								testimonials={visibleTestimonials}
+								idPrefix="about-testimonial"
+							/>
 						) : (
 							<div class="mtc-card about-empty-card">
 								<p>Testimoni alumni akan tampil di sini.</p>

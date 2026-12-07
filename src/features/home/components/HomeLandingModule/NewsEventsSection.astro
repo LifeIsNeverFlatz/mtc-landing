@@ -1,0 +1,290 @@
+---
+import type {
+	PageSectionsEventShowcaseBlock,
+	PageSectionsNewsShowcaseBlock,
+} from "../../../../../emdash-env";
+import PostCard from "../../../../components/PostCard.astro";
+import Badge from "../../../../components/ui/Badge.astro";
+import Band from "../../../../components/ui/Band.astro";
+import Button from "../../../../components/ui/Button.astro";
+import SectionHeader from "../../../../components/ui/SectionHeader.astro";
+import type { EventEntry, HomePostItem } from "../../types";
+import { formatEventDateParts, isExternalHref } from "../../../../utils/site-config";
+
+interface Props {
+	newsBlock?: PageSectionsNewsShowcaseBlock | null;
+	eventBlock?: PageSectionsEventShowcaseBlock | null;
+	posts: HomePostItem[];
+	events: EventEntry[];
+}
+
+const { newsBlock, eventBlock, posts, events } = Astro.props;
+
+const EVENT_TYPE_LABELS: Record<EventEntry["data"]["event_type"], string> = {
+	training: "Pelatihan",
+	recruitment: "Rekrutmen",
+	visit: "Kunjungan",
+	campus: "Kampus",
+};
+
+const visiblePosts = posts.slice(0, newsBlock?.limit && newsBlock.limit > 0 ? newsBlock.limit : 3);
+const visibleEvents = events.slice(0, eventBlock?.limit && eventBlock.limit > 0 ? eventBlock.limit : 3);
+---
+
+<Band id="berita-agenda" surface="white" labelledBy="news-events-heading">
+	{
+		newsBlock && (
+			<div class="news-block">
+				<SectionHeader
+					kicker={newsBlock.eyebrow || "Latest News"}
+					title={newsBlock.heading}
+					titleId="news-events-heading"
+					actionLabel={newsBlock.view_all_label || "Semua berita & artikel"}
+					actionHref="/posts"
+				/>
+
+				{visiblePosts.length > 0 ? (
+					<div class="mtc-grid-3 news-grid">
+						{visiblePosts.map(({ post, tags }) => (
+							<PostCard
+								post={post}
+								tags={tags}
+								variant="card"
+								headingLevel={3}
+								reveal
+							/>
+						))}
+					</div>
+				) : (
+					<div class="mtc-card news-empty">
+						<p>Belum ada artikel berita yang dipublikasikan.</p>
+					</div>
+				)}
+			</div>
+		)
+	}
+
+	{
+		eventBlock && (
+			<div class:list={["events-block", newsBlock && "events-block--divided"]}>
+				<div class="events-head" data-reveal>
+					{eventBlock.eyebrow && <p class="mtc-kicker">{eventBlock.eyebrow}</p>}
+					{newsBlock ? (
+						<h3 class="mtc-heading mtc-h2">{eventBlock.heading}</h3>
+					) : (
+						<h2 id="news-events-heading" class="mtc-heading mtc-h2">
+							{eventBlock.heading}
+						</h2>
+					)}
+				</div>
+
+				{visibleEvents.length > 0 ? (
+					<ol class="events-list">
+						{visibleEvents.map((event) => {
+							const dateParts = formatEventDateParts(event.data.event_date);
+							const typeLabel =
+								EVENT_TYPE_LABELS[event.data.event_type] ?? event.data.event_type;
+							return (
+								<li class="event-row" data-reveal>
+									<div class="event-row__date">
+										<time datetime={dateParts.isoAttr} class="event-row__date-box">
+											<span class="event-row__day">{dateParts.day}</span>
+											<span class="mtc-mono event-row__month">
+												{dateParts.monthYear}
+											</span>
+										</time>
+										{event.data.time_label && (
+											<span class="mtc-mono event-row__time" {...event.edit.time_label}>
+												{event.data.time_label}
+											</span>
+										)}
+									</div>
+
+									<div class="event-row__body">
+										<div class="event-row__meta">
+											<Badge variant="mist">{typeLabel}</Badge>
+											<span class="event-row__location" {...event.edit.location}>
+												{event.data.location}
+											</span>
+										</div>
+
+										{newsBlock ? (
+											<h4 class="mtc-heading mtc-h3 event-row__title" {...event.edit.title}>
+												{event.data.title}
+											</h4>
+										) : (
+											<h3 class="mtc-heading mtc-h3 event-row__title" {...event.edit.title}>
+												{event.data.title}
+											</h3>
+										)}
+
+										{event.data.summary && (
+											<p class="event-row__summary" {...event.edit.summary}>
+												{event.data.summary}
+											</p>
+										)}
+									</div>
+
+									<div class="event-row__action">
+										{event.data.registration_url ? (
+											<Button
+												href={event.data.registration_url}
+												variant="outline"
+												size="sm"
+												external={isExternalHref(event.data.registration_url)}
+												arrow
+											>
+												Daftar Agenda
+											</Button>
+										) : (
+											<Button href="/contact-us" variant="outline" size="sm" arrow>
+												Tanya Jadwal
+											</Button>
+										)}
+									</div>
+								</li>
+							);
+						})}
+					</ol>
+				) : (
+					<div class="mtc-card news-empty">
+						<p>Belum ada agenda kampus atau seleksi terjadwal saat ini.</p>
+					</div>
+				)}
+			</div>
+		)
+	}
+</Band>
+
+<style>
+	.news-block {
+		display: grid;
+	}
+
+	.news-grid :global(.post--card) {
+		border-radius: var(--radius-sharp);
+		border: 1px solid var(--color-border);
+		box-shadow: none;
+	}
+
+	.news-grid :global(.post--card:has(.post__link:hover, .post__media:hover)) {
+		border-color: var(--color-border-strong);
+		box-shadow: var(--shadow-card);
+	}
+
+	.news-grid :global(.post--card .post__media) {
+		border-radius: 0;
+	}
+
+	.news-empty {
+		padding: var(--spacing-6);
+		color: var(--color-text-secondary);
+	}
+
+	/* Upcoming Events */
+	.events-block {
+		display: grid;
+		gap: var(--spacing-8);
+	}
+
+	.events-block--divided {
+		margin-top: clamp(2.5rem, 4vw, 4rem);
+		padding-top: clamp(2.5rem, 4vw, 4rem);
+		border-top: 1px solid var(--color-border);
+	}
+
+	.events-head {
+		display: grid;
+		gap: var(--spacing-3);
+	}
+
+	.events-list {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		border-top: 1px solid var(--color-border-strong);
+	}
+
+	.event-row {
+		display: grid;
+		grid-template-columns: minmax(9.5rem, 12rem) minmax(0, 1fr) auto;
+		align-items: center;
+		gap: var(--spacing-6);
+		padding-block: var(--spacing-6);
+		border-bottom: 1px solid var(--color-border);
+	}
+
+	.event-row__date {
+		display: grid;
+		gap: var(--spacing-1);
+		font-variant-numeric: tabular-nums;
+	}
+
+	.event-row__date-box {
+		display: flex;
+		align-items: baseline;
+		gap: var(--spacing-2);
+	}
+
+	.event-row__day {
+		font-family: var(--font-heading);
+		font-size: clamp(1.75rem, 1.3rem + 1vw, 2.35rem);
+		font-weight: 500;
+		line-height: 1;
+		color: var(--color-brand);
+	}
+
+	.event-row__month {
+		color: var(--color-text);
+		font-weight: 600;
+	}
+
+	.event-row__time {
+		color: var(--color-muted);
+	}
+
+	.event-row__body {
+		display: grid;
+		gap: var(--spacing-2);
+		min-width: 0;
+	}
+
+	.event-row__meta {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--spacing-3);
+	}
+
+	.event-row__location {
+		font-size: var(--font-size-xs);
+		color: var(--color-text-secondary);
+	}
+
+	.event-row__title {
+		font-size: var(--font-size-lg);
+		color: var(--color-text);
+	}
+
+	.event-row__summary {
+		font-size: var(--font-size-sm);
+		line-height: var(--leading-normal);
+		color: var(--color-text-secondary);
+		max-width: 62ch;
+	}
+
+	.event-row__action {
+		justify-self: end;
+	}
+
+	@media (max-width: 860px) {
+		.event-row {
+			grid-template-columns: minmax(0, 1fr);
+			gap: var(--spacing-4);
+		}
+
+		.event-row__action {
+			justify-self: start;
+		}
+	}
+</style>

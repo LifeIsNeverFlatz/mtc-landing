@@ -1,0 +1,131 @@
+---
+import type { PageSectionsVisionMissionBlock } from "../../../../../emdash-env";
+import Band from "../../../../components/ui/Band.astro";
+
+interface Props {
+	block: PageSectionsVisionMissionBlock;
+}
+
+const { block } = Astro.props;
+const missionItems = block.mission_items ?? [];
+---
+
+<Band id="visi-misi" surface="grey" labelledBy="vision-mission-heading">
+	<div class="vm-wrap">
+		{block.eyebrow && <p class="mtc-kicker">{block.eyebrow}</p>}
+
+		<div class="vm-grid">
+			<article class="mtc-card mtc-card--accent-top vm-vision">
+				<span class="mtc-mono vm-label">01 / Arah Lembaga</span>
+				<h2 id="vision-mission-heading" class="mtc-heading mtc-h2 vm-title">
+					{block.vision_heading}
+				</h2>
+				<blockquote class="vm-vision__quote">
+					<p>{block.vision_text}</p>
+				</blockquote>
+			</article>
+
+			<div class="vm-mission">
+				<div class="vm-mission__head">
+					<span class="mtc-mono vm-label">02 / Komitmen Nyata</span>
+					<h2 class="mtc-heading mtc-h2 vm-title">{block.mission_heading}</h2>
+				</div>
+
+				{
+					missionItems.length > 0 && (
+						<ol class="vm-mission__list">
+							{missionItems.map((item, index) => (
+								<li class="vm-mission__item">
+									<span class="mtc-mono vm-mission__num">
+										{String(index + 1).padStart(2, "0")}
+									</span>
+									<p class="vm-mission__text">{item.text}</p>
+								</li>
+							))}
+						</ol>
+					)
+				}
+			</div>
+		</div>
+	</div>
+</Band>
+
+<style>
+	.vm-wrap {
+		display: grid;
+		gap: var(--spacing-6);
+	}
+
+	.vm-grid {
+		display: grid;
+		grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr);
+		align-items: start;
+		gap: clamp(2rem, 4vw, 4rem);
+	}
+
+	.vm-vision {
+		padding: clamp(1.5rem, 3vw, 2.5rem);
+		gap: var(--spacing-4);
+	}
+
+	.vm-label {
+		color: var(--color-brand);
+		font-weight: 600;
+	}
+
+	.vm-title {
+		color: var(--color-text);
+	}
+
+	.vm-vision__quote {
+		margin: 0;
+		font-family: var(--font-heading);
+		font-size: clamp(1.15rem, 1rem + 0.55vw, 1.45rem);
+		line-height: 1.55;
+		color: var(--color-text);
+	}
+
+	.vm-mission {
+		display: grid;
+		gap: var(--spacing-5);
+	}
+
+	.vm-mission__head {
+		display: grid;
+		gap: var(--spacing-2);
+	}
+
+	.vm-mission__list {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		border-top: 1px solid var(--color-border-strong);
+	}
+
+	.vm-mission__item {
+		display: grid;
+		grid-template-columns: 3rem minmax(0, 1fr);
+		gap: var(--spacing-4);
+		padding-block: var(--spacing-5);
+		border-bottom: 1px solid var(--color-border);
+		align-items: baseline;
+	}
+
+	.vm-mission__num {
+		font-size: var(--font-size-sm);
+		font-weight: 600;
+		color: var(--color-brand);
+	}
+
+	.vm-mission__text {
+		font-size: var(--font-size-base);
+		line-height: var(--leading-relaxed);
+		color: var(--color-text-secondary);
+	}
+
+	@media (max-width: 960px) {
+		.vm-grid {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+</style>

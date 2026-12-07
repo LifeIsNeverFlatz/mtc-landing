@@ -1,0 +1,60 @@
+---
+import { PortableText } from "emdash/ui";
+import type { FaqEntry } from "../../types";
+
+interface Props {
+	faqs: FaqEntry[];
+	openFirst?: boolean;
+	enableItemAnchors?: boolean;
+	class?: string;
+}
+
+const {
+	faqs,
+	openFirst = false,
+	enableItemAnchors = false,
+	class: className,
+} = Astro.props;
+
+function resolveFaqAnchorId(faq: FaqEntry): string | undefined {
+	if (!enableItemAnchors) return undefined;
+	const raw = faq.data.id || faq.id;
+	return raw.startsWith("faq-") ? raw : `faq-${raw}`;
+}
+---
+
+<div class:list={["mtc-accordion", className]}>
+	{
+		faqs.map((faq, index) => (
+			<details
+				id={resolveFaqAnchorId(faq)}
+				open={openFirst && index === 0 ? true : undefined}
+			>
+				<summary>
+					<span class="mtc-mono mtc-accordion__num" aria-hidden="true">
+						{String(index + 1).padStart(2, "0")}
+					</span>
+					<span class="mtc-accordion__question" {...faq.edit.question}>
+						{faq.data.question}
+					</span>
+					<span class="mtc-accordion__icon" aria-hidden="true">
+						<svg
+							viewBox="0 0 16 16"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="1.75"
+							stroke-linecap="round"
+							aria-hidden="true"
+						>
+							<path d="M3 8h10" />
+							<path class="mtc-accordion__icon-v" d="M8 3v10" />
+						</svg>
+					</span>
+				</summary>
+				<div class="mtc-accordion__body" {...faq.edit.answer}>
+					<PortableText value={faq.data.answer} />
+				</div>
+			</details>
+		))
+	}
+</div>

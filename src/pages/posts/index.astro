@@ -1,5 +1,9 @@
 ---
-import { getEmDashCollection, getTermsForEntries } from "emdash";
+import {
+	getEmDashCollection,
+	getTaxonomyTermsWithCacheHint,
+	getTermsForEntries,
+} from "emdash";
 import Base from "../../layouts/Base.astro";
 import PostCard from "../../components/PostCard.astro";
 import Pagination from "../../components/Pagination.astro";
@@ -7,17 +11,23 @@ import Pagination from "../../components/Pagination.astro";
 // Sort in the database rather than in JS — lets the DB use its index on
 // published_at and avoids a full-table scan on the client.
 const cursor = Astro.url.searchParams.get("cursor") || undefined;
-const {
-	entries: posts,
-	cacheHint,
-	nextCursor,
-} = await getEmDashCollection("posts", {
-	orderBy: { published_at: "desc" },
-	limit: 20,
-	cursor,
-});
 
-if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+const [postsResult, categoriesResult] = await Promise.all([
+	getEmDashCollection("posts", {
+		orderBy: { published_at: "desc" },
+		limit: 20,
+		cursor,
+	}),
+	getTaxonomyTermsWithCacheHint("category", { includeCounts: false }),
+]);
+
+const { entries: posts, cacheHint, nextCursor } = postsResult;
+const categories = categoriesResult.data;
+
+if (Astro.cache?.enabled) {
+	if (cacheHint) Astro.cache.set(cacheHint);
+	if (categoriesResult.cacheHint) Astro.cache.set(categoriesResult.cacheHint);
+}
 
 // Single batched query for tags across all posts, instead of one
 // getEntryTerms() call per post (which would be N round-trips).
@@ -34,12 +44,47 @@ const postsWithTags = posts.map((post) => ({
 }));
 ---
 
-<Base title="All Posts" description="Browse all blog posts">
+<Base
+	title="Berita & Artikel"
+	description="Kabar kampus, dokumentasi kunjungan verifikasi mitra global, agenda seleksi P3MI, dan panduan karir MTC Internasional."
+>
 	<header class="band intro">
 		<div class="frame">
-			<p class="eyebrow">Archive</p>
-			<h1 class="intro__title">All Posts</h1>
-			<p class="intro__lead">Every post, newest first.</p>
+			<nav class="archive-breadcrumbs" aria-label="Breadcrumb">
+				<ol class="archive-breadcrumbs__list">
+					<li class="archive-breadcrumbs__item">
+						<a href="/" class="archive-breadcrumbs__link">Home</a>
+					</li>
+					<li class="archive-breadcrumbs__item">
+						<span class="archive-breadcrumbs__sep" aria-hidden="true">/</span>
+						<span aria-current="page" class="archive-breadcrumbs__current">
+							Blog
+						</span>
+					</li>
+				</ol>
+			</nav>
+			<p class="eyebrow">Kabar &amp; Publikasi</p>
+			<h1 class="intro__title">Berita &amp; Artikel MTC</h1>
+			<p class="intro__lead">
+				Dokumentasi kunjungan resmi mitra internasional, agenda seleksi, serta panduan pendidikan dan karir hospitality.
+			</p>
+			{
+				categories.length > 0 && (
+					<nav
+						class="mtc-filter-bar archive-categories"
+						aria-label="Filter kategori berita"
+					>
+						<a href="/posts" class="mtc-filter-btn" aria-current="page">
+							Semua Artikel
+						</a>
+						{categories.map((cat) => (
+							<a href={`/category/${cat.slug}`} class="mtc-filter-btn">
+								{cat.label}
+							</a>
+						))}
+					</nav>
+				)
+			}
 		</div>
 	</header>
 
@@ -49,17 +94,17 @@ const postsWithTags = posts.map((post) => ({
 				posts.length === 0 ? (
 					<div class="empty-state">
 						<h2 class="empty-state__title">
-							{cursor ? "No more posts" : "No posts yet"}
+							{cursor ? "Tidak ada artikel lagi" : "Belum ada artikel"}
 						</h2>
 						<p class="empty-state__text">
 							{cursor
-								? "You have reached the end of the archive."
-								: "Published posts will show up here."}
+								? "Anda telah mencapai akhir arsip berita."
+								: "Artikel yang dipublikasikan akan tampil di sini."}
 						</p>
 						{cursor && (
 							<div class="empty-state__actions">
 								<a href="/posts" class="btn btn--ghost">
-									First page
+									Kembali ke halaman pertama
 								</a>
 							</div>
 						)}
@@ -86,6 +131,55 @@ const postsWithTags = posts.map((post) => ({
 </Base>
 
 <style>
+	.archive-breadcrumbs {
+		margin-bottom: var(--spacing-4);
+	}
+
+	.archive-breadcrumbs__list {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.35rem 0.55rem;
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		font-family: var(--font-mono);
+		font-size: var(--font-size-label);
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--color-muted);
+	}
+
+	.archive-breadcrumbs__item {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.55rem;
+	}
+
+	.archive-breadcrumbs__sep {
+		opacity: 0.55;
+	}
+
+	.archive-breadcrumbs__link {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.archive-breadcrumbs__link:hover {
+		color: var(--color-brand);
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+
+	.archive-breadcrumbs__current {
+		color: var(--color-text);
+		font-weight: 500;
+	}
+
+	.archive-categories {
+		margin-top: var(--spacing-6);
+	}
+
 	/* The band's rule doubles as the first row divider */
 	.archive-band {
 		padding-block-start: 0;

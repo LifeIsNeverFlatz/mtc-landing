@@ -1,0 +1,367 @@
+---
+import type { TaxonomyTerm } from "emdash";
+import { PortableText } from "emdash/ui";
+import type {
+	PageSectionsBlock,
+	PageSectionsInstitutionIntroBlock,
+	PageSectionsStatsCtaBlock,
+	PageSectionsNewsShowcaseBlock,
+	PageSectionsEventShowcaseBlock,
+} from "../../../../../emdash-env";
+import Band from "../../../../components/ui/Band.astro";
+import SectionHeader from "../../../../components/ui/SectionHeader.astro";
+import CtaBanner from "../../../../components/shared/CtaBanner/index.astro";
+import ProgramCard from "../../../../components/shared/ProgramCard/index.astro";
+import TestimonialCard from "../../../../components/shared/TestimonialCard/index.astro";
+import FaqAccordion from "../FaqAccordion/index.astro";
+import PartnerGrid from "../PartnerGrid/index.astro";
+import ContactFaqSection from "./ContactFaqSection.astro";
+import GalleryCampusSection from "./GalleryCampusSection.astro";
+import HeroBannerSection from "./HeroBannerSection.astro";
+import NewsEventsSection from "./NewsEventsSection.astro";
+import PathwaySpotlightSection from "./PathwaySpotlightSection.astro";
+import StatsLeadershipSection from "./StatsLeadershipSection.astro";
+import type { SiteConfigData } from "../../../../utils/site-config";
+import type {
+	EventEntry,
+	FaqEntry,
+	HomeGalleryItem,
+	HomePostItem,
+	PartnerEntry,
+	ProgramEntry,
+	TestimonialEntry,
+} from "../../types";
+import { FALLBACK_HOME_SECTIONS } from "../../utils";
+
+interface Props {
+	sections: PageSectionsBlock[];
+	siteConfig: SiteConfigData;
+	programs: ProgramEntry[];
+	partners: PartnerEntry[];
+	testimonials: TestimonialEntry[];
+	posts: HomePostItem[];
+	events: EventEntry[];
+	galleryItems: HomeGalleryItem[];
+	galleryAlbumTerms: TaxonomyTerm[];
+	faqs: FaqEntry[];
+}
+
+const {
+	sections,
+	siteConfig,
+	programs,
+	partners,
+	testimonials,
+	posts,
+	events,
+	galleryItems,
+	galleryAlbumTerms,
+	faqs,
+} = Astro.props;
+
+const activeSections =
+	sections.length > 0 ? sections : FALLBACK_HOME_SECTIONS;
+
+type RenderItem =
+	| { kind: "single"; block: PageSectionsBlock }
+	| {
+			kind: "stats_leadership";
+			statsBlock: PageSectionsStatsCtaBlock | null;
+			introBlock: PageSectionsInstitutionIntroBlock | null;
+	  }
+	| {
+			kind: "news_events";
+			newsBlock: PageSectionsNewsShowcaseBlock | null;
+			eventBlock: PageSectionsEventShowcaseBlock | null;
+	  };
+
+const renderQueue: RenderItem[] = [];
+
+for (let i = 0; i < activeSections.length; i += 1) {
+	const current = activeSections[i];
+	const next = activeSections[i + 1];
+
+	if (current._type === "stats_cta") {
+		if (next?._type === "institution_intro") {
+			renderQueue.push({
+				kind: "stats_leadership",
+				statsBlock: current,
+				introBlock: next,
+			});
+			i += 1;
+		} else {
+			renderQueue.push({
+				kind: "stats_leadership",
+				statsBlock: current,
+				introBlock: null,
+			});
+		}
+		continue;
+	}
+
+	if (current._type === "institution_intro") {
+		renderQueue.push({
+			kind: "stats_leadership",
+			statsBlock: null,
+			introBlock: current,
+		});
+		continue;
+	}
+
+	if (current._type === "news_showcase") {
+		if (next?._type === "event_showcase") {
+			renderQueue.push({
+				kind: "news_events",
+				newsBlock: current,
+				eventBlock: next,
+			});
+			i += 1;
+		} else {
+			renderQueue.push({
+				kind: "news_events",
+				newsBlock: current,
+				eventBlock: null,
+			});
+		}
+		continue;
+	}
+
+	if (current._type === "event_showcase") {
+		renderQueue.push({
+			kind: "news_events",
+			newsBlock: null,
+			eventBlock: current,
+		});
+		continue;
+	}
+
+	renderQueue.push({ kind: "single", block: current });
+}
+
+function getVisiblePrograms(
+	onlyFeatured?: boolean | null,
+	limit?: number | null,
+): ProgramEntry[] {
+	const filtered = onlyFeatured
+		? programs.filter((p) => p.data.is_featured !== false)
+		: programs;
+	const pool = filtered.length > 0 ? filtered : programs;
+	return pool.slice(0, limit && limit > 0 ? limit : 5);
+}
+
+function getVisibleTestimonials(
+	onlyFeatured?: boolean | null,
+	limit?: number | null,
+): TestimonialEntry[] {
+	const filtered = onlyFeatured
+		? testimonials.filter((t) => t.data.is_featured !== false)
+		: testimonials;
+	const pool = filtered.length > 0 ? filtered : testimonials;
+	return pool.slice(0, limit && limit > 0 ? limit : 3);
+}
+
+function getVisibleFaqs(
+	topicFilter?: string | null,
+	limit?: number | null,
+): FaqEntry[] {
+	const filtered =
+		topicFilter && topicFilter !== "all"
+			? faqs.filter((f) => f.data.topic === topicFilter)
+			: faqs;
+	return filtered.slice(0, limit && limit > 0 ? limit : 6);
+}
+---
+
+{
+	renderQueue.map((item) => {
+		if (item.kind === "stats_leadership") {
+			return (
+				<StatsLeadershipSection
+					statsBlock={item.statsBlock}
+					introBlock={item.introBlock}
+					siteConfig={siteConfig}
+				/>
+			);
+		}
+
+		if (item.kind === "news_events") {
+			return (
+				<NewsEventsSection
+					newsBlock={item.newsBlock}
+					eventBlock={item.eventBlock}
+					posts={posts}
+					events={events}
+				/>
+			);
+		}
+
+		const { block } = item;
+
+		switch (block._type) {
+			case "hero_banner":
+				return (
+					<HeroBannerSection
+						block={block}
+						fallbackRegistrationUrl={siteConfig.registrationUrl}
+						fallbackRegistrationLabel={siteConfig.registrationCtaLabel}
+					/>
+				);
+
+			case "partner_showcase":
+				return <PartnerGrid block={block} partners={partners} surface="grey" />;
+
+			case "program_showcase": {
+				const visiblePrograms = getVisiblePrograms(
+					block.only_featured,
+					block.limit,
+				);
+				return (
+					<Band id="program" surface="white" labelledBy="programs-heading">
+						<SectionHeader
+							kicker={block.eyebrow}
+							title={block.heading}
+							lead={block.intro}
+							titleId="programs-heading"
+							actionLabel={block.view_all_label || "Bandingkan semua program"}
+							actionHref={block.view_all_url || "/programs"}
+						/>
+						{visiblePrograms.length > 0 ? (
+							<div class="mtc-grid-3">
+								{visiblePrograms.map((program, idx) => (
+									<ProgramCard
+										program={program}
+										index={idx}
+										headingLevel={3}
+									/>
+								))}
+							</div>
+						) : (
+							<div class="mtc-card home-empty-card">
+								<p>
+									Daftar program pelatihan belum tersedia. Tambahkan entri pada
+									koleksi Programs di admin EmDash.
+								</p>
+							</div>
+						)}
+					</Band>
+				);
+			}
+
+			case "pathway_spotlight":
+				return <PathwaySpotlightSection block={block} />;
+
+			case "cta_banner":
+				return (
+					<CtaBanner
+						block={block}
+						whatsappNumber={siteConfig.whatsappNumber}
+						registrationUrl={siteConfig.registrationUrl}
+					/>
+				);
+
+			case "gallery_showcase":
+				return (
+					<GalleryCampusSection
+						block={block}
+						items={galleryItems}
+						albumTerms={galleryAlbumTerms}
+						siteConfig={siteConfig}
+					/>
+				);
+
+			case "testimonial_showcase": {
+				const visibleTestimonials = getVisibleTestimonials(
+					block.only_featured,
+					block.limit,
+				);
+				return (
+					<Band
+						id="testimoni"
+						surface="grey"
+						labelledBy="testimonials-heading"
+					>
+						<SectionHeader
+							kicker={block.eyebrow}
+							title={block.heading}
+							lead={block.intro}
+							titleId="testimonials-heading"
+						/>
+						{visibleTestimonials.length > 0 ? (
+							<div class="mtc-grid-3">
+								{visibleTestimonials.map((testimonial) => (
+									<TestimonialCard testimonial={testimonial} />
+								))}
+							</div>
+						) : (
+							<div class="mtc-card home-empty-card">
+								<p>
+									Testimoni alumni akan tampil di sini setelah ditambahkan
+									melalui admin EmDash.
+								</p>
+							</div>
+						)}
+					</Band>
+				);
+			}
+
+			case "contact_section":
+				return (
+					<ContactFaqSection
+						block={block}
+						faqs={faqs}
+						programs={programs}
+						siteConfig={siteConfig}
+					/>
+				);
+
+			case "faq_showcase": {
+				const extraFaqs = getVisibleFaqs(block.topic_filter, block.limit);
+				return (
+					<Band surface="white" labelledBy={`faq-extra-${block._key}`}>
+						<SectionHeader
+							kicker={block.eyebrow}
+							title={block.heading}
+							lead={block.intro}
+							titleId={`faq-extra-${block._key}`}
+						/>
+						{extraFaqs.length > 0 && <FaqAccordion faqs={extraFaqs} openFirst />}
+					</Band>
+				);
+			}
+
+			case "rich_text_section":
+				return (
+					<Band surface="white" labelledBy={block.heading ? `rt-${block._key}` : undefined}>
+						{block.heading && (
+							<SectionHeader
+								kicker={block.eyebrow}
+								title={block.heading}
+								titleId={`rt-${block._key}`}
+							/>
+						)}
+						<div class="home-rich-text" data-reveal>
+							<PortableText value={block.body} />
+						</div>
+					</Band>
+				);
+
+			default:
+				return null;
+		}
+	})
+}
+
+<style>
+	.home-empty-card {
+		padding: var(--spacing-6);
+		color: var(--color-text-secondary);
+	}
+
+	.home-rich-text {
+		max-width: var(--content-width);
+		display: grid;
+		gap: var(--spacing-4);
+		line-height: var(--leading-relaxed);
+		color: var(--color-text-secondary);
+	}
+</style>

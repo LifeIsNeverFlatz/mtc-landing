@@ -1,0 +1,146 @@
+---
+import {
+	getEmDashCollection,
+	getEmDashEntry,
+	getSeoMeta,
+	getSiteSettingsWithCacheHint,
+	getTaxonomyTermsWithCacheHint,
+	getTermsForEntries,
+} from "emdash";
+import type { TaxonomyTerm } from "emdash";
+import Base from "../layouts/Base.astro";
+import GalleryModule, {
+	type GalleryPageItem,
+} from "../features/gallery/components/GalleryModule/index.astro";
+import { resolveSiteConfig } from "../utils/site-config";
+import { resolveBlogSiteIdentity } from "../utils/site-identity";
+
+const [
+	galleryPageResult,
+	siteConfigResult,
+	galleryItemsResult,
+	galleryAlbumsResult,
+	siteSettingsResult,
+] = await Promise.all([
+	getEmDashEntry("pages", "gallery"),
+	getEmDashEntry("site_config", "main"),
+	getEmDashCollection("gallery_items", { orderBy: { display_order: "asc" } }),
+	getTaxonomyTermsWithCacheHint("gallery_album", { includeCounts: false }),
+	getSiteSettingsWithCacheHint(),
+]);
+
+const galleryIds = galleryItemsResult.entries.map((item) => item.data.id);
+const galleryTermsByEntry =
+	galleryIds.length > 0
+		? await getTermsForEntries("gallery_items", galleryIds, "gallery_album")
+		: new Map<string, TaxonomyTerm[]>();
+
+if (Astro.cache?.enabled) {
+	const cacheHints = [
+		galleryPageResult.cacheHint,
+		siteConfigResult.cacheHint,
+		galleryItemsResult.cacheHint,
+		galleryAlbumsResult.cacheHint,
+		siteSettingsResult.cacheHint,
+	];
+	for (const hint of cacheHints) {
+		if (hint) {
+			Astro.cache.set(hint);
+		}
+	}
+}
+
+const allItems: GalleryPageItem[] = galleryItemsResult.entries.map((entry) => ({
+	entry,
+	albums: galleryTermsByEntry.get(entry.data.id) ?? [],
+}));
+
+const albumTerms = galleryAlbumsResult.data;
+const albumCounts: Record<string, number> = {};
+for (const term of albumTerms) {
+	albumCounts[term.slug] = 0;
+}
+for (const item of allItems) {
+	for (const album of item.albums) {
+		albumCounts[album.slug] = (albumCounts[album.slug] ?? 0) + 1;
+	}
+}
+
+const requestedAlbum = Astro.url.searchParams.get("album")?.trim() || null;
+const activeAlbum = requestedAlbum
+	? (albumTerms.find((term) => term.slug === requestedAlbum) ?? null)
+	: null;
+
+const filteredItems = activeAlbum
+	? allItems.filter((item) =>
+			item.albums.some((album) => album.slug === activeAlbum.slug),
+		)
+	: allItems;
+
+const galleryPage = galleryPageResult.entry;
+const gallerySection = (galleryPage?.data.sections ?? []).find(
+	(s) => s._type === "gallery_showcase",
+);
+const galleryBlock =
+	gallerySection && gallerySection._type === "gallery_showcase"
+		? gallerySection
+		: null;
+const headerSection = (galleryPage?.data.sections ?? []).find(
+	(s) => s._type === "page_header",
+);
+const headerBlock =
+	headerSection && headerSection._type === "page_header"
+		? headerSection
+		: null;
+const bannerImage =
+	headerBlock?.background_image ??
+	allItems[1]?.entry.data.image ??
+	allItems[0]?.entry.data.image ??
+	null;
+const headerTheme = headerBlock?.theme ?? "charcoal";
+
+const siteConfig = resolveSiteConfig(siteConfigResult.entry?.data);
+const { siteTitle, siteTagline } = resolveBlogSiteIdentity(
+	siteSettingsResult.data,
+);
+
+const seo = galleryPage
+	? getSeoMeta(galleryPage, {
+			siteTitle,
+			siteUrl: Astro.url.origin,
+			path: "/gallery",
+			defaultTitle: activeAlbum
+				? `Galeri ${activeAlbum.label} — ${galleryPage.data.title}`
+				: galleryPage.data.title || "Gallery",
+			defaultDescription: galleryPage.data.subtitle || siteTagline,
+		})
+	: null;
+---
+
+<Base
+	title={seo?.title ?? (activeAlbum ? `Galeri ${activeAlbum.label}` : "Gallery")}
+	pageTitle={seo?.ogTitle ?? galleryPage?.data.title ?? "Gallery"}
+	description={seo?.description ??
+		galleryPage?.data.subtitle ??
+		"Dokumentasi kegiatan praktik laboratorium perhotelan, kuliner, bartending, dan spa di kampus MTC Internasional Bali."}
+	canonical={seo?.canonical ?? null}
+	robots={seo?.robots ?? null}
+	content={galleryPage
+		? { collection: "pages", id: galleryPage.data.id, slug: "gallery" }
+		: undefined}
+>
+	<GalleryModule
+		items={filteredItems}
+		albumTerms={albumTerms}
+		albumCounts={albumCounts}
+		totalCount={allItems.length}
+		activeAlbum={activeAlbum}
+		siteConfig={siteConfig}
+		eyebrow={galleryBlock?.eyebrow}
+		heading={galleryBlock?.heading}
+		lead={galleryPage?.data.subtitle}
+		watermark={galleryBlock?.watermark}
+		bannerImage={bannerImage}
+		headerTheme={headerTheme}
+	/>
+</Base>

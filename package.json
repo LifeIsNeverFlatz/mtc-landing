@@ -10,10 +10,12 @@
   "browserslist": ["defaults", "Safari >= 16", "iOS >= 16"],
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "node scripts/lint-styles.mjs && astro build",
     "preview": "astro preview",
     "start": "node ./dist/server/entry.mjs",
-    "typecheck": "astro check"
+    "typecheck": "astro check",
+    "lint:styles": "node scripts/lint-styles.mjs",
+    "verify": "node scripts/lint-styles.mjs && astro check"
   },
   "dependencies": {
     "@astrojs/node": "^11.1.5",

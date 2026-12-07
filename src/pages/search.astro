@@ -1,18 +1,61 @@
 ---
 export const prerender = false;
 
-import { search } from "emdash";
+import { search, type SearchResult } from "emdash";
 import Base from "../layouts/Base.astro";
 
 const query = Astro.url.searchParams.get("q")?.trim() || "";
 
-// Use the FTS-backed search() API instead of loading every post and
-// filtering in JS. FTS scales as the post count grows, returns ranked
-// results, and handles tokenization/stemming. Templates that grep all
-// post bodies in JS quickly become unusable past a few hundred posts.
-const { items: results, nextCursor } = query
-	? await search(query, { collections: ["posts"], limit: 30 })
-	: { items: [], nextCursor: undefined };
+let results: SearchResult[] = [];
+let nextCursor: string | undefined;
+let searchUnavailable = false;
+
+if (query) {
+	try {
+		const res = await search(query, {
+			collections: ["posts", "programs", "pages", "faqs"],
+			limit: 30,
+		});
+		results = res.items;
+		nextCursor = res.nextCursor;
+	} catch {
+		searchUnavailable = true;
+	}
+}
+
+const SPECIAL_PAGE_ROUTES: Record<string, string> = {
+	home: "/",
+	"about-us": "/about-us",
+	gallery: "/gallery",
+	"contact-us": "/contact-us",
+};
+
+const COLLECTION_LABELS: Record<string, string> = {
+	posts: "Berita & Artikel",
+	programs: "Program Vokasi",
+	pages: "Halaman",
+	faqs: "FAQ",
+};
+
+function resolveResultPath(result: SearchResult): string {
+	const slugOrId = result.slug ?? result.id;
+	switch (result.collection) {
+		case "programs":
+			return `/programs/${slugOrId}`;
+		case "posts":
+			return `/posts/${slugOrId}`;
+		case "pages":
+			return SPECIAL_PAGE_ROUTES[slugOrId] ?? `/pages/${slugOrId}`;
+		case "faqs": {
+			const fragment = slugOrId.startsWith("faq-")
+				? slugOrId
+				: `faq-${slugOrId}`;
+			return `/contact-us#${fragment}`;
+		}
+		default:
+			return result.url || "/";
+	}
+}
 
 function escapeHtml(text: string) {
 	return text
@@ -23,16 +66,16 @@ function escapeHtml(text: string) {
 		.replaceAll("'", "&#39;");
 }
 
-// The snippet is cut from the first indexed field, which for posts is the
-// title. When it is the whole title, show its highlights in the heading
-// instead of repeating the title underneath.
 const rows = results.map((result) => {
-	const title = result.title ?? "Untitled";
+	const title = result.title ?? "Tanpa Judul";
 	const snippetIsTitle =
 		result.snippet?.replaceAll("<mark>", "").replaceAll("</mark>", "") ===
 		escapeHtml(title);
+	const path = resolveResultPath(result);
+	const badgeLabel = COLLECTION_LABELS[result.collection] ?? result.collection;
 	return {
-		path: `/posts/${result.slug ?? result.id}`,
+		path,
+		badgeLabel,
 		title,
 		titleHtml: snippetIsTitle ? result.snippet : undefined,
 		snippet: snippetIsTitle ? undefined : result.snippet,
@@ -40,26 +83,28 @@ const rows = results.map((result) => {
 });
 
 const countLabel = nextCursor
-	? `Top ${rows.length} results`
-	: `${rows.length} ${rows.length === 1 ? "result" : "results"}`;
+	? `${rows.length} hasil teratas`
+	: `${rows.length} hasil ditemukan`;
 ---
 
 <Base
-	title={query ? `Search: ${query}` : "Search"}
-	description="Search blog posts"
+	title={query ? `Pencarian: ${query}` : "Pencarian"}
+	description="Cari program pelatihan vokasi, berita & artikel, halaman informasi, dan FAQ MTC Internasional."
 >
 	<header class="band intro">
 		<div class="frame">
-			<p class="eyebrow">Search</p>
-			<h1 class="intro__title">What are you looking for?</h1>
+			<p class="eyebrow">Pencarian Situs</p>
+			<h1 class="intro__title">Apa yang sedang kamu cari?</h1>
 			<form
 				method="get"
 				action="/search"
 				role="search"
-				aria-label="Posts"
+				aria-label="Pencarian konten MTC Internasional"
 				class="search-form"
 			>
-				<label for="search-query" class="sr-only">Search posts</label>
+				<label for="search-query" class="sr-only">
+					Cari program, berita, halaman, atau FAQ
+				</label>
 				<div class="search-field">
 					<svg
 						class="search-field__icon"
@@ -70,26 +115,28 @@ const countLabel = nextCursor
 						stroke-linecap="round"
 						stroke-linejoin="round"
 						aria-hidden="true"
-						><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"
-						></path></svg
 					>
+						<circle cx="11" cy="11" r="7"></circle>
+						<path d="m20 20-3.5-3.5"></path>
+					</svg>
 					<input
 						id="search-query"
 						class="search-field__input"
 						type="search"
 						name="q"
 						value={query}
-						placeholder="Search posts"
+						placeholder="Cari housekeeping, Cyprus, P3MI, atau artikel..."
 						autofocus={!query}
 					/>
-					<button type="submit" class="btn search-field__submit">Search</button>
+					<button type="submit" class="mtc-btn search-field__submit">Cari</button>
 				</div>
 			</form>
 			{
 				!query && (
 					<p class="search-hint">
-						Searches post titles and full text. Not sure where to start?{" "}
-						<a href="/posts">Browse all posts</a>.
+						Mencari di seluruh program vokasi, berita &amp; artikel, halaman profil, serta FAQ. Belum yakin mulai dari mana?{" "}
+						<a href="/programs">Jelajahi 5 program</a> atau{" "}
+						<a href="/posts">baca berita terbaru</a>.
 					</p>
 				)
 			}
@@ -100,14 +147,29 @@ const countLabel = nextCursor
 		query && (
 			<section class="band section">
 				<div class="frame">
-					{rows.length > 0 ? (
+					{searchUnavailable ? (
+						<div class="empty-state">
+							<h2 class="empty-state__title">Layanan pencarian sedang tidak tersedia</h2>
+							<p class="empty-state__text">
+								Silakan jelajahi daftar program atau berita resmi MTC Internasional secara langsung.
+							</p>
+							<div class="empty-state__actions">
+								<a href="/programs" class="mtc-btn">
+									Lihat 5 Program
+								</a>
+								<a href="/posts" class="mtc-btn mtc-btn--outline">
+									Semua Berita
+								</a>
+							</div>
+						</div>
+					) : rows.length > 0 ? (
 						<>
 							<div class="section-head">
 								<p class="search-summary">
-									<strong>{countLabel}</strong> for “{query}”
+									<strong>{countLabel}</strong> untuk “{query}”
 								</p>
-								<a href="/posts" class="arrow-link">
-									All posts
+								<a href="/programs" class="arrow-link">
+									Semua program
 									<svg
 										viewBox="0 0 24 24"
 										fill="none"
@@ -126,6 +188,11 @@ const countLabel = nextCursor
 								{rows.map((row) => (
 									<li class="result">
 										<div class="result__body">
+											<div class="result__meta">
+												<span class="mtc-badge mtc-badge--mono result__badge">
+													{row.badgeLabel}
+												</span>
+											</div>
 											<h2 class="result__title">
 												<a href={row.path} class="result__link">
 													{row.titleHtml ? (
@@ -161,14 +228,16 @@ const countLabel = nextCursor
 						</>
 					) : (
 						<div class="empty-state">
-							<h2 class="empty-state__title">No results for “{query}”</h2>
+							<h2 class="empty-state__title">Tidak ada hasil untuk “{query}”</h2>
 							<p class="empty-state__text">
-								Check the spelling, try fewer or different words, or browse
-								every post instead.
+								Periksa ejaan kata kunci, gunakan istilah yang lebih umum, atau jelajahi program dan berita secara langsung.
 							</p>
 							<div class="empty-state__actions">
-								<a href="/posts" class="btn btn--ghost">
-									Browse all posts
+								<a href="/programs" class="mtc-btn">
+									Jelajahi Program
+								</a>
+								<a href="/posts" class="mtc-btn mtc-btn--outline">
+									Lihat Semua Berita
 								</a>
 							</div>
 						</div>
@@ -206,8 +275,8 @@ const countLabel = nextCursor
 		height: 56px;
 		padding-block: 0;
 		padding-inline: 52px 112px;
-		border: 1px solid var(--color-border);
-		border-radius: var(--radius-full);
+		border: 1px solid var(--color-border-strong);
+		border-radius: var(--radius-sharp);
 		background: var(--color-surface);
 		box-shadow: var(--shadow-sm);
 		color: var(--color-text);
@@ -231,13 +300,13 @@ const countLabel = nextCursor
 	}
 
 	.search-field__input:hover {
-		border-color: var(--color-border-strong);
+		border-color: var(--color-text-secondary);
 	}
 
 	/* Transparent rather than none so forced-colors mode still draws a ring */
 	.search-field__input:focus {
 		outline: 2px solid transparent;
-		border-color: var(--color-muted);
+		border-color: var(--color-brand);
 		box-shadow:
 			0 0 0 3px var(--color-brand-ring),
 			var(--shadow-sm);
@@ -247,13 +316,13 @@ const countLabel = nextCursor
 		position: absolute;
 		inset-block: 6px;
 		inset-inline-end: 6px;
+		min-height: 0;
 		height: auto;
 	}
 
 	.search-hint {
 		max-width: 640px;
 		margin-top: var(--spacing-4);
-		padding-inline: var(--spacing-5);
 		font-size: var(--font-size-sm);
 		color: var(--color-muted);
 	}
@@ -266,7 +335,7 @@ const countLabel = nextCursor
 	}
 
 	.search-summary strong {
-		font-weight: 500;
+		font-weight: 600;
 		color: var(--color-text);
 	}
 
@@ -274,9 +343,9 @@ const countLabel = nextCursor
 		counter-reset: result;
 		list-style: none;
 		padding: var(--card-padding);
-		border-radius: var(--radius-xl);
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-sharp);
 		background: var(--color-surface);
-		box-shadow: var(--shadow-card);
 	}
 
 	.result {
@@ -286,7 +355,6 @@ const countLabel = nextCursor
 		align-items: baseline;
 		gap: var(--spacing-4);
 		padding: var(--spacing-5);
-		border-radius: var(--radius-lg);
 		counter-increment: result;
 		transition: background-color var(--transition-fast);
 	}
@@ -296,7 +364,8 @@ const countLabel = nextCursor
 		content: counter(result, decimal-leading-zero) / "";
 		font-family: var(--font-mono);
 		font-size: var(--font-size-label);
-		color: var(--color-muted);
+		color: var(--color-brand);
+		font-weight: 500;
 		font-variant-numeric: tabular-nums;
 	}
 
@@ -324,8 +393,14 @@ const countLabel = nextCursor
 	.result__body {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
-		gap: var(--spacing-1);
+		gap: var(--spacing-2);
 		min-width: 0;
+	}
+
+	.result__meta {
+		display: flex;
+		align-items: center;
+		gap: var(--spacing-2);
 	}
 
 	.result__title {
@@ -338,12 +413,10 @@ const countLabel = nextCursor
 		text-decoration: none;
 	}
 
-	/* Stretch the link over the whole row; the focus ring is drawn on it too */
 	.result__link::after {
 		content: "";
 		position: absolute;
 		inset: 0;
-		border-radius: var(--radius-lg);
 	}
 
 	.result__link:focus-visible {
@@ -392,7 +465,7 @@ const countLabel = nextCursor
 	}
 
 	.result:hover .result__arrow {
-		color: var(--color-text);
+		color: var(--color-brand);
 		translate: 2px 0;
 	}
 
@@ -406,11 +479,11 @@ const countLabel = nextCursor
 
 	/* FTS wraps matched terms in <mark> */
 	.results :global(mark) {
-		padding-inline: 2px;
-		border-radius: 3px;
-		background: var(--color-fill-strong);
-		background: color-mix(in srgb, var(--color-text) 10%, transparent);
-		color: var(--color-text);
+		padding-inline: 3px;
+		border-radius: var(--radius-sharp);
+		background: var(--surface-mist);
+		color: var(--color-brand);
+		font-weight: 600;
 		-webkit-box-decoration-break: clone;
 		box-decoration-break: clone;
 	}

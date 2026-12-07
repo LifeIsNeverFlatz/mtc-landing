@@ -10,6 +10,10 @@
 	"settings": {
 		"title": "MTC Internasional",
 		"tagline": "Kuliah Singkat, Cepat Kerja — Gerbang Karir Global",
+		"logo": {
+			"url": "https://mtcinternasional.com/wp-content/uploads/2024/05/Untitled-design-15.png",
+			"alt": "MTC Internasional"
+		},
 		"timezone": "Asia/Makassar",
 		"dateFormat": "d MMMM yyyy",
 		"postsPerPage": 10,
@@ -28,23 +32,70 @@
 				{
 					"version": 1,
 					"fields": [
-						{ "slug": "eyebrow", "label": "Kicker / Eyebrow", "type": "string" },
-						{ "slug": "heading", "label": "Judul Utama (Baris 1)", "type": "string", "required": true },
-						{ "slug": "heading_accent", "label": "Judul Utama (Baris 2 / Italic)", "type": "string" },
-						{ "slug": "description", "label": "Deskripsi Singkat", "type": "text" },
-						{ "slug": "primary_cta_label", "label": "Label CTA Utama", "type": "string" },
-						{ "slug": "primary_cta_url", "label": "URL CTA Utama", "type": "url" },
-						{ "slug": "secondary_cta_label", "label": "Label CTA Sekunder", "type": "string" },
-						{ "slug": "secondary_cta_url", "label": "URL CTA Sekunder", "type": "string" },
-						{ "slug": "hero_image", "label": "Foto Latar / Utama", "type": "image" },
+						{
+							"slug": "eyebrow",
+							"label": "Kicker / Eyebrow",
+							"type": "string"
+						},
+						{
+							"slug": "heading",
+							"label": "Judul Utama (Baris 1)",
+							"type": "string",
+							"required": true
+						},
+						{
+							"slug": "heading_accent",
+							"label": "Judul Utama (Baris 2 / Italic)",
+							"type": "string"
+						},
+						{
+							"slug": "description",
+							"label": "Deskripsi Singkat",
+							"type": "text"
+						},
+						{
+							"slug": "primary_cta_label",
+							"label": "Label CTA Utama",
+							"type": "string"
+						},
+						{
+							"slug": "primary_cta_url",
+							"label": "URL CTA Utama",
+							"type": "url"
+						},
+						{
+							"slug": "secondary_cta_label",
+							"label": "Label CTA Sekunder",
+							"type": "string"
+						},
+						{
+							"slug": "secondary_cta_url",
+							"label": "URL CTA Sekunder",
+							"type": "string"
+						},
+						{
+							"slug": "hero_image",
+							"label": "Foto Latar / Utama",
+							"type": "image"
+						},
 						{
 							"slug": "quick_facts",
 							"label": "Strip 4 Fakta Cepat",
 							"type": "repeater",
 							"validation": {
 								"subFields": [
-									{ "slug": "value", "label": "Angka / Nilai", "type": "string", "required": true },
-									{ "slug": "label", "label": "Keterangan", "type": "string", "required": true }
+									{
+										"slug": "value",
+										"label": "Angka / Nilai",
+										"type": "string",
+										"required": true
+									},
+									{
+										"slug": "label",
+										"label": "Keterangan",
+										"type": "string",
+										"required": true
+									}
 								]
 							}
 						}
@@ -62,11 +113,39 @@
 				{
 					"version": 1,
 					"fields": [
-						{ "slug": "eyebrow", "label": "Kicker / Eyebrow", "type": "string" },
-						{ "slug": "heading", "label": "Judul Halaman", "type": "string", "required": true },
-						{ "slug": "lead", "label": "Paragraf Pengantar", "type": "text" },
-						{ "slug": "theme", "label": "Tema Latar", "type": "select", "validation": { "options": ["charcoal", "white", "grey"] } },
-						{ "slug": "background_image", "label": "Foto Latar (Opsional)", "type": "image" }
+						{
+							"slug": "eyebrow",
+							"label": "Kicker / Eyebrow",
+							"type": "string"
+						},
+						{
+							"slug": "heading",
+							"label": "Judul Halaman",
+							"type": "string",
+							"required": true
+						},
+						{
+							"slug": "lead",
+							"label": "Paragraf Pengantar",
+							"type": "text"
+						},
+						{
+							"slug": "theme",
+							"label": "Tema Latar",
+							"type": "select",
+							"validation": {
+								"options": [
+									"charcoal",
+									"white",
+									"grey"
+								]
+							}
+						},
+						{
+							"slug": "background_image",
+							"label": "Foto Latar (Opsional)",
+							"type": "image"
+						}
 					]
 				}
 			]
@@ -81,25 +160,67 @@
 				{
 					"version": 1,
 					"fields": [
-						{ "slug": "eyebrow", "label": "Kicker", "type": "string" },
-						{ "slug": "heading", "label": "Judul Section", "type": "string", "required": true },
-						{ "slug": "body", "label": "Narasi Profil", "type": "portableText" },
-						{ "slug": "show_ceo_profile", "label": "Tampilkan Profil CEO dari Site Config", "type": "boolean" },
-						{ "slug": "ceo_quote", "label": "Kutipan Pimpinan (Opsional)", "type": "text" },
+						{
+							"slug": "eyebrow",
+							"label": "Kicker",
+							"type": "string"
+						},
+						{
+							"slug": "heading",
+							"label": "Judul Section",
+							"type": "string",
+							"required": true
+						},
+						{
+							"slug": "body",
+							"label": "Narasi Profil",
+							"type": "portableText"
+						},
+						{
+							"slug": "show_ceo_profile",
+							"label": "Tampilkan Profil CEO dari Site Config",
+							"type": "boolean"
+						},
+						{
+							"slug": "ceo_quote",
+							"label": "Kutipan Pimpinan (Opsional)",
+							"type": "text"
+						},
 						{
 							"slug": "highlights",
 							"label": "Poin Keunggulan / Segitiga Pengaman",
 							"type": "repeater",
 							"validation": {
 								"subFields": [
-									{ "slug": "code", "label": "Nomor / Kode", "type": "string" },
-									{ "slug": "title", "label": "Judul Poin", "type": "string", "required": true },
-									{ "slug": "description", "label": "Deskripsi", "type": "text" }
+									{
+										"slug": "code",
+										"label": "Nomor / Kode",
+										"type": "string"
+									},
+									{
+										"slug": "title",
+										"label": "Judul Poin",
+										"type": "string",
+										"required": true
+									},
+									{
+										"slug": "description",
+										"label": "Deskripsi",
+										"type": "text"
+									}
 								]
 							}
 						},
-						{ "slug": "cta_label", "label": "Label Tombol (Opsional)", "type": "string" },
-						{ "slug": "cta_url", "label": "URL Tombol (Opsional)", "type": "string" }
+						{
+							"slug": "cta_label",
+							"label": "Label Tombol (Opsional)",
+							"type": "string"
+						},
+						{
+							"slug": "cta_url",
+							"label": "URL Tombol (Opsional)",
+							"type": "string"
+						}
 					]
 				}
 			]
@@ -114,24 +235,64 @@
 				{
 					"version": 1,
 					"fields": [
-						{ "slug": "eyebrow", "label": "Kicker", "type": "string" },
-						{ "slug": "heading", "label": "Judul", "type": "string", "required": true },
-						{ "slug": "lead", "label": "Deskripsi Singkat", "type": "text" },
+						{
+							"slug": "eyebrow",
+							"label": "Kicker",
+							"type": "string"
+						},
+						{
+							"slug": "heading",
+							"label": "Judul",
+							"type": "string",
+							"required": true
+						},
+						{
+							"slug": "lead",
+							"label": "Deskripsi Singkat",
+							"type": "text"
+						},
 						{
 							"slug": "steps",
 							"label": "Tahapan Pathway",
 							"type": "repeater",
 							"validation": {
 								"subFields": [
-									{ "slug": "step_number", "label": "Nomor", "type": "string", "required": true },
-									{ "slug": "title", "label": "Judul Tahap", "type": "string", "required": true },
-									{ "slug": "description", "label": "Penjelasan", "type": "text", "required": true }
+									{
+										"slug": "step_number",
+										"label": "Nomor",
+										"type": "string",
+										"required": true
+									},
+									{
+										"slug": "title",
+										"label": "Judul Tahap",
+										"type": "string",
+										"required": true
+									},
+									{
+										"slug": "description",
+										"label": "Penjelasan",
+										"type": "text",
+										"required": true
+									}
 								]
 							}
 						},
-						{ "slug": "image", "label": "Foto Pendamping", "type": "image" },
-						{ "slug": "cta_label", "label": "Label CTA", "type": "string" },
-						{ "slug": "cta_url", "label": "URL CTA", "type": "string" }
+						{
+							"slug": "image",
+							"label": "Foto Pendamping",
+							"type": "image"
+						},
+						{
+							"slug": "cta_label",
+							"label": "Label CTA",
+							"type": "string"
+						},
+						{
+							"slug": "cta_url",
+							"label": "URL CTA",
+							"type": "string"
+						}
 					]
 				}
 			]
@@ -146,17 +307,41 @@
 				{
 					"version": 1,
 					"fields": [
-						{ "slug": "eyebrow", "label": "Kicker", "type": "string" },
-						{ "slug": "vision_heading", "label": "Judul Visi", "type": "string", "required": true },
-						{ "slug": "vision_text", "label": "Isi Visi", "type": "text", "required": true },
-						{ "slug": "mission_heading", "label": "Judul Misi", "type": "string", "required": true },
+						{
+							"slug": "eyebrow",
+							"label": "Kicker",
+							"type": "string"
+						},
+						{
+							"slug": "vision_heading",
+							"label": "Judul Visi",
+							"type": "string",
+							"required": true
+						},
+						{
+							"slug": "vision_text",
+							"label": "Isi Visi",
+							"type": "text",
+							"required": true
+						},
+						{
+							"slug": "mission_heading",
+							"label": "Judul Misi",
+							"type": "string",
+							"required": true
+						},
 						{
 							"slug": "mission_items",
 							"label": "Daftar Misi",
 							"type": "repeater",
 							"validation": {
 								"subFields": [
-									{ "slug": "text", "label": "Butir Misi", "type": "text", "required": true }
+									{
+										"slug": "text",
+										"label": "Butir Misi",
+										"type": "text",
+										"required": true
+									}
 								]
 							}
 						}
@@ -174,13 +359,42 @@
 				{
 					"version": 1,
 					"fields": [
-						{ "slug": "eyebrow", "label": "Kicker", "type": "string" },
-						{ "slug": "heading", "label": "Judul Section", "type": "string", "required": true },
-						{ "slug": "intro", "label": "Pengantar", "type": "text" },
-						{ "slug": "only_featured", "label": "Hanya Program Sorotan", "type": "boolean" },
-						{ "slug": "limit", "label": "Batas Jumlah", "type": "integer" },
-						{ "slug": "view_all_label", "label": "Label Tautan Kanan", "type": "string" },
-						{ "slug": "view_all_url", "label": "URL Tautan Kanan", "type": "string" }
+						{
+							"slug": "eyebrow",
+							"label": "Kicker",
+							"type": "string"
+						},
+						{
+							"slug": "heading",
+							"label": "Judul Section",
+							"type": "string",
+							"required": true
+						},
+						{
+							"slug": "intro",
+							"label": "Pengantar",
+							"type": "text"
+						},
+						{
+							"slug": "only_featured",
+							"label": "Hanya Program Sorotan",
+							"type": "boolean"
+						},
+						{
+							"slug": "limit",
+							"label": "Batas Jumlah",
+							"type": "integer"
+						},
+						{
+							"slug": "view_all_label",
+							"label": "Label Tautan Kanan",
+							"type": "string"
+						},
+						{
+							"slug": "view_all_url",
+							"label": "URL Tautan Kanan",
+							"type": "string"
+						}
 					]
 				}
 			]
@@ -195,11 +409,32 @@
 				{
 					"version": 1,
 					"fields": [
-						{ "slug": "eyebrow", "label": "Kicker", "type": "string" },
-						{ "slug": "heading", "label": "Judul Section", "type": "string", "required": true },
-						{ "slug": "intro", "label": "Pengantar", "type": "text" },
-						{ "slug": "only_featured", "label": "Hanya Testimoni Sorotan", "type": "boolean" },
-						{ "slug": "limit", "label": "Batas Jumlah", "type": "integer" }
+						{
+							"slug": "eyebrow",
+							"label": "Kicker",
+							"type": "string"
+						},
+						{
+							"slug": "heading",
+							"label": "Judul Section",
+							"type": "string",
+							"required": true
+						},
+						{
+							"slug": "intro",
+							"label": "Pengantar",
+							"type": "text"
+						},
+						{
+							"slug": "only_featured",
+							"label": "Hanya Testimoni Sorotan",
+							"type": "boolean"
+						},
+						{
+							"slug": "limit",
+							"label": "Batas Jumlah",
+							"type": "integer"
+						}
 					]
 				}
 			]
@@ -214,9 +449,22 @@
 				{
 					"version": 1,
 					"fields": [
-						{ "slug": "eyebrow", "label": "Kicker", "type": "string" },
-						{ "slug": "heading", "label": "Judul Section", "type": "string", "required": true },
-						{ "slug": "use_global_stats", "label": "Gunakan Statistik dari Site Config", "type": "boolean" }
+						{
+							"slug": "eyebrow",
+							"label": "Kicker",
+							"type": "string"
+						},
+						{
+							"slug": "heading",
+							"label": "Judul Section",
+							"type": "string",
+							"required": true
+						},
+						{
+							"slug": "use_global_stats",
+							"label": "Gunakan Statistik dari Site Config",
+							"type": "boolean"
+						}
 					]
 				}
 			]
@@ -231,12 +479,37 @@
 				{
 					"version": 1,
 					"fields": [
-						{ "slug": "eyebrow", "label": "Kicker", "type": "string" },
-						{ "slug": "heading", "label": "Judul Ajakan", "type": "string", "required": true },
-						{ "slug": "lead", "label": "Deskripsi", "type": "text" },
-						{ "slug": "primary_cta_label", "label": "Label CTA Utama", "type": "string" },
-						{ "slug": "primary_cta_url", "label": "URL CTA Utama", "type": "string" },
-						{ "slug": "show_whatsapp_cta", "label": "Tampilkan Tombol WhatsApp", "type": "boolean" }
+						{
+							"slug": "eyebrow",
+							"label": "Kicker",
+							"type": "string"
+						},
+						{
+							"slug": "heading",
+							"label": "Judul Ajakan",
+							"type": "string",
+							"required": true
+						},
+						{
+							"slug": "lead",
+							"label": "Deskripsi",
+							"type": "text"
+						},
+						{
+							"slug": "primary_cta_label",
+							"label": "Label CTA Utama",
+							"type": "string"
+						},
+						{
+							"slug": "primary_cta_url",
+							"label": "URL CTA Utama",
+							"type": "string"
+						},
+						{
+							"slug": "show_whatsapp_cta",
+							"label": "Tampilkan Tombol WhatsApp",
+							"type": "boolean"
+						}
 					]
 				}
 			]
@@ -251,10 +524,27 @@
 				{
 					"version": 1,
 					"fields": [
-						{ "slug": "eyebrow", "label": "Kicker", "type": "string" },
-						{ "slug": "heading", "label": "Judul Section", "type": "string", "required": true },
-						{ "slug": "limit", "label": "Jumlah Artikel", "type": "integer" },
-						{ "slug": "view_all_label", "label": "Label Lihat Semua", "type": "string" }
+						{
+							"slug": "eyebrow",
+							"label": "Kicker",
+							"type": "string"
+						},
+						{
+							"slug": "heading",
+							"label": "Judul Section",
+							"type": "string",
+							"required": true
+						},
+						{
+							"slug": "limit",
+							"label": "Jumlah Artikel",
+							"type": "integer"
+						},
+						{
+							"slug": "view_all_label",
+							"label": "Label Lihat Semua",
+							"type": "string"
+						}
 					]
 				}
 			]
@@ -269,9 +559,22 @@
 				{
 					"version": 1,
 					"fields": [
-						{ "slug": "eyebrow", "label": "Kicker", "type": "string" },
-						{ "slug": "heading", "label": "Judul Section", "type": "string", "required": true },
-						{ "slug": "limit", "label": "Batas Jumlah", "type": "integer" }
+						{
+							"slug": "eyebrow",
+							"label": "Kicker",
+							"type": "string"
+						},
+						{
+							"slug": "heading",
+							"label": "Judul Section",
+							"type": "string",
+							"required": true
+						},
+						{
+							"slug": "limit",
+							"label": "Batas Jumlah",
+							"type": "integer"
+						}
 					]
 				}
 			]
@@ -286,12 +589,43 @@
 				{
 					"version": 1,
 					"fields": [
-						{ "slug": "eyebrow", "label": "Kicker", "type": "string" },
-						{ "slug": "heading", "label": "Judul Section", "type": "string", "required": true },
-						{ "slug": "intro", "label": "Narasi Pengantar", "type": "text" },
-						{ "slug": "cta_label", "label": "Label Tautan", "type": "string" },
-						{ "slug": "cta_url", "label": "URL Tautan", "type": "string" },
-						{ "slug": "mode", "label": "Mode Tampilan", "type": "select", "validation": { "options": ["accreditation", "grouped"] } }
+						{
+							"slug": "eyebrow",
+							"label": "Kicker",
+							"type": "string"
+						},
+						{
+							"slug": "heading",
+							"label": "Judul Section",
+							"type": "string",
+							"required": true
+						},
+						{
+							"slug": "intro",
+							"label": "Narasi Pengantar",
+							"type": "text"
+						},
+						{
+							"slug": "cta_label",
+							"label": "Label Tautan",
+							"type": "string"
+						},
+						{
+							"slug": "cta_url",
+							"label": "URL Tautan",
+							"type": "string"
+						},
+						{
+							"slug": "mode",
+							"label": "Mode Tampilan",
+							"type": "select",
+							"validation": {
+								"options": [
+									"accreditation",
+									"grouped"
+								]
+							}
+						}
 					]
 				}
 			]
@@ -306,13 +640,42 @@
 				{
 					"version": 1,
 					"fields": [
-						{ "slug": "watermark", "label": "Teks Watermark Besar", "type": "string" },
-						{ "slug": "eyebrow", "label": "Kicker", "type": "string" },
-						{ "slug": "heading", "label": "Judul Section", "type": "string", "required": true },
-						{ "slug": "only_home_selection", "label": "Hanya Pilihan Beranda", "type": "boolean" },
-						{ "slug": "limit", "label": "Batas Jumlah Foto", "type": "integer" },
-						{ "slug": "enable_album_filter", "label": "Aktifkan Filter Album", "type": "boolean" },
-						{ "slug": "show_visit_campus", "label": "Tampilkan Panel Kunjungi Kampus + Peta", "type": "boolean" }
+						{
+							"slug": "watermark",
+							"label": "Teks Watermark Besar",
+							"type": "string"
+						},
+						{
+							"slug": "eyebrow",
+							"label": "Kicker",
+							"type": "string"
+						},
+						{
+							"slug": "heading",
+							"label": "Judul Section",
+							"type": "string",
+							"required": true
+						},
+						{
+							"slug": "only_home_selection",
+							"label": "Hanya Pilihan Beranda",
+							"type": "boolean"
+						},
+						{
+							"slug": "limit",
+							"label": "Batas Jumlah Foto",
+							"type": "integer"
+						},
+						{
+							"slug": "enable_album_filter",
+							"label": "Aktifkan Filter Album",
+							"type": "boolean"
+						},
+						{
+							"slug": "show_visit_campus",
+							"label": "Tampilkan Panel Kunjungi Kampus + Peta",
+							"type": "boolean"
+						}
 					]
 				}
 			]
@@ -327,12 +690,37 @@
 				{
 					"version": 1,
 					"fields": [
-						{ "slug": "eyebrow", "label": "Kicker", "type": "string" },
-						{ "slug": "heading", "label": "Judul Form / Section", "type": "string", "required": true },
-						{ "slug": "intro", "label": "Pengantar", "type": "text" },
-						{ "slug": "submit_label", "label": "Label Tombol Kirim", "type": "string" },
-						{ "slug": "show_faq_beside", "label": "Tampilkan FAQ di Sisi Kiri", "type": "boolean" },
-						{ "slug": "show_direct_contacts", "label": "Tampilkan Info Kontak & Peta", "type": "boolean" }
+						{
+							"slug": "eyebrow",
+							"label": "Kicker",
+							"type": "string"
+						},
+						{
+							"slug": "heading",
+							"label": "Judul Form / Section",
+							"type": "string",
+							"required": true
+						},
+						{
+							"slug": "intro",
+							"label": "Pengantar",
+							"type": "text"
+						},
+						{
+							"slug": "submit_label",
+							"label": "Label Tombol Kirim",
+							"type": "string"
+						},
+						{
+							"slug": "show_faq_beside",
+							"label": "Tampilkan FAQ di Sisi Kiri",
+							"type": "boolean"
+						},
+						{
+							"slug": "show_direct_contacts",
+							"label": "Tampilkan Info Kontak & Peta",
+							"type": "boolean"
+						}
 					]
 				}
 			]
@@ -347,11 +735,42 @@
 				{
 					"version": 1,
 					"fields": [
-						{ "slug": "eyebrow", "label": "Kicker", "type": "string" },
-						{ "slug": "heading", "label": "Judul Section", "type": "string", "required": true },
-						{ "slug": "intro", "label": "Pengantar", "type": "text" },
-						{ "slug": "topic_filter", "label": "Filter Topik", "type": "select", "validation": { "options": ["all", "pendaftaran", "program", "penempatan-luar-negeri", "biaya-durasi", "legalitas"] } },
-						{ "slug": "limit", "label": "Batas Jumlah", "type": "integer" }
+						{
+							"slug": "eyebrow",
+							"label": "Kicker",
+							"type": "string"
+						},
+						{
+							"slug": "heading",
+							"label": "Judul Section",
+							"type": "string",
+							"required": true
+						},
+						{
+							"slug": "intro",
+							"label": "Pengantar",
+							"type": "text"
+						},
+						{
+							"slug": "topic_filter",
+							"label": "Filter Topik",
+							"type": "select",
+							"validation": {
+								"options": [
+									"all",
+									"pendaftaran",
+									"program",
+									"penempatan-luar-negeri",
+									"biaya-durasi",
+									"legalitas"
+								]
+							}
+						},
+						{
+							"slug": "limit",
+							"label": "Batas Jumlah",
+							"type": "integer"
+						}
 					]
 				}
 			]
@@ -366,9 +785,22 @@
 				{
 					"version": 1,
 					"fields": [
-						{ "slug": "eyebrow", "label": "Kicker", "type": "string" },
-						{ "slug": "heading", "label": "Judul (Opsional)", "type": "string" },
-						{ "slug": "body", "label": "Isi Konten", "type": "portableText", "required": true }
+						{
+							"slug": "eyebrow",
+							"label": "Kicker",
+							"type": "string"
+						},
+						{
+							"slug": "heading",
+							"label": "Judul (Opsional)",
+							"type": "string"
+						},
+						{
+							"slug": "body",
+							"label": "Isi Konten",
+							"type": "portableText",
+							"required": true
+						}
 					]
 				}
 			]
@@ -383,10 +815,27 @@
 			"sortOrder": 1,
 			"urlPattern": "/pages/{slug}",
 			"titleField": "title",
-			"supports": ["drafts", "revisions", "preview", "search", "seo"],
+			"supports": [
+				"drafts",
+				"revisions",
+				"preview",
+				"search",
+				"seo"
+			],
 			"fields": [
-				{ "slug": "title", "label": "Judul Halaman", "type": "string", "required": true, "searchable": true },
-				{ "slug": "subtitle", "label": "Ringkasan / Meta Description", "type": "text", "searchable": true },
+				{
+					"slug": "title",
+					"label": "Judul Halaman",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "subtitle",
+					"label": "Ringkasan / Meta Description",
+					"type": "text",
+					"searchable": true
+				},
 				{
 					"slug": "sections",
 					"label": "Susunan Section Halaman",
@@ -413,7 +862,12 @@
 						"maxItems": 20
 					}
 				},
-				{ "slug": "content", "label": "Konten Bebas (Opsional)", "type": "portableText", "searchable": true }
+				{
+					"slug": "content",
+					"label": "Konten Bebas (Opsional)",
+					"type": "portableText",
+					"searchable": true
+				}
 			]
 		},
 		{
@@ -423,33 +877,121 @@
 			"group": "Halaman & Pengaturan",
 			"sortOrder": 2,
 			"titleField": "institution_name",
-			"supports": ["revisions"],
+			"supports": [
+				"revisions"
+			],
 			"fields": [
-				{ "slug": "institution_name", "label": "Nama Resmi Lembaga", "type": "string", "required": true },
-				{ "slug": "founded_date", "label": "Tanggal Berdiri", "type": "string" },
-				{ "slug": "ceo_name", "label": "Nama Pimpinan / CEO", "type": "string" },
-				{ "slug": "ceo_title", "label": "Jabatan Pimpinan", "type": "string" },
-				{ "slug": "ceo_photo", "label": "Foto Pimpinan", "type": "image" },
-				{ "slug": "address", "label": "Alamat Kampus", "type": "text", "required": true },
-				{ "slug": "phone_display", "label": "Nomor Telepon / WA Tampil", "type": "string", "required": true },
-				{ "slug": "phone_tel", "label": "Nomor Telepon Link (tel:)", "type": "string", "required": true },
-				{ "slug": "whatsapp_number", "label": "Nomor WhatsApp (62...)", "type": "string", "required": true },
-				{ "slug": "email", "label": "Email Resmi", "type": "string", "required": true },
-				{ "slug": "office_hours", "label": "Jam Operasional", "type": "string" },
-				{ "slug": "registration_url", "label": "Link Daftar Online Utama", "type": "url", "required": true },
-				{ "slug": "registration_cta_label", "label": "Label Tombol Daftar", "type": "string", "required": true },
-				{ "slug": "maps_embed_url", "label": "URL Embed Google Maps", "type": "url" },
-				{ "slug": "maps_directions_url", "label": "Link Google Maps", "type": "url" },
-				{ "slug": "copyright_text", "label": "Teks Hak Cipta", "type": "string" },
+				{
+					"slug": "institution_name",
+					"label": "Nama Resmi Lembaga",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "founded_date",
+					"label": "Tanggal Berdiri",
+					"type": "string"
+				},
+				{
+					"slug": "ceo_name",
+					"label": "Nama Pimpinan / CEO",
+					"type": "string"
+				},
+				{
+					"slug": "ceo_title",
+					"label": "Jabatan Pimpinan",
+					"type": "string"
+				},
+				{
+					"slug": "ceo_photo",
+					"label": "Foto Pimpinan",
+					"type": "image"
+				},
+				{
+					"slug": "address",
+					"label": "Alamat Kampus",
+					"type": "text",
+					"required": true
+				},
+				{
+					"slug": "phone_display",
+					"label": "Nomor Telepon / WA Tampil",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "phone_tel",
+					"label": "Nomor Telepon Link (tel:)",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "whatsapp_number",
+					"label": "Nomor WhatsApp (62...)",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "email",
+					"label": "Email Resmi",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "office_hours",
+					"label": "Jam Operasional",
+					"type": "string"
+				},
+				{
+					"slug": "registration_url",
+					"label": "Link Daftar Online Utama",
+					"type": "url",
+					"required": true
+				},
+				{
+					"slug": "registration_cta_label",
+					"label": "Label Tombol Daftar",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "maps_embed_url",
+					"label": "URL Embed Google Maps",
+					"type": "url"
+				},
+				{
+					"slug": "maps_directions_url",
+					"label": "Link Google Maps",
+					"type": "url"
+				},
+				{
+					"slug": "copyright_text",
+					"label": "Teks Hak Cipta",
+					"type": "string"
+				},
 				{
 					"slug": "stats",
 					"label": "Statistik Utama Lembaga",
 					"type": "repeater",
 					"validation": {
 						"subFields": [
-							{ "slug": "value", "label": "Angka", "type": "string", "required": true },
-							{ "slug": "label", "label": "Judul Metrik", "type": "string", "required": true },
-							{ "slug": "footnote", "label": "Keterangan", "type": "string" }
+							{
+								"slug": "value",
+								"label": "Angka",
+								"type": "string",
+								"required": true
+							},
+							{
+								"slug": "label",
+								"label": "Judul Metrik",
+								"type": "string",
+								"required": true
+							},
+							{
+								"slug": "footnote",
+								"label": "Keterangan",
+								"type": "string"
+							}
 						]
 					}
 				}
@@ -463,25 +1005,84 @@
 			"sortOrder": 3,
 			"urlPattern": "/programs/{slug}",
 			"titleField": "title",
-			"supports": ["drafts", "revisions", "preview", "search", "seo"],
+			"supports": [
+				"drafts",
+				"revisions",
+				"preview",
+				"search",
+				"seo"
+			],
 			"fields": [
-				{ "slug": "title", "label": "Nama Program", "type": "string", "required": true, "searchable": true },
-				{ "slug": "eyebrow", "label": "Label Atas", "type": "string" },
-				{ "slug": "short_description", "label": "Ringkasan Kartu", "type": "text", "required": true, "searchable": true },
-				{ "slug": "description", "label": "Deskripsi Lengkap", "type": "portableText", "required": true, "searchable": true },
-				{ "slug": "featured_image", "label": "Gambar Utama", "type": "image", "required": true },
-				{ "slug": "duration", "label": "Durasi Pelatihan", "type": "string" },
-				{ "slug": "learning_mode", "label": "Metode Belajar", "type": "string" },
-				{ "slug": "certification", "label": "Sertifikasi", "type": "string" },
-				{ "slug": "target_destinations", "label": "Target Industri / Negara", "type": "string", "searchable": true },
+				{
+					"slug": "title",
+					"label": "Nama Program",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "eyebrow",
+					"label": "Label Atas",
+					"type": "string"
+				},
+				{
+					"slug": "short_description",
+					"label": "Ringkasan Kartu",
+					"type": "text",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "description",
+					"label": "Deskripsi Lengkap",
+					"type": "portableText",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "featured_image",
+					"label": "Gambar Utama",
+					"type": "image",
+					"required": true
+				},
+				{
+					"slug": "duration",
+					"label": "Durasi Pelatihan",
+					"type": "string"
+				},
+				{
+					"slug": "learning_mode",
+					"label": "Metode Belajar",
+					"type": "string"
+				},
+				{
+					"slug": "certification",
+					"label": "Sertifikasi",
+					"type": "string"
+				},
+				{
+					"slug": "target_destinations",
+					"label": "Target Industri / Negara",
+					"type": "string",
+					"searchable": true
+				},
 				{
 					"slug": "curriculum_highlights",
 					"label": "Fokus Materi & Praktik",
 					"type": "repeater",
 					"validation": {
 						"subFields": [
-							{ "slug": "topic", "label": "Topik Materi", "type": "string", "required": true },
-							{ "slug": "detail", "label": "Penjelasan", "type": "text" }
+							{
+								"slug": "topic",
+								"label": "Topik Materi",
+								"type": "string",
+								"required": true
+							},
+							{
+								"slug": "detail",
+								"label": "Penjelasan",
+								"type": "text"
+							}
 						]
 					}
 				},
@@ -491,19 +1092,37 @@
 					"type": "repeater",
 					"validation": {
 						"subFields": [
-							{ "slug": "role", "label": "Posisi / Jabatan", "type": "string", "required": true },
-							{ "slug": "summary", "label": "Keterangan", "type": "string" }
+							{
+								"slug": "role",
+								"label": "Posisi / Jabatan",
+								"type": "string",
+								"required": true
+							},
+							{
+								"slug": "summary",
+								"label": "Keterangan",
+								"type": "string"
+							}
 						]
 					}
 				},
-				{ "slug": "career_summary", "label": "Ringkasan Lingkungan Kerja", "type": "text" },
+				{
+					"slug": "career_summary",
+					"label": "Ringkasan Lingkungan Kerja",
+					"type": "text"
+				},
 				{
 					"slug": "requirements",
 					"label": "Persyaratan Pendaftaran",
 					"type": "repeater",
 					"validation": {
 						"subFields": [
-							{ "slug": "item", "label": "Syarat", "type": "string", "required": true }
+							{
+								"slug": "item",
+								"label": "Syarat",
+								"type": "string",
+								"required": true
+							}
 						]
 					}
 				},
@@ -513,14 +1132,35 @@
 					"type": "repeater",
 					"validation": {
 						"subFields": [
-							{ "slug": "image", "label": "Foto", "type": "image", "required": true },
-							{ "slug": "caption", "label": "Keterangan", "type": "string" }
+							{
+								"slug": "image",
+								"label": "Foto",
+								"type": "image",
+								"required": true
+							},
+							{
+								"slug": "caption",
+								"label": "Keterangan",
+								"type": "string"
+							}
 						]
 					}
 				},
-				{ "slug": "registration_url", "label": "Link Pendaftaran Khusus (Opsional)", "type": "url" },
-				{ "slug": "display_order", "label": "Urutan Tampil", "type": "integer" },
-				{ "slug": "is_featured", "label": "Tampilkan di Beranda", "type": "boolean" }
+				{
+					"slug": "registration_url",
+					"label": "Link Pendaftaran Khusus (Opsional)",
+					"type": "url"
+				},
+				{
+					"slug": "display_order",
+					"label": "Urutan Tampil",
+					"type": "integer"
+				},
+				{
+					"slug": "is_featured",
+					"label": "Tampilkan di Beranda",
+					"type": "boolean"
+				}
 			]
 		},
 		{
@@ -531,17 +1171,62 @@
 			"sortOrder": 4,
 			"routable": false,
 			"titleField": "alumni_name",
-			"supports": ["drafts", "revisions"],
+			"supports": [
+				"drafts",
+				"revisions"
+			],
 			"fields": [
-				{ "slug": "alumni_name", "label": "Nama Alumni", "type": "string", "required": true },
-				{ "slug": "program", "label": "Program Asal", "type": "reference", "validation": { "targetCollection": "programs" } },
-				{ "slug": "role_label", "label": "Label Alumni / Program", "type": "string", "required": true },
-				{ "slug": "quote", "label": "Kutipan Testimoni", "type": "text", "required": true },
-				{ "slug": "photo", "label": "Foto Alumni", "type": "image" },
-				{ "slug": "placement_country", "label": "Negara / Lokasi Penempatan", "type": "string" },
-				{ "slug": "placement_duration", "label": "Durasi Berangkat", "type": "string" },
-				{ "slug": "is_featured", "label": "Tampilkan di Beranda", "type": "boolean" },
-				{ "slug": "display_order", "label": "Urutan Tampil", "type": "integer" }
+				{
+					"slug": "alumni_name",
+					"label": "Nama Alumni",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "program",
+					"label": "Program Asal",
+					"type": "reference",
+					"validation": {
+						"targetCollection": "programs"
+					}
+				},
+				{
+					"slug": "role_label",
+					"label": "Label Alumni / Program",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "quote",
+					"label": "Kutipan Testimoni",
+					"type": "text",
+					"required": true
+				},
+				{
+					"slug": "photo",
+					"label": "Foto Alumni",
+					"type": "image"
+				},
+				{
+					"slug": "placement_country",
+					"label": "Negara / Lokasi Penempatan",
+					"type": "string"
+				},
+				{
+					"slug": "placement_duration",
+					"label": "Durasi Berangkat",
+					"type": "string"
+				},
+				{
+					"slug": "is_featured",
+					"label": "Tampilkan di Beranda",
+					"type": "boolean"
+				},
+				{
+					"slug": "display_order",
+					"label": "Urutan Tampil",
+					"type": "integer"
+				}
 			]
 		},
 		{
@@ -552,16 +1237,61 @@
 			"sortOrder": 5,
 			"routable": false,
 			"titleField": "name",
-			"supports": ["drafts", "revisions"],
+			"supports": [
+				"drafts",
+				"revisions"
+			],
 			"fields": [
-				{ "slug": "name", "label": "Nama Mitra", "type": "string", "required": true },
-				{ "slug": "partner_type", "label": "Jenis Kemitraan", "type": "select", "required": true, "validation": { "options": ["education", "employer", "p3mi", "industry"] } },
-				{ "slug": "country", "label": "Negara", "type": "string" },
-				{ "slug": "logo", "label": "Logo Mitra", "type": "image" },
-				{ "slug": "summary", "label": "Peran Kemitraan", "type": "text" },
-				{ "slug": "website_url", "label": "Website Resmi", "type": "url" },
-				{ "slug": "display_order", "label": "Urutan Tampil", "type": "integer" },
-				{ "slug": "is_featured", "label": "Tampilkan di Beranda", "type": "boolean" }
+				{
+					"slug": "name",
+					"label": "Nama Mitra",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "partner_type",
+					"label": "Jenis Kemitraan",
+					"type": "select",
+					"required": true,
+					"validation": {
+						"options": [
+							"education",
+							"employer",
+							"p3mi",
+							"industry"
+						]
+					}
+				},
+				{
+					"slug": "country",
+					"label": "Negara",
+					"type": "string"
+				},
+				{
+					"slug": "logo",
+					"label": "Logo Mitra",
+					"type": "image"
+				},
+				{
+					"slug": "summary",
+					"label": "Peran Kemitraan",
+					"type": "text"
+				},
+				{
+					"slug": "website_url",
+					"label": "Website Resmi",
+					"type": "url"
+				},
+				{
+					"slug": "display_order",
+					"label": "Urutan Tampil",
+					"type": "integer"
+				},
+				{
+					"slug": "is_featured",
+					"label": "Tampilkan di Beranda",
+					"type": "boolean"
+				}
 			]
 		},
 		{
@@ -573,16 +1303,57 @@
 			"urlPattern": "/posts/{slug}",
 			"titleField": "title",
 			"dateField": "publishedAt",
-			"supports": ["drafts", "revisions", "preview", "search", "seo"],
+			"supports": [
+				"drafts",
+				"revisions",
+				"preview",
+				"search",
+				"seo"
+			],
 			"commentsEnabled": false,
 			"fields": [
-				{ "slug": "title", "label": "Judul Artikel", "type": "string", "required": true, "searchable": true },
-				{ "slug": "featured_image", "label": "Gambar Utama", "type": "image" },
-				{ "slug": "excerpt", "label": "Ringkasan", "type": "text", "required": true, "searchable": true },
-				{ "slug": "content", "label": "Isi Artikel", "type": "portableText", "required": true, "searchable": true },
-				{ "slug": "event_location", "label": "Lokasi Liputan", "type": "string" },
-				{ "slug": "partner_country", "label": "Negara Terkait", "type": "string", "searchable": true },
-				{ "slug": "is_featured", "label": "Artikel Sorotan", "type": "boolean" }
+				{
+					"slug": "title",
+					"label": "Judul Artikel",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "featured_image",
+					"label": "Gambar Utama",
+					"type": "image"
+				},
+				{
+					"slug": "excerpt",
+					"label": "Ringkasan",
+					"type": "text",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "content",
+					"label": "Isi Artikel",
+					"type": "portableText",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "event_location",
+					"label": "Lokasi Liputan",
+					"type": "string"
+				},
+				{
+					"slug": "partner_country",
+					"label": "Negara Terkait",
+					"type": "string",
+					"searchable": true
+				},
+				{
+					"slug": "is_featured",
+					"label": "Artikel Sorotan",
+					"type": "boolean"
+				}
 			]
 		},
 		{
@@ -594,18 +1365,80 @@
 			"routable": false,
 			"titleField": "title",
 			"dateField": "event_date",
-			"supports": ["drafts", "revisions", "search"],
+			"supports": [
+				"drafts",
+				"revisions",
+				"search"
+			],
 			"fields": [
-				{ "slug": "title", "label": "Nama Kegiatan", "type": "string", "required": true, "searchable": true },
-				{ "slug": "event_type", "label": "Jenis Agenda", "type": "select", "required": true, "validation": { "options": ["training", "recruitment", "visit", "campus"] } },
-				{ "slug": "event_date", "label": "Tanggal Kegiatan", "type": "datetime", "required": true },
-				{ "slug": "time_label", "label": "Jam Pelaksanaan", "type": "string" },
-				{ "slug": "location", "label": "Lokasi", "type": "string", "required": true },
-				{ "slug": "summary", "label": "Deskripsi Singkat", "type": "text", "required": true, "searchable": true },
-				{ "slug": "image", "label": "Foto / Poster", "type": "image" },
-				{ "slug": "program", "label": "Program Terkait", "type": "reference", "validation": { "targetCollection": "programs" } },
-				{ "slug": "registration_url", "label": "Link RSVP (Opsional)", "type": "url" },
-				{ "slug": "is_featured", "label": "Tampilkan di Beranda", "type": "boolean" }
+				{
+					"slug": "title",
+					"label": "Nama Kegiatan",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "event_type",
+					"label": "Jenis Agenda",
+					"type": "select",
+					"required": true,
+					"validation": {
+						"options": [
+							"training",
+							"recruitment",
+							"visit",
+							"campus"
+						]
+					}
+				},
+				{
+					"slug": "event_date",
+					"label": "Tanggal Kegiatan",
+					"type": "datetime",
+					"required": true
+				},
+				{
+					"slug": "time_label",
+					"label": "Jam Pelaksanaan",
+					"type": "string"
+				},
+				{
+					"slug": "location",
+					"label": "Lokasi",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "summary",
+					"label": "Deskripsi Singkat",
+					"type": "text",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "image",
+					"label": "Foto / Poster",
+					"type": "image"
+				},
+				{
+					"slug": "program",
+					"label": "Program Terkait",
+					"type": "reference",
+					"validation": {
+						"targetCollection": "programs"
+					}
+				},
+				{
+					"slug": "registration_url",
+					"label": "Link RSVP (Opsional)",
+					"type": "url"
+				},
+				{
+					"slug": "is_featured",
+					"label": "Tampilkan di Beranda",
+					"type": "boolean"
+				}
 			]
 		},
 		{
@@ -616,14 +1449,46 @@
 			"sortOrder": 8,
 			"routable": false,
 			"titleField": "title",
-			"supports": ["drafts", "revisions"],
+			"supports": [
+				"drafts",
+				"revisions"
+			],
 			"fields": [
-				{ "slug": "title", "label": "Judul Foto", "type": "string", "required": true },
-				{ "slug": "image", "label": "Foto Dokumentasi", "type": "image", "required": true },
-				{ "slug": "caption", "label": "Keterangan Foto", "type": "text" },
-				{ "slug": "program", "label": "Program Terkait", "type": "reference", "validation": { "targetCollection": "programs" } },
-				{ "slug": "show_on_home", "label": "Tampilkan di Beranda", "type": "boolean" },
-				{ "slug": "display_order", "label": "Urutan Tampil", "type": "integer" }
+				{
+					"slug": "title",
+					"label": "Judul Foto",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "image",
+					"label": "Foto Dokumentasi",
+					"type": "image",
+					"required": true
+				},
+				{
+					"slug": "caption",
+					"label": "Keterangan Foto",
+					"type": "text"
+				},
+				{
+					"slug": "program",
+					"label": "Program Terkait",
+					"type": "reference",
+					"validation": {
+						"targetCollection": "programs"
+					}
+				},
+				{
+					"slug": "show_on_home",
+					"label": "Tampilkan di Beranda",
+					"type": "boolean"
+				},
+				{
+					"slug": "display_order",
+					"label": "Urutan Tampil",
+					"type": "integer"
+				}
 			]
 		},
 		{
@@ -634,13 +1499,51 @@
 			"sortOrder": 9,
 			"routable": false,
 			"titleField": "question",
-			"supports": ["drafts", "revisions", "search"],
+			"supports": [
+				"drafts",
+				"revisions",
+				"search"
+			],
 			"fields": [
-				{ "slug": "question", "label": "Pertanyaan", "type": "string", "required": true, "searchable": true },
-				{ "slug": "answer", "label": "Jawaban", "type": "portableText", "required": true, "searchable": true },
-				{ "slug": "topic", "label": "Topik FAQ", "type": "select", "required": true, "validation": { "options": ["pendaftaran", "program", "penempatan-luar-negeri", "biaya-durasi", "legalitas"] } },
-				{ "slug": "display_order", "label": "Urutan Tampil", "type": "integer" },
-				{ "slug": "is_featured", "label": "Tampilkan di Beranda", "type": "boolean" }
+				{
+					"slug": "question",
+					"label": "Pertanyaan",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "answer",
+					"label": "Jawaban",
+					"type": "portableText",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "topic",
+					"label": "Topik FAQ",
+					"type": "select",
+					"required": true,
+					"validation": {
+						"options": [
+							"pendaftaran",
+							"program",
+							"penempatan-luar-negeri",
+							"biaya-durasi",
+							"legalitas"
+						]
+					}
+				},
+				{
+					"slug": "display_order",
+					"label": "Urutan Tampil",
+					"type": "integer"
+				},
+				{
+					"slug": "is_featured",
+					"label": "Tampilkan di Beranda",
+					"type": "boolean"
+				}
 			]
 		}
 	],
@@ -650,12 +1553,26 @@
 			"label": "Categories",
 			"labelSingular": "Category",
 			"hierarchical": true,
-			"collections": ["posts"],
+			"collections": [
+				"posts"
+			],
 			"terms": [
-				{ "slug": "kemitraan-global", "label": "Kemitraan Global" },
-				{ "slug": "seleksi-penempatan", "label": "Seleksi & Penempatan" },
-				{ "slug": "kunjungan-resmi", "label": "Kunjungan Resmi" },
-				{ "slug": "berita-kampus", "label": "Berita Kampus" }
+				{
+					"slug": "kemitraan-global",
+					"label": "Kemitraan Global"
+				},
+				{
+					"slug": "seleksi-penempatan",
+					"label": "Seleksi & Penempatan"
+				},
+				{
+					"slug": "kunjungan-resmi",
+					"label": "Kunjungan Resmi"
+				},
+				{
+					"slug": "berita-kampus",
+					"label": "Berita Kampus"
+				}
 			]
 		},
 		{
@@ -663,17 +1580,46 @@
 			"label": "Tags",
 			"labelSingular": "Tag",
 			"hierarchical": false,
-			"collections": ["posts"],
+			"collections": [
+				"posts"
+			],
 			"terms": [
-				{ "slug": "featured", "label": "Featured" },
-				{ "slug": "p3mi", "label": "P3MI" },
-				{ "slug": "verifikasi", "label": "Verifikasi" },
-				{ "slug": "final-interview", "label": "Final Interview" },
-				{ "slug": "casa-college", "label": "Casa College" },
-				{ "slug": "turki", "label": "Turki" },
-				{ "slug": "montenegro", "label": "Montenegro" },
-				{ "slug": "australia", "label": "Australia" },
-				{ "slug": "cyprus", "label": "Cyprus" }
+				{
+					"slug": "featured",
+					"label": "Featured"
+				},
+				{
+					"slug": "p3mi",
+					"label": "P3MI"
+				},
+				{
+					"slug": "verifikasi",
+					"label": "Verifikasi"
+				},
+				{
+					"slug": "final-interview",
+					"label": "Final Interview"
+				},
+				{
+					"slug": "casa-college",
+					"label": "Casa College"
+				},
+				{
+					"slug": "turki",
+					"label": "Turki"
+				},
+				{
+					"slug": "montenegro",
+					"label": "Montenegro"
+				},
+				{
+					"slug": "australia",
+					"label": "Australia"
+				},
+				{
+					"slug": "cyprus",
+					"label": "Cyprus"
+				}
 			]
 		},
 		{
@@ -681,15 +1627,38 @@
 			"label": "Gallery Albums",
 			"labelSingular": "Gallery Album",
 			"hierarchical": false,
-			"collections": ["gallery_items"],
+			"collections": [
+				"gallery_items"
+			],
 			"terms": [
-				{ "slug": "housekeeping", "label": "Housekeeping" },
-				{ "slug": "fb-service", "label": "F&B Service" },
-				{ "slug": "bartending", "label": "Bartending" },
-				{ "slug": "culinary", "label": "Culinary" },
-				{ "slug": "spa-therapist", "label": "Spa Therapist" },
-				{ "slug": "kegiatan-kampus", "label": "Kegiatan Kampus" },
-				{ "slug": "kunjungan-global", "label": "Kunjungan Global" }
+				{
+					"slug": "housekeeping",
+					"label": "Housekeeping"
+				},
+				{
+					"slug": "fb-service",
+					"label": "F&B Service"
+				},
+				{
+					"slug": "bartending",
+					"label": "Bartending"
+				},
+				{
+					"slug": "culinary",
+					"label": "Culinary"
+				},
+				{
+					"slug": "spa-therapist",
+					"label": "Spa Therapist"
+				},
+				{
+					"slug": "kegiatan-kampus",
+					"label": "Kegiatan Kampus"
+				},
+				{
+					"slug": "kunjungan-global",
+					"label": "Kunjungan Global"
+				}
 			]
 		}
 	],
@@ -718,45 +1687,125 @@
 			"name": "primary",
 			"label": "Primary Navigation",
 			"items": [
-				{ "type": "custom", "label": "Home", "url": "/" },
-				{ "type": "custom", "label": "About Us", "url": "/about-us" },
+				{
+					"type": "custom",
+					"label": "Home",
+					"url": "/"
+				},
+				{
+					"type": "custom",
+					"label": "About Us",
+					"url": "/about-us"
+				},
 				{
 					"type": "custom",
 					"label": "Program",
 					"url": "/programs",
 					"children": [
-						{ "type": "custom", "label": "Housekeeping", "url": "/programs/housekeeping" },
-						{ "type": "custom", "label": "Food & Beverage Service", "url": "/programs/food-and-beverage-service" },
-						{ "type": "custom", "label": "Bartending", "url": "/programs/bartending" },
-						{ "type": "custom", "label": "Culinary", "url": "/programs/culinary" },
-						{ "type": "custom", "label": "Spa Therapist", "url": "/programs/spa-therapist" }
+						{
+							"type": "custom",
+							"label": "Housekeeping",
+							"url": "/programs/housekeeping"
+						},
+						{
+							"type": "custom",
+							"label": "Food & Beverage Service",
+							"url": "/programs/food-and-beverage-service"
+						},
+						{
+							"type": "custom",
+							"label": "Bartending",
+							"url": "/programs/bartending"
+						},
+						{
+							"type": "custom",
+							"label": "Culinary",
+							"url": "/programs/culinary"
+						},
+						{
+							"type": "custom",
+							"label": "Spa Therapist",
+							"url": "/programs/spa-therapist"
+						}
 					]
 				},
-				{ "type": "custom", "label": "Blog", "url": "/posts" },
-				{ "type": "custom", "label": "Gallery", "url": "/gallery" },
-				{ "type": "custom", "label": "Contact Us", "url": "/contact-us" }
+				{
+					"type": "custom",
+					"label": "Blog",
+					"url": "/posts"
+				},
+				{
+					"type": "custom",
+					"label": "Gallery",
+					"url": "/gallery"
+				},
+				{
+					"type": "custom",
+					"label": "Contact Us",
+					"url": "/contact-us"
+				}
 			]
 		},
 		{
 			"name": "footer_explore",
 			"label": "Footer — Eksplorasi",
 			"items": [
-				{ "type": "custom", "label": "About Us", "url": "/about-us" },
-				{ "type": "custom", "label": "Program Pelatihan", "url": "/programs" },
-				{ "type": "custom", "label": "Berita & Artikel", "url": "/posts" },
-				{ "type": "custom", "label": "Galeri Kampus", "url": "/gallery" },
-				{ "type": "custom", "label": "Contact Us", "url": "/contact-us" }
+				{
+					"type": "custom",
+					"label": "About Us",
+					"url": "/about-us"
+				},
+				{
+					"type": "custom",
+					"label": "Program Pelatihan",
+					"url": "/programs"
+				},
+				{
+					"type": "custom",
+					"label": "Berita & Artikel",
+					"url": "/posts"
+				},
+				{
+					"type": "custom",
+					"label": "Galeri Kampus",
+					"url": "/gallery"
+				},
+				{
+					"type": "custom",
+					"label": "Contact Us",
+					"url": "/contact-us"
+				}
 			]
 		},
 		{
 			"name": "footer_programs",
 			"label": "Footer — Program Vokasi",
 			"items": [
-				{ "type": "custom", "label": "Housekeeping", "url": "/programs/housekeeping" },
-				{ "type": "custom", "label": "Food & Beverage Service", "url": "/programs/food-and-beverage-service" },
-				{ "type": "custom", "label": "Bartending", "url": "/programs/bartending" },
-				{ "type": "custom", "label": "Culinary", "url": "/programs/culinary" },
-				{ "type": "custom", "label": "Spa Therapist", "url": "/programs/spa-therapist" }
+				{
+					"type": "custom",
+					"label": "Housekeeping",
+					"url": "/programs/housekeeping"
+				},
+				{
+					"type": "custom",
+					"label": "Food & Beverage Service",
+					"url": "/programs/food-and-beverage-service"
+				},
+				{
+					"type": "custom",
+					"label": "Bartending",
+					"url": "/programs/bartending"
+				},
+				{
+					"type": "custom",
+					"label": "Culinary",
+					"url": "/programs/culinary"
+				},
+				{
+					"type": "custom",
+					"label": "Spa Therapist",
+					"url": "/programs/spa-therapist"
+				}
 			]
 		}
 	],
@@ -766,10 +1815,30 @@
 			"label": "Sidebar Blog",
 			"description": "Area widget pada halaman arsip & detail artikel berita.",
 			"widgets": [
-				{ "type": "component", "componentId": "core:search", "title": "Cari Artikel" },
-				{ "type": "component", "componentId": "core:categories", "title": "Kategori" },
-				{ "type": "component", "componentId": "core:tags", "title": "Tag Populer" },
-				{ "type": "component", "componentId": "core:recent-posts", "title": "Artikel Terbaru", "props": { "count": 4, "showDate": true } },
+				{
+					"type": "component",
+					"componentId": "core:search",
+					"title": "Cari Artikel"
+				},
+				{
+					"type": "component",
+					"componentId": "core:categories",
+					"title": "Kategori"
+				},
+				{
+					"type": "component",
+					"componentId": "core:tags",
+					"title": "Tag Populer"
+				},
+				{
+					"type": "component",
+					"componentId": "core:recent-posts",
+					"title": "Artikel Terbaru",
+					"props": {
+						"count": 4,
+						"showDate": true
+					}
+				},
 				{
 					"type": "content",
 					"title": "Konsultasi Program",
@@ -821,14 +1890,25 @@
 			"slug": "cta-daftar-online",
 			"title": "CTA Daftar Online MTC",
 			"description": "Blok ajakan pendaftaran standar untuk disisipkan di akhir artikel berita.",
-			"keywords": ["daftar", "cta", "pendaftaran", "whatsapp"],
+			"keywords": [
+				"daftar",
+				"cta",
+				"pendaftaran",
+				"whatsapp"
+			],
 			"source": "theme",
 			"content": [
 				{
 					"_type": "block",
 					"_key": "scta0",
 					"style": "h3",
-					"children": [{ "_type": "span", "_key": "scta0s", "text": "Siap Memulai Karir Global Kamu?" }]
+					"children": [
+						{
+							"_type": "span",
+							"_key": "scta0s",
+							"text": "Siap Memulai Karir Global Kamu?"
+						}
+					]
 				},
 				{
 					"_type": "block",
@@ -848,14 +1928,25 @@
 			"slug": "disclaimer-international-pathway",
 			"title": "Important Notice — International Pathway",
 			"description": "Pemberitahuan resmi untuk artikel kerja sama pendidikan tinggi luar negeri.",
-			"keywords": ["disclaimer", "notice", "casa college", "pathway"],
+			"keywords": [
+				"disclaimer",
+				"notice",
+				"casa college",
+				"pathway"
+			],
 			"source": "theme",
 			"content": [
 				{
 					"_type": "block",
 					"_key": "sdisc0",
 					"style": "h3",
-					"children": [{ "_type": "span", "_key": "sdisc0s", "text": "Important Notice" }]
+					"children": [
+						{
+							"_type": "span",
+							"_key": "sdisc0s",
+							"text": "Important Notice"
+						}
+					]
 				},
 				{
 					"_type": "block",
@@ -902,10 +1993,26 @@
 					"maps_directions_url": "https://maps.google.com/?q=MTC+INTERNASIONAL+Denpasar",
 					"copyright_text": "MTC Internasional. All Rights Reserved.",
 					"stats": [
-						{ "value": "120+", "label": "Alumni Terlatih", "footnote": "Terserap di hotel, resort & spa internasional" },
-						{ "value": "3 Bln", "label": "Durasi Cepat Kerja", "footnote": "Pelatihan praktik intensif siap seleksi industri" },
-						{ "value": "4+", "label": "Negara Kemitraan", "footnote": "Turki, Montenegro, Australia & Cyprus" },
-						{ "value": "100%", "label": "Legalitas P3MI", "footnote": "Visa, dokumen & kontrak kerja resmi negara" }
+						{
+							"value": "120+",
+							"label": "Alumni Terlatih",
+							"footnote": "Terserap di hotel, resort & spa internasional"
+						},
+						{
+							"value": "3 Bln",
+							"label": "Durasi Cepat Kerja",
+							"footnote": "Pelatihan praktik intensif siap seleksi industri"
+						},
+						{
+							"value": "4+",
+							"label": "Negara Kemitraan",
+							"footnote": "Turki, Montenegro, Australia & Cyprus"
+						},
+						{
+							"value": "100%",
+							"label": "Legalitas P3MI",
+							"footnote": "Visa, dokumen & kontrak kerja resmi negara"
+						}
 					]
 				}
 			}
@@ -957,21 +2064,48 @@
 					"certification": "Sertifikat Kompetensi LPK MTC Internasional",
 					"target_destinations": "Hotel Bintang 5, Resort, Villa, Kapal Pesiar, Turki & Eropa",
 					"curriculum_highlights": [
-						{ "topic": "Room Making & Bed Styling", "detail": "Teknik penataan kamar, linen handling, dan standar estetika hotel bintang lima." },
-						{ "topic": "Public Area & Chemical Safety", "detail": "Pengelolaan kebersihan area publik serta penggunaan chemical dan peralatan secara aman." },
-						{ "topic": "Laundry & Valet Operations", "detail": "Alur penanganan linen tamu, penyetrikaan profesional, dan inspeksi kualitas." },
-						{ "topic": "Hospitality English & Guest Etiquette", "detail": "Komunikasi tamu berbahasa Inggris dan sikap kerja berstandar internasional." }
+						{
+							"topic": "Room Making & Bed Styling",
+							"detail": "Teknik penataan kamar, linen handling, dan standar estetika hotel bintang lima."
+						},
+						{
+							"topic": "Public Area & Chemical Safety",
+							"detail": "Pengelolaan kebersihan area publik serta penggunaan chemical dan peralatan secara aman."
+						},
+						{
+							"topic": "Laundry & Valet Operations",
+							"detail": "Alur penanganan linen tamu, penyetrikaan profesional, dan inspeksi kualitas."
+						},
+						{
+							"topic": "Hospitality English & Guest Etiquette",
+							"detail": "Komunikasi tamu berbahasa Inggris dan sikap kerja berstandar internasional."
+						}
 					],
 					"career_prospects": [
-						{ "role": "Room Attendant / Housekeeper", "summary": "Bertanggung jawab atas kebersihan dan kenyamanan kamar tamu." },
-						{ "role": "Public Area Attendant", "summary": "Menjaga estetika lobi, koridor, restoran, dan fasilitas umum properti." },
-						{ "role": "Housekeeping Supervisor / Assistant Manager", "summary": "Jenjang karir pengawasan operasional tata graha di hotel & resort." }
+						{
+							"role": "Room Attendant / Housekeeper",
+							"summary": "Bertanggung jawab atas kebersihan dan kenyamanan kamar tamu."
+						},
+						{
+							"role": "Public Area Attendant",
+							"summary": "Menjaga estetika lobi, koridor, restoran, dan fasilitas umum properti."
+						},
+						{
+							"role": "Housekeeping Supervisor / Assistant Manager",
+							"summary": "Jenjang karir pengawasan operasional tata graha di hotel & resort."
+						}
 					],
 					"career_summary": "Peluang karir terbuka luas di hotel bintang lima, resort, villa, apartemen servis, kapal pesiar internasional, hingga perusahaan layanan tata graha profesional.",
 					"requirements": [
-						{ "item": "Lulusan SMA/SMK/Sederajat atau berusia minimal 18 tahun" },
-						{ "item": "Sehat jasmani dan rohani serta memiliki motivasi kerja tinggi" },
-						{ "item": "Siap mengikuti pembinaan bahasa Inggris dan disiplin kampus" }
+						{
+							"item": "Lulusan SMA/SMK/Sederajat atau berusia minimal 18 tahun"
+						},
+						{
+							"item": "Sehat jasmani dan rohani serta memiliki motivasi kerja tinggi"
+						},
+						{
+							"item": "Siap mengikuti pembinaan bahasa Inggris dan disiplin kampus"
+						}
 					],
 					"gallery": [
 						{
@@ -1045,22 +2179,52 @@
 					"certification": "Sertifikat Kompetensi LPK MTC Internasional",
 					"target_destinations": "Hotel Bintang 5, Fine Dining, Resort, Kapal Pesiar & Eropa",
 					"curriculum_highlights": [
-						{ "topic": "Table Set-Up & Sequence of Service", "detail": "Standar penataan meja fine dining, buffet, dan banquet internasional." },
-						{ "topic": "Menu & Beverage Knowledge", "detail": "Pemahaman hidangan internasional, rekomendasi menu, dan upselling profesional." },
-						{ "topic": "Guest Handling & Complaint Resolution", "detail": "Etika melayani tamu multikultural dengan tenang, cepat, dan ramah." },
-						{ "topic": "Hospitality English for Restaurant", "detail": "Komunikasi aktif mengambil pesanan dan berinteraksi dengan tamu asing." }
+						{
+							"topic": "Table Set-Up & Sequence of Service",
+							"detail": "Standar penataan meja fine dining, buffet, dan banquet internasional."
+						},
+						{
+							"topic": "Menu & Beverage Knowledge",
+							"detail": "Pemahaman hidangan internasional, rekomendasi menu, dan upselling profesional."
+						},
+						{
+							"topic": "Guest Handling & Complaint Resolution",
+							"detail": "Etika melayani tamu multikultural dengan tenang, cepat, dan ramah."
+						},
+						{
+							"topic": "Hospitality English for Restaurant",
+							"detail": "Komunikasi aktif mengambil pesanan dan berinteraksi dengan tamu asing."
+						}
 					],
 					"career_prospects": [
-						{ "role": "Waiter / Waitress", "summary": "Layanan utama penyajian makanan dan minuman di restoran hotel & kapal pesiar." },
-						{ "role": "Banquet Server", "summary": "Penanganan layanan perjamuan skala besar, konferensi, dan acara eksklusif." },
-						{ "role": "Restaurant Host / Hostess", "summary": "Penyambutan tamu, reservasi, dan pengaturan alur tempat duduk." },
-						{ "role": "F&B Captain / Supervisor", "summary": "Jenjang karir koordinasi tim pelayanan di outlet F&B." }
+						{
+							"role": "Waiter / Waitress",
+							"summary": "Layanan utama penyajian makanan dan minuman di restoran hotel & kapal pesiar."
+						},
+						{
+							"role": "Banquet Server",
+							"summary": "Penanganan layanan perjamuan skala besar, konferensi, dan acara eksklusif."
+						},
+						{
+							"role": "Restaurant Host / Hostess",
+							"summary": "Penyambutan tamu, reservasi, dan pengaturan alur tempat duduk."
+						},
+						{
+							"role": "F&B Captain / Supervisor",
+							"summary": "Jenjang karir koordinasi tim pelayanan di outlet F&B."
+						}
 					],
 					"career_summary": "Lulusan F&B Service dibutuhkan di seluruh lini industri hospitality—mulai dari hotel bintang lima, resort, restoran fine dining, kafe modern, hingga kapal pesiar internasional.",
 					"requirements": [
-						{ "item": "Lulusan SMA/SMK/Sederajat dengan penampilan rapi dan komunikatif" },
-						{ "item": "Memiliki minat di bidang pelayanan tamu dan industri hospitality" },
-						{ "item": "Bersedia mengikuti sesi praktik simulasi restoran dan kelas bahasa" }
+						{
+							"item": "Lulusan SMA/SMK/Sederajat dengan penampilan rapi dan komunikatif"
+						},
+						{
+							"item": "Memiliki minat di bidang pelayanan tamu dan industri hospitality"
+						},
+						{
+							"item": "Bersedia mengikuti sesi praktik simulasi restoran dan kelas bahasa"
+						}
 					],
 					"gallery": [
 						{
@@ -1134,22 +2298,52 @@
 					"certification": "Sertifikat Kompetensi LPK MTC Internasional",
 					"target_destinations": "Hotel Bar, Beach Club, Resort Bintang 5 & Kapal Pesiar",
 					"curriculum_highlights": [
-						{ "topic": "Bar Equipment & Classic Mixology", "detail": "Penguasaan alat bar, teknik shaking, stirring, muddling, dan resep klasik global." },
-						{ "topic": "Beverage & Coffee Fundamentals", "detail": "Pengetahuan spirit, wine, mocktail, serta dasar penyajian kopi dan barista." },
-						{ "topic": "Bar Operations & Inventory Control", "detail": "Persiapan buka-tutup bar, standar higienitas, dan efisiensi bahan." },
-						{ "topic": "Guest Engagement & English", "detail": "Komunikasi interaktif dan percaya diri melayani tamu internasional di bar." }
+						{
+							"topic": "Bar Equipment & Classic Mixology",
+							"detail": "Penguasaan alat bar, teknik shaking, stirring, muddling, dan resep klasik global."
+						},
+						{
+							"topic": "Beverage & Coffee Fundamentals",
+							"detail": "Pengetahuan spirit, wine, mocktail, serta dasar penyajian kopi dan barista."
+						},
+						{
+							"topic": "Bar Operations & Inventory Control",
+							"detail": "Persiapan buka-tutup bar, standar higienitas, dan efisiensi bahan."
+						},
+						{
+							"topic": "Guest Engagement & English",
+							"detail": "Komunikasi interaktif dan percaya diri melayani tamu internasional di bar."
+						}
 					],
 					"career_prospects": [
-						{ "role": "Bartender", "summary": "Peracikan dan penyajian minuman berstandar internasional di bar hotel & resort." },
-						{ "role": "Mixologist", "summary": "Pengembangan resep signature cocktail dan mocktail inovatif." },
-						{ "role": "Barista & Beverage Specialist", "summary": "Spesialis layanan kopi dan minuman non-alkohol di kafe & lounge hotel." },
-						{ "role": "Bar Supervisor", "summary": "Jenjang karir pengawasan operasional dan kualitas layanan bar." }
+						{
+							"role": "Bartender",
+							"summary": "Peracikan dan penyajian minuman berstandar internasional di bar hotel & resort."
+						},
+						{
+							"role": "Mixologist",
+							"summary": "Pengembangan resep signature cocktail dan mocktail inovatif."
+						},
+						{
+							"role": "Barista & Beverage Specialist",
+							"summary": "Spesialis layanan kopi dan minuman non-alkohol di kafe & lounge hotel."
+						},
+						{
+							"role": "Bar Supervisor",
+							"summary": "Jenjang karir pengawasan operasional dan kualitas layanan bar."
+						}
 					],
 					"career_summary": "Terbuka peluang karir dinamis di bar hotel bintang lima, beach club, resort internasional, lounge restoran, dan kapal pesiar.",
 					"requirements": [
-						{ "item": "Lulusan SMA/SMK/Sederajat atau berusia minimal 18 tahun" },
-						{ "item": "Berpenampilan menarik, sigap, dan senang berinteraksi dengan tamu" },
-						{ "item": "Siap mengikuti pelatihan praktik bar intensif dan Hospitality English" }
+						{
+							"item": "Lulusan SMA/SMK/Sederajat atau berusia minimal 18 tahun"
+						},
+						{
+							"item": "Berpenampilan menarik, sigap, dan senang berinteraksi dengan tamu"
+						},
+						{
+							"item": "Siap mengikuti pelatihan praktik bar intensif dan Hospitality English"
+						}
 					],
 					"gallery": [
 						{
@@ -1213,22 +2407,52 @@
 					"certification": "Sertifikat Kompetensi LPK MTC Internasional",
 					"target_destinations": "Hotel Bintang 5, Fine Dining, Katering & Kapal Pesiar",
 					"curriculum_highlights": [
-						{ "topic": "Basic Knife Skills & Cooking Methods", "detail": "Teknik dasar pemotongan bahan, saus dasar, dan metode memasak profesional." },
-						{ "topic": "Food Hygiene & Kitchen Safety (HACCP)", "detail": "Standar kebersihan bahan pangan, penyimpanan, dan keselamatan kerja dapur." },
-						{ "topic": "Continental, Asian & Pastry Basics", "detail": "Pengolahan menu hotel internasional serta dasar pastry dan bakery." },
-						{ "topic": "Plating & Kitchen Teamwork", "detail": "Estetika penyajian hidangan dan koordinasi kerja tim di bawah tekanan dapur." }
+						{
+							"topic": "Basic Knife Skills & Cooking Methods",
+							"detail": "Teknik dasar pemotongan bahan, saus dasar, dan metode memasak profesional."
+						},
+						{
+							"topic": "Food Hygiene & Kitchen Safety (HACCP)",
+							"detail": "Standar kebersihan bahan pangan, penyimpanan, dan keselamatan kerja dapur."
+						},
+						{
+							"topic": "Continental, Asian & Pastry Basics",
+							"detail": "Pengolahan menu hotel internasional serta dasar pastry dan bakery."
+						},
+						{
+							"topic": "Plating & Kitchen Teamwork",
+							"detail": "Estetika penyajian hidangan dan koordinasi kerja tim di bawah tekanan dapur."
+						}
 					],
 					"career_prospects": [
-						{ "role": "Commis Chef / Cook", "summary": "Posisi fondasi pengolahan hidangan di dapur hotel dan restoran." },
-						{ "role": "Line Cook", "summary": "Penanggung jawab stasiun masak spesifik selama jam operasional dapur." },
-						{ "role": "Pastry Cook / Baker", "summary": "Pengolahan dessert, roti, dan hidangan penutup berstandar hotel." },
-						{ "role": "Chef de Partie", "summary": "Jenjang karir memimpin satu seksi dapur profesional." }
+						{
+							"role": "Commis Chef / Cook",
+							"summary": "Posisi fondasi pengolahan hidangan di dapur hotel dan restoran."
+						},
+						{
+							"role": "Line Cook",
+							"summary": "Penanggung jawab stasiun masak spesifik selama jam operasional dapur."
+						},
+						{
+							"role": "Pastry Cook / Baker",
+							"summary": "Pengolahan dessert, roti, dan hidangan penutup berstandar hotel."
+						},
+						{
+							"role": "Chef de Partie",
+							"summary": "Jenjang karir memimpin satu seksi dapur profesional."
+						}
 					],
 					"career_summary": "Karir kuliner kamu dapat berkembang di hotel, restoran, kafe, katering profesional, kapal pesiar, hingga berbagai institusi kuliner internasional.",
 					"requirements": [
-						{ "item": "Lulusan SMA/SMK/Sederajat dengan minat kuat di bidang kuliner" },
-						{ "item": "Sehat jasmani, disiplin, dan siap bekerja dalam tim dapur" },
-						{ "item": "Bersedia mengikuti seluruh sesi praktik dapur dan standar higienitas" }
+						{
+							"item": "Lulusan SMA/SMK/Sederajat dengan minat kuat di bidang kuliner"
+						},
+						{
+							"item": "Sehat jasmani, disiplin, dan siap bekerja dalam tim dapur"
+						},
+						{
+							"item": "Bersedia mengikuti seluruh sesi praktik dapur dan standar higienitas"
+						}
 					],
 					"gallery": [
 						{
@@ -1302,21 +2526,48 @@
 					"certification": "Sertifikat Kompetensi LPK MTC Internasional",
 					"target_destinations": "Luxury Resort Spa, Turki, Eropa & Kapal Pesiar Mewah",
 					"curriculum_highlights": [
-						{ "topic": "Balinese & International Massage", "detail": "Penguasaan teknik pijat relaksasi Bali, aromaterapi, dan standar terapi global." },
-						{ "topic": "Body Treatment & Basic Esthetics", "detail": "Perawatan scrub, body wrap, facial dasar, dan pemahaman produk wellness." },
-						{ "topic": "Spa Hygiene & Consultation Etiquette", "detail": "Standar sterilisasi ruang terapi, konsultasi tamu, dan keamanan perawatan." },
-						{ "topic": "Spa English & Global Interview Prep", "detail": "Bahasa Inggris layanan spa serta simulasi tes praktik user luar negeri." }
+						{
+							"topic": "Balinese & International Massage",
+							"detail": "Penguasaan teknik pijat relaksasi Bali, aromaterapi, dan standar terapi global."
+						},
+						{
+							"topic": "Body Treatment & Basic Esthetics",
+							"detail": "Perawatan scrub, body wrap, facial dasar, dan pemahaman produk wellness."
+						},
+						{
+							"topic": "Spa Hygiene & Consultation Etiquette",
+							"detail": "Standar sterilisasi ruang terapi, konsultasi tamu, dan keamanan perawatan."
+						},
+						{
+							"topic": "Spa English & Global Interview Prep",
+							"detail": "Bahasa Inggris layanan spa serta simulasi tes praktik user luar negeri."
+						}
 					],
 					"career_prospects": [
-						{ "role": "Spa Therapist", "summary": "Terapis profesional di hotel bintang lima, resort mewah, dan pusat wellness global." },
-						{ "role": "Esthetician", "summary": "Spesialis perawatan kulit dan kecantikan tubuh di spa & klinik wellness." },
-						{ "role": "Spa Supervisor / Manager", "summary": "Jenjang karir pengelolaan operasional dan standar layanan spa." }
+						{
+							"role": "Spa Therapist",
+							"summary": "Terapis profesional di hotel bintang lima, resort mewah, dan pusat wellness global."
+						},
+						{
+							"role": "Esthetician",
+							"summary": "Spesialis perawatan kulit dan kecantikan tubuh di spa & klinik wellness."
+						},
+						{
+							"role": "Spa Supervisor / Manager",
+							"summary": "Jenjang karir pengelolaan operasional dan standar layanan spa."
+						}
 					],
 					"career_summary": "Memiliki peluang karir yang sangat tinggi di dalam maupun luar negeri (seperti Turki dan Eropa), termasuk di kapal pesiar mewah.",
 					"requirements": [
-						{ "item": "Lulusan SMA/SMK/Sederajat dengan minat di bidang terapi & wellness" },
-						{ "item": "Ramah, telaten, menjaga kebersihan diri, dan siap praktik intensif" },
-						{ "item": "Siap mengikuti pembinaan bahasa asing untuk penempatan global" }
+						{
+							"item": "Lulusan SMA/SMK/Sederajat dengan minat di bidang terapi & wellness"
+						},
+						{
+							"item": "Ramah, telaten, menjaga kebersihan diri, dan siap praktik intensif"
+						},
+						{
+							"item": "Siap mengikuti pembinaan bahasa asing untuk penempatan global"
+						}
 					],
 					"gallery": [
 						{
@@ -1618,22 +2869,167 @@
 					"partner_country": "Cyprus",
 					"is_featured": true,
 					"content": [
-						{ "_type": "block", "_key": "cc0", "style": "normal", "children": [{ "_type": "span", "_key": "cc0s", "text": "MTC International Bali bekerja sama dengan Casa College Cyprus menghadirkan program pendidikan hospitality internasional berbasis European hospitality education system, practical industry training, dan global career preparation." }] },
-						{ "_type": "block", "_key": "cc1", "style": "h2", "children": [{ "_type": "span", "_key": "cc1s", "text": "Tentang Casa College Cyprus" }] },
-						{ "_type": "block", "_key": "cc2", "style": "normal", "children": [{ "_type": "span", "_key": "cc2s", "text": "Casa College merupakan institusi pendidikan tinggi swasta di Nicosia, Cyprus yang berdiri sejak 1997 dengan fokus pada Hospitality Education, Hotel Administration, Cruise Ship Hospitality Operations, dan Tourism & Business Education berbasis European Credit Transfer System (ECTS)." }] },
-						{ "_type": "block", "_key": "cc3", "style": "h2", "children": [{ "_type": "span", "_key": "cc3s", "text": "Tiga Tahapan Sistem Pendidikan" }] },
-						{ "_type": "block", "_key": "cc4", "style": "h3", "children": [{ "_type": "span", "_key": "cc4s", "text": "1. Training in Bali (MTC International Bali)" }] },
-						{ "_type": "block", "_key": "cc5", "style": "normal", "children": [{ "_type": "span", "_key": "cc5s", "text": "Peserta memulai program melalui pelatihan praktik hospitality di Bali meliputi Food & Beverage Service, Housekeeping Operations, Hospitality English, Barista & Beverage, Cruise Hospitality Preparation, dan Personality Development." }] },
-						{ "_type": "block", "_key": "cc6", "style": "h3", "children": [{ "_type": "span", "_key": "cc6s", "text": "2. European Pathway Education (Casa College Cyprus)" }] },
-						{ "_type": "block", "_key": "cc7", "style": "normal", "children": [{ "_type": "span", "_key": "cc7s", "text": "Peserta berkesempatan melanjutkan ke jalur akademik di Cyprus, termasuk Cruise Ship Hospitality Operations (certificate 1 tahun / 60 ECTS) atau BSc Hotel Administration (Bachelor Degree 4 tahun / 240 ECTS), dilengkapi peluang mobilitas Erasmus+." }] },
-						{ "_type": "block", "_key": "cc8", "style": "h3", "children": [{ "_type": "span", "_key": "cc8s", "text": "3. International Industry Experience" }] },
-						{ "_type": "block", "_key": "cc9", "style": "normal", "children": [{ "_type": "span", "_key": "cc9s", "text": "Peserta dibekali pengalaman praktik industri dan proyek operasional untuk meniti karir di hotel bintang lima, resort, restoran fine dining, dan perusahaan kapal pesiar internasional." }] },
-						{ "_type": "block", "_key": "cc10", "style": "h2", "children": [{ "_type": "span", "_key": "cc10s", "text": "Important Notice" }] },
-						{ "_type": "block", "_key": "cc11", "style": "normal", "children": [{ "_type": "span", "_key": "cc11s", "text": "MTC International Bali merupakan lembaga pelatihan vokasi dan persiapan jalur internasional. Program akademik degree dan kualifikasi pendidikan tinggi diselenggarakan oleh institusi mitra sesuai regulasi negara tujuan." }] }
+						{
+							"_type": "block",
+							"_key": "cc0",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "cc0s",
+									"text": "MTC International Bali bekerja sama dengan Casa College Cyprus menghadirkan program pendidikan hospitality internasional berbasis European hospitality education system, practical industry training, dan global career preparation."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "cc1",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "cc1s",
+									"text": "Tentang Casa College Cyprus"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "cc2",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "cc2s",
+									"text": "Casa College merupakan institusi pendidikan tinggi swasta di Nicosia, Cyprus yang berdiri sejak 1997 dengan fokus pada Hospitality Education, Hotel Administration, Cruise Ship Hospitality Operations, dan Tourism & Business Education berbasis European Credit Transfer System (ECTS)."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "cc3",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "cc3s",
+									"text": "Tiga Tahapan Sistem Pendidikan"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "cc4",
+							"style": "h3",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "cc4s",
+									"text": "1. Training in Bali (MTC International Bali)"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "cc5",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "cc5s",
+									"text": "Peserta memulai program melalui pelatihan praktik hospitality di Bali meliputi Food & Beverage Service, Housekeeping Operations, Hospitality English, Barista & Beverage, Cruise Hospitality Preparation, dan Personality Development."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "cc6",
+							"style": "h3",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "cc6s",
+									"text": "2. European Pathway Education (Casa College Cyprus)"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "cc7",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "cc7s",
+									"text": "Peserta berkesempatan melanjutkan ke jalur akademik di Cyprus, termasuk Cruise Ship Hospitality Operations (certificate 1 tahun / 60 ECTS) atau BSc Hotel Administration (Bachelor Degree 4 tahun / 240 ECTS), dilengkapi peluang mobilitas Erasmus+."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "cc8",
+							"style": "h3",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "cc8s",
+									"text": "3. International Industry Experience"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "cc9",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "cc9s",
+									"text": "Peserta dibekali pengalaman praktik industri dan proyek operasional untuk meniti karir di hotel bintang lima, resort, restoran fine dining, dan perusahaan kapal pesiar internasional."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "cc10",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "cc10s",
+									"text": "Important Notice"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "cc11",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "cc11s",
+									"text": "MTC International Bali merupakan lembaga pelatihan vokasi dan persiapan jalur internasional. Program akademik degree dan kualifikasi pendidikan tinggi diselenggarakan oleh institusi mitra sesuai regulasi negara tujuan."
+								}
+							]
+						}
 					]
 				},
-				"bylines": [{ "byline": "byline-mtc-editorial" }],
-				"taxonomies": { "category": ["kemitraan-global"], "tag": ["featured", "casa-college", "cyprus"] }
+				"bylines": [
+					{
+						"byline": "byline-mtc-editorial"
+					}
+				],
+				"taxonomies": {
+					"category": [
+						"kemitraan-global"
+					],
+					"tag": [
+						"featured",
+						"casa-college",
+						"cyprus"
+					]
+				}
 			},
 			{
 				"id": "post-darwin",
@@ -1653,15 +3049,84 @@
 					"partner_country": "Australia",
 					"is_featured": false,
 					"content": [
-						{ "_type": "block", "_key": "dw0", "style": "normal", "children": [{ "_type": "span", "_key": "dw0s", "text": "DENPASAR, 9 Desember 2025 — Sebuah langkah besar kembali diukir oleh MTC Internasional dalam peta pendidikan vokasi dan penempatan kerja global dengan hadirnya tamu kehormatan dari benua tetangga: User dan Delegasi Walikota Darwin, Australia." }] },
-						{ "_type": "block", "_key": "dw1", "style": "h2", "children": [{ "_type": "span", "_key": "dw1s", "text": "Bukan Sekadar Seremoni, Tapi Verifikasi Nyata" }] },
-						{ "_type": "block", "_key": "dw2", "style": "normal", "children": [{ "_type": "span", "_key": "dw2s", "text": "Delegasi Darwin melakukan tinjauan langsung ke lapangan (site visit): meninjau ruang kelas, mengamati fasilitas praktik, melihat kedisiplinan peserta didik, hingga mengevaluasi kurikulum yang diterapkan di kampus MTC." }] },
-						{ "_type": "block", "_key": "dw3", "style": "h2", "children": [{ "_type": "span", "_key": "dw3s", "text": "Membuka Jalan Tol Menuju Karir Australia" }] },
-						{ "_type": "block", "_key": "dw4", "style": "normal", "children": [{ "_type": "span", "_key": "dw4s", "text": "Dengan hadirnya user dan delegasi Darwin secara langsung ke kampus, peluang lulusan MTC Internasional untuk dilirik dan direkrut industri hospitality Australia semakin terbuka lebar. Kami mendatangkan dunia ke dalam kampus agar kamu bisa melangkah keluar menaklukkan dunia." }] }
+						{
+							"_type": "block",
+							"_key": "dw0",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "dw0s",
+									"text": "DENPASAR, 9 Desember 2025 — Sebuah langkah besar kembali diukir oleh MTC Internasional dalam peta pendidikan vokasi dan penempatan kerja global dengan hadirnya tamu kehormatan dari benua tetangga: User dan Delegasi Walikota Darwin, Australia."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "dw1",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "dw1s",
+									"text": "Bukan Sekadar Seremoni, Tapi Verifikasi Nyata"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "dw2",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "dw2s",
+									"text": "Delegasi Darwin melakukan tinjauan langsung ke lapangan (site visit): meninjau ruang kelas, mengamati fasilitas praktik, melihat kedisiplinan peserta didik, hingga mengevaluasi kurikulum yang diterapkan di kampus MTC."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "dw3",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "dw3s",
+									"text": "Membuka Jalan Tol Menuju Karir Australia"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "dw4",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "dw4s",
+									"text": "Dengan hadirnya user dan delegasi Darwin secara langsung ke kampus, peluang lulusan MTC Internasional untuk dilirik dan direkrut industri hospitality Australia semakin terbuka lebar. Kami mendatangkan dunia ke dalam kampus agar kamu bisa melangkah keluar menaklukkan dunia."
+								}
+							]
+						}
 					]
 				},
-				"bylines": [{ "byline": "byline-mtc-editorial" }],
-				"taxonomies": { "category": ["kunjungan-resmi"], "tag": ["featured", "australia", "verifikasi", "p3mi"] }
+				"bylines": [
+					{
+						"byline": "byline-mtc-editorial"
+					}
+				],
+				"taxonomies": {
+					"category": [
+						"kunjungan-resmi"
+					],
+					"tag": [
+						"featured",
+						"australia",
+						"verifikasi",
+						"p3mi"
+					]
+				}
 			},
 			{
 				"id": "post-tayga-turki",
@@ -1681,15 +3146,83 @@
 					"partner_country": "Turki",
 					"is_featured": false,
 					"content": [
-						{ "_type": "block", "_key": "tg0", "style": "normal", "children": [{ "_type": "span", "_key": "tg0s", "text": "Jumat, 7 November 2025, MTC Internasional menerima kunjungan kehormatan yang sangat strategis: General Manager Tayga Group dari Turki duduk satu meja dengan perwakilan resmi P3MI (Perusahaan Penempatan Pekerja Migran Indonesia)." }] },
-						{ "_type": "block", "_key": "tg1", "style": "h2", "children": [{ "_type": "span", "_key": "tg1s", "text": "Segitiga Pengaman untuk Karir Kamu" }] },
-						{ "_type": "block", "_key": "tg2", "style": "normal", "children": [{ "_type": "span", "_key": "tg2s", "text": "Agenda verifikasi total ini menyatukan tiga pilar perlindungan bagi peserta MTC: MTC Internasional sebagai pencetak kualitas berstandar global, Tayga Group Turki sebagai pengguna hotel bintang lima bonafide, dan P3MI sebagai payung hukum yang memastikan dokumen, visa, dan kontrak kerja 100% legal." }] },
-						{ "_type": "block", "_key": "tg3", "style": "h2", "children": [{ "_type": "span", "_key": "tg3s", "text": "Berangkat dengan Kepala Tegak dan Rasa Aman" }] },
-						{ "_type": "block", "_key": "tg4", "style": "normal", "children": [{ "_type": "span", "_key": "tg4s", "text": "Kedatangan langsung GM Tayga Group untuk meninjau fasilitas praktik dan kedisiplinan siswa memvalidasi kualitas lulusan MTC di bidang hospitality dan spa therapist. Bersama MTC Internasional, kamu meniti karir global melalui jalur resmi dan bermartabat." }] }
+						{
+							"_type": "block",
+							"_key": "tg0",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "tg0s",
+									"text": "Jumat, 7 November 2025, MTC Internasional menerima kunjungan kehormatan yang sangat strategis: General Manager Tayga Group dari Turki duduk satu meja dengan perwakilan resmi P3MI (Perusahaan Penempatan Pekerja Migran Indonesia)."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "tg1",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "tg1s",
+									"text": "Segitiga Pengaman untuk Karir Kamu"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "tg2",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "tg2s",
+									"text": "Agenda verifikasi total ini menyatukan tiga pilar perlindungan bagi peserta MTC: MTC Internasional sebagai pencetak kualitas berstandar global, Tayga Group Turki sebagai pengguna hotel bintang lima bonafide, dan P3MI sebagai payung hukum yang memastikan dokumen, visa, dan kontrak kerja 100% legal."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "tg3",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "tg3s",
+									"text": "Berangkat dengan Kepala Tegak dan Rasa Aman"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "tg4",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "tg4s",
+									"text": "Kedatangan langsung GM Tayga Group untuk meninjau fasilitas praktik dan kedisiplinan siswa memvalidasi kualitas lulusan MTC di bidang hospitality dan spa therapist. Bersama MTC Internasional, kamu meniti karir global melalui jalur resmi dan bermartabat."
+								}
+							]
+						}
 					]
 				},
-				"bylines": [{ "byline": "byline-mtc-editorial" }],
-				"taxonomies": { "category": ["seleksi-penempatan"], "tag": ["p3mi", "verifikasi", "turki"] }
+				"bylines": [
+					{
+						"byline": "byline-mtc-editorial"
+					}
+				],
+				"taxonomies": {
+					"category": [
+						"seleksi-penempatan"
+					],
+					"tag": [
+						"p3mi",
+						"verifikasi",
+						"turki"
+					]
+				}
 			},
 			{
 				"id": "post-montenegro",
@@ -1709,15 +3242,83 @@
 					"partner_country": "Montenegro",
 					"is_featured": false,
 					"content": [
-						{ "_type": "block", "_key": "mn0", "style": "normal", "children": [{ "_type": "span", "_key": "mn0s", "text": "Suasana ruang seleksi di kampus MTC Internasional terasa penuh semangat saat PT Dwi Citra Putra Mandiri Cabang Denpasar selaku Exclusive Hiring Partner mendampingi proses Final Interview langsung bersama perwakilan Zenz Global Montenegro." }] },
-						{ "_type": "block", "_key": "mn1", "style": "h2", "children": [{ "_type": "span", "_key": "mn1s", "text": "Sinergi Keamanan dan Kualitas Menuju Eropa" }] },
-						{ "_type": "block", "_key": "mn2", "style": "normal", "children": [{ "_type": "span", "_key": "mn2s", "text": "Kehadiran PT Dwi Citra Putra Mandiri bersama Zenz Global Montenegro memastikan talenta terbaik dari Bali mendapatkan akses langsung ke user di Eropa melalui jalur yang resmi, terproteksi, dan tanpa perantara berbelit." }] },
-						{ "_type": "block", "_key": "mn3", "style": "h2", "children": [{ "_type": "span", "_key": "mn3s", "text": "Standar Bintang Lima untuk Talenta Bintang Lima" }] },
-						{ "_type": "block", "_key": "mn4", "style": "normal", "children": [{ "_type": "span", "_key": "mn4s", "text": "Peserta tidak hanya diuji kemampuan bahasa Inggris dan teknis hospitality, tetapi juga mentalitas serta kesiapan kerja standar hotel bintang lima Eropa. Eropa bukan lagi sekadar angan-angan—Montenegro sudah di depan mata." }] }
+						{
+							"_type": "block",
+							"_key": "mn0",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "mn0s",
+									"text": "Suasana ruang seleksi di kampus MTC Internasional terasa penuh semangat saat PT Dwi Citra Putra Mandiri Cabang Denpasar selaku Exclusive Hiring Partner mendampingi proses Final Interview langsung bersama perwakilan Zenz Global Montenegro."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "mn1",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "mn1s",
+									"text": "Sinergi Keamanan dan Kualitas Menuju Eropa"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "mn2",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "mn2s",
+									"text": "Kehadiran PT Dwi Citra Putra Mandiri bersama Zenz Global Montenegro memastikan talenta terbaik dari Bali mendapatkan akses langsung ke user di Eropa melalui jalur yang resmi, terproteksi, dan tanpa perantara berbelit."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "mn3",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "mn3s",
+									"text": "Standar Bintang Lima untuk Talenta Bintang Lima"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "mn4",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "mn4s",
+									"text": "Peserta tidak hanya diuji kemampuan bahasa Inggris dan teknis hospitality, tetapi juga mentalitas serta kesiapan kerja standar hotel bintang lima Eropa. Eropa bukan lagi sekadar angan-angan—Montenegro sudah di depan mata."
+								}
+							]
+						}
 					]
 				},
-				"bylines": [{ "byline": "byline-mtc-editorial" }],
-				"taxonomies": { "category": ["seleksi-penempatan"], "tag": ["final-interview", "p3mi", "montenegro"] }
+				"bylines": [
+					{
+						"byline": "byline-mtc-editorial"
+					}
+				],
+				"taxonomies": {
+					"category": [
+						"seleksi-penempatan"
+					],
+					"tag": [
+						"final-interview",
+						"p3mi",
+						"montenegro"
+					]
+				}
 			}
 		],
 		"events": [
@@ -1761,104 +3362,184 @@
 				"status": "published",
 				"data": {
 					"title": "Standar Tata Graha Kamar",
-					"image": { "$media": { "url": "https://mtcinternasional.com/wp-content/uploads/2025/12/DSC03955.jpg", "alt": "Praktik making bed standar hotel di MTC Internasional", "filename": "gal-hk-1.jpg" } },
+					"image": {
+						"$media": {
+							"url": "https://mtcinternasional.com/wp-content/uploads/2025/12/DSC03955.jpg",
+							"alt": "Praktik making bed standar hotel di MTC Internasional",
+							"filename": "gal-hk-1.jpg"
+						}
+					},
 					"caption": "Praktik making bed dan penataan kamar standar hotel bintang lima.",
 					"program": "$ref:prog-housekeeping",
 					"show_on_home": true,
 					"display_order": 1
 				},
-				"taxonomies": { "gallery_album": ["housekeeping"] }
+				"taxonomies": {
+					"gallery_album": [
+						"housekeeping"
+					]
+				}
 			},
 			{
 				"id": "gal-2",
 				"status": "published",
 				"data": {
 					"title": "Table Set-Up F&B Service",
-					"image": { "$media": { "url": "https://mtcinternasional.com/wp-content/uploads/2025/12/DSC03689.jpg", "alt": "Simulasi table set-up restoran F&B Service", "filename": "gal-fb-1.jpg" } },
+					"image": {
+						"$media": {
+							"url": "https://mtcinternasional.com/wp-content/uploads/2025/12/DSC03689.jpg",
+							"alt": "Simulasi table set-up restoran F&B Service",
+							"filename": "gal-fb-1.jpg"
+						}
+					},
 					"caption": "Simulasi penataan meja fine dining dan layanan tamu restoran.",
 					"program": "$ref:prog-fb-service",
 					"show_on_home": true,
 					"display_order": 2
 				},
-				"taxonomies": { "gallery_album": ["fb-service"] }
+				"taxonomies": {
+					"gallery_album": [
+						"fb-service"
+					]
+				}
 			},
 			{
 				"id": "gal-3",
 				"status": "published",
 				"data": {
 					"title": "Dapur Praktik Culinary",
-					"image": { "$media": { "url": "https://mtcinternasional.com/wp-content/uploads/2025/12/DSC04000.jpg", "alt": "Praktik dapur profesional Culinary MTC", "filename": "gal-cul-1.jpg" } },
+					"image": {
+						"$media": {
+							"url": "https://mtcinternasional.com/wp-content/uploads/2025/12/DSC04000.jpg",
+							"alt": "Praktik dapur profesional Culinary MTC",
+							"filename": "gal-cul-1.jpg"
+						}
+					},
 					"caption": "Pelatihan teknik memasak dan koordinasi kerja tim di dapur praktik.",
 					"program": "$ref:prog-culinary",
 					"show_on_home": true,
 					"display_order": 3
 				},
-				"taxonomies": { "gallery_album": ["culinary"] }
+				"taxonomies": {
+					"gallery_album": [
+						"culinary"
+					]
+				}
 			},
 			{
 				"id": "gal-4",
 				"status": "published",
 				"data": {
 					"title": "Laboratorium Spa & Wellness",
-					"image": { "$media": { "url": "https://mtcinternasional.com/wp-content/uploads/2025/12/DSC03911.jpg", "alt": "Sesi praktik perawatan tubuh Spa Therapist", "filename": "gal-spa-1.jpg" } },
+					"image": {
+						"$media": {
+							"url": "https://mtcinternasional.com/wp-content/uploads/2025/12/DSC03911.jpg",
+							"alt": "Sesi praktik perawatan tubuh Spa Therapist",
+							"filename": "gal-spa-1.jpg"
+						}
+					},
 					"caption": "Pelatihan terapi tubuh dan relaksasi berstandar spa resort internasional.",
 					"program": "$ref:prog-spa-therapist",
 					"show_on_home": true,
 					"display_order": 4
 				},
-				"taxonomies": { "gallery_album": ["spa-therapist"] }
+				"taxonomies": {
+					"gallery_album": [
+						"spa-therapist"
+					]
+				}
 			},
 			{
 				"id": "gal-5",
 				"status": "published",
 				"data": {
 					"title": "Bar & Mixology Training",
-					"image": { "$media": { "url": "https://mtcinternasional.com/wp-content/uploads/2025/12/DSC03777.jpg", "alt": "Praktik Bartending dan Mixology di MTC", "filename": "gal-bar-1.jpg" } },
+					"image": {
+						"$media": {
+							"url": "https://mtcinternasional.com/wp-content/uploads/2025/12/DSC03777.jpg",
+							"alt": "Praktik Bartending dan Mixology di MTC",
+							"filename": "gal-bar-1.jpg"
+						}
+					},
 					"caption": "Pelatihan peracikan minuman dan kecepatan layanan di stasiun bar.",
 					"program": "$ref:prog-bartending",
 					"show_on_home": true,
 					"display_order": 5
 				},
-				"taxonomies": { "gallery_album": ["bartending"] }
+				"taxonomies": {
+					"gallery_album": [
+						"bartending"
+					]
+				}
 			},
 			{
 				"id": "gal-6",
 				"status": "published",
 				"data": {
 					"title": "Inspeksi Detail Kebersihan",
-					"image": { "$media": { "url": "https://mtcinternasional.com/wp-content/uploads/2025/12/DSC03636-1-1024x576.jpg", "alt": "Inspeksi detail kamar oleh siswa Housekeeping", "filename": "gal-hk-2.jpg" } },
+					"image": {
+						"$media": {
+							"url": "https://mtcinternasional.com/wp-content/uploads/2025/12/DSC03636-1-1024x576.jpg",
+							"alt": "Inspeksi detail kamar oleh siswa Housekeeping",
+							"filename": "gal-hk-2.jpg"
+						}
+					},
 					"caption": "Evaluasi standar kebersihan dan kerapian kamar oleh instruktur.",
 					"program": "$ref:prog-housekeeping",
 					"show_on_home": true,
 					"display_order": 6
 				},
-				"taxonomies": { "gallery_album": ["housekeeping"] }
+				"taxonomies": {
+					"gallery_album": [
+						"housekeeping"
+					]
+				}
 			},
 			{
 				"id": "gal-7",
 				"status": "published",
 				"data": {
 					"title": "Plating & Food Presentation",
-					"image": { "$media": { "url": "https://mtcinternasional.com/wp-content/uploads/2025/12/DSC04078-1024x576.jpg", "alt": "Sesi plating hidangan siswa Culinary", "filename": "gal-cul-2.jpg" } },
+					"image": {
+						"$media": {
+							"url": "https://mtcinternasional.com/wp-content/uploads/2025/12/DSC04078-1024x576.jpg",
+							"alt": "Sesi plating hidangan siswa Culinary",
+							"filename": "gal-cul-2.jpg"
+						}
+					},
 					"caption": "Latihan presentasi hidangan berstandar restoran hotel bintang lima.",
 					"program": "$ref:prog-culinary",
 					"show_on_home": true,
 					"display_order": 7
 				},
-				"taxonomies": { "gallery_album": ["culinary"] }
+				"taxonomies": {
+					"gallery_album": [
+						"culinary"
+					]
+				}
 			},
 			{
 				"id": "gal-8",
 				"status": "published",
 				"data": {
 					"title": "Evaluasi Kompetensi Spa",
-					"image": { "$media": { "url": "https://mtcinternasional.com/wp-content/uploads/2025/12/DSC03917-1.jpg", "alt": "Evaluasi praktik Spa Therapist di MTC Internasional", "filename": "gal-spa-2.jpg" } },
+					"image": {
+						"$media": {
+							"url": "https://mtcinternasional.com/wp-content/uploads/2025/12/DSC03917-1.jpg",
+							"alt": "Evaluasi praktik Spa Therapist di MTC Internasional",
+							"filename": "gal-spa-2.jpg"
+						}
+					},
 					"caption": "Penilaian akhir teknik terapi dan kesiapan layanan tamu spa.",
 					"program": "$ref:prog-spa-therapist",
 					"show_on_home": true,
 					"display_order": 8
 				},
-				"taxonomies": { "gallery_album": ["spa-therapist"] }
+				"taxonomies": {
+					"gallery_album": [
+						"spa-therapist"
+					]
+				}
 			}
 		],
 		"faqs": [
@@ -1868,7 +3549,18 @@
 				"data": {
 					"question": "Apakah penempatan kerja ke luar negeri di MTC legal dan resmi?",
 					"answer": [
-						{ "_type": "block", "_key": "fq1", "style": "normal", "children": [{ "_type": "span", "_key": "fq1s", "text": "Ya. MTC Internasional bekerja sama langsung dengan P3MI resmi (termasuk PT Dwi Citra Putra Mandiri) serta user hotel luar negeri yang melakukan verifikasi langsung ke kampus. Seluruh dokumen, visa kerja, dan kontrak penempatan diproses secara legal sesuai regulasi negara." }] }
+						{
+							"_type": "block",
+							"_key": "fq1",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "fq1s",
+									"text": "Ya. MTC Internasional bekerja sama langsung dengan P3MI resmi (termasuk PT Dwi Citra Putra Mandiri) serta user hotel luar negeri yang melakukan verifikasi langsung ke kampus. Seluruh dokumen, visa kerja, dan kontrak penempatan diproses secara legal sesuai regulasi negara."
+								}
+							]
+						}
 					],
 					"topic": "legalitas",
 					"display_order": 1,
@@ -1881,7 +3573,18 @@
 				"data": {
 					"question": "Berapa lama durasi pelatihan hingga siap mengikuti seleksi kerja?",
 					"answer": [
-						{ "_type": "block", "_key": "fq2", "style": "normal", "children": [{ "_type": "span", "_key": "fq2s", "text": "Sesuai visi Kuliah Singkat, Cepat Kerja, program pelatihan vokasi dirancang padat dan fokus praktik nyata mulai dari 3 bulan intensif, sehingga kamu bisa segera mengikuti seleksi Final Interview sesuai kesiapan kompetensi dan bahasa." }] }
+						{
+							"_type": "block",
+							"_key": "fq2",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "fq2s",
+									"text": "Sesuai visi Kuliah Singkat, Cepat Kerja, program pelatihan vokasi dirancang padat dan fokus praktik nyata mulai dari 3 bulan intensif, sehingga kamu bisa segera mengikuti seleksi Final Interview sesuai kesiapan kompetensi dan bahasa."
+								}
+							]
+						}
 					],
 					"topic": "biaya-durasi",
 					"display_order": 2,
@@ -1894,7 +3597,18 @@
 				"data": {
 					"question": "Apakah lulusan SMA/SMK tanpa dasar perhotelan bisa mendaftar?",
 					"answer": [
-						{ "_type": "block", "_key": "fq3", "style": "normal", "children": [{ "_type": "span", "_key": "fq3s", "text": "Bisa. Kurikulum MTC dimulai dari fondasi praktik industri, pembinaan attitude kerja hotel bintang lima, hingga kelas bahasa Inggris hospitality dan bahasa negara tujuan sehingga sangat cocok bagi pemula maupun lulusan SMA/SMK." }] }
+						{
+							"_type": "block",
+							"_key": "fq3",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "fq3s",
+									"text": "Bisa. Kurikulum MTC dimulai dari fondasi praktik industri, pembinaan attitude kerja hotel bintang lima, hingga kelas bahasa Inggris hospitality dan bahasa negara tujuan sehingga sangat cocok bagi pemula maupun lulusan SMA/SMK."
+								}
+							]
+						}
 					],
 					"topic": "pendaftaran",
 					"display_order": 3,
@@ -1907,7 +3621,18 @@
 				"data": {
 					"question": "Bagaimana alur mengikuti jalur pendidikan Eropa Casa College Cyprus?",
 					"answer": [
-						{ "_type": "block", "_key": "fq4", "style": "normal", "children": [{ "_type": "span", "_key": "fq4s", "text": "Kamu memulai pelatihan praktik hospitality dan penguatan bahasa di MTC Bali, lalu mengikuti asesmen wawancara serta persyaratan akademik untuk melanjutkan program Cruise Ship Hospitality Operations (1 tahun / 60 ECTS) atau BSc Hotel Administration (4 tahun / 240 ECTS) di Casa College Cyprus." }] }
+						{
+							"_type": "block",
+							"_key": "fq4",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "fq4s",
+									"text": "Kamu memulai pelatihan praktik hospitality dan penguatan bahasa di MTC Bali, lalu mengikuti asesmen wawancara serta persyaratan akademik untuk melanjutkan program Cruise Ship Hospitality Operations (1 tahun / 60 ECTS) atau BSc Hotel Administration (4 tahun / 240 ECTS) di Casa College Cyprus."
+								}
+							]
+						}
 					],
 					"topic": "penempatan-luar-negeri",
 					"display_order": 4,
@@ -1920,7 +3645,18 @@
 				"data": {
 					"question": "Apakah orang tua bisa berkunjung langsung ke kampus sebelum mendaftar?",
 					"answer": [
-						{ "_type": "block", "_key": "fq5", "style": "normal", "children": [{ "_type": "span", "_key": "fq5s", "text": "Sangat bisa dan kami anjurkan. Kamu bersama orang tua dapat berkunjung langsung ke kampus MTC Internasional di Jl. Pulau Moyo Gg. Taman Suci, Pedungan, Denpasar Selatan pada jam operasional Senin–Sabtu (08:00–17:00 WITA) untuk melihat fasilitas praktik dan berdiskusi langsung dengan tim kami." }] }
+						{
+							"_type": "block",
+							"_key": "fq5",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "fq5s",
+									"text": "Sangat bisa dan kami anjurkan. Kamu bersama orang tua dapat berkunjung langsung ke kampus MTC Internasional di Jl. Pulau Moyo Gg. Taman Suci, Pedungan, Denpasar Selatan pada jam operasional Senin–Sabtu (08:00–17:00 WITA) untuk melihat fasilitas praktik dan berdiskusi langsung dengan tim kami."
+								}
+							]
+						}
 					],
 					"topic": "pendaftaran",
 					"display_order": 5,
@@ -1957,10 +3693,48 @@
 								}
 							},
 							"quick_facts": [
-								{ "value": "5 Program", "label": "Housekeeping, F&B, Bartending, Culinary & Spa" },
-								{ "value": "120+ Alumni", "label": "Terserap di hotel bintang 5 & spa internasional" },
-								{ "value": "4 Negara", "label": "Jejaring Turki, Montenegro, Australia & Cyprus" },
-								{ "value": "100% Resmi", "label": "Verifikasi langsung user asing & payung hukum P3MI" }
+								{
+									"value": "5 Program",
+									"label": "Housekeeping, F&B, Bartending, Culinary & Spa"
+								},
+								{
+									"value": "120+ Alumni",
+									"label": "Terserap di hotel bintang 5 & spa internasional"
+								},
+								{
+									"value": "4 Negara",
+									"label": "Jejaring Turki, Montenegro, Australia & Cyprus"
+								},
+								{
+									"value": "100% Resmi",
+									"label": "Verifikasi langsung user asing & payung hukum P3MI"
+								}
+							]
+						},
+						{
+							"_type": "institution_intro",
+							"_version": 1,
+							"_key": "home-leadership",
+							"eyebrow": "Pesan Pimpinan",
+							"heading": "Segitiga Pengaman Karir Global Kamu",
+							"show_ceo_profile": true,
+							"ceo_quote": "Kami tidak ingin kamu sekadar berangkat—kami ingin kamu berangkat dengan keterampilan berstandar global, kepala tegak, rasa aman, dan kepastian karir melalui jalur yang resmi serta bermartabat.",
+							"highlights": [
+								{
+									"code": "01 / KUALITAS",
+									"title": "MTC Internasional",
+									"description": "Kurikulum praktik intensif yang selaras dengan kebutuhan industri global."
+								},
+								{
+									"code": "02 / PENGGUNA",
+									"title": "User Hotel Bintang 5",
+									"description": "Verifikasi langsung oleh grup hotel bonafide & hiring partner Eropa."
+								},
+								{
+									"code": "03 / PAYUNG HUKUM",
+									"title": "P3MI Resmi",
+									"description": "Setiap dokumen, visa, dan kontrak kerja terlindungi undang-undang."
+								}
 							]
 						},
 						{
@@ -1994,9 +3768,21 @@
 							"heading": "MTC Bali × Casa College Cyprus",
 							"lead": "Selain jalur kerja cepat, kamu juga bisa menempuh jalur pendidikan hospitality Eropa melalui kemitraan resmi dengan Casa College (Nicosia, Cyprus) berbasis European Credit Transfer System (ECTS) dan akses mobilitas Erasmus+.",
 							"steps": [
-								{ "step_number": "01", "title": "Training in Bali — MTC Internasional", "description": "F&B Service, Housekeeping, Barista, Hospitality English, Cruise Preparation, dan Personality Development." },
-								{ "step_number": "02", "title": "European Pathway — Casa College Cyprus", "description": "Pilihan Cruise Ship Hospitality Operations (1 Tahun / 60 ECTS) atau BSc Hotel Administration (4 Tahun / 240 ECTS)." },
-								{ "step_number": "03", "title": "Global Industry Exposure", "description": "Magang industri & paparan karier ke hotel bintang lima, fine dining, serta jaringan kapal pesiar internasional." }
+								{
+									"step_number": "01",
+									"title": "Training in Bali — MTC Internasional",
+									"description": "F&B Service, Housekeeping, Barista, Hospitality English, Cruise Preparation, dan Personality Development."
+								},
+								{
+									"step_number": "02",
+									"title": "European Pathway — Casa College Cyprus",
+									"description": "Pilihan Cruise Ship Hospitality Operations (1 Tahun / 60 ECTS) atau BSc Hotel Administration (4 Tahun / 240 ECTS)."
+								},
+								{
+									"step_number": "03",
+									"title": "Global Industry Exposure",
+									"description": "Magang industri & paparan karier ke hotel bintang lima, fine dining, serta jaringan kapal pesiar internasional."
+								}
 							],
 							"image": {
 								"$media": {
@@ -2015,20 +3801,6 @@
 							"eyebrow": "Biarkan Data yang Berbicara",
 							"heading": "Standar Kualitas & Segitiga Pengaman Karir",
 							"use_global_stats": true
-						},
-						{
-							"_type": "institution_intro",
-							"_version": 1,
-							"_key": "home-leadership",
-							"eyebrow": "Pesan Pimpinan",
-							"heading": "Segitiga Pengaman Karir Global Kamu",
-							"show_ceo_profile": true,
-							"ceo_quote": "Kami tidak ingin kamu sekadar berangkat—kami ingin kamu berangkat dengan keterampilan berstandar global, kepala tegak, rasa aman, dan kepastian karir melalui jalur yang resmi serta bermartabat.",
-							"highlights": [
-								{ "code": "01 / KUALITAS", "title": "MTC Internasional", "description": "Kurikulum praktik intensif yang selaras dengan kebutuhan industri global." },
-								{ "code": "02 / PENGGUNA", "title": "User Hotel Bintang 5", "description": "Verifikasi langsung oleh grup hotel bonafide & hiring partner Eropa." },
-								{ "code": "03 / PAYUNG HUKUM", "title": "P3MI Resmi", "description": "Setiap dokumen, visa, dan kontrak kerja terlindungi undang-undang." }
-							]
 						},
 						{
 							"_type": "cta_banner",
@@ -2133,10 +3905,26 @@
 							],
 							"show_ceo_profile": true,
 							"highlights": [
-								{ "code": "01", "title": "Top Instructors", "description": "Instruktur praktisi berpengalaman industri dalam dan luar negeri." },
-								{ "code": "02", "title": "Mitra Industri Luas", "description": "Terhubung ke hotel bintang lima, kapal pesiar, dan kampus Eropa." },
-								{ "code": "03", "title": "Penempatan Kerja Resmi", "description": "Sinergi P3MI resmi untuk dokumen, visa, dan kontrak kerja legal." },
-								{ "code": "04", "title": "Mahir Bahasa Asing", "description": "Hospitality English dan pembinaan bahasa negara tujuan." }
+								{
+									"code": "01",
+									"title": "Top Instructors",
+									"description": "Instruktur praktisi berpengalaman industri dalam dan luar negeri."
+								},
+								{
+									"code": "02",
+									"title": "Mitra Industri Luas",
+									"description": "Terhubung ke hotel bintang lima, kapal pesiar, dan kampus Eropa."
+								},
+								{
+									"code": "03",
+									"title": "Penempatan Kerja Resmi",
+									"description": "Sinergi P3MI resmi untuk dokumen, visa, dan kontrak kerja legal."
+								},
+								{
+									"code": "04",
+									"title": "Mahir Bahasa Asing",
+									"description": "Hospitality English dan pembinaan bahasa negara tujuan."
+								}
 							]
 						},
 						{
@@ -2148,9 +3936,15 @@
 							"vision_text": "Menjadi Lembaga Pelatihan Kerja (LPK) profesional yang unggul dalam menyelenggarakan program belajar singkat untuk penempatan kerja cepat berstandar nasional dan internasional di industri perhotelan, kuliner, dan spa.",
 							"mission_heading": "Misi",
 							"mission_items": [
-								{ "text": "Turut membantu pemerintah menekan tingkat pengangguran dengan mencetak tenaga kerja vokasi yang kompeten dan siap pakai." },
-								{ "text": "Membentuk lulusan yang beriman, berkarakter kebangsaan, disiplin, dan berwawasan global sesuai standar pelayanan industri perhotelan dan spa internasional." },
-								{ "text": "Menyelenggarakan sistem pendidikan dan pengajaran praktik yang efektif, terukur, serta terhubung langsung dengan mitra industri dan jalur penempatan resmi." }
+								{
+									"text": "Turut membantu pemerintah menekan tingkat pengangguran dengan mencetak tenaga kerja vokasi yang kompeten dan siap pakai."
+								},
+								{
+									"text": "Membentuk lulusan yang beriman, berkarakter kebangsaan, disiplin, dan berwawasan global sesuai standar pelayanan industri perhotelan dan spa internasional."
+								},
+								{
+									"text": "Menyelenggarakan sistem pendidikan dan pengajaran praktik yang efektif, terukur, serta terhubung langsung dengan mitra industri dan jalur penempatan resmi."
+								}
 							]
 						},
 						{

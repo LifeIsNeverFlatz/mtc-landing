@@ -5,15 +5,17 @@ import {
 	getTermsForEntries,
 	getSeoMeta,
 	decodeSlug,
-	getSiteSettings,
+	getSiteSettingsWithCacheHint,
+	type TaxonomyTerm,
 } from "emdash";
 import { Image, PortableText, WidgetArea } from "emdash/ui";
-import { Comments, CommentForm } from "emdash/ui/comments";
 import Base from "../../layouts/Base.astro";
 import Byline from "../../components/Byline.astro";
 import PostCard from "../../components/PostCard.astro";
+import Band from "../../components/ui/Band.astro";
+import SectionHeader from "../../components/ui/SectionHeader.astro";
 import { formatDate } from "../../utils/locale";
-import { getReadingTime } from "../../utils/reading-time";
+import { formatReadingTime, getReadingTime } from "../../utils/reading-time";
 import { resolveBlogSiteIdentity } from "../../utils/site-identity";
 import "../../styles/prose.css";
 
@@ -23,26 +25,42 @@ if (!slug) {
 	return Astro.rewrite("/404");
 }
 
-const { entry: post, cacheHint } = await getEmDashEntry("posts", slug);
+const [postResult, siteSettingsResult, recentPostsResult] = await Promise.all([
+	getEmDashEntry("posts", slug),
+	getSiteSettingsWithCacheHint(),
+	getEmDashCollection("posts", {
+		orderBy: { published_at: "desc" },
+		limit: 4,
+	}),
+]);
+
+const { entry: post, cacheHint } = postResult;
 
 if (!post) {
 	return Astro.rewrite("/404");
 }
 
-if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+if (Astro.cache?.enabled) {
+	const cacheHints = [
+		cacheHint,
+		siteSettingsResult.cacheHint,
+		recentPostsResult.cacheHint,
+	];
+	for (const hint of cacheHints) {
+		if (hint) {
+			Astro.cache.set(hint);
+		}
+	}
+}
 
-// Get featured image URL for OG fallback
-// The image may have src (external) or meta.storageKey (local)
 function getImageUrl(img: unknown): string | undefined {
 	if (!img || typeof img !== "object") return undefined;
 	const image = img as Record<string, unknown>;
-	// Check for direct src
 	if (typeof image.src === "string" && image.src) {
 		return image.src.startsWith("http")
 			? image.src
 			: `${Astro.url.origin}${image.src}`;
 	}
-	// Build from storageKey for local images
 	const meta = image.meta as Record<string, unknown> | undefined;
 	const storageKey =
 		(typeof meta?.storageKey === "string" ? meta.storageKey : undefined) ||
@@ -52,10 +70,10 @@ function getImageUrl(img: unknown): string | undefined {
 	}
 	return undefined;
 }
-const featuredImageUrl = getImageUrl(post.data.featured_image);
-const { siteTitle } = resolveBlogSiteIdentity(await getSiteSettings());
 
-// Generate SEO meta from content
+const featuredImageUrl = getImageUrl(post.data.featured_image);
+const { siteTitle } = resolveBlogSiteIdentity(siteSettingsResult.data);
+
 const seo = getSeoMeta(post, {
 	siteTitle,
 	siteUrl: Astro.url.origin,
@@ -63,32 +81,29 @@ const seo = getSeoMeta(post, {
 	defaultOgImage: featuredImageUrl,
 });
 
-// Bylines are already hydrated by getEmDashEntry
 const bylines = post.data.bylines ?? [];
-
-// Get reading time
 const readingTime = getReadingTime(post.data.content);
-
-// This post's tags are already hydrated onto the entry by getEmDashEntry —
-// no extra query needed.
+const categories = post.data.terms?.category ?? [];
 const tags = post.data.terms?.tag ?? [];
+const eventLocation = post.data.event_location ?? null;
+const partnerCountry = post.data.partner_country ?? null;
+const locationLabel = [eventLocation, partnerCountry]
+	.filter(Boolean)
+	.join(" • ");
 
-// Fetch a few extra recent posts in case the current post is among them.
-const { entries: recentPosts, cacheHint: recentPostsCacheHint } =
-	await getEmDashCollection("posts", {
-		orderBy: { published_at: "desc" },
-		limit: 4,
-	});
-if (Astro.cache?.enabled) Astro.cache.set(recentPostsCacheHint);
-const otherPosts = recentPosts.filter((p) => p.id !== post.id).slice(0, 3);
+const otherPosts = recentPostsResult.entries
+	.filter((p) => p.id !== post.id)
+	.slice(0, 3);
 
-// Single batched query for related-posts tags, rather than one
-// getEntryTerms() call per related post.
-const otherTagsByEntry = await getTermsForEntries(
-	"posts",
-	otherPosts.map((p) => p.data.id),
-	"tag",
-);
+const otherTagsByEntry =
+	otherPosts.length > 0
+		? await getTermsForEntries(
+				"posts",
+				otherPosts.map((p) => p.data.id),
+				"tag",
+			)
+		: new Map<string, TaxonomyTerm[]>();
+
 const otherPostsWithTags = otherPosts.map((p) => ({
 	post: p,
 	tags: (otherTagsByEntry.get(p.data.id) ?? []).map((t) => ({
@@ -123,9 +138,22 @@ const hasHeadings = (post.data.content ?? []).some(
 	content={{ collection: "posts", id: post.data.id, slug }}
 >
 	<article class="post">
-		<header class="intro post-header">
-			<div class="frame">
-				<div class="post-header__inner">
+		<header class="mtc-section mtc-section--charcoal post-banner">
+			{
+				post.data.featured_image && (
+					<div class="post-banner__backdrop" aria-hidden="true">
+						<Image
+							image={post.data.featured_image}
+							sizes="100vw"
+							class="post-banner__bg-img"
+						/>
+						<div class="post-banner__scrim" />
+					</div>
+				)
+			}
+
+			<div class="mtc-wrap post-banner__inner">
+				<div class="post-banner__copy">
 					<a href="/posts" class="arrow-link back-link">
 						<svg
 							viewBox="0 0 24 24"
@@ -139,14 +167,28 @@ const hasHeadings = (post.data.content ?? []).some(
 							<path d="M19 12H5"></path>
 							<path d="m12 19-7-7 7-7"></path>
 						</svg>
-						All posts
+						Semua berita
 					</a>
+
 					{
-						tags.length > 0 && (
-							<ul class="chips post-header__tags" aria-label="Tags">
+						(categories.length > 0 || tags.length > 0) && (
+							<ul
+								class="post-banner__taxonomies"
+								aria-label="Kategori dan tag artikel"
+							>
+								{categories.map((cat) => (
+									<li>
+										<a
+											href={`/category/${cat.slug}`}
+											class="post-banner__chip post-banner__chip--category"
+										>
+											{cat.label}
+										</a>
+									</li>
+								))}
 								{tags.map((t) => (
 									<li>
-										<a href={`/tag/${t.slug}`} class="chip">
+										<a href={`/tag/${t.slug}`} class="post-banner__chip">
 											{t.label}
 										</a>
 									</li>
@@ -154,19 +196,22 @@ const hasHeadings = (post.data.content ?? []).some(
 							</ul>
 						)
 					}
-					<h1 class="intro__title post-header__title" {...post.edit.title}>
+
+					<h1 class="mtc-heading mtc-h1 post-banner__title" {...post.edit.title}>
 						{post.data.title}
 					</h1>
+
 					{
 						post.data.excerpt && (
-							<p class="intro__lead post-header__lead" {...post.edit.excerpt}>
+							<p class="mtc-lead post-banner__lead" {...post.edit.excerpt}>
 								{post.data.excerpt}
 							</p>
 						)
 					}
-					<div class="post-header__meta">
+
+					<div class="post-banner__meta">
 						<Byline bylines={bylines} layout="inline" max={2} size="md" />
-						<p class="post-header__dateline">
+						<p class="post-banner__dateline">
 							{
 								publishedAt && (
 									<time datetime={publishedAt.toISOString()}>
@@ -174,38 +219,35 @@ const hasHeadings = (post.data.content ?? []).some(
 									</time>
 								)
 							}
-							<span>{readingTime} min read</span>
+							<span>{formatReadingTime(readingTime)}</span>
+							{locationLabel && <span>{locationLabel}</span>}
 						</p>
 					</div>
 				</div>
-			</div>
-		</header>
 
-		{
-			post.data.featured_image && (
-				<div class="band post-hero">
-					<div class="frame">
-						<div class="post-hero__media" {...post.edit.featured_image}>
+				{
+					post.data.featured_image && (
+						<div class="post-banner__media" {...post.edit.featured_image}>
 							<Image
 								image={post.data.featured_image}
-								sizes="(min-width: 1264px) 1136px, 92vw"
+								sizes="(min-width: 1260px) 1260px, 92vw"
 								priority
 							/>
 						</div>
-					</div>
-				</div>
-			)
-		}
+					)
+				}
+			</div>
+		</header>
 
-		<div class="band section">
-			<div class="frame post-layout">
-				<div class="post-meta">
+		<div class="mtc-section post-reading">
+			<div class="mtc-wrap post-layout">
+				<aside class="post-meta" aria-label="Metadata artikel">
 					<dl class="post-facts">
 						{
 							bylines.length > 0 && (
 								<div class="post-fact">
-									<dt class="eyebrow">
-										{bylines.length === 1 ? "Author" : "Authors"}
+									<dt class="mtc-mono post-fact__label">
+										{bylines.length === 1 ? "Penulis" : "Tim Penulis"}
 									</dt>
 									<dd>
 										<Byline bylines={bylines} layout="list" />
@@ -216,7 +258,7 @@ const hasHeadings = (post.data.content ?? []).some(
 						{
 							publishedAt && (
 								<div class="post-fact">
-									<dt class="eyebrow">Published</dt>
+									<dt class="mtc-mono post-fact__label">Diterbitkan</dt>
 									<dd>
 										<time datetime={publishedAt.toISOString()}>
 											{publishDate}
@@ -226,22 +268,46 @@ const hasHeadings = (post.data.content ?? []).some(
 							)
 						}
 						<div class="post-fact">
-							<dt class="eyebrow">Reading time</dt>
-							<dd>{readingTime} min</dd>
+							<dt class="mtc-mono post-fact__label">Waktu baca</dt>
+							<dd>{formatReadingTime(readingTime)}</dd>
 						</div>
+						{
+							categories.length > 0 && (
+								<div class="post-fact">
+									<dt class="mtc-mono post-fact__label">Kategori</dt>
+									<dd class="post-fact__links">
+										{categories.map((cat) => (
+											<a href={`/category/${cat.slug}`} class="post-fact__link">
+												{cat.label}
+											</a>
+										))}
+									</dd>
+								</div>
+							)
+						}
+						{
+							eventLocation && (
+								<div class="post-fact">
+									<dt class="mtc-mono post-fact__label">Lokasi</dt>
+									<dd {...post.edit.event_location}>{eventLocation}</dd>
+								</div>
+							)
+						}
+						{
+							partnerCountry && (
+								<div class="post-fact">
+									<dt class="mtc-mono post-fact__label">Negara Mitra</dt>
+									<dd {...post.edit.partner_country}>{partnerCountry}</dd>
+								</div>
+							)
+						}
 					</dl>
-				</div>
+				</aside>
 
 				<div class="post-main">
 					<div class="prose" data-post-content>
 						<PortableText value={post.data.content} />
 					</div>
-
-					<section class="post-comments" aria-labelledby="comments-title">
-						<h2 id="comments-title" class="eyebrow">Discussion</h2>
-						<Comments collection="posts" contentId={post.data.id} threaded />
-						<CommentForm collection="posts" contentId={post.data.id} />
-					</section>
 				</div>
 
 				<div class="post-rail">
@@ -251,12 +317,16 @@ const hasHeadings = (post.data.content ?? []).some(
 						hidden={!hasHeadings}
 						data-toc
 					>
-						<h2 id="toc-title" class="eyebrow">On this page</h2>
+						<h2 id="toc-title" class="toc__title">
+							Di halaman ini
+						</h2>
 						<ol class="toc__list" data-toc-list></ol>
 					</nav>
 
 					<aside class="post-widgets" aria-labelledby="widgets-title">
-						<h2 id="widgets-title" class="sr-only">More from the blog</h2>
+						<h2 id="widgets-title" class="sr-only">
+							Informasi &amp; Artikel Terkait
+						</h2>
 						<WidgetArea name="sidebar" />
 					</aside>
 				</div>
@@ -266,40 +336,29 @@ const hasHeadings = (post.data.content ?? []).some(
 
 	{
 		otherPostsWithTags.length > 0 && (
-			<section class="band section" aria-labelledby="continue-reading">
-				<div class="frame related">
-					<div class="section-head">
-						<h2 id="continue-reading" class="section-head__title">
-							Continue reading
-						</h2>
-						<a href="/posts" class="arrow-link">
-							All posts
-							<svg
-								viewBox="0 0 24 24"
-								fill="none"
-								stroke="currentColor"
-								stroke-width="1.75"
-								stroke-linecap="round"
-								stroke-linejoin="round"
-								aria-hidden="true"
-							>
-								<path d="M5 12h14" />
-								<path d="m12 5 7 7-7 7" />
-							</svg>
-						</a>
-					</div>
-					<div class="post-grid">
-						{otherPostsWithTags.map(({ post: p, tags: postTags }) => (
-							<PostCard
-								post={p}
-								tags={postTags}
-								variant="card"
-								headingLevel={3}
-							/>
-						))}
-					</div>
+			<Band
+				id="baca-selanjutnya"
+				surface="grey"
+				labelledBy="continue-reading"
+			>
+				<SectionHeader
+					kicker="Artikel Lainnya"
+					title="Baca Selanjutnya"
+					actionLabel="Semua berita"
+					actionHref="/posts"
+					titleId="continue-reading"
+				/>
+				<div class="mtc-grid-3 related-grid">
+					{otherPostsWithTags.map(({ post: p, tags: postTags }) => (
+						<PostCard
+							post={p}
+							tags={postTags}
+							variant="card"
+							headingLevel={3}
+						/>
+					))}
 				</div>
-			</section>
+			</Band>
 		)
 	}
 
@@ -367,19 +426,87 @@ const hasHeadings = (post.data.content ?? []).some(
 </Base>
 
 <style>
-	/* Header */
-	.post-header {
-		padding-block: clamp(2rem, 1.25rem + 3vw, 4rem)
-			clamp(2.5rem, 1.75rem + 2.5vw, 3.5rem);
+	/* Editorial Charcoal Post Banner */
+	.post-banner {
+		position: relative;
+		overflow: hidden;
+		padding-block: calc(var(--header-height, 5rem) + clamp(2rem, 2.5vw, 3rem))
+			clamp(2.5rem, 2rem + 2.5vw, 3.75rem);
+		background:
+			radial-gradient(
+				ellipse 70% 60% at 78% 24%,
+				var(--hero-tint-soft),
+				transparent 70%
+			),
+			var(--hero-gradient);
 	}
 
-	.post-header__inner {
-		max-width: var(--content-width);
-		margin-inline: auto;
+	.post-banner__backdrop {
+		position: absolute;
+		inset: 0;
+		z-index: 0;
+		pointer-events: none;
+	}
+
+	.post-banner__backdrop :global(.post-banner__bg-img),
+	.post-banner__backdrop :global(picture),
+	.post-banner__backdrop :global(img) {
+		width: 100%;
+		height: 100%;
+		max-width: none;
+		max-height: none;
+		object-fit: cover;
+		object-position: center 35%;
+		display: block;
+		filter: blur(18px) saturate(1.05);
+		transform: scale(1.08);
+		opacity: 0.34;
+	}
+
+	.post-banner__scrim {
+		position: absolute;
+		inset: 0;
+		background:
+			linear-gradient(
+				100deg,
+				rgb(20 19 24 / 0.92) 0%,
+				rgb(20 19 24 / 0.8) 50%,
+				rgb(20 19 24 / 0.56) 100%
+			),
+			linear-gradient(
+				180deg,
+				rgb(20 19 24 / 0.45) 0%,
+				rgb(20 19 24 / 0.25) 45%,
+				rgb(20 19 24 / 0.92) 100%
+			);
+	}
+
+	.post-banner__inner {
+		position: relative;
+		z-index: 1;
+		display: grid;
+		gap: clamp(2rem, 3.5vw, 3rem);
+	}
+
+	.post-banner__copy {
+		display: grid;
+		gap: var(--spacing-4);
+		max-width: 52rem;
 	}
 
 	.back-link {
-		margin-block-end: clamp(2rem, 1.5rem + 2vw, 3rem);
+		justify-self: start;
+		color: var(--on-charcoal-muted);
+	}
+
+	.back-link:hover {
+		color: var(--on-charcoal);
+	}
+
+	.back-link:focus-visible {
+		outline: 2px solid var(--on-charcoal);
+		outline-offset: 3px;
+		border-radius: var(--radius-sharp);
 	}
 
 	.back-link:hover svg {
@@ -390,80 +517,127 @@ const hasHeadings = (post.data.content ?? []).some(
 		translate: 2px 0;
 	}
 
-	.post-header__tags {
-		margin-block-end: var(--spacing-5);
+	.post-banner__taxonomies {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--spacing-2);
+		list-style: none;
+		margin: 0;
+		padding: 0;
 	}
 
-	.post-header__lead {
-		font-size: var(--font-size-xl);
-		line-height: var(--leading-normal);
+	.post-banner__chip {
+		display: inline-flex;
+		align-items: center;
+		min-height: 1.75rem;
+		padding: 0.2rem 0.65rem;
+		border: 1px solid rgb(255 255 255 / 0.28);
+		border-radius: var(--radius-sharp);
+		background: rgb(255 255 255 / 0.08);
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		color: var(--on-charcoal);
+		text-decoration: none;
+		transition:
+			background-color var(--transition-fast),
+			border-color var(--transition-fast);
 	}
 
-	.post-header__meta {
-		--avatar-ring: var(--color-bg);
+	.post-banner__chip--category {
+		background: var(--on-charcoal-pill-bg);
+		border-color: var(--on-charcoal-accent-border-soft);
+		color: var(--on-charcoal);
+		font-weight: 600;
+	}
+
+	.post-banner__chip:hover {
+		background: rgb(255 255 255 / 0.2);
+		border-color: rgb(255 255 255 / 0.7);
+		text-decoration: none;
+	}
+
+	.post-banner__chip:focus-visible {
+		outline: 2px solid var(--on-charcoal);
+		outline-offset: 2px;
+	}
+
+	.post-banner__title {
+		color: var(--on-charcoal);
+		max-width: 24ch;
+	}
+
+	.post-banner__lead {
+		color: var(--on-charcoal-secondary);
+		max-width: 62ch;
+	}
+
+	.post-banner__meta {
+		--avatar-ring: var(--surface-charcoal-deep);
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
 		gap: var(--spacing-3) var(--spacing-5);
-		margin-block-start: var(--spacing-8);
+		padding-top: var(--spacing-2);
+		color: var(--on-charcoal);
 	}
 
-	/* The meta rail is hidden at these widths, so names wrap instead of truncating */
-	.post-header__meta :global(.byline__names) {
+	.post-banner__meta :global(.byline),
+	.post-banner__meta :global(.byline--md) {
+		color: var(--on-charcoal);
+	}
+
+	/* The meta rail is hidden below 1100px, so names wrap instead of truncating */
+	.post-banner__meta :global(.byline__names) {
 		overflow: visible;
 		white-space: normal;
 	}
 
-	.post-header__dateline {
+	.post-banner__dateline {
 		display: flex;
 		flex-wrap: wrap;
 		column-gap: var(--spacing-2);
-		font-size: var(--font-size-sm);
-		color: var(--color-muted);
+		font-family: var(--font-mono);
+		font-size: var(--font-size-xs);
+		color: var(--on-charcoal-muted);
 		font-variant-numeric: tabular-nums;
 	}
 
-	.post-header__dateline > * + *::before {
+	.post-banner__dateline > * + *::before {
 		content: "·";
 		content: "·" / "";
 		margin-inline-end: var(--spacing-2);
 	}
 
-	/* Featured image */
-	.post-hero {
-		padding-block: clamp(1rem, 0.5rem + 2vw, 2rem);
-	}
-
-	.post-hero__media {
+	.post-banner__media {
 		position: relative;
 		overflow: hidden;
-		aspect-ratio: 2 / 1;
-		border-radius: var(--radius-xl);
-		background: var(--color-fill);
+		aspect-ratio: 16 / 9;
+		border-radius: var(--radius-sharp);
+		border: 1px solid rgb(255 255 255 / 0.16);
+		background: var(--surface-charcoal);
 	}
 
-	.post-hero__media::after {
-		content: "";
-		position: absolute;
-		inset: 0;
-		border-radius: inherit;
-		outline: 1px solid var(--color-media-outline);
-		outline-offset: -1px;
-		pointer-events: none;
-	}
-
-	.post-hero__media :global(img) {
+	.post-banner__media :global(picture),
+	.post-banner__media :global(img) {
 		width: 100%;
 		max-width: none;
 		height: 100%;
+		max-height: none;
 		object-fit: cover;
+		display: block;
 	}
 
-	/* Body: one reading column, widgets after the comments */
+	/* 3-Column Reading Surface */
+	.post-reading {
+		border-top: 1px solid var(--color-border);
+	}
+
 	.post-layout {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
-		row-gap: var(--spacing-16);
+		row-gap: var(--spacing-12);
 	}
 
 	.post-meta,
@@ -479,28 +653,97 @@ const hasHeadings = (post.data.content ?? []).some(
 	}
 
 	.post-rail {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--spacing-5);
+		align-items: start;
 		overflow-wrap: anywhere;
 	}
 
-	/* Meta rail */
-	.post-facts {
-		display: grid;
-		gap: var(--spacing-8);
+	/* Left Meta Rail Card */
+	.post-meta {
+		background: var(--color-surface);
+		border: 1px solid var(--color-border);
+		border-top: 2px solid var(--color-brand);
+		border-radius: var(--radius-sharp);
+		padding: var(--spacing-4);
 	}
 
-	.post-fact dt {
-		margin-block-end: var(--spacing-3);
+	.post-facts {
+		display: grid;
+		gap: var(--spacing-4);
+	}
+
+	.post-fact + .post-fact {
+		padding-top: var(--spacing-3);
+		border-top: 1px solid var(--color-border-subtle);
+	}
+
+	.post-fact__label {
+		margin-block-end: var(--spacing-2);
+		color: var(--color-brand);
+		font-weight: 600;
 	}
 
 	.post-fact dd {
-		font-size: var(--font-size-sm);
+		margin: 0;
+		font-size: var(--font-size-xs);
+		line-height: var(--leading-normal);
 		color: var(--color-text);
 		font-variant-numeric: tabular-nums;
 	}
 
-	/* Table of contents */
-	.toc h2 {
-		margin-block-end: var(--spacing-4);
+	.post-fact__links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.35rem;
+	}
+
+	.post-fact__link {
+		display: inline-flex;
+		align-items: center;
+		padding: 0.15rem 0.45rem;
+		border: 1px solid var(--surface-mist-border);
+		border-radius: var(--radius-sharp);
+		background: var(--surface-mist);
+		font-size: 0.75rem;
+		font-weight: 500;
+		color: var(--color-text);
+		text-decoration: none;
+		transition:
+			background-color var(--transition-fast),
+			border-color var(--transition-fast),
+			color var(--transition-fast);
+	}
+
+	.post-fact__link:hover {
+		background: var(--color-brand);
+		border-color: var(--color-brand);
+		color: var(--color-on-brand);
+		text-decoration: none;
+	}
+
+	/* Right Rail Cards: TOC + Widgets */
+	.toc,
+	.post-widgets :global(.widget) {
+		background: var(--surface-grey);
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-sharp);
+		padding: var(--spacing-4);
+	}
+
+	.toc__title,
+	.post-widgets :global(.widget__title) {
+		margin-block-end: var(--spacing-3);
+		padding-bottom: var(--spacing-2);
+		border-bottom: 1px solid var(--color-border);
+		font-family: var(--font-mono);
+		font-size: var(--font-size-label);
+		font-weight: 600;
+		line-height: var(--leading-snug);
+		letter-spacing: var(--tracking-wider);
+		text-transform: uppercase;
+		color: var(--color-brand);
 	}
 
 	.toc__list {
@@ -514,8 +757,8 @@ const hasHeadings = (post.data.content ?? []).some(
 		padding-block: 5px;
 		padding-inline: var(--spacing-3) 0;
 		border-inline-start: 2px solid transparent;
-		color: var(--color-muted);
-		font-size: var(--font-size-sm);
+		color: var(--color-text-secondary);
+		font-size: var(--font-size-xs);
 		line-height: var(--leading-snug);
 		text-decoration: none;
 		transition:
@@ -524,7 +767,7 @@ const hasHeadings = (post.data.content ?? []).some(
 	}
 
 	.toc :global(.toc__item--nested .toc__link) {
-		padding-inline-start: var(--spacing-6);
+		padding-inline-start: var(--spacing-5);
 	}
 
 	.toc :global(.toc__link:hover) {
@@ -532,55 +775,39 @@ const hasHeadings = (post.data.content ?? []).some(
 	}
 
 	.toc :global(.toc__link[aria-current="true"]) {
-		border-inline-start-color: var(--color-text);
-		color: var(--color-text);
+		border-inline-start-color: var(--color-brand);
+		color: var(--color-brand);
+		font-weight: 600;
 	}
 
 	@media (min-width: 1100px) {
-		.post-header__inner {
-			max-width: none;
-		}
-
-		.post-header__meta {
+		.post-banner__meta {
 			display: none;
 		}
 
 		.post-layout {
 			grid-template-columns:
-				minmax(9rem, var(--meta-col-width))
-				minmax(36rem, var(--content-width))
-				minmax(10rem, var(--gutter-width));
+				minmax(170px, 180px)
+				minmax(0, var(--content-width))
+				minmax(15.5rem, 280px);
 			align-items: start;
 			justify-content: space-between;
-			gap: var(--spacing-10) clamp(1.5rem, 1rem + 1.5vw, 2.25rem);
-		}
-
-		.post-meta,
-		.post-rail {
-			position: sticky;
-			top: calc(var(--nav-height) + var(--spacing-8));
+			gap: var(--spacing-10) clamp(1.5rem, 2.2vw, 2.5rem);
 		}
 
 		.post-meta {
 			display: block;
+			position: sticky;
+			top: calc(var(--header-height, var(--nav-height)) + var(--spacing-6));
 		}
 
 		.post-main {
 			max-width: none;
 		}
 
-		/* A rail taller than the viewport scrolls on its own, so every widget stays reachable */
 		.post-rail {
-			display: grid;
-			grid-template-columns: minmax(0, 1fr);
-			gap: var(--spacing-10);
 			max-width: none;
-			max-height: calc(100vh - var(--nav-height) - var(--spacing-16));
-			max-height: calc(100dvh - var(--nav-height) - var(--spacing-16));
-			margin: calc(-1 * var(--spacing-1));
-			padding: var(--spacing-1);
-			overflow-y: auto;
-			scrollbar-width: thin;
+			align-items: start;
 		}
 
 		.toc {
@@ -590,158 +817,6 @@ const hasHeadings = (post.data.content ?? []).some(
 		.toc[hidden] {
 			display: none;
 		}
-	}
-
-	/* Comments */
-	.post-comments {
-		margin-block-start: var(--spacing-16);
-		padding-block-start: var(--spacing-10);
-		border-block-start: 1px solid var(--color-border);
-	}
-
-	:global(.post-comments:not(:has(.ec-comments, .ec-comment-form))) {
-		display: none;
-	}
-
-	.post-comments h2 {
-		margin-block-end: var(--spacing-3);
-	}
-
-	.post-comments :global(.ec-comments) {
-		--ec-comment-border: 1px solid var(--color-border);
-		--ec-comment-gap: var(--spacing-6);
-		--ec-comment-indent: var(--spacing-5);
-	}
-
-	.post-comments :global(.ec-comments-heading) {
-		margin-block-end: var(--spacing-8);
-		font-size: var(--font-size-2xl);
-	}
-
-	.post-comments :global(.ec-comment-header) {
-		gap: var(--spacing-1) var(--spacing-3);
-	}
-
-	.post-comments :global(.ec-comment-author) {
-		font-size: var(--font-size-sm);
-		color: var(--color-text);
-	}
-
-	.post-comments :global(.ec-comment-date) {
-		opacity: 1;
-		color: var(--color-muted);
-		font-size: var(--font-size-xs);
-		font-variant-numeric: tabular-nums;
-	}
-
-	.post-comments :global(.ec-comment-body) {
-		line-height: var(--leading-relaxed);
-		color: var(--color-text);
-	}
-
-	.post-comments :global(.ec-comment-replies) {
-		padding-left: 0;
-		padding-inline-start: var(--ec-comment-indent);
-		border-inline-start: 1px solid var(--color-border);
-	}
-
-	/* Clipping keeps the form's off-screen honeypot from widening RTL pages */
-	.post-comments :global(.ec-comment-form) {
-		position: relative;
-		overflow: clip;
-		margin-block-start: var(--spacing-8);
-		padding: clamp(1rem, 0.5rem + 2vw, 1.5rem);
-		border-radius: var(--radius-xl);
-		background: var(--color-surface);
-		box-shadow: var(--shadow-card);
-	}
-
-	.post-comments :global(.ec-comment-form-field span) {
-		font-size: var(--font-size-sm);
-		font-weight: 500;
-		color: var(--color-text);
-	}
-
-	.post-comments :global(.ec-comment-form .ec-comment-form-field input),
-	.post-comments :global(.ec-comment-form .ec-comment-form-field textarea) {
-		padding: var(--spacing-2) var(--spacing-3);
-		border: 1px solid var(--color-border);
-		border-radius: var(--radius);
-		background: var(--color-bg);
-		color: var(--color-text);
-		font-size: var(--font-size-base);
-		transition:
-			border-color var(--transition-fast),
-			box-shadow var(--transition-fast);
-	}
-
-	.post-comments :global(.ec-comment-form .ec-comment-form-field input) {
-		height: 40px;
-	}
-
-	.post-comments :global(.ec-comment-form .ec-comment-form-field textarea) {
-		min-height: 7.5rem;
-		line-height: var(--leading-normal);
-		resize: vertical;
-	}
-
-	.post-comments
-		:global(
-			.ec-comment-form .ec-comment-form-field :is(input, textarea):hover
-		) {
-		border-color: var(--color-border-strong);
-	}
-
-	.post-comments
-		:global(
-			.ec-comment-form .ec-comment-form-field :is(input, textarea):focus
-		) {
-		outline: 2px solid transparent;
-		border-color: var(--color-muted);
-		box-shadow: 0 0 0 3px var(--color-brand-ring);
-	}
-
-	.post-comments :global(.ec-comment-form .ec-comment-user-info) {
-		border: 0;
-		border-radius: var(--radius);
-		background: var(--color-fill);
-		color: var(--color-text-secondary);
-	}
-
-	.post-comments :global(.ec-comment-user-email::before) {
-		margin-right: 0;
-		margin-inline-end: var(--spacing-2);
-	}
-
-	.post-comments :global(.ec-comment-form-submit) {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		height: 40px;
-		margin-block-start: var(--spacing-4);
-		padding: 0 var(--spacing-5);
-		border-radius: var(--radius-full);
-		background: var(--color-brand);
-		color: var(--color-on-brand);
-		font-size: var(--font-size-sm);
-		font-weight: 500;
-		line-height: 1;
-		transition:
-			background-color var(--transition-fast),
-			scale var(--transition-fast);
-	}
-
-	.post-comments :global(.ec-comment-form-submit:hover:not(:disabled)) {
-		background: var(--color-brand-hover);
-	}
-
-	.post-comments :global(.ec-comment-form-submit:active:not(:disabled)) {
-		scale: 0.96;
-	}
-
-	.post-comments :global(.ec-comment-form-submit:focus-visible) {
-		outline: 2px solid var(--color-brand);
-		outline-offset: 2px;
 	}
 
 	/* Sidebar widgets */
@@ -756,36 +831,25 @@ const hasHeadings = (post.data.content ?? []).some(
 	}
 
 	.post-widgets {
-		padding-block-start: var(--spacing-10);
+		padding-block-start: var(--spacing-8);
 		border-block-start: 1px solid var(--color-border);
 	}
 
-	/* Columns rather than a grid, so short widgets don't leave holes beside tall ones */
 	.post-widgets :global(.widget-area) {
-		columns: 15rem 2;
-		column-gap: var(--spacing-8);
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+		align-items: start;
+		gap: var(--spacing-4);
 	}
 
 	.post-widgets :global(.widget) {
 		min-width: 0;
-		margin-block-end: var(--spacing-10);
 		font-size: var(--font-size-sm);
-		break-inside: avoid;
-	}
-
-	.post-widgets :global(.widget__title) {
-		margin-block-end: var(--spacing-3);
-		font-family: var(--font-mono);
-		font-size: var(--font-size-label);
-		font-weight: 500;
-		line-height: var(--leading-snug);
-		letter-spacing: var(--tracking-wider);
-		text-transform: uppercase;
-		color: var(--color-muted);
 	}
 
 	.post-widgets :global(.widget__content) {
-		line-height: var(--leading-normal);
+		font-size: var(--font-size-xs);
+		line-height: var(--leading-relaxed);
 		color: var(--color-text-secondary);
 	}
 
@@ -811,23 +875,27 @@ const hasHeadings = (post.data.content ?? []).some(
 
 	.post-widgets
 		:global(:is(.widget__menu, .widget-categories, .widget-archives) a:hover) {
-		color: var(--color-text);
+		color: var(--color-brand);
 	}
 
+	/* Clean non-overlapping flex row Search widget */
 	.post-widgets :global(.widget-search) {
-		position: relative;
+		display: flex;
+		align-items: stretch;
+		gap: var(--spacing-2);
 	}
 
 	.post-widgets :global(.widget-search__input) {
-		width: 100%;
-		height: 36px;
-		padding-block: 0;
-		padding-inline: var(--spacing-4) 4.5rem;
-		border: 1px solid var(--color-border);
-		border-radius: var(--radius-full);
+		flex: 1 1 auto;
+		min-width: 0;
+		height: 2.35rem;
+		padding: 0 var(--spacing-3);
+		border: 1px solid var(--color-border-strong);
+		border-radius: var(--radius-sharp);
 		background: var(--color-surface);
 		color: var(--color-text);
 		font: inherit;
+		font-size: var(--font-size-xs);
 		appearance: none;
 		transition:
 			border-color var(--transition-fast),
@@ -839,57 +907,77 @@ const hasHeadings = (post.data.content ?? []).some(
 	}
 
 	.post-widgets :global(.widget-search__input:hover) {
-		border-color: var(--color-border-strong);
+		border-color: var(--color-text-secondary);
 	}
 
 	.post-widgets :global(.widget-search__input:focus) {
 		outline: 2px solid transparent;
-		border-color: var(--color-muted);
+		border-color: var(--color-brand);
 		box-shadow: 0 0 0 3px var(--color-brand-ring);
 	}
 
 	.post-widgets :global(.widget-search__button) {
-		position: absolute;
-		top: 4px;
-		inset-inline-end: 4px;
-		height: 28px;
+		position: static;
+		flex-shrink: 0;
+		height: 2.35rem;
 		padding-inline: var(--spacing-3);
-		border: 0;
-		border-radius: var(--radius-full);
-		background: var(--color-fill);
-		color: var(--color-text-secondary);
+		border: 1px solid var(--color-brand);
+		border-radius: var(--radius-sharp);
+		background: var(--color-brand);
+		color: var(--color-on-brand);
 		font: inherit;
 		font-size: var(--font-size-xs);
-		font-weight: 500;
+		font-weight: 600;
+		white-space: nowrap;
 		cursor: pointer;
 		transition:
 			background-color var(--transition-fast),
-			color var(--transition-fast);
+			border-color var(--transition-fast);
 	}
 
 	.post-widgets :global(.widget-search__button:hover) {
-		background: var(--color-fill-strong);
-		color: var(--color-text);
+		background: var(--color-brand-hover);
+		border-color: var(--color-brand-hover);
 	}
 
+	/* Categories widget: hairline dividers + mono count badge */
 	.post-widgets :global(:is(.widget-categories, .widget-archives)) {
 		display: grid;
-		gap: var(--spacing-1);
+		gap: 0;
 	}
 
 	.post-widgets :global(:is(.widget-categories, .widget-archives) li) {
 		display: flex;
-		align-items: baseline;
+		align-items: center;
 		justify-content: space-between;
 		gap: var(--spacing-3);
-		padding-block: 3px;
+		padding-block: var(--spacing-2);
+		border-bottom: 1px solid var(--color-border-subtle);
+	}
+
+	.post-widgets :global(:is(.widget-categories, .widget-archives) li:first-child) {
+		padding-top: 0;
+	}
+
+	.post-widgets :global(:is(.widget-categories, .widget-archives) li:last-child) {
+		border-bottom: 0;
+		padding-bottom: 0;
 	}
 
 	.post-widgets
 		:global(:is(.widget-categories__count, .widget-archives__count)),
 	.post-widgets :global(.widget-tags__count) {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		flex-shrink: 0;
+		padding: 0.12rem 0.4rem;
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-sharp);
+		background: var(--color-surface);
 		font-family: var(--font-mono);
-		font-size: var(--font-size-label);
+		font-size: 0.7rem;
+		line-height: 1.2;
 		color: var(--color-muted);
 		font-variant-numeric: tabular-nums;
 	}
@@ -898,6 +986,7 @@ const hasHeadings = (post.data.content ?? []).some(
 		color: var(--color-muted);
 	}
 
+	/* Tags widget: sharp 2px --surface-mist chips */
 	.post-widgets :global(.widget-tags__cloud) {
 		display: flex;
 		flex-wrap: wrap;
@@ -913,34 +1002,43 @@ const hasHeadings = (post.data.content ?? []).some(
 	.post-widgets :global(.widget-tags__link) {
 		display: inline-flex;
 		align-items: center;
-		min-height: 26px;
-		padding: 2px 10px;
-		border-radius: var(--radius-full);
-		background: var(--color-surface);
-		box-shadow: inset 0 0 0 1px var(--color-border);
+		min-height: 1.7rem;
+		padding: 0.2rem 0.55rem;
+		border: 1px solid var(--surface-mist-border);
+		border-radius: var(--radius-sharp);
+		background: var(--surface-mist);
 		font-size: var(--font-size-xs);
 		font-weight: 500;
 		line-height: 1.3;
-		color: var(--color-text-secondary);
+		color: var(--color-text);
 		text-decoration: none;
 		transition:
-			color var(--transition-fast),
-			box-shadow var(--transition-fast);
+			background-color var(--transition-fast),
+			border-color var(--transition-fast),
+			color var(--transition-fast);
 	}
 
 	.post-widgets :global(.widget-tags__link:hover) {
-		color: var(--color-text);
-		box-shadow: inset 0 0 0 1px var(--color-border-strong);
+		background: var(--color-brand);
+		border-color: var(--color-brand);
+		color: var(--color-on-brand);
+		text-decoration: none;
 	}
 
+	/* Recent posts widget: 2-line title clamp (preserving inline editing) */
 	.post-widgets :global(.widget-recent-posts) {
 		display: grid;
-		gap: var(--spacing-4);
+		gap: var(--spacing-3);
 	}
 
 	.post-widgets :global(.widget-recent-posts li) {
 		display: grid;
-		gap: 2px;
+		gap: 4px;
+	}
+
+	.post-widgets :global(.widget-recent-posts li + li) {
+		padding-top: var(--spacing-3);
+		border-top: 1px solid var(--color-border-subtle);
 	}
 
 	.post-widgets
@@ -954,44 +1052,61 @@ const hasHeadings = (post.data.content ?? []).some(
 		grid-row: span 2;
 		width: 40px;
 		height: 40px;
-		border-radius: var(--radius-sm);
+		border-radius: var(--radius-sharp);
 		object-fit: cover;
 		outline: 1px solid var(--color-media-outline);
 		outline-offset: -1px;
 	}
 
 	.post-widgets :global(.widget-recent-posts__link) {
-		font-weight: 500;
+		display: -webkit-box;
+		-webkit-line-clamp: 2;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+		font-size: var(--font-size-xs);
+		font-weight: 600;
 		line-height: var(--leading-snug);
 		color: var(--color-text);
 		text-decoration-line: underline;
 		text-decoration-color: transparent;
 	}
 
+	.post-widgets :global(.widget-recent-posts__link[data-emdash-editing]) {
+		display: block;
+		-webkit-line-clamp: unset;
+		overflow: visible;
+	}
+
 	.post-widgets :global(.widget-recent-posts__link:hover) {
+		color: var(--color-brand);
 		text-decoration-color: currentColor;
 	}
 
 	.post-widgets :global(.widget-recent-posts__date) {
-		font-size: var(--font-size-xs);
+		font-family: var(--font-mono);
+		font-size: 0.6875rem;
 		color: var(--color-muted);
 		font-variant-numeric: tabular-nums;
 	}
 
-	/* Continue reading */
-	.related {
-		container-type: inline-size;
+	/* Related posts cards aligned with editorial 2px geometry */
+	.related-grid :global(.post--card) {
+		border-radius: var(--radius-sharp);
+		border: 1px solid var(--color-border);
+		box-shadow: none;
 	}
 
-	.related .post-grid {
-		grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+	.related-grid :global(.post--card:has(.post__link:hover, .post__media:hover)) {
+		border-color: var(--color-border-strong);
+		box-shadow: var(--shadow-card);
 	}
 
-	/* At two columns the third card would sit alone on its own row */
-	@container (min-width: 31.5rem) and (max-width: 47.99rem) {
-		.related .post-grid > :global(:nth-child(3)) {
-			display: none;
-		}
+	.related-grid :global(.post--card .post__media) {
+		border-radius: 0;
+	}
+
+	.related-grid :global(.post--card .chip) {
+		border-radius: var(--radius-sharp);
 	}
 
 	@media (min-width: 1100px) {
@@ -1001,22 +1116,13 @@ const hasHeadings = (post.data.content ?? []).some(
 		}
 
 		.post-widgets :global(.widget-area) {
-			columns: auto;
-		}
-
-		.post-widgets :global(.widget) {
-			margin-block-end: var(--spacing-8);
+			grid-template-columns: minmax(0, 1fr);
 		}
 	}
 
 	@media (max-width: 720px) {
-		.post-header__lead {
-			font-size: var(--font-size-lg);
-		}
-
-		.post-hero__media {
-			aspect-ratio: 16 / 9;
-			border-radius: var(--radius-lg);
+		.post-banner__lead {
+			font-size: var(--font-size-base);
 		}
 
 		.post-widgets :global(.widget-search__input) {

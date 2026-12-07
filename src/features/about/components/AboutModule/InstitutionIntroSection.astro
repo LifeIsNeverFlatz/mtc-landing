@@ -1,0 +1,290 @@
+---
+import { Image, PortableText } from "emdash/ui";
+import type { PageSectionsInstitutionIntroBlock } from "../../../../../emdash-env";
+import Button from "../../../../components/ui/Button.astro";
+import Band from "../../../../components/ui/Band.astro";
+import {
+	getInitials,
+	isExternalHref,
+	type SiteConfigData,
+} from "../../../../utils/site-config";
+import "../../../../styles/prose.css";
+
+interface Props {
+	block: PageSectionsInstitutionIntroBlock;
+	siteConfig: SiteConfigData;
+}
+
+const { block, siteConfig } = Astro.props;
+
+const showCeo = Boolean(block.show_ceo_profile ?? true);
+const highlights = block.highlights ?? [];
+const ceoInitials = getInitials(siteConfig.ceoName || "PM");
+---
+
+<Band id="profil-lembaga" surface="white" labelledBy="about-intro-heading">
+	<div class="about-intro">
+		<div class:list={["about-intro__split", !showCeo && "about-intro__split--single"]}>
+			{
+				showCeo && (
+					<aside class="about-intro__aside">
+						<figure class="about-intro__figure">
+							<div class="mtc-media mtc-media--4x5 about-intro__photo">
+								{siteConfig.ceoPhoto ? (
+									<Image
+										image={siteConfig.ceoPhoto}
+										sizes="(min-width: 960px) 320px, 100vw"
+									/>
+								) : (
+									<div class="about-intro__photo-fallback" aria-hidden="true">
+										<span>{ceoInitials}</span>
+									</div>
+								)}
+							</div>
+							{(siteConfig.ceoName || siteConfig.ceoTitle) && (
+								<figcaption class="about-intro__figcaption">
+									{siteConfig.ceoName && (
+										<span class="about-intro__ceo-name">
+											{siteConfig.ceoName}
+										</span>
+									)}
+									{siteConfig.ceoTitle && (
+										<span class="mtc-mono about-intro__ceo-role">
+											{siteConfig.ceoTitle}
+										</span>
+									)}
+								</figcaption>
+							)}
+						</figure>
+
+						{siteConfig.foundedDate && (
+							<dl class="about-intro__facts">
+								<div class="about-intro__fact">
+									<dt class="mtc-mono">Resmi Berdiri</dt>
+									<dd>{siteConfig.foundedDate}</dd>
+								</div>
+								<div class="about-intro__fact">
+									<dt class="mtc-mono">Lokasi Kampus</dt>
+									<dd>Pedungan, Denpasar Selatan, Bali</dd>
+								</div>
+							</dl>
+						)}
+					</aside>
+				)
+			}
+
+			<div class="about-intro__content">
+				{block.eyebrow && <p class="mtc-kicker">{block.eyebrow}</p>}
+				<h2 id="about-intro-heading" class="mtc-heading mtc-h2">
+					{block.heading}
+				</h2>
+
+				{
+					block.ceo_quote && (
+						<blockquote class="about-intro__quote">
+							<p>“{block.ceo_quote}”</p>
+						</blockquote>
+					)
+				}
+
+				{
+					block.body && block.body.length > 0 && (
+						<div class="prose about-intro__prose">
+							<PortableText value={block.body} />
+						</div>
+					)
+				}
+
+				{
+					block.cta_label && block.cta_url && (
+						<div class="about-intro__actions">
+							<Button
+								href={block.cta_url}
+								variant="outline"
+								external={isExternalHref(block.cta_url)}
+								arrow
+							>
+								{block.cta_label}
+							</Button>
+						</div>
+					)
+				}
+			</div>
+		</div>
+
+		{
+			highlights.length > 0 && (
+				<div
+					class:list={[
+						highlights.length >= 4 ? "mtc-grid-4" : "mtc-grid-3",
+						"about-pillars",
+					]}
+					aria-label="Pilar keunggulan MTC Internasional"
+				>
+					{highlights.map((item, index) => (
+						<article class="mtc-card mtc-card--accent-top about-pillar">
+							<span class="mtc-mono about-pillar__code">
+								{item.code || String(index + 1).padStart(2, "0")}
+							</span>
+							<h3 class="mtc-heading mtc-h3 about-pillar__title">
+								{item.title}
+							</h3>
+							{item.description && (
+								<p class="about-pillar__desc">{item.description}</p>
+							)}
+						</article>
+					))}
+				</div>
+			)
+		}
+	</div>
+</Band>
+
+<style>
+	.about-intro {
+		display: grid;
+		gap: clamp(2.5rem, 4vw, 4rem);
+	}
+
+	.about-intro__split {
+		display: grid;
+		grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
+		align-items: start;
+		gap: clamp(2rem, 4vw, 4.5rem);
+	}
+
+	.about-intro__split--single {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.about-intro__aside {
+		display: grid;
+		gap: var(--spacing-5);
+	}
+
+	.about-intro__figure {
+		display: grid;
+		gap: var(--spacing-3);
+		margin: 0;
+	}
+
+	.about-intro__photo {
+		border: 1px solid var(--color-border);
+	}
+
+	.about-intro__photo :global(img) {
+		object-position: center top;
+	}
+
+	.about-intro__photo-fallback {
+		position: absolute;
+		inset: 0;
+		display: grid;
+		place-items: center;
+		background: var(--surface-mist);
+		font-family: var(--font-heading);
+		font-size: 3rem;
+		font-weight: 600;
+		color: var(--color-brand);
+	}
+
+	.about-intro__figcaption {
+		display: grid;
+		gap: 0.2rem;
+	}
+
+	.about-intro__ceo-name {
+		font-family: var(--font-heading);
+		font-size: var(--font-size-lg);
+		font-weight: 600;
+		color: var(--color-text);
+	}
+
+	.about-intro__ceo-role {
+		color: var(--color-muted);
+	}
+
+	.about-intro__facts {
+		display: grid;
+		gap: var(--spacing-3);
+		margin: 0;
+		padding-top: var(--spacing-4);
+		border-top: 1px solid var(--color-border);
+	}
+
+	.about-intro__fact {
+		display: grid;
+		gap: 0.2rem;
+	}
+
+	.about-intro__fact dt {
+		color: var(--color-brand);
+	}
+
+	.about-intro__fact dd {
+		margin: 0;
+		font-size: var(--font-size-sm);
+		color: var(--color-text-secondary);
+	}
+
+	.about-intro__content {
+		display: grid;
+		gap: var(--spacing-5);
+		align-content: start;
+	}
+
+	.about-intro__quote {
+		margin: 0;
+		padding-inline-start: var(--spacing-6);
+		border-inline-start: 3px solid var(--color-brand);
+		font-family: var(--font-heading);
+		font-size: clamp(1.15rem, 1rem + 0.5vw, 1.45rem);
+		line-height: 1.55;
+		color: var(--color-text);
+	}
+
+	.about-intro__prose {
+		font-size: var(--font-size-base);
+	}
+
+	.about-intro__actions {
+		padding-top: var(--spacing-2);
+	}
+
+	.about-pillar {
+		padding: var(--spacing-6);
+		gap: var(--spacing-3);
+	}
+
+	.about-pillar__code {
+		color: var(--color-brand);
+		font-weight: 600;
+	}
+
+	.about-pillar__title {
+		font-size: var(--font-size-lg);
+		color: var(--color-text);
+	}
+
+	.about-pillar__desc {
+		font-size: var(--font-size-sm);
+		line-height: var(--leading-relaxed);
+		color: var(--color-text-secondary);
+	}
+
+	@media (max-width: 960px) {
+		.about-intro__split {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.about-intro__aside {
+			max-width: 22rem;
+		}
+	}
+
+	@media (max-width: 560px) {
+		.about-pillars {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+</style>

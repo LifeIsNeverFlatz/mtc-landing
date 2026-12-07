@@ -1,0 +1,117 @@
+---
+import {
+	getEmDashCollection,
+	getEmDashEntry,
+	getSeoMeta,
+	getSiteSettingsWithCacheHint,
+} from "emdash";
+import Base from "../layouts/Base.astro";
+import AboutModule from "../features/about/components/AboutModule/index.astro";
+import { resolveSiteConfig } from "../utils/site-config";
+import { resolveBlogSiteIdentity } from "../utils/site-identity";
+
+const [
+	aboutPageResult,
+	homePageResult,
+	siteConfigResult,
+	programsResult,
+	partnersResult,
+	testimonialsResult,
+	siteSettingsResult,
+] = await Promise.all([
+	getEmDashEntry("pages", "about-us"),
+	getEmDashEntry("pages", "home"),
+	getEmDashEntry("site_config", "main"),
+	getEmDashCollection("programs", { orderBy: { display_order: "asc" } }),
+	getEmDashCollection("partners", { orderBy: { display_order: "asc" } }),
+	getEmDashCollection("testimonials", { orderBy: { display_order: "asc" } }),
+	getSiteSettingsWithCacheHint(),
+]);
+
+if (Astro.cache?.enabled) {
+	const cacheHints = [
+		aboutPageResult.cacheHint,
+		homePageResult.cacheHint,
+		siteConfigResult.cacheHint,
+		programsResult.cacheHint,
+		partnersResult.cacheHint,
+		testimonialsResult.cacheHint,
+		siteSettingsResult.cacheHint,
+	];
+	for (const hint of cacheHints) {
+		if (hint) {
+			Astro.cache.set(hint);
+		}
+	}
+}
+
+const aboutPage = aboutPageResult.entry;
+const homeHeroSection = (homePageResult.entry?.data.sections ?? []).find(
+	(s) => s._type === "hero_banner",
+);
+const homeHeroImage =
+	homeHeroSection && homeHeroSection._type === "hero_banner"
+		? (homeHeroSection.hero_image ?? null)
+		: null;
+const siteConfig = resolveSiteConfig(siteConfigResult.entry?.data);
+const { siteTitle, siteTagline } = resolveBlogSiteIdentity(
+	siteSettingsResult.data,
+);
+
+const headerSection = (aboutPage?.data.sections ?? []).find(
+	(s) => s._type === "page_header",
+);
+const headerImg =
+	headerSection && "background_image" in headerSection
+		? headerSection.background_image
+		: null;
+
+function resolveOgImageUrl(img: typeof headerImg): string | undefined {
+	if (!img || typeof img !== "object") return undefined;
+	if (typeof img.src === "string" && img.src) {
+		return img.src.startsWith("http")
+			? img.src
+			: `${Astro.url.origin}${img.src}`;
+	}
+	const storageKey =
+		typeof img.meta?.storageKey === "string" ? img.meta.storageKey : img.id;
+	return storageKey
+		? `${Astro.url.origin}/_emdash/api/media/file/${storageKey}`
+		: undefined;
+}
+
+const defaultOgImage = resolveOgImageUrl(headerImg ?? homeHeroImage);
+const seo = aboutPage
+	? getSeoMeta(aboutPage, {
+			siteTitle,
+			siteUrl: Astro.url.origin,
+			path: "/about-us",
+			defaultTitle: aboutPage.data.title || "About Us",
+			defaultDescription: aboutPage.data.subtitle || siteTagline,
+			defaultOgImage,
+		})
+	: null;
+---
+
+<Base
+	title={seo?.title ?? "About Us"}
+	pageTitle={seo?.ogTitle ?? aboutPage?.data.title ?? "About Us"}
+	description={seo?.description ??
+		aboutPage?.data.subtitle ??
+		"Profil LPK Mitra Training Center Internasional Bali, visi & misi, keunggulan pelatihan, serta kemitraan global."}
+	image={seo?.ogImage ?? defaultOgImage ?? null}
+	canonical={seo?.canonical ?? null}
+	robots={seo?.robots ?? null}
+	content={aboutPage
+		? { collection: "pages", id: aboutPage.data.id, slug: "about-us" }
+		: undefined}
+>
+	<AboutModule
+		sections={aboutPage?.data.sections ?? []}
+		siteConfig={siteConfig}
+		programs={programsResult.entries}
+		partners={partnersResult.entries}
+		testimonials={testimonialsResult.entries}
+		fallbackBackgroundImage={homeHeroImage}
+	/>
+</Base>

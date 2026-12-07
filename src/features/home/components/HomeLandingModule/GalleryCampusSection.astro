@@ -1,0 +1,918 @@
+---
+import { Image } from "emdash/ui";
+import type { TaxonomyTerm } from "emdash";
+import type { PageSectionsGalleryShowcaseBlock } from "../../../../../emdash-env";
+import Band from "../../../../components/ui/Band.astro";
+import Button from "../../../../components/ui/Button.astro";
+import SectionHeader from "../../../../components/ui/SectionHeader.astro";
+import type { SiteConfigData } from "../../../../utils/site-config";
+import { buildWhatsappHref, isExternalHref } from "../../../../utils/site-config";
+import type { HomeGalleryItem } from "../../types";
+
+interface Props {
+	block: PageSectionsGalleryShowcaseBlock;
+	items: HomeGalleryItem[];
+	albumTerms: TaxonomyTerm[];
+	siteConfig: SiteConfigData;
+}
+
+const { block, items, albumTerms, siteConfig } = Astro.props;
+
+const homeFiltered = block.only_home_selection
+	? items.filter((item) => item.entry.data.show_on_home !== false)
+	: items;
+const sourceItems = homeFiltered.length > 0 ? homeFiltered : items;
+const maxLimit = block.limit && block.limit > 0 ? Math.min(block.limit, 8) : 8;
+const visibleItems = sourceItems.slice(0, maxLimit);
+
+const albumCountMap = new Map<string, number>();
+for (const item of visibleItems) {
+	for (const album of item.albums) {
+		albumCountMap.set(album.slug, (albumCountMap.get(album.slug) ?? 0) + 1);
+	}
+}
+
+const activeAlbums = albumTerms.filter((term) => (albumCountMap.get(term.slug) ?? 0) > 0);
+const showFilters = Boolean(block.enable_album_filter ?? true) && activeAlbums.length > 0;
+const showVisitCampus = Boolean(block.show_visit_campus ?? true);
+const whatsappHref = buildWhatsappHref(
+	siteConfig.whatsappNumber,
+	"Halo MTC Internasional, saya ingin menjadwalkan kunjungan ke kampus Bali.",
+);
+---
+
+<Band id="galeri" surface="white" labelledBy="gallery-heading" class="gallery-band">
+	<div class="gallery-header-wrap">
+		{
+			block.watermark && (
+				<p class="gallery-watermark" aria-hidden="true">
+					{block.watermark}
+				</p>
+			)
+		}
+		<SectionHeader
+			kicker={block.eyebrow}
+			title={block.heading}
+			titleId="gallery-heading"
+			actionLabel="Lihat semua galeri"
+			actionHref="/gallery"
+		/>
+	</div>
+
+	{
+		visibleItems.length > 0 ? (
+			<div class="gallery-explorer" data-gallery-root>
+				{showFilters && (
+					<div class="gallery-controls" data-reveal>
+						<div class="mtc-filter-bar" role="group" aria-label="Filter album galeri">
+							<button
+								type="button"
+								class="mtc-filter-btn"
+								data-album-filter="all"
+								aria-pressed="true"
+							>
+								Semua ({visibleItems.length})
+							</button>
+							{activeAlbums.map((album) => (
+								<button
+									type="button"
+									class="mtc-filter-btn"
+									data-album-filter={album.slug}
+									aria-pressed="false"
+								>
+									{album.label} ({albumCountMap.get(album.slug)})
+								</button>
+							))}
+						</div>
+						<p
+							class="mtc-mono gallery-status"
+							role="status"
+							aria-live="polite"
+							data-gallery-status
+						>
+							Menampilkan {visibleItems.length} dokumentasi kampus.
+						</p>
+					</div>
+				)}
+
+				<div class="mtc-grid-4 gallery-grid">
+					{visibleItems.map(({ entry, albums }) => {
+						const albumSlugs = albums.map((a) => a.slug);
+						const albumLabels = albums.map((a) => a.label).join(" • ");
+						const altText = entry.data.image?.alt || entry.data.title;
+						return (
+							<figure
+								class="gallery-card"
+								data-reveal
+								data-gallery-card
+								data-albums={albumSlugs.join(",")}
+							>
+								<button
+									type="button"
+									class="gallery-trigger"
+									data-gallery-trigger
+									data-title={entry.data.title}
+									data-caption={entry.data.caption || ""}
+									data-album={albumLabels}
+									aria-label={`Perbesar foto: ${entry.data.title}`}
+								>
+									<span class="mtc-media mtc-media--4x3 gallery-media" {...entry.edit.image}>
+										<Image
+											image={entry.data.image}
+											alt={altText}
+											sizes="(min-width: 1024px) 280px, (min-width: 680px) 44vw, 92vw"
+										/>
+										<span class="gallery-media__scrim" aria-hidden="true" />
+										<span class="gallery-media__badge" aria-hidden="true">
+											<svg
+												viewBox="0 0 24 24"
+												fill="none"
+												stroke="currentColor"
+												stroke-width="2"
+												stroke-linecap="round"
+												stroke-linejoin="round"
+											>
+												<path d="M15 3h6v6" />
+												<path d="M10 14 21 3" />
+												<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+											</svg>
+										</span>
+									</span>
+									<span class="gallery-card__caption">
+										{albumLabels && (
+											<span class="mtc-mono gallery-card__album">{albumLabels}</span>
+										)}
+										<span class="gallery-card__title" {...entry.edit.title}>
+											{entry.data.title}
+										</span>
+									</span>
+								</button>
+							</figure>
+						);
+					})}
+				</div>
+
+				<dialog
+					class="gallery-lightbox"
+					closedby="any"
+					aria-labelledby="gallery-lightbox-title"
+					data-gallery-lightbox
+				>
+					<div class="gallery-lightbox__frame">
+						<header class="gallery-lightbox__header">
+							<div class="gallery-lightbox__meta">
+								<p class="mtc-mono gallery-lightbox__album" data-lightbox-album />
+								<h3 id="gallery-lightbox-title" class="mtc-heading mtc-h3 gallery-lightbox__title" data-lightbox-title>
+									Dokumentasi Kampus
+								</h3>
+							</div>
+							<form method="dialog">
+								<button
+									type="submit"
+									class="gallery-lightbox__close"
+									aria-label="Tutup pratinjau foto"
+									autofocus
+								>
+									<svg
+										viewBox="0 0 24 24"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="2"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										aria-hidden="true"
+									>
+										<path d="M18 6 6 18" />
+										<path d="m6 6 12 12" />
+									</svg>
+								</button>
+							</form>
+						</header>
+
+						<div class="gallery-lightbox__stage">
+							<img
+								alt=""
+								class="gallery-lightbox__img"
+								decoding="async"
+								fetchpriority="low"
+								hidden
+								data-lightbox-img
+							/>
+						</div>
+
+						<footer class="gallery-lightbox__footer">
+							<p class="gallery-lightbox__caption" data-lightbox-caption />
+							<div class="gallery-lightbox__nav">
+								<button
+									type="button"
+									class="mtc-btn mtc-btn--outline mtc-btn--sm"
+									data-lightbox-prev
+									aria-label="Foto sebelumnya"
+								>
+									Sebelumnya
+								</button>
+								<button
+									type="button"
+									class="mtc-btn mtc-btn--outline mtc-btn--sm"
+									data-lightbox-next
+									aria-label="Foto berikutnya"
+								>
+									Berikutnya
+								</button>
+							</div>
+						</footer>
+					</div>
+				</dialog>
+			</div>
+		) : (
+			<div class="mtc-card gallery-empty">
+				<p>Dokumentasi kegiatan kampus akan tampil di sini setelah ditambahkan melalui admin EmDash.</p>
+			</div>
+		)
+	}
+
+	{
+		showVisitCampus && (
+			<aside class="visit-campus" aria-labelledby="visit-campus-heading" data-reveal>
+				<div class="visit-campus__info">
+					<p class="mtc-kicker">Visit Our Campus</p>
+					<h3 id="visit-campus-heading" class="mtc-heading mtc-h2 visit-campus__title">
+						{siteConfig.institutionName}
+					</h3>
+					<dl class="visit-campus__details">
+						<div class="visit-campus__detail">
+							<dt class="mtc-mono">Alamat Kampus</dt>
+							<dd>
+								<address class="visit-campus__address">{siteConfig.address}</address>
+							</dd>
+						</div>
+						{siteConfig.officeHours && (
+							<div class="visit-campus__detail">
+								<dt class="mtc-mono">Jam Operasional</dt>
+								<dd>{siteConfig.officeHours}</dd>
+							</div>
+						)}
+						{siteConfig.phoneDisplay && (
+							<div class="visit-campus__detail">
+								<dt class="mtc-mono">Telepon &amp; WhatsApp</dt>
+								<dd>
+									<a
+										href={whatsappHref}
+										target={isExternalHref(whatsappHref) ? "_blank" : undefined}
+										rel={isExternalHref(whatsappHref) ? "noopener noreferrer" : undefined}
+									>
+										{siteConfig.phoneDisplay}
+									</a>
+								</dd>
+							</div>
+						)}
+					</dl>
+					<div class="visit-campus__actions">
+						{siteConfig.mapsDirectionsUrl && (
+							<Button
+								href={siteConfig.mapsDirectionsUrl}
+								external={isExternalHref(siteConfig.mapsDirectionsUrl)}
+								arrow
+							>
+								Petunjuk Arah Google Maps
+							</Button>
+						)}
+						<Button href="/contact-us" variant="outline">
+							Jadwalkan Kunjungan
+						</Button>
+					</div>
+				</div>
+
+				<div class="visit-campus__map">
+					{
+						siteConfig.mapsEmbedUrl ? (
+							<iframe
+								title="Peta Lokasi Kampus MTC Internasional Denpasar"
+								src={siteConfig.mapsEmbedUrl}
+								loading="lazy"
+								referrerpolicy="no-referrer-when-downgrade"
+								allowfullscreen
+							/>
+						) : (
+							<div class="visit-campus__map-fallback">
+								<p class="mtc-mono">Denpasar Selatan, Bali</p>
+								<p>{siteConfig.address}</p>
+							</div>
+						)
+					}
+				</div>
+			</aside>
+		)
+	}
+</Band>
+
+<script>
+	const roots = document.querySelectorAll<HTMLElement>("[data-gallery-root]");
+
+	roots.forEach((root) => {
+		const filterButtons = Array.from(
+			root.querySelectorAll<HTMLButtonElement>("[data-album-filter]"),
+		);
+		const cards = Array.from(
+			root.querySelectorAll<HTMLElement>("[data-gallery-card]"),
+		);
+		const statusEl = root.querySelector<HTMLElement>("[data-gallery-status]");
+		const lightbox = root.querySelector<HTMLDialogElement>("[data-gallery-lightbox]");
+		const lightboxImg = root.querySelector<HTMLImageElement>("[data-lightbox-img]");
+		const lightboxTitle = root.querySelector<HTMLElement>("[data-lightbox-title]");
+		const lightboxAlbum = root.querySelector<HTMLElement>("[data-lightbox-album]");
+		const lightboxCaption = root.querySelector<HTMLElement>("[data-lightbox-caption]");
+		const prevBtn = root.querySelector<HTMLButtonElement>("[data-lightbox-prev]");
+		const nextBtn = root.querySelector<HTMLButtonElement>("[data-lightbox-next]");
+
+		let activeTriggers: HTMLButtonElement[] = [];
+		let currentIndex = -1;
+		let lastTrigger: HTMLButtonElement | null = null;
+
+		function getVisibleTriggers(): HTMLButtonElement[] {
+			return cards
+				.filter((card) => !card.hidden)
+				.map((card) => card.querySelector<HTMLButtonElement>("[data-gallery-trigger]"))
+				.filter((btn): btn is HTMLButtonElement => Boolean(btn));
+		}
+
+		function applyFilter(slug: string, labelText: string) {
+			let shown = 0;
+			cards.forEach((card) => {
+				const albums = (card.dataset.albums || "").split(",").filter(Boolean);
+				const match = slug === "all" || albums.includes(slug);
+				card.hidden = !match;
+				if (match) {
+					card.classList.add("is-revealed");
+					shown += 1;
+				}
+			});
+
+			filterButtons.forEach((btn) => {
+				btn.setAttribute("aria-pressed", String(btn.dataset.albumFilter === slug));
+			});
+
+			if (statusEl) {
+				statusEl.textContent =
+					slug === "all"
+						? `Menampilkan ${shown} dokumentasi kampus.`
+						: `Menampilkan ${shown} foto pada album ${labelText.replace(/\s*\(\d+\)\s*$/, "")}.`;
+			}
+		}
+
+		filterButtons.forEach((btn) => {
+			btn.addEventListener("click", () => {
+				const slug = btn.dataset.albumFilter || "all";
+				applyFilter(slug, btn.textContent?.trim() || slug);
+			});
+		});
+
+		function populateLightbox(trigger: HTMLButtonElement) {
+			if (!lightboxImg || !lightboxTitle || !lightboxAlbum || !lightboxCaption) return;
+			const thumb = trigger.querySelector<HTMLImageElement>("img");
+			const src = thumb?.currentSrc || thumb?.getAttribute("src") || "";
+			const alt = thumb?.getAttribute("alt") || trigger.dataset.title || "";
+			const title = trigger.dataset.title || "Dokumentasi Kampus";
+			const album = trigger.dataset.album || "";
+			const caption = trigger.dataset.caption || "";
+
+			if (src) {
+				lightboxImg.setAttribute("src", src);
+				lightboxImg.hidden = false;
+			} else {
+				lightboxImg.removeAttribute("src");
+				lightboxImg.hidden = true;
+			}
+			lightboxImg.setAttribute("alt", alt);
+			lightboxTitle.textContent = title;
+			lightboxAlbum.textContent = album;
+			lightboxAlbum.hidden = !album;
+			lightboxCaption.textContent = caption;
+			lightboxCaption.hidden = !caption;
+
+			const hasMultiple = activeTriggers.length > 1;
+			if (prevBtn) prevBtn.disabled = !hasMultiple;
+			if (nextBtn) nextBtn.disabled = !hasMultiple;
+		}
+
+		function openLightbox(trigger: HTMLButtonElement) {
+			if (!lightbox) return;
+			activeTriggers = getVisibleTriggers();
+			currentIndex = Math.max(0, activeTriggers.indexOf(trigger));
+			lastTrigger = trigger;
+			populateLightbox(trigger);
+			// Ensure Safari registers the button as activeElement before showModal()
+			trigger.focus({ preventScroll: true });
+			lightbox.showModal();
+		}
+
+		cards.forEach((card) => {
+			const trigger = card.querySelector<HTMLButtonElement>("[data-gallery-trigger]");
+			trigger?.addEventListener("click", () => openLightbox(trigger));
+		});
+
+		function stepLightbox(delta: number) {
+			if (activeTriggers.length <= 1) return;
+			currentIndex =
+				(currentIndex + delta + activeTriggers.length) % activeTriggers.length;
+			const target = activeTriggers[currentIndex];
+			if (target) {
+				lastTrigger = target;
+				populateLightbox(target);
+			}
+		}
+
+		prevBtn?.addEventListener("click", () => stepLightbox(-1));
+		nextBtn?.addEventListener("click", () => stepLightbox(1));
+
+		if (lightbox) {
+			lightbox.addEventListener("keydown", (e) => {
+				if (e.key === "ArrowLeft") {
+					e.preventDefault();
+					stepLightbox(-1);
+				} else if (e.key === "ArrowRight") {
+					e.preventDefault();
+					stepLightbox(1);
+				}
+			});
+
+			// Fallback for browsers without <dialog closedby="any">
+			if (!("closedBy" in HTMLDialogElement.prototype)) {
+				const isOutside = (e: PointerEvent) => {
+					const r = lightbox.getBoundingClientRect();
+					return (
+						e.clientX < r.left ||
+						e.clientX > r.right ||
+						e.clientY < r.top ||
+						e.clientY > r.bottom
+					);
+				};
+				let pressedOutside = false;
+				lightbox.addEventListener("pointerdown", (e) => {
+					pressedOutside = isOutside(e);
+				});
+				lightbox.addEventListener("pointerup", (e) => {
+					if (pressedOutside && isOutside(e)) {
+						lightbox.close();
+					}
+					pressedOutside = false;
+				});
+			}
+
+			lightbox.addEventListener("close", () => {
+				lightbox.returnValue = "";
+				if (lightboxImg) {
+					lightboxImg.removeAttribute("src");
+					lightboxImg.hidden = true;
+				}
+				if (
+					lastTrigger &&
+					lastTrigger.isConnected &&
+					!lastTrigger.closest("[hidden]") &&
+					document.activeElement !== lastTrigger
+				) {
+					lastTrigger.focus({ preventScroll: true });
+				}
+			});
+		}
+	});
+</script>
+
+<style>
+	:global(.gallery-band) {
+		overflow-x: clip;
+	}
+
+	.gallery-header-wrap {
+		position: relative;
+		display: grid;
+		gap: var(--spacing-4);
+	}
+
+	.gallery-watermark {
+		margin: 0;
+		padding-bottom: var(--spacing-3);
+		border-bottom: 1px solid var(--color-border-subtle);
+		font-family: var(--font-heading);
+		font-size: clamp(2.1rem, 1.35rem + 3.2vw, 3.85rem);
+		font-weight: 400;
+		font-style: italic;
+		line-height: 1.05;
+		letter-spacing: -0.025em;
+		color: color-mix(in srgb, var(--color-text) 14%, transparent);
+		text-align: end;
+		user-select: none;
+		pointer-events: none;
+	}
+
+	@media (max-width: 680px) {
+		.gallery-watermark {
+			text-align: start;
+		}
+	}
+
+	.gallery-explorer {
+		display: grid;
+		gap: var(--spacing-6);
+	}
+
+	.gallery-controls {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--spacing-4);
+	}
+
+	.gallery-status {
+		margin: 0;
+		color: var(--color-text-secondary);
+	}
+
+	.gallery-grid {
+		gap: var(--spacing-4);
+	}
+
+	.gallery-card {
+		position: relative;
+		margin: 0;
+		display: flex;
+		height: 100%;
+		min-width: 0;
+		border: 1px solid var(--color-border);
+		background: var(--color-surface);
+		transition:
+			border-color var(--transition-fast),
+			translate var(--transition-base);
+	}
+
+	.gallery-card::before {
+		content: "";
+		position: absolute;
+		inset-block-start: 0;
+		inset-inline: 0;
+		height: 3px;
+		background: var(--color-brand);
+		scale: 0 1;
+		transform-origin: left;
+		transition: scale var(--transition-base);
+		z-index: 3;
+	}
+
+	.gallery-card:hover,
+	.gallery-card:focus-within {
+		border-color: var(--color-border-strong);
+		translate: 0 -2px;
+	}
+
+	.gallery-card:hover::before,
+	.gallery-card:focus-within::before {
+		scale: 1 1;
+	}
+
+	.gallery-card[hidden] {
+		display: none;
+	}
+
+	.gallery-trigger {
+		display: flex;
+		flex-direction: column;
+		width: 100%;
+		height: 100%;
+		padding: 0;
+		border: 0;
+		background: transparent;
+		color: inherit;
+		font: inherit;
+		text-align: start;
+		cursor: pointer;
+	}
+
+	.gallery-trigger:focus-visible {
+		outline: 2px solid var(--color-brand);
+		outline-offset: 2px;
+	}
+
+	.gallery-media {
+		width: 100%;
+	}
+
+	.gallery-media__scrim {
+		position: absolute;
+		inset: 0;
+		z-index: 1;
+		background: linear-gradient(
+			180deg,
+			rgb(20 19 24 / 0.32) 0%,
+			transparent 45%,
+			rgb(20 19 24 / 0.18) 100%
+		);
+		opacity: 0;
+		transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1);
+		pointer-events: none;
+	}
+
+	.gallery-media__badge {
+		position: absolute;
+		top: var(--spacing-3);
+		inset-inline-end: var(--spacing-3);
+		z-index: 2;
+		display: grid;
+		place-items: center;
+		width: 2rem;
+		height: 2rem;
+		border-radius: var(--radius-sharp);
+		background: rgb(20 19 24 / 0.78);
+		border: 1px solid rgb(255 255 255 / 0.28);
+		color: var(--on-charcoal);
+		opacity: 0;
+		transform: translate3d(0, 4px, 0);
+		transition:
+			opacity 280ms cubic-bezier(0.22, 1, 0.36, 1),
+			transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+		pointer-events: none;
+	}
+
+	.gallery-media__badge svg {
+		width: 15px;
+		height: 15px;
+	}
+
+	.gallery-trigger:hover .gallery-media :global(img),
+	.gallery-trigger:focus-visible .gallery-media :global(img) {
+		transform: scale(1.04);
+	}
+
+	.gallery-trigger:hover .gallery-media__scrim,
+	.gallery-trigger:focus-visible .gallery-media__scrim {
+		opacity: 1;
+	}
+
+	.gallery-trigger:hover .gallery-media__badge,
+	.gallery-trigger:focus-visible .gallery-media__badge {
+		opacity: 1;
+		transform: translate3d(0, 0, 0);
+	}
+
+	.gallery-trigger:hover .gallery-card__title,
+	.gallery-trigger:focus-visible .gallery-card__title {
+		color: var(--color-brand);
+	}
+
+	@media (hover: none) {
+		.gallery-media__badge {
+			opacity: 0.9;
+			transform: translate3d(0, 0, 0);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.gallery-card:hover,
+		.gallery-card:focus-within {
+			translate: none;
+		}
+
+		.gallery-trigger:hover .gallery-media :global(img),
+		.gallery-trigger:focus-visible .gallery-media :global(img),
+		.gallery-trigger:hover .gallery-media__badge,
+		.gallery-trigger:focus-visible .gallery-media__badge {
+			transform: none;
+		}
+	}
+
+	.gallery-card__caption {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		justify-content: flex-start;
+		gap: 0.3rem;
+		padding: var(--spacing-4);
+		border-top: 1px solid var(--color-border-subtle);
+		background: var(--color-surface);
+	}
+
+	.gallery-card__album {
+		font-size: 0.68rem;
+		color: var(--color-brand);
+	}
+
+	.gallery-card__title {
+		font-size: var(--font-size-sm);
+		font-weight: 600;
+		line-height: 1.35;
+		color: var(--color-text);
+		transition: color var(--transition-fast);
+	}
+
+	.gallery-empty {
+		padding: var(--spacing-6);
+		color: var(--color-text-secondary);
+	}
+
+	/* Native Lightbox Dialog */
+	.gallery-lightbox {
+		width: min(92vw, 56rem);
+		max-width: none;
+		max-height: 90dvh;
+		margin: auto;
+		padding: 0;
+		border: 1px solid var(--color-border-strong);
+		border-radius: var(--radius-sharp);
+		background: var(--color-surface);
+		color: var(--color-text);
+		box-shadow: var(--shadow-lg);
+	}
+
+	.gallery-lightbox[open] {
+		display: grid;
+	}
+
+	.gallery-lightbox:modal {
+		overscroll-behavior: contain;
+	}
+
+	.gallery-lightbox::backdrop {
+		overflow: hidden;
+		overscroll-behavior: contain;
+		background: rgb(16 15 20 / 0.82);
+		backdrop-filter: blur(4px);
+	}
+
+	.gallery-lightbox__frame {
+		display: grid;
+		grid-template-rows: auto minmax(0, 1fr) auto;
+	}
+
+	.gallery-lightbox__header {
+		display: flex;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: var(--spacing-4);
+		padding: var(--spacing-4) var(--spacing-5);
+		border-bottom: 1px solid var(--color-border);
+	}
+
+	.gallery-lightbox__meta {
+		display: grid;
+		gap: 0.25rem;
+	}
+
+	.gallery-lightbox__album {
+		color: var(--color-brand);
+	}
+
+	.gallery-lightbox__title {
+		font-size: var(--font-size-lg);
+	}
+
+	.gallery-lightbox__close {
+		display: grid;
+		place-items: center;
+		width: 2.5rem;
+		height: 2.5rem;
+		padding: 0;
+		border: 1px solid var(--color-border-strong);
+		border-radius: var(--radius-sharp);
+		background: var(--color-bg);
+		color: var(--color-text);
+		cursor: pointer;
+	}
+
+	.gallery-lightbox__close:hover {
+		background: var(--color-fill);
+	}
+
+	.gallery-lightbox__close svg {
+		width: 18px;
+		height: 18px;
+	}
+
+	.gallery-lightbox__stage {
+		display: grid;
+		place-items: center;
+		padding: var(--spacing-4);
+		background: var(--surface-grey);
+		max-height: 62dvh;
+		overflow: hidden;
+	}
+
+	.gallery-lightbox__img {
+		width: auto;
+		max-width: 100%;
+		height: auto;
+		max-height: 58dvh;
+		object-fit: contain;
+	}
+
+	.gallery-lightbox__footer {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--spacing-4);
+		padding: var(--spacing-4) var(--spacing-5);
+		border-top: 1px solid var(--color-border);
+	}
+
+	.gallery-lightbox__caption {
+		margin: 0;
+		font-size: var(--font-size-sm);
+		line-height: var(--leading-normal);
+		color: var(--color-text-secondary);
+		max-width: 56ch;
+	}
+
+	.gallery-lightbox__nav {
+		display: flex;
+		gap: var(--spacing-2);
+		margin-inline-start: auto;
+	}
+
+	/* Visit Our Campus Mist Panel */
+	.visit-campus {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+		align-items: stretch;
+		gap: clamp(1.5rem, 3vw, 3rem);
+		margin-top: clamp(2.5rem, 4vw, 4rem);
+		padding: clamp(1.5rem, 3vw, 2.75rem);
+		background: var(--surface-mist);
+		border: 1px solid var(--surface-mist-border);
+	}
+
+	.visit-campus__info {
+		display: grid;
+		gap: var(--spacing-4);
+		align-content: start;
+	}
+
+	.visit-campus__title {
+		font-size: clamp(1.45rem, 1.15rem + 1vw, 2rem);
+	}
+
+	.visit-campus__details {
+		display: grid;
+		gap: var(--spacing-4);
+		margin: var(--spacing-2) 0 0;
+		padding-top: var(--spacing-4);
+		border-top: 1px solid var(--surface-mist-border);
+	}
+
+	.visit-campus__detail {
+		display: grid;
+		gap: 0.25rem;
+	}
+
+	.visit-campus__detail dt {
+		color: var(--color-brand);
+	}
+
+	.visit-campus__detail dd {
+		margin: 0;
+		font-size: var(--font-size-sm);
+		line-height: var(--leading-relaxed);
+		color: var(--color-text);
+	}
+
+	.visit-campus__address {
+		font-style: normal;
+	}
+
+	.visit-campus__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--spacing-3);
+		padding-top: var(--spacing-2);
+	}
+
+	.visit-campus__map {
+		min-height: 19rem;
+		border: 1px solid var(--surface-mist-border);
+		background: var(--color-surface);
+		overflow: hidden;
+	}
+
+	.visit-campus__map iframe {
+		display: block;
+		width: 100%;
+		height: 100%;
+		min-height: 19rem;
+		border: 0;
+	}
+
+	.visit-campus__map-fallback {
+		display: grid;
+		place-content: center;
+		gap: var(--spacing-2);
+		height: 100%;
+		padding: var(--spacing-6);
+		text-align: center;
+		color: var(--color-text-secondary);
+	}
+
+	@media (max-width: 960px) {
+		.visit-campus {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+</style>

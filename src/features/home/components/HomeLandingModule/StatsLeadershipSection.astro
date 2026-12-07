@@ -1,0 +1,402 @@
+---
+import { Image, PortableText } from "emdash/ui";
+import type {
+	PageSectionsInstitutionIntroBlock,
+	PageSectionsStatsCtaBlock,
+} from "../../../../../emdash-env";
+import Band from "../../../../components/ui/Band.astro";
+import Button from "../../../../components/ui/Button.astro";
+import type { SiteConfigData } from "../../../../utils/site-config";
+import { getInitials, isExternalHref } from "../../../../utils/site-config";
+
+interface Props {
+	statsBlock?: PageSectionsStatsCtaBlock | null;
+	introBlock?: PageSectionsInstitutionIntroBlock | null;
+	siteConfig: SiteConfigData;
+	surface?: "white" | "grey" | "mist";
+}
+
+const {
+	statsBlock,
+	introBlock,
+	siteConfig,
+	surface = "white",
+} = Astro.props;
+
+const bandId =
+	statsBlock && introBlock
+		? "tentang-mtc"
+		: introBlock
+			? "pesan-pimpinan"
+			: "statistik-mtc";
+const headingId =
+	statsBlock && introBlock
+		? "stats-leadership-heading"
+		: introBlock
+			? "leadership-heading"
+			: "stats-heading";
+
+const stats = (siteConfig.stats ?? []).slice(0, 4);
+const hasStats = Boolean(statsBlock) && stats.length > 0;
+const showCeo = Boolean(introBlock?.show_ceo_profile ?? true);
+const highlights = introBlock?.highlights ?? [];
+const ceoInitials = getInitials(siteConfig.ceoName || "PM");
+---
+
+<Band id={bandId} surface={surface} labelledBy={headingId}>
+	{
+		statsBlock && (
+			<div class="stats-block">
+				<div class="stats-block__head" data-reveal>
+					{statsBlock.eyebrow && <p class="mtc-kicker">{statsBlock.eyebrow}</p>}
+					<h2 id={headingId} class="mtc-heading mtc-h2">
+						{statsBlock.heading}
+					</h2>
+				</div>
+
+				{hasStats && (
+					<dl class="stats-grid">
+						{stats.map((item) => (
+							<div class="stats-item" data-reveal>
+								<dt class="stats-item__label">{item.label}</dt>
+								<dd class="stats-item__value">{item.value}</dd>
+								{item.footnote && (
+									<dd class="stats-item__footnote">{item.footnote}</dd>
+								)}
+							</div>
+						))}
+					</dl>
+				)}
+			</div>
+		)
+	}
+
+	{
+		introBlock && (
+			<div class:list={["leadership-block", statsBlock && "leadership-block--divided"]}>
+				<div class:list={["leadership-split", !showCeo && "leadership-split--single"]}>
+					{showCeo && (
+						<figure class="leadership-figure" data-reveal>
+							<div class="mtc-media mtc-media--4x5 leadership-photo">
+								{siteConfig.ceoPhoto ? (
+									<Image
+										image={siteConfig.ceoPhoto}
+										sizes="(min-width: 960px) 340px, 100vw"
+									/>
+								) : (
+									<div class="leadership-photo__fallback" aria-hidden="true">
+										<span>{ceoInitials}</span>
+									</div>
+								)}
+							</div>
+							{(siteConfig.ceoName || siteConfig.ceoTitle) && (
+								<figcaption class="leadership-figcaption">
+									{siteConfig.ceoName && (
+										<span class="leadership-figcaption__name">
+											{siteConfig.ceoName}
+										</span>
+									)}
+									{siteConfig.ceoTitle && (
+										<span class="mtc-mono leadership-figcaption__role">
+											{siteConfig.ceoTitle}
+										</span>
+									)}
+								</figcaption>
+							)}
+						</figure>
+					)}
+
+					<div class="leadership-copy" data-reveal>
+						{introBlock.eyebrow && <p class="mtc-kicker">{introBlock.eyebrow}</p>}
+						{statsBlock ? (
+							<h3 class="mtc-heading mtc-h2">{introBlock.heading}</h3>
+						) : (
+							<h2 id={headingId} class="mtc-heading mtc-h2">
+								{introBlock.heading}
+							</h2>
+						)}
+
+						{introBlock.ceo_quote && (
+							<blockquote class="leadership-quote">
+								<p>“{introBlock.ceo_quote}”</p>
+							</blockquote>
+						)}
+
+						{introBlock.body && introBlock.body.length > 0 && (
+							<div class="leadership-body">
+								<PortableText value={introBlock.body} />
+							</div>
+						)}
+
+						{introBlock.cta_label && introBlock.cta_url && (
+							<div class="leadership-actions">
+								<Button
+									href={introBlock.cta_url}
+									variant="outline"
+									external={isExternalHref(introBlock.cta_url)}
+									arrow
+								>
+									{introBlock.cta_label}
+								</Button>
+							</div>
+						)}
+					</div>
+				</div>
+
+				{highlights.length > 0 && (
+					<div class="mtc-grid-3 highlights-grid" aria-label="Segitiga Pengaman Karir">
+						{highlights.map((item) => (
+							<article class="mtc-card highlight-card" data-reveal>
+								{item.code && (
+									<span class="mtc-mono highlight-card__code">{item.code}</span>
+								)}
+								{statsBlock ? (
+									<h4 class="mtc-heading mtc-h3 highlight-card__title">
+										{item.title}
+									</h4>
+								) : (
+									<h3 class="mtc-heading mtc-h3 highlight-card__title">
+										{item.title}
+									</h3>
+								)}
+								{item.description && (
+									<p class="highlight-card__desc">{item.description}</p>
+								)}
+							</article>
+						))}
+					</div>
+				)}
+			</div>
+		)
+	}
+</Band>
+
+<style>
+	.stats-block {
+		display: grid;
+		gap: var(--spacing-8);
+	}
+
+	.stats-block__head {
+		display: grid;
+		gap: var(--spacing-3);
+		max-width: 44rem;
+	}
+
+	.stats-grid {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		margin: 0;
+		border-top: 1px solid var(--color-border-strong);
+		border-bottom: 1px solid var(--color-border);
+	}
+
+	.stats-item {
+		display: flex;
+		flex-direction: column;
+		gap: var(--spacing-2);
+		padding: var(--spacing-6) var(--spacing-5);
+		border-inline-end: 1px solid var(--color-border);
+	}
+
+	.stats-item:first-child {
+		padding-inline-start: 0;
+	}
+
+	.stats-item:last-child {
+		padding-inline-end: 0;
+		border-inline-end: 0;
+	}
+
+	.stats-item__value {
+		order: 1;
+		margin: 0;
+		font-family: var(--font-heading);
+		font-size: clamp(2.35rem, 1.6rem + 2.4vw, 3.65rem);
+		font-weight: var(--font-weight-display);
+		line-height: 1;
+		letter-spacing: -0.03em;
+		color: var(--color-brand);
+		font-variant-numeric: tabular-nums;
+	}
+
+	.stats-item__label {
+		order: 2;
+		font-size: var(--font-size-base);
+		font-weight: 600;
+		color: var(--color-text);
+		margin-top: var(--spacing-2);
+	}
+
+	.stats-item__footnote {
+		order: 3;
+		margin: 0;
+		font-size: var(--font-size-xs);
+		line-height: var(--leading-normal);
+		color: var(--color-text-secondary);
+	}
+
+	/* Leadership & Segitiga Pengaman */
+	.leadership-block {
+		display: grid;
+		gap: clamp(2rem, 4vw, 3.5rem);
+	}
+
+	.leadership-block--divided {
+		margin-top: clamp(2.5rem, 4vw, 4rem);
+		padding-top: clamp(2.5rem, 4vw, 4rem);
+		border-top: 1px solid var(--color-border);
+	}
+
+	.leadership-split {
+		display: grid;
+		grid-template-columns: minmax(0, 21rem) minmax(0, 1fr);
+		align-items: center;
+		gap: clamp(2rem, 4vw, 4rem);
+	}
+
+	.leadership-split--single {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.leadership-figure {
+		display: grid;
+		gap: var(--spacing-3);
+		margin: 0;
+	}
+
+	.leadership-photo {
+		border: 1px solid var(--color-border);
+	}
+
+	.leadership-photo :global(img) {
+		object-position: center top;
+	}
+
+	.leadership-photo__fallback {
+		position: absolute;
+		inset: 0;
+		display: grid;
+		place-items: center;
+		background: var(--surface-mist);
+		font-family: var(--font-heading);
+		font-size: 3rem;
+		font-weight: 600;
+		color: var(--color-brand);
+	}
+
+	.leadership-figcaption {
+		display: grid;
+		gap: 0.2rem;
+	}
+
+	.leadership-figcaption__name {
+		font-family: var(--font-heading);
+		font-size: var(--font-size-lg);
+		font-weight: 600;
+		color: var(--color-text);
+	}
+
+	.leadership-figcaption__role {
+		color: var(--color-muted);
+	}
+
+	.leadership-copy {
+		display: grid;
+		gap: var(--spacing-5);
+	}
+
+	.leadership-quote {
+		margin: 0;
+		padding-inline-start: var(--spacing-6);
+		border-inline-start: 3px solid var(--color-brand);
+		font-family: var(--font-heading);
+		font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.55rem);
+		font-weight: 400;
+		line-height: 1.55;
+		color: var(--color-text);
+	}
+
+	.leadership-body {
+		display: grid;
+		gap: var(--spacing-3);
+		font-size: var(--font-size-base);
+		line-height: var(--leading-relaxed);
+		color: var(--color-text-secondary);
+		max-width: 60ch;
+	}
+
+	.leadership-actions {
+		padding-top: var(--spacing-1);
+	}
+
+	.highlight-card {
+		padding: var(--spacing-6);
+		gap: var(--spacing-3);
+		border-top: 2px solid var(--color-brand);
+	}
+
+	.highlight-card__code {
+		color: var(--color-brand);
+		font-weight: 600;
+	}
+
+	.highlight-card__title {
+		font-size: var(--font-size-lg);
+		color: var(--color-text);
+	}
+
+	.highlight-card__desc {
+		font-size: var(--font-size-sm);
+		line-height: var(--leading-relaxed);
+		color: var(--color-text-secondary);
+	}
+
+	@media (max-width: 960px) {
+		.stats-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.stats-item:first-child,
+		.stats-item:last-child {
+			padding-inline: var(--spacing-5);
+		}
+
+		.stats-item:nth-child(2n) {
+			border-inline-end: 0;
+		}
+
+		.stats-item:nth-child(-n + 2) {
+			border-bottom: 1px solid var(--color-border);
+		}
+
+		.leadership-split {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.leadership-figure {
+			max-width: 22rem;
+		}
+	}
+
+	@media (max-width: 560px) {
+		.stats-grid {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.stats-item {
+			padding-inline: 0;
+			border-inline-end: 0;
+			border-bottom: 1px solid var(--color-border);
+		}
+
+		.stats-item:first-child,
+		.stats-item:last-child {
+			padding-inline: 0;
+		}
+
+		.stats-item:last-child {
+			border-bottom: 0;
+		}
+	}
+</style>

@@ -41,6 +41,7 @@
 	--color-brand-hover: light-dark(hsl(var(--primary-hover)), hsl(var(--primary-dark-hover)));
 	--color-on-brand: light-dark(#ffffff, #0a0a0a);
 	--brand-fixed: hsl(var(--primary));
+	--brand-fixed-hover: hsl(var(--primary-hover));
 	--on-brand-fixed: #ffffff;
 	--color-brand-ring: color-mix(in srgb, var(--color-brand) 30%, transparent);
 

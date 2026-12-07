@@ -13,9 +13,28 @@ interface Props {
 	statsBlock?: PageSectionsStatsCtaBlock | null;
 	introBlock?: PageSectionsInstitutionIntroBlock | null;
 	siteConfig: SiteConfigData;
+	surface?: "white" | "grey" | "mist";
 }
 
-const { statsBlock, introBlock, siteConfig } = Astro.props;
+const {
+	statsBlock,
+	introBlock,
+	siteConfig,
+	surface = "white",
+} = Astro.props;
+
+const bandId =
+	statsBlock && introBlock
+		? "tentang-mtc"
+		: introBlock
+			? "pesan-pimpinan"
+			: "statistik-mtc";
+const headingId =
+	statsBlock && introBlock
+		? "stats-leadership-heading"
+		: introBlock
+			? "leadership-heading"
+			: "stats-heading";
 
 const stats = (siteConfig.stats ?? []).slice(0, 4);
 const hasStats = Boolean(statsBlock) && stats.length > 0;
@@ -24,13 +43,13 @@ const highlights = introBlock?.highlights ?? [];
 const ceoInitials = getInitials(siteConfig.ceoName || "PM");
 ---
 
-<Band id="tentang-mtc" surface="white" labelledBy="stats-leadership-heading">
+<Band id={bandId} surface={surface} labelledBy={headingId}>
 	{
 		statsBlock && (
 			<div class="stats-block">
 				<div class="stats-block__head" data-reveal>
 					{statsBlock.eyebrow && <p class="mtc-kicker">{statsBlock.eyebrow}</p>}
-					<h2 id="stats-leadership-heading" class="mtc-heading mtc-h2">
+					<h2 id={headingId} class="mtc-heading mtc-h2">
 						{statsBlock.heading}
 					</h2>
 				</div>
@@ -92,7 +111,7 @@ const ceoInitials = getInitials(siteConfig.ceoName || "PM");
 						{statsBlock ? (
 							<h3 class="mtc-heading mtc-h2">{introBlock.heading}</h3>
 						) : (
-							<h2 id="stats-leadership-heading" class="mtc-heading mtc-h2">
+							<h2 id={headingId} class="mtc-heading mtc-h2">
 								{introBlock.heading}
 							</h2>
 						)}

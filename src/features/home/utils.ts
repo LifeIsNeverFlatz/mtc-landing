@@ -34,6 +34,36 @@ export const FALLBACK_HOME_SECTIONS: PageSectionsBlock[] = [
 		],
 	},
 	{
+		_type: "institution_intro",
+		_version: 1,
+		_key: "fallback-leadership",
+		eyebrow: "Pesan Pimpinan",
+		heading: "Segitiga Pengaman Karir Global Kamu",
+		show_ceo_profile: true,
+		ceo_quote:
+			"Kami tidak ingin kamu sekadar berangkat—kami ingin kamu berangkat dengan keterampilan berstandar global, kepala tegak, rasa aman, dan kepastian karir melalui jalur yang resmi serta bermartabat.",
+		highlights: [
+			{
+				code: "01 / KUALITAS",
+				title: "MTC Internasional",
+				description:
+					"Kurikulum praktik intensif yang selaras dengan kebutuhan industri global.",
+			},
+			{
+				code: "02 / PENGGUNA",
+				title: "User Hotel Bintang 5",
+				description:
+					"Verifikasi langsung oleh grup hotel bonafide & hiring partner Eropa.",
+			},
+			{
+				code: "03 / PAYUNG HUKUM",
+				title: "P3MI Resmi",
+				description:
+					"Setiap dokumen, visa, dan kontrak kerja terlindungi undang-undang.",
+			},
+		],
+	},
+	{
 		_type: "partner_showcase",
 		_version: 1,
 		_key: "fallback-partners",
@@ -95,36 +125,6 @@ export const FALLBACK_HOME_SECTIONS: PageSectionsBlock[] = [
 		eyebrow: "Biarkan Data yang Berbicara",
 		heading: "Standar Kualitas & Segitiga Pengaman Karir",
 		use_global_stats: true,
-	},
-	{
-		_type: "institution_intro",
-		_version: 1,
-		_key: "fallback-leadership",
-		eyebrow: "Pesan Pimpinan",
-		heading: "Segitiga Pengaman Karir Global Kamu",
-		show_ceo_profile: true,
-		ceo_quote:
-			"Kami tidak ingin kamu sekadar berangkat—kami ingin kamu berangkat dengan keterampilan berstandar global, kepala tegak, rasa aman, dan kepastian karir melalui jalur yang resmi serta bermartabat.",
-		highlights: [
-			{
-				code: "01 / KUALITAS",
-				title: "MTC Internasional",
-				description:
-					"Kurikulum praktik intensif yang selaras dengan kebutuhan industri global.",
-			},
-			{
-				code: "02 / PENGGUNA",
-				title: "User Hotel Bintang 5",
-				description:
-					"Verifikasi langsung oleh grup hotel bonafide & hiring partner Eropa.",
-			},
-			{
-				code: "03 / PAYUNG HUKUM",
-				title: "P3MI Resmi",
-				description:
-					"Setiap dokumen, visa, dan kontrak kerja terlindungi undang-undang.",
-			},
-		],
 	},
 	{
 		_type: "cta_banner",

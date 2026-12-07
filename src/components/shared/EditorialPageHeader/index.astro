@@ -145,14 +145,16 @@ const hasSlot = Astro.slots.has("default");
 	.editorial-header {
 		position: relative;
 		overflow: hidden;
-		padding-block: clamp(2.5rem, 1.8rem + 3vw, 4.25rem);
+		padding-block: calc(var(--header-height, 5rem) + clamp(1.75rem, 2.5vw, 2.75rem))
+			clamp(2.5rem, 1.8rem + 3vw, 4.25rem);
 	}
 
 	.editorial-header--charcoal {
 		display: grid;
 		align-items: center;
-		min-height: clamp(19rem, 26vw, 24.5rem);
-		padding-block: clamp(3rem, 2.2rem + 3.4vw, 4.75rem);
+		min-height: clamp(21rem, 28vw, 26.5rem);
+		padding-block: calc(var(--header-height, 5rem) + clamp(2.25rem, 3vw, 3.5rem))
+			clamp(3rem, 2.2rem + 3.4vw, 4.75rem);
 		background:
 			radial-gradient(
 				ellipse 70% 60% at 78% 24%,

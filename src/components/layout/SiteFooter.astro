@@ -12,6 +12,8 @@ interface Props {
 	email: string;
 	officeHours: string;
 	mapsDirectionsUrl: string;
+	registrationUrl: string;
+	registrationCtaLabel: string;
 	copyrightText: string;
 	year: number;
 	exploreItems: MenuItem[];
@@ -28,6 +30,8 @@ const {
 	email,
 	officeHours,
 	mapsDirectionsUrl,
+	registrationUrl,
+	registrationCtaLabel,
 	copyrightText,
 	year,
 	exploreItems,
@@ -35,95 +39,99 @@ const {
 } = Astro.props;
 
 const waDigits = whatsappNumber.replace(/\D/g, "");
-const whatsappHref = waDigits ? `https://wa.me/${waDigits}` : undefined;
+const whatsappHref = waDigits ? `https://wa.me/${waDigits}` : "/contact-us";
+const isWhatsappExternal = Boolean(waDigits);
+const isRegistrationExternal = /^https?:\/\//i.test(registrationUrl);
 ---
 
 <footer class="site-footer">
-	<div class="mtc-wrap site-footer__grid">
-		<div class="site-footer__brand">
-			<h2 class="sr-only">Tentang {siteTitle}</h2>
-			<a href="/" class="wordmark wordmark--footer">
-				{
-					siteLogo ? (
-						<img
-							src={siteLogo.url}
-							alt={siteLogo.alt || siteTitle}
-							class="wordmark__logo"
-						/>
-					) : (
-						<>
-							{monogram && (
-								<span class="wordmark__crest" aria-hidden="true">
-									{monogram}
-								</span>
-							)}
-							<span class="wordmark__text">
-								<span class="wordmark__title">{siteTitle}</span>
-								<span class="wordmark__sub">Hospitality &amp; Spa Bali</span>
-							</span>
-						</>
-					)
-				}
-			</a>
+	<div class="site-footer__glow" aria-hidden="true"></div>
 
-			{address && <address class="site-footer__address">{address}</address>}
+	<div class="mtc-wrap site-footer__shell">
+		<div class="site-footer__cta">
+			<div class="site-footer__cta-copy">
+				<p class="mtc-mono site-footer__cta-kicker">
+					MTC Internasional • Denpasar, Bali
+				</p>
+				<h2 class="mtc-heading site-footer__cta-title">
+					Siap memulai karier perhotelan &amp; spa global?
+				</h2>
+				<p class="site-footer__cta-lead">
+					Diskusikan pilihan program vokasi, jadwal gelombang terdekat, dan jalur penempatan resmi P3MI bersama tim konsultan kami.
+				</p>
+			</div>
 
-			<div class="site-footer__widgets">
-				<slot name="widgets" />
+			<div class="site-footer__cta-actions">
+				<a
+					href={registrationUrl}
+					target={isRegistrationExternal ? "_blank" : undefined}
+					rel={isRegistrationExternal ? "noopener noreferrer" : undefined}
+					class="site-footer__btn site-footer__btn--primary"
+				>
+					<span>{registrationCtaLabel}</span>
+					<svg
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						aria-hidden="true"
+					>
+						<path d="M5 12h14" />
+						<path d="m12 5 7 7-7 7" />
+					</svg>
+				</a>
+				<a
+					href={whatsappHref}
+					target={isWhatsappExternal ? "_blank" : undefined}
+					rel={isWhatsappExternal ? "noopener noreferrer" : undefined}
+					class="site-footer__btn site-footer__btn--ghost"
+				>
+					Konsultasi WhatsApp
+				</a>
 			</div>
 		</div>
 
-		<nav class="site-footer__col" aria-labelledby="footer-explore">
-			<h2 id="footer-explore" class="site-footer__heading">
-				Eksplorasi
-			</h2>
-			<ul class="site-footer__links">
-				{
-					exploreItems.map((item) => (
-						<li>
-							<a
-								href={item.url}
-								target={item.target || undefined}
-								rel={
-									item.target === "_blank"
-										? "noopener noreferrer"
-										: undefined
-								}
-							>
-								{item.label}
-							</a>
-						</li>
-					))
-				}
-				<li>
-					<a href="/rss.xml">
-						<svg
-							viewBox="0 0 24 24"
-							fill="none"
-							stroke="currentColor"
-							stroke-width="1.75"
-							stroke-linecap="round"
-							stroke-linejoin="round"
-							aria-hidden="true"
-						>
-							<path d="M4 11a9 9 0 0 1 9 9" />
-							<path d="M4 4a16 16 0 0 1 16 16" />
-							<circle cx="5" cy="19" r="1" />
-						</svg>
-						RSS Feed
-					</a>
-				</li>
-			</ul>
-		</nav>
+		<div class="site-footer__grid">
+			<div class="site-footer__brand">
+				<h2 class="sr-only">Tentang {siteTitle}</h2>
+				<a href="/" class="wordmark wordmark--footer">
+					{
+						siteLogo ? (
+							<img
+								src={siteLogo.url}
+								alt={siteLogo.alt || siteTitle}
+								class="wordmark__logo"
+							/>
+						) : (
+							<>
+								{monogram && (
+									<span class="wordmark__crest" aria-hidden="true">
+										{monogram}
+									</span>
+								)}
+								<span class="wordmark__text">
+									<span class="wordmark__title">{siteTitle}</span>
+									<span class="wordmark__sub">Hospitality &amp; Spa Bali</span>
+								</span>
+							</>
+						)
+					}
+				</a>
 
-		<nav class="site-footer__col" aria-labelledby="footer-programs">
-			<h2 id="footer-programs" class="site-footer__heading">
-				Program Vokasi
-			</h2>
-			{
-				programItems.length > 0 && (
-					<ul class="site-footer__links">
-						{programItems.map((item) => (
+				{address && <address class="site-footer__address">{address}</address>}
+
+				<div class="site-footer__widgets">
+					<slot name="widgets" />
+				</div>
+			</div>
+
+			<nav class="site-footer__col" aria-labelledby="footer-explore">
+				<h2 id="footer-explore" class="site-footer__heading">Eksplorasi</h2>
+				<ul class="site-footer__links">
+					{
+						exploreItems.map((item) => (
 							<li>
 								<a
 									href={item.url}
@@ -137,52 +145,101 @@ const whatsappHref = waDigits ? `https://wa.me/${waDigits}` : undefined;
 									{item.label}
 								</a>
 							</li>
-						))}
-					</ul>
-				)
-			}
-		</nav>
-
-		<div class="site-footer__col">
-			<h2 class="site-footer__heading">Kontak Resmi</h2>
-			<ul class="site-footer__links">
-				{
-					whatsappHref && (
-						<li>
-							<a href={whatsappHref} target="_blank" rel="noopener noreferrer">
-								WA: {phoneDisplay}
-							</a>
-						</li>
-					)
-				}
-				{
-					email && (
-						<li>
-							<a href={`mailto:${email}`}>{email}</a>
-						</li>
-					)
-				}
-				{
-					officeHours && (
-						<li>
-							<span class="site-footer__text">{officeHours}</span>
-						</li>
-					)
-				}
-				{
-					mapsDirectionsUrl && (
-						<li>
-							<a
-								href={mapsDirectionsUrl}
-								target="_blank"
-								rel="noopener noreferrer"
+						))
+					}
+					<li>
+						<a href="/rss.xml">
+							<svg
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="1.75"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								aria-hidden="true"
 							>
-								Google Maps Kampus
-							</a>
-						</li>
+								<path d="M4 11a9 9 0 0 1 9 9" />
+								<path d="M4 4a16 16 0 0 1 16 16" />
+								<circle cx="5" cy="19" r="1" />
+							</svg>
+							RSS Feed
+						</a>
+					</li>
+				</ul>
+			</nav>
+
+			<nav class="site-footer__col" aria-labelledby="footer-programs">
+				<h2 id="footer-programs" class="site-footer__heading">
+					Program Vokasi
+				</h2>
+				{
+					programItems.length > 0 && (
+						<ul class="site-footer__links">
+							{programItems.map((item) => (
+								<li>
+									<a
+										href={item.url}
+										target={item.target || undefined}
+										rel={
+											item.target === "_blank"
+												? "noopener noreferrer"
+												: undefined
+										}
+									>
+										{item.label}
+									</a>
+								</li>
+							))}
+						</ul>
 					)
 				}
-			</ul>
+			</nav>
+
+			<div class="site-footer__col">
+				<h2 class="site-footer__heading">Kontak Resmi</h2>
+				<ul class="site-footer__links">
+					{
+						waDigits && (
+							<li>
+								<a href={whatsappHref} target="_blank" rel="noopener noreferrer">
+									WA: {phoneDisplay}
+								</a>
+							</li>
+						)
+					}
+					{
+						email && (
+							<li>
+								<a href={`mailto:${email}`}>{email}</a>
+							</li>
+						)
+					}
+					{
+						officeHours && (
+							<li>
+								<span class="site-footer__text">{officeHours}</span>
+							</li>
+						)
+					}
+					{
+						mapsDirectionsUrl && (
+							<li>
+								<a
+									href={mapsDirectionsUrl}
+									target="_blank"
+									rel="noopener noreferrer"
+								>
+									Google Maps Kampus
+								</a>
+							</li>
+						)
+					}
+				</ul>
+			</div>
+		</div>
+
+		<div class="site-footer__monument" aria-hidden="true">
+			<span class="site-footer__monument-text">{siteTitle}</span>
 		</div>
 	</div>
 
@@ -191,22 +248,191 @@ const whatsappHref = waDigits ? `https://wa.me/${waDigits}` : undefined;
 			<p class="site-footer__meta">
 				{`© ${year} ${copyrightText}`}
 			</p>
+			<div class="site-footer__bottom-links">
+				<a href="/rss.xml" class="site-footer__bottom-link">RSS</a>
+				<a href="#" class="site-footer__bottom-link site-footer__top-link">
+					<span>Kembali ke atas</span>
+					<svg
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						aria-hidden="true"
+					>
+						<path d="M12 19V5" />
+						<path d="m5 12 7-7 7 7" />
+					</svg>
+				</a>
+			</div>
 		</div>
 	</div>
 </footer>
 
 <style>
 	.site-footer {
-		background: var(--surface-charcoal);
+		position: relative;
+		overflow: hidden;
+		background: var(--surface-charcoal-deep);
 		color: var(--on-charcoal);
 		border-top: 1px solid rgb(255 255 255 / 0.08);
 	}
 
+	/* Luminous top highlight hairline (21st.dev signature elevation) */
+	.site-footer::before {
+		content: "";
+		position: absolute;
+		top: 0;
+		inset-inline: 0;
+		height: 1px;
+		background: linear-gradient(
+			90deg,
+			transparent 6%,
+			var(--on-charcoal-accent-border-soft) 50%,
+			transparent 94%
+		);
+		pointer-events: none;
+	}
+
+	.site-footer__glow {
+		position: absolute;
+		top: 0;
+		left: 50%;
+		translate: -50% 0;
+		width: min(100%, 960px);
+		height: 320px;
+		background: radial-gradient(
+			ellipse 70% 60% at 50% 0%,
+			var(--hero-tint-soft),
+			transparent 75%
+		);
+		pointer-events: none;
+	}
+
+	.site-footer__shell {
+		position: relative;
+		z-index: 1;
+		padding-block-start: clamp(3rem, 5vw, 4.5rem);
+	}
+
+	/* Elevated Top CTA Card */
+	.site-footer__cta {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--spacing-6) var(--spacing-8);
+		padding: clamp(1.5rem, 3vw, 2.5rem);
+		border-radius: var(--radius-xl);
+		background:
+			radial-gradient(
+				ellipse 60% 100% at 100% 0%,
+				var(--hero-tint-soft),
+				transparent 70%
+			),
+			rgb(255 255 255 / 0.035);
+		border: 1px solid rgb(255 255 255 / 0.11);
+		box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08);
+	}
+
+	.site-footer__cta-copy {
+		display: grid;
+		gap: var(--spacing-2);
+		max-width: 40rem;
+	}
+
+	.site-footer__cta-kicker {
+		color: var(--on-charcoal-accent);
+	}
+
+	.site-footer__cta-title {
+		font-size: clamp(1.45rem, 1.15rem + 1.1vw, 2rem);
+		line-height: 1.15;
+		color: var(--on-charcoal);
+	}
+
+	.site-footer__cta-lead {
+		font-size: var(--font-size-sm);
+		line-height: var(--leading-relaxed);
+		color: var(--on-charcoal-secondary);
+		max-width: 54ch;
+	}
+
+	.site-footer__cta-actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--spacing-3);
+	}
+
+	.site-footer__btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: var(--spacing-2);
+		min-height: 2.75rem;
+		padding: 0.6rem 1.35rem;
+		border-radius: var(--radius-full);
+		font-size: var(--font-size-sm);
+		font-weight: 600;
+		text-decoration: none;
+		white-space: nowrap;
+		transition:
+			background-color var(--transition-fast),
+			border-color var(--transition-fast),
+			color var(--transition-fast),
+			transform var(--transition-fast);
+	}
+
+	.site-footer__btn:focus-visible {
+		outline: 2px solid var(--on-charcoal);
+		outline-offset: 2px;
+	}
+
+	.site-footer__btn svg {
+		width: 15px;
+		height: 15px;
+		flex-shrink: 0;
+		transition: translate var(--transition-fast);
+	}
+
+	.site-footer__btn:hover svg {
+		translate: 2px 0;
+	}
+
+	.site-footer__btn--primary {
+		background: var(--brand-fixed);
+		color: var(--on-brand-fixed);
+		border: 1px solid var(--on-charcoal-accent-border-soft);
+	}
+
+	.site-footer__btn--primary:hover {
+		background: var(--brand-fixed-hover);
+		color: var(--on-brand-fixed);
+		text-decoration: none;
+	}
+
+	.site-footer__btn--ghost {
+		background: rgb(255 255 255 / 0.05);
+		color: var(--on-charcoal);
+		border: 1px solid rgb(255 255 255 / 0.2);
+	}
+
+	.site-footer__btn--ghost:hover {
+		background: rgb(255 255 255 / 0.14);
+		border-color: rgb(255 255 255 / 0.45);
+		color: var(--on-charcoal);
+		text-decoration: none;
+	}
+
+	/* Main 4-Column Architectural Grid */
 	.site-footer__grid {
 		display: grid;
 		grid-template-columns: minmax(0, 1.75fr) repeat(3, minmax(0, 1fr));
 		gap: var(--spacing-10);
-		padding-block: var(--spacing-16) var(--spacing-12);
+		padding-block: clamp(2.75rem, 4.5vw, 4rem) clamp(2rem, 3.5vw, 3rem);
+		border-bottom: 1px solid rgb(255 255 255 / 0.08);
 	}
 
 	.wordmark--footer {
@@ -382,10 +608,39 @@ const whatsappHref = waDigits ? `https://wa.me/${waDigits}` : undefined;
 		line-height: var(--leading-normal);
 	}
 
-	/* Bottom Bar */
+	/* Giant Background Wordmark (21st.dev editorial signature) */
+	.site-footer__monument {
+		padding-block: clamp(1.5rem, 3vw, 2.75rem) clamp(0.75rem, 1.5vw, 1.25rem);
+		text-align: center;
+		overflow: hidden;
+		user-select: none;
+		pointer-events: none;
+	}
+
+	.site-footer__monument-text {
+		display: block;
+		font-family: var(--font-heading);
+		font-size: clamp(2.1rem, 8.6vw, 7.6rem);
+		font-weight: var(--font-weight-display);
+		line-height: 0.92;
+		letter-spacing: -0.04em;
+		white-space: nowrap;
+		background: linear-gradient(
+			180deg,
+			rgb(255 255 255 / 0.22) 0%,
+			rgb(255 255 255 / 0.03) 88%
+		);
+		-webkit-background-clip: text;
+		background-clip: text;
+		color: transparent;
+	}
+
+	/* Bottom Utility Bar */
 	.site-footer__bottom {
-		background: var(--surface-charcoal-deep);
-		border-top: 1px solid rgb(255 255 255 / 0.1);
+		position: relative;
+		z-index: 1;
+		border-top: 1px solid rgb(255 255 255 / 0.08);
+		background: rgb(0 0 0 / 0.2);
 	}
 
 	.site-footer__bottom-inner {
@@ -402,11 +657,51 @@ const whatsappHref = waDigits ? `https://wa.me/${waDigits}` : undefined;
 		color: var(--on-charcoal-muted);
 	}
 
+	.site-footer__bottom-links {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--spacing-5);
+	}
+
+	.site-footer__bottom-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
+		font-family: var(--font-mono);
+		font-size: var(--font-size-label);
+		letter-spacing: var(--tracking-wide);
+		text-transform: uppercase;
+		color: var(--on-charcoal-muted);
+		text-decoration: none;
+		transition: color var(--transition-fast);
+	}
+
+	.site-footer__bottom-link:hover {
+		color: var(--on-charcoal);
+		text-decoration: none;
+	}
+
+	.site-footer__bottom-link:focus-visible {
+		outline: 2px solid var(--on-charcoal);
+		outline-offset: 2px;
+		border-radius: var(--radius-sharp);
+	}
+
+	.site-footer__top-link svg {
+		width: 14px;
+		height: 14px;
+		transition: translate var(--transition-fast);
+	}
+
+	.site-footer__top-link:hover svg {
+		translate: 0 -2px;
+	}
+
 	@media (max-width: 960px) {
 		.site-footer__grid {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 			gap: var(--spacing-8);
-			padding-block: var(--spacing-12) var(--spacing-10);
 		}
 
 		.site-footer__brand {
@@ -418,6 +713,14 @@ const whatsappHref = waDigits ? `https://wa.me/${waDigits}` : undefined;
 		.site-footer__grid {
 			grid-template-columns: minmax(0, 1fr);
 		}
+
+		.site-footer__cta-actions {
+			width: 100%;
+		}
+
+		.site-footer__btn {
+			flex: 1 1 auto;
+		}
 	}
 
 	@media print {
@@ -425,6 +728,13 @@ const whatsappHref = waDigits ? `https://wa.me/${waDigits}` : undefined;
 			background: none;
 			color: var(--color-text);
 			border-top: 1px solid var(--color-border);
+		}
+
+		.site-footer__glow,
+		.site-footer__cta,
+		.site-footer__monument,
+		.site-footer__bottom-links {
+			display: none;
 		}
 
 		.wordmark--footer,

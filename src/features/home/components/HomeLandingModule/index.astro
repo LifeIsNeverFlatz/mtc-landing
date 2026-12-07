@@ -208,7 +208,7 @@ function getVisibleFaqs(
 				);
 
 			case "partner_showcase":
-				return <PartnerGrid block={block} partners={partners} />;
+				return <PartnerGrid block={block} partners={partners} surface="grey" />;
 
 			case "program_showcase": {
 				const visiblePrograms = getVisiblePrograms(
@@ -216,7 +216,7 @@ function getVisibleFaqs(
 					block.limit,
 				);
 				return (
-					<Band id="program" surface="grey" labelledBy="programs-heading">
+					<Band id="program" surface="white" labelledBy="programs-heading">
 						<SectionHeader
 							kicker={block.eyebrow}
 							title={block.heading}

@@ -458,7 +458,8 @@ const galleryPhotos = (program.data.gallery ?? []).filter((item) => item.image);
 		overflow: hidden;
 		background: var(--surface-charcoal-deep);
 		color: var(--on-charcoal);
-		padding-block: clamp(2.5rem, 4vw, 4.5rem) clamp(2rem, 3vw, 3rem);
+		padding-block: calc(var(--header-height, 5rem) + clamp(2rem, 3vw, 3.25rem))
+			clamp(2rem, 3vw, 3rem);
 	}
 
 	.program-hero__backdrop {

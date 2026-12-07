@@ -19,6 +19,13 @@
 	margin-inline: auto;
 }
 
+/* Ensure non-hero pages starting with .intro clear the fixed floating pill header */
+main > .intro:first-child {
+	padding-block-start: calc(
+		var(--header-height, 5rem) + clamp(2rem, 1.5rem + 2.5vw, 3.25rem)
+	);
+}
+
 .mtc-section {
 	position: relative;
 	padding-block: clamp(3.5rem, 2.4rem + 3.2vw, 5.5rem);

@@ -106,7 +106,8 @@ const whatsappHref = buildWhatsappHref(
 
 <style>
 	.not-found {
-		padding-block: clamp(4rem, 2.5rem + 6vw, 7.5rem);
+		padding-block: calc(var(--header-height, 5rem) + clamp(3rem, 2rem + 4vw, 5.5rem))
+			clamp(4rem, 2.5rem + 6vw, 7.5rem);
 	}
 
 	.not-found__backdrop {

@@ -259,8 +259,30 @@ const formatIndex = (n: number) => String(n + 1).padStart(2, "0");
 		if (total <= 1) return;
 
 		let activeIndex = 0;
+		let autoTimer: number | undefined;
+		let isHovered = false;
+		let isFocusedInside = false;
+		const AUTO_INTERVAL_MS = 3000;
+		const motionMql = window.matchMedia?.("(prefers-reduced-motion: reduce)");
 
-		function setActive(nextIdx: number, focusDot = false) {
+		function stopAuto() {
+			if (autoTimer !== undefined) {
+				window.clearInterval(autoTimer);
+				autoTimer = undefined;
+			}
+		}
+
+		function startAuto() {
+			stopAuto();
+			if (motionMql?.matches || document.hidden || isHovered || isFocusedInside) {
+				return;
+			}
+			autoTimer = window.setInterval(() => {
+				setActive(activeIndex + 1);
+			}, AUTO_INTERVAL_MS);
+		}
+
+		function setActive(nextIdx: number, focusDot = false, resetAuto = false) {
 			const normalized = ((nextIdx % total) + total) % total;
 			activeIndex = normalized;
 
@@ -291,30 +313,34 @@ const formatIndex = (n: number) => String(n + 1).padStart(2, "0");
 			if (currentEl) {
 				currentEl.textContent = String(normalized + 1).padStart(2, "0");
 			}
+
+			if (resetAuto) {
+				startAuto();
+			}
 		}
 
-		prevBtn?.addEventListener("click", () => setActive(activeIndex - 1));
-		nextBtn?.addEventListener("click", () => setActive(activeIndex + 1));
+		prevBtn?.addEventListener("click", () => setActive(activeIndex - 1, false, true));
+		nextBtn?.addEventListener("click", () => setActive(activeIndex + 1, false, true));
 
 		deckEl?.addEventListener("click", () => {
-			setActive(activeIndex + 1);
+			setActive(activeIndex + 1, false, true);
 		});
 
 		dots.forEach((dot, index) => {
-			dot.addEventListener("click", () => setActive(index));
+			dot.addEventListener("click", () => setActive(index, false, true));
 			dot.addEventListener("keydown", (e) => {
 				if (e.key === "ArrowRight") {
 					e.preventDefault();
-					setActive(index + 1, true);
+					setActive(index + 1, true, true);
 				} else if (e.key === "ArrowLeft") {
 					e.preventDefault();
-					setActive(index - 1, true);
+					setActive(index - 1, true, true);
 				} else if (e.key === "Home") {
 					e.preventDefault();
-					setActive(0, true);
+					setActive(0, true, true);
 				} else if (e.key === "End") {
 					e.preventDefault();
-					setActive(total - 1, true);
+					setActive(total - 1, true, true);
 				}
 			});
 		});
@@ -323,11 +349,52 @@ const formatIndex = (n: number) => String(n + 1).padStart(2, "0");
 			const target = e.target as HTMLElement | null;
 			if (target?.matches("[data-at-dot]")) return;
 			if (e.key === "ArrowRight") {
-				setActive(activeIndex + 1);
+				setActive(activeIndex + 1, false, true);
 			} else if (e.key === "ArrowLeft") {
-				setActive(activeIndex - 1);
+				setActive(activeIndex - 1, false, true);
 			}
 		});
+
+		root.addEventListener("mouseenter", () => {
+			isHovered = true;
+			stopAuto();
+		});
+
+		root.addEventListener("mouseleave", () => {
+			isHovered = false;
+			startAuto();
+		});
+
+		root.addEventListener("focusin", () => {
+			isFocusedInside = true;
+			stopAuto();
+		});
+
+		root.addEventListener("focusout", (e) => {
+			const nextTarget = e.relatedTarget as Node | null;
+			if (!nextTarget || !root.contains(nextTarget)) {
+				isFocusedInside = false;
+				startAuto();
+			}
+		});
+
+		document.addEventListener("visibilitychange", () => {
+			if (document.hidden) {
+				stopAuto();
+			} else {
+				startAuto();
+			}
+		});
+
+		motionMql?.addEventListener?.("change", () => {
+			if (motionMql.matches) {
+				stopAuto();
+			} else {
+				startAuto();
+			}
+		});
+
+		startAuto();
 	});
 </script>
 

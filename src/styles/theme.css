@@ -31,25 +31,26 @@
 */
 
 :root {
+	/* Lock site to Light Mode only (overrides @layer base color-scheme: light dark in tokens.css) */
+	color-scheme: light;
+
 	/* MTC brand primary — official HSL triplet. Do not substitute another accent. */
 	--primary: 217.5 57.8% 32.5%;
 	--primary-hover: 217.5 57.8% 25.5%;
-	--primary-dark: 217.5 78% 72%;
-	--primary-dark-hover: 217.5 82% 79%;
 
-	--color-brand: light-dark(hsl(var(--primary)), hsl(var(--primary-dark)));
-	--color-brand-hover: light-dark(hsl(var(--primary-hover)), hsl(var(--primary-dark-hover)));
-	--color-on-brand: light-dark(#ffffff, #0a0a0a);
+	--color-brand: hsl(var(--primary));
+	--color-brand-hover: hsl(var(--primary-hover));
+	--color-on-brand: #ffffff;
 	--brand-fixed: hsl(var(--primary));
 	--brand-fixed-hover: hsl(var(--primary-hover));
 	--on-brand-fixed: #ffffff;
 	--color-brand-ring: color-mix(in srgb, var(--color-brand) 30%, transparent);
 
-	/* Swiss Hospitality architectural surfaces */
-	--surface-grey: light-dark(#f2f2f2, #1b1a1f);
-	--surface-mist: light-dark(hsl(217.5 45% 95%), hsl(217.5 32% 14%));
-	--surface-mist-border: light-dark(hsl(217.5 34% 80%), hsl(217.5 28% 28%));
-	--surface-charcoal: light-dark(#2f2d32, #1c1b1f);
+	/* Swiss Hospitality architectural surfaces (Light Mode) */
+	--surface-grey: #f2f2f2;
+	--surface-mist: hsl(217.5 45% 95%);
+	--surface-mist-border: hsl(217.5 34% 80%);
+	--surface-charcoal: #2f2d32;
 	--surface-charcoal-deep: #222024;
 	--surface-logo-plate: #ffffff;
 	--on-logo-plate: #171717;
@@ -71,10 +72,10 @@
 	--hero-tint-soft: hsl(217.5 45% 24% / 0.45);
 
 	/* Semantic validation & rating tokens */
-	--color-danger: light-dark(#b42318, #fda29b);
-	--color-danger-border: light-dark(#b42318, #f97066);
-	--color-danger-bg: light-dark(#fef3f2, rgb(180 35 24 / 0.16));
-	--color-rating: light-dark(#b45309, #f59e0b);
+	--color-danger: #b42318;
+	--color-danger-border: #b42318;
+	--color-danger-bg: #fef3f2;
+	--color-rating: #b45309;
 
 	/* Humanist editorial serif heading (Source Serif 4) — bobot diturunkan per AGENTS.md */
 	--font-weight-heading: 500;
@@ -82,20 +83,4 @@
 
 	/* Crisp architectural corner token (without mutating prose --radius-sm / --radius) */
 	--radius-sharp: 2px;
-}
-
-@supports not (color: light-dark(#000, #fff)) {
-	:root {
-		--color-brand: hsl(var(--primary));
-		--color-brand-hover: hsl(var(--primary-hover));
-		--color-on-brand: #ffffff;
-		--surface-grey: #f2f2f2;
-		--surface-mist: hsl(217.5 45% 95%);
-		--surface-mist-border: hsl(217.5 34% 80%);
-		--surface-charcoal: #2f2d32;
-		--color-danger: #b42318;
-		--color-danger-border: #b42318;
-		--color-danger-bg: #fef3f2;
-		--color-rating: #b45309;
-	}
 }

@@ -3972,8 +3972,7 @@
 							"_key": "about-testi",
 							"eyebrow": "Testimonial",
 							"heading": "Mereka Telah Membuktikannya",
-							"only_featured": false,
-							"limit": 5
+							"only_featured": false
 						},
 						{
 							"_type": "cta_banner",

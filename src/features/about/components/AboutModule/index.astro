@@ -160,7 +160,7 @@ function getVisibleTestimonials(
 		? testimonials.filter((t) => t.data.is_featured !== false)
 		: testimonials;
 	const pool = filtered.length > 0 ? filtered : testimonials;
-	return pool.slice(0, limit && limit > 0 ? limit : 5);
+	return limit && limit > 0 ? pool.slice(0, limit) : pool;
 }
 ---
 

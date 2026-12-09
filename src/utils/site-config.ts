@@ -7,6 +7,42 @@ export interface SiteStatItem {
 	footnote?: string | null;
 }
 
+export type CmsButtonColor =
+	| "brand"
+	| "dark"
+	| "outline"
+	| "outline-light"
+	| "link";
+
+export type CmsButtonIcon = "arrow" | "none" | "whatsapp" | "external";
+
+export interface CmsButtonItem {
+	label: string;
+	to: string;
+	color?: CmsButtonColor | null;
+	icon?: CmsButtonIcon | null;
+	new_tab?: boolean | null;
+}
+
+export function resolveCmsButtonHref(
+	to: string,
+	options: {
+		registrationUrl?: string | null;
+		whatsappNumber?: string | null;
+		whatsappMessage?: string;
+	} = {},
+): string {
+	const raw = (to ?? "").trim();
+	const lower = raw.toLowerCase();
+	if (lower === "whatsapp" || lower === "wa") {
+		return buildWhatsappHref(options.whatsappNumber, options.whatsappMessage);
+	}
+	if (lower === "register" || lower === "daftar") {
+		return options.registrationUrl || "/contact-us";
+	}
+	return raw || "#";
+}
+
 export interface SiteConfigData {
 	institutionName: string;
 	foundedDate?: string;

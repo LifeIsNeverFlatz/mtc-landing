@@ -40,25 +40,25 @@ const whatsappHref = buildWhatsappHref(siteConfig.whatsappNumber, whatsappMessag
 const keyFacts = [
 	{
 		label: "Durasi Pelatihan",
-		value: program.data.duration || "3 Bulan Intensif",
+		value: program.data.duration,
 		edit: program.edit.duration,
 	},
 	{
 		label: "Metode Belajar",
-		value: program.data.learning_mode || "Praktik Laboratorium & Simulasi",
+		value: program.data.learning_mode,
 		edit: program.edit.learning_mode,
 	},
 	{
 		label: "Sertifikasi",
-		value: program.data.certification || "Sertifikat Kompetensi LPK MTC",
+		value: program.data.certification,
 		edit: program.edit.certification,
 	},
 	{
 		label: "Target Industri / Negara",
-		value: program.data.target_destinations || "Hotel Bintang 5 & Kapal Pesiar",
+		value: program.data.target_destinations,
 		edit: program.edit.target_destinations,
 	},
-];
+].filter((fact) => Boolean(fact.value));
 
 const curriculum = (program.data.curriculum_highlights ?? []).slice(0, 6);
 const careerProspects = program.data.career_prospects ?? [];
@@ -179,18 +179,20 @@ const careerColsClass =
 			</div>
 		</div>
 
-		<dl class="program-hero__facts" aria-label={`Fakta kunci ${program.data.title}`}>
-			{
-				keyFacts.map((fact) => (
-					<div class="program-hero__fact">
-						<dt class="program-hero__fact-label">{fact.label}</dt>
-						<dd class="program-hero__fact-value" {...fact.edit}>
-							{fact.value}
-						</dd>
-					</div>
-				))
-			}
-		</dl>
+		{
+			keyFacts.length > 0 && (
+				<dl class="program-hero__facts" aria-label={`Fakta kunci ${program.data.title}`}>
+					{keyFacts.map((fact) => (
+						<div class="program-hero__fact">
+							<dt class="program-hero__fact-label">{fact.label}</dt>
+							<dd class="program-hero__fact-value" {...fact.edit}>
+								{fact.value}
+							</dd>
+						</div>
+					))}
+				</dl>
+			)
+		}
 	</div>
 </section>
 
@@ -243,14 +245,22 @@ const careerColsClass =
 							</div>
 						))
 					}
-					<div class="sticky-panel__row">
-						<dt class="mtc-mono">Lokasi Kampus</dt>
-						<dd>Pedungan, Denpasar Selatan, Bali</dd>
-					</div>
-					<div class="sticky-panel__row">
-						<dt class="mtc-mono">Jam Konsultasi</dt>
-						<dd>{siteConfig.officeHours}</dd>
-					</div>
+					{
+						siteConfig.address && (
+							<div class="sticky-panel__row">
+								<dt class="mtc-mono">Lokasi Kampus</dt>
+								<dd>{siteConfig.address}</dd>
+							</div>
+						)
+					}
+					{
+						siteConfig.officeHours && (
+							<div class="sticky-panel__row">
+								<dt class="mtc-mono">Jam Konsultasi</dt>
+								<dd>{siteConfig.officeHours}</dd>
+							</div>
+						)
+					}
 				</dl>
 
 				<div class="sticky-panel__actions">
@@ -417,10 +427,6 @@ const careerColsClass =
 								</div>
 
 								<article class="career-step__card">
-									<span class="mtc-mono career-step__pill">
-										<span class="career-step__dot" aria-hidden="true" />
-										Posisi {stepNum}
-									</span>
 									<h3 class="mtc-heading mtc-h3 career-step__role">
 										{prospect.role}
 									</h3>
@@ -1095,25 +1101,6 @@ const careerColsClass =
 		transform: translateY(-4px);
 		box-shadow: var(--shadow-card-hover);
 		border-color: var(--color-brand);
-	}
-
-	.career-step__pill {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.45rem;
-		width: fit-content;
-		padding: 0.25rem 0.7rem;
-		border-radius: var(--radius-full);
-		background: var(--surface-mist);
-		color: var(--color-brand);
-		font-weight: 600;
-	}
-
-	.career-step__dot {
-		width: 0.375rem;
-		height: 0.375rem;
-		border-radius: var(--radius-full);
-		background: var(--color-brand);
 	}
 
 	.career-step__role {

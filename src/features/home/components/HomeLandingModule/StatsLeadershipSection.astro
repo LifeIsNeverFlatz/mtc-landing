@@ -5,9 +5,9 @@ import type {
 	PageSectionsStatsCtaBlock,
 } from "../../../../../emdash-env";
 import Band from "../../../../components/ui/Band.astro";
-import Button from "../../../../components/ui/Button.astro";
+import ButtonGroup from "../../../../components/ui/ButtonGroup.astro";
 import type { SiteConfigData } from "../../../../utils/site-config";
-import { getInitials, isExternalHref } from "../../../../utils/site-config";
+import { getInitials } from "../../../../utils/site-config";
 
 interface Props {
 	statsBlock?: PageSectionsStatsCtaBlock | null;
@@ -37,10 +37,16 @@ const headingId =
 			: "stats-heading";
 
 const stats = (siteConfig.stats ?? []).slice(0, 4);
-const hasStats = Boolean(statsBlock) && stats.length > 0;
+const hasStats =
+	Boolean(statsBlock) &&
+	(statsBlock?.use_global_stats ?? true) &&
+	stats.length > 0;
 const showCeo = Boolean(introBlock?.show_ceo_profile ?? true);
 const highlights = introBlock?.highlights ?? [];
 const ceoInitials = getInitials(siteConfig.ceoName || "PM");
+
+const statIcons = ["users", "globe", "award", "briefcase"] as const;
+const highlightIcons = ["shield", "layers", "globe", "award"] as const;
 ---
 
 <Band id={bandId} surface={surface} labelledBy={headingId}>
@@ -55,17 +61,53 @@ const ceoInitials = getInitials(siteConfig.ceoName || "PM");
 				</div>
 
 				{hasStats && (
-					<dl class="stats-grid">
-						{stats.map((item) => (
-							<div class="stats-item" data-reveal>
-								<dt class="stats-item__label">{item.label}</dt>
-								<dd class="stats-item__value">{item.value}</dd>
-								{item.footnote && (
-									<dd class="stats-item__footnote">{item.footnote}</dd>
-								)}
-							</div>
-						))}
-					</dl>
+					<ul class="stats-grid" aria-label="Statistik kunci MTC Internasional">
+						{stats.map((item, index) => {
+							const icon = statIcons[index % statIcons.length];
+							return (
+								<li class="stats-item" data-reveal>
+									<div class="stats-item__top" aria-hidden="true">
+										<span class="stats-item__icon">
+											{icon === "users" && (
+												<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+													<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+													<circle cx="9" cy="7" r="4" />
+													<path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+													<path d="M16 3.13a4 4 0 0 1 0 7.75" />
+												</svg>
+											)}
+											{icon === "globe" && (
+												<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+													<circle cx="12" cy="12" r="10" />
+													<path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+													<path d="M2 12h20" />
+												</svg>
+											)}
+											{icon === "award" && (
+												<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+													<path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526" />
+													<circle cx="12" cy="8" r="6" />
+												</svg>
+											)}
+											{icon === "briefcase" && (
+												<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+													<path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+													<rect width="20" height="14" x="2" y="6" rx="2" />
+												</svg>
+											)}
+										</span>
+									</div>
+									<div class="stats-item__body">
+										<p class="stats-item__value">{item.value}</p>
+										<p class="stats-item__label">{item.label}</p>
+										{item.footnote && (
+											<p class="stats-item__footnote">{item.footnote}</p>
+										)}
+									</div>
+								</li>
+							);
+						})}
+					</ul>
 				)}
 			</div>
 		)
@@ -118,6 +160,14 @@ const ceoInitials = getInitials(siteConfig.ceoName || "PM");
 
 						{introBlock.ceo_quote && (
 							<blockquote class="leadership-quote">
+								<svg
+									class="leadership-quote__mark"
+									viewBox="0 0 24 24"
+									fill="currentColor"
+									aria-hidden="true"
+								>
+									<path d="M9.983 3v7.391c0 5.704-3.731 9.57-8.983 10.609l-.995-2.151c2.432-.917 3.995-3.638 3.995-5.849h-4v-10h9.983zm14.017 0v7.391c0 5.704-3.748 9.571-9 10.609l-.996-2.151c2.433-.917 3.996-3.638 3.996-5.849h-3.983v-10h9.983z" />
+								</svg>
 								<p>“{introBlock.ceo_quote}”</p>
 							</blockquote>
 						)}
@@ -128,42 +178,76 @@ const ceoInitials = getInitials(siteConfig.ceoName || "PM");
 							</div>
 						)}
 
-						{introBlock.cta_label && introBlock.cta_url && (
+						{introBlock.buttons && introBlock.buttons.length > 0 && (
 							<div class="leadership-actions">
-								<Button
-									href={introBlock.cta_url}
-									variant="outline"
-									external={isExternalHref(introBlock.cta_url)}
-									arrow
-								>
-									{introBlock.cta_label}
-								</Button>
+								<ButtonGroup
+									buttons={introBlock.buttons}
+									registrationUrl={siteConfig.registrationUrl}
+									whatsappNumber={siteConfig.whatsappNumber}
+									defaultColor="outline"
+								/>
 							</div>
 						)}
 					</div>
 				</div>
 
 				{highlights.length > 0 && (
-					<div class="mtc-grid-3 highlights-grid" aria-label="Segitiga Pengaman Karir">
-						{highlights.map((item) => (
-							<article class="mtc-card highlight-card" data-reveal>
-								{item.code && (
-									<span class="mtc-mono highlight-card__code">{item.code}</span>
-								)}
-								{statsBlock ? (
-									<h4 class="mtc-heading mtc-h3 highlight-card__title">
-										{item.title}
-									</h4>
-								) : (
-									<h3 class="mtc-heading mtc-h3 highlight-card__title">
-										{item.title}
-									</h3>
-								)}
-								{item.description && (
-									<p class="highlight-card__desc">{item.description}</p>
-								)}
-							</article>
-						))}
+					<div class="highlights-grid" aria-label="Segitiga Pengaman Karir">
+						{highlights.map((item, index) => {
+							const icon = highlightIcons[index % highlightIcons.length];
+							const rawCode = item.code?.trim() ?? "";
+							const cleanCode = rawCode.replace(/^\d+\s*[\/•\-–—|:]\s*/, "").trim();
+							const showCode = Boolean(cleanCode) && !/^\d+$/.test(cleanCode);
+							return (
+								<article class="highlight-card" data-reveal>
+									<div class="highlight-card__top">
+										<span class="highlight-card__icon" aria-hidden="true">
+											{icon === "shield" && (
+												<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+													<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+													<path d="m9 12 2 2 4-4" />
+												</svg>
+											)}
+											{icon === "layers" && (
+												<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+													<path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z" />
+													<path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65" />
+													<path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65" />
+												</svg>
+											)}
+											{icon === "globe" && (
+												<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+													<circle cx="12" cy="12" r="10" />
+													<path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+													<path d="M2 12h20" />
+												</svg>
+											)}
+											{icon === "award" && (
+												<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+													<path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526" />
+													<circle cx="12" cy="8" r="6" />
+												</svg>
+											)}
+										</span>
+										{showCode && (
+											<span class="mtc-mono highlight-card__code">{cleanCode}</span>
+										)}
+									</div>
+									{statsBlock ? (
+										<h4 class="mtc-heading mtc-h3 highlight-card__title">
+											{item.title}
+										</h4>
+									) : (
+										<h3 class="mtc-heading mtc-h3 highlight-card__title">
+											{item.title}
+										</h3>
+									)}
+									{item.description && (
+										<p class="highlight-card__desc">{item.description}</p>
+									)}
+								</article>
+							);
+						})}
 					</div>
 				)}
 			</div>
@@ -172,6 +256,7 @@ const ceoInitials = getInitials(siteConfig.ceoName || "PM");
 </Band>
 
 <style>
+	/* Stats Section — 21st.dev Stats Bento Tiles */
 	.stats-block {
 		display: grid;
 		gap: var(--spacing-8);
@@ -184,35 +269,99 @@ const ceoInitials = getInitials(siteConfig.ceoName || "PM");
 	}
 
 	.stats-grid {
+		list-style: none;
 		display: grid;
 		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: var(--spacing-5);
 		margin: 0;
-		border-top: 1px solid var(--color-border-strong);
-		border-bottom: 1px solid var(--color-border);
+		padding: 0;
 	}
 
 	.stats-item {
+		position: relative;
+		overflow: hidden;
 		display: flex;
 		flex-direction: column;
+		justify-content: flex-start;
+		gap: var(--spacing-5);
+		padding: var(--spacing-6);
+		border-radius: var(--radius-xl);
+		background: var(--color-surface);
+		border: 1px solid var(--color-border);
+		box-shadow: var(--shadow-card);
+		transition:
+			transform 240ms ease,
+			box-shadow 240ms ease,
+			border-color 240ms ease;
+	}
+
+	.stats-item::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+		background: linear-gradient(160deg, var(--surface-mist) 0%, transparent 65%);
+		opacity: 0;
+		transition: opacity 240ms ease;
+	}
+
+	.stats-item:hover {
+		transform: translateY(-3px);
+		box-shadow: var(--shadow-card-hover);
+		border-color: var(--surface-mist-border);
+	}
+
+	.stats-item:hover::before {
+		opacity: 1;
+	}
+
+	.stats-item__top {
+		position: relative;
+		z-index: 1;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--spacing-3);
+	}
+
+	.stats-item__icon {
+		width: 2.35rem;
+		height: 2.35rem;
+		border-radius: var(--radius-lg);
+		background: var(--surface-mist);
+		border: 1px solid var(--surface-mist-border);
+		color: var(--color-brand);
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		transition:
+			background-color 220ms ease,
+			color 220ms ease,
+			border-color 220ms ease;
+	}
+
+	.stats-item__icon svg {
+		width: 1.15rem;
+		height: 1.15rem;
+	}
+
+	.stats-item:hover .stats-item__icon {
+		background: var(--color-brand);
+		color: var(--color-on-brand);
+		border-color: var(--color-brand);
+	}
+
+	.stats-item__body {
+		position: relative;
+		z-index: 1;
+		display: grid;
 		gap: var(--spacing-2);
-		padding: var(--spacing-6) var(--spacing-5);
-		border-inline-end: 1px solid var(--color-border);
-	}
-
-	.stats-item:first-child {
-		padding-inline-start: 0;
-	}
-
-	.stats-item:last-child {
-		padding-inline-end: 0;
-		border-inline-end: 0;
 	}
 
 	.stats-item__value {
-		order: 1;
 		margin: 0;
 		font-family: var(--font-heading);
-		font-size: clamp(2.35rem, 1.6rem + 2.4vw, 3.65rem);
+		font-size: clamp(2.15rem, 1.55rem + 2vw, 3.25rem);
 		font-weight: var(--font-weight-display);
 		line-height: 1;
 		letter-spacing: -0.03em;
@@ -221,25 +370,24 @@ const ceoInitials = getInitials(siteConfig.ceoName || "PM");
 	}
 
 	.stats-item__label {
-		order: 2;
+		margin: var(--spacing-1) 0 0;
 		font-size: var(--font-size-base);
 		font-weight: 600;
+		line-height: 1.35;
 		color: var(--color-text);
-		margin-top: var(--spacing-2);
 	}
 
 	.stats-item__footnote {
-		order: 3;
 		margin: 0;
 		font-size: var(--font-size-xs);
 		line-height: var(--leading-normal);
 		color: var(--color-text-secondary);
 	}
 
-	/* Leadership & Segitiga Pengaman */
+	/* Leadership & Segitiga Pengaman — Editorial Bento Layout */
 	.leadership-block {
 		display: grid;
-		gap: clamp(2rem, 4vw, 3.5rem);
+		gap: clamp(2.25rem, 4vw, 3.5rem);
 	}
 
 	.leadership-block--divided {
@@ -250,7 +398,7 @@ const ceoInitials = getInitials(siteConfig.ceoName || "PM");
 
 	.leadership-split {
 		display: grid;
-		grid-template-columns: minmax(0, 21rem) minmax(0, 1fr);
+		grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
 		align-items: center;
 		gap: clamp(2rem, 4vw, 4rem);
 	}
@@ -261,12 +409,20 @@ const ceoInitials = getInitials(siteConfig.ceoName || "PM");
 
 	.leadership-figure {
 		display: grid;
-		gap: var(--spacing-3);
+		gap: 0;
 		margin: 0;
+		padding: var(--spacing-2);
+		border-radius: var(--radius-xl);
+		background: var(--color-surface);
+		border: 1px solid var(--color-border);
+		box-shadow: var(--shadow-card);
 	}
 
 	.leadership-photo {
-		border: 1px solid var(--color-border);
+		position: relative;
+		border: 0;
+		border-radius: var(--radius-lg);
+		overflow: hidden;
 	}
 
 	.leadership-photo :global(img) {
@@ -287,13 +443,15 @@ const ceoInitials = getInitials(siteConfig.ceoName || "PM");
 
 	.leadership-figcaption {
 		display: grid;
-		gap: 0.2rem;
+		gap: 0.25rem;
+		padding: var(--spacing-4) var(--spacing-3) var(--spacing-2);
 	}
 
 	.leadership-figcaption__name {
 		font-family: var(--font-heading);
 		font-size: var(--font-size-lg);
 		font-weight: 600;
+		line-height: 1.25;
 		color: var(--color-text);
 	}
 
@@ -307,14 +465,42 @@ const ceoInitials = getInitials(siteConfig.ceoName || "PM");
 	}
 
 	.leadership-quote {
+		position: relative;
 		margin: 0;
-		padding-inline-start: var(--spacing-6);
-		border-inline-start: 3px solid var(--color-brand);
+		padding: var(--spacing-5) var(--spacing-6);
+		border-radius: var(--radius-xl);
+		background: var(--surface-mist);
+		border: 1px solid var(--surface-mist-border);
 		font-family: var(--font-heading);
-		font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.55rem);
+		font-size: clamp(1.15rem, 1rem + 0.55vw, 1.45rem);
 		font-weight: 400;
 		line-height: 1.55;
 		color: var(--color-text);
+	}
+
+	.leadership-quote::before {
+		content: "";
+		position: absolute;
+		inset-inline-start: 0;
+		top: var(--spacing-5);
+		bottom: var(--spacing-5);
+		width: 0.25rem;
+		border-start-end-radius: var(--radius-full);
+		border-end-end-radius: var(--radius-full);
+		background: var(--color-brand);
+	}
+
+	.leadership-quote__mark {
+		width: 1.35rem;
+		height: 1.35rem;
+		color: var(--color-brand);
+		opacity: 0.35;
+		margin-bottom: var(--spacing-2);
+		display: block;
+	}
+
+	.leadership-quote p {
+		margin: 0;
 	}
 
 	.leadership-body {
@@ -330,46 +516,126 @@ const ceoInitials = getInitials(siteConfig.ceoName || "PM");
 		padding-top: var(--spacing-1);
 	}
 
+	/* Segitiga Pengaman Karir — 3 Bento Feature Cards */
+	.highlights-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: var(--spacing-5);
+	}
+
 	.highlight-card {
-		padding: var(--spacing-6);
+		position: relative;
+		overflow: hidden;
+		display: grid;
+		align-content: start;
 		gap: var(--spacing-3);
-		border-top: 2px solid var(--color-brand);
+		padding: var(--spacing-6);
+		border-radius: var(--radius-xl);
+		background: var(--color-surface);
+		border: 1px solid var(--color-border);
+		box-shadow: var(--shadow-card);
+		transition:
+			transform 240ms ease,
+			box-shadow 240ms ease,
+			border-color 240ms ease;
+	}
+
+	.highlight-card::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+		background: linear-gradient(180deg, var(--surface-mist) 0%, transparent 72%);
+		opacity: 0;
+		transition: opacity 240ms ease;
+	}
+
+	.highlight-card:hover {
+		transform: translateY(-3px);
+		box-shadow: var(--shadow-card-hover);
+		border-color: var(--surface-mist-border);
+	}
+
+	.highlight-card:hover::before {
+		opacity: 1;
+	}
+
+	.highlight-card__top {
+		position: relative;
+		z-index: 1;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--spacing-3);
+		margin-bottom: var(--spacing-1);
+	}
+
+	.highlight-card__icon {
+		width: 2.5rem;
+		height: 2.5rem;
+		border-radius: var(--radius-lg);
+		background: var(--surface-mist);
+		border: 1px solid var(--surface-mist-border);
+		color: var(--color-brand);
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		transition:
+			background-color 220ms ease,
+			color 220ms ease,
+			border-color 220ms ease,
+			transform 220ms ease;
+	}
+
+	.highlight-card__icon svg {
+		width: 1.2rem;
+		height: 1.2rem;
+	}
+
+	.highlight-card:hover .highlight-card__icon {
+		background: var(--color-brand);
+		color: var(--color-on-brand);
+		border-color: var(--color-brand);
+		transform: translateY(-1px);
 	}
 
 	.highlight-card__code {
+		padding: 0.25rem 0.65rem;
+		border-radius: var(--radius-full);
+		background: var(--surface-mist);
 		color: var(--color-brand);
 		font-weight: 600;
 	}
 
 	.highlight-card__title {
+		position: relative;
+		z-index: 1;
+		margin: 0;
 		font-size: var(--font-size-lg);
 		color: var(--color-text);
+		transition: color 220ms ease;
+	}
+
+	.highlight-card:hover .highlight-card__title {
+		color: var(--color-brand);
 	}
 
 	.highlight-card__desc {
+		position: relative;
+		z-index: 1;
+		margin: 0;
 		font-size: var(--font-size-sm);
 		line-height: var(--leading-relaxed);
 		color: var(--color-text-secondary);
 	}
 
-	@media (max-width: 960px) {
+	@media (max-width: 1024px) {
 		.stats-grid {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
+	}
 
-		.stats-item:first-child,
-		.stats-item:last-child {
-			padding-inline: var(--spacing-5);
-		}
-
-		.stats-item:nth-child(2n) {
-			border-inline-end: 0;
-		}
-
-		.stats-item:nth-child(-n + 2) {
-			border-bottom: 1px solid var(--color-border);
-		}
-
+	@media (max-width: 960px) {
 		.leadership-split {
 			grid-template-columns: minmax(0, 1fr);
 		}
@@ -377,26 +643,33 @@ const ceoInitials = getInitials(siteConfig.ceoName || "PM");
 		.leadership-figure {
 			max-width: 22rem;
 		}
+
+		.highlights-grid {
+			grid-template-columns: minmax(0, 1fr);
+		}
 	}
 
 	@media (max-width: 560px) {
 		.stats-grid {
 			grid-template-columns: minmax(0, 1fr);
 		}
+	}
 
-		.stats-item {
-			padding-inline: 0;
-			border-inline-end: 0;
-			border-bottom: 1px solid var(--color-border);
+	@media (prefers-reduced-motion: reduce) {
+		.stats-item,
+		.stats-item::before,
+		.stats-item__icon,
+		.highlight-card,
+		.highlight-card::before,
+		.highlight-card__icon,
+		.highlight-card__title {
+			transition: none;
 		}
 
-		.stats-item:first-child,
-		.stats-item:last-child {
-			padding-inline: 0;
-		}
-
-		.stats-item:last-child {
-			border-bottom: 0;
+		.stats-item:hover,
+		.highlight-card:hover,
+		.highlight-card:hover .highlight-card__icon {
+			transform: none;
 		}
 	}
 </style>

@@ -13,12 +13,9 @@ export interface PageSectionsHeroBannerV1Block {
   "heading": string;
   "heading_accent"?: string | null;
   "description"?: string | null;
-  "primary_cta_label"?: string | null;
-  "primary_cta_url"?: string | null;
-  "secondary_cta_label"?: string | null;
-  "secondary_cta_url"?: string | null;
   "hero_image"?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } } | null;
   "quick_facts"?: { "value": string; "label": string }[] | null;
+  "buttons"?: { "label": string; "to": string; "color"?: "brand" | "dark" | "outline" | "outline-light" | "link" | null; "icon"?: "arrow" | "none" | "whatsapp" | "external" | null; "new_tab"?: boolean | null }[] | null;
 }
 
 export type PageSectionsHeroBannerBlock = PageSectionsHeroBannerV1Block;
@@ -46,8 +43,7 @@ export interface PageSectionsInstitutionIntroV1Block {
   "show_ceo_profile"?: boolean | null;
   "ceo_quote"?: string | null;
   "highlights"?: { "code"?: string | null; "title": string; "description"?: string | null }[] | null;
-  "cta_label"?: string | null;
-  "cta_url"?: string | null;
+  "buttons"?: { "label": string; "to": string; "color"?: "brand" | "dark" | "outline" | "outline-light" | "link" | null; "icon"?: "arrow" | "none" | "whatsapp" | "external" | null; "new_tab"?: boolean | null }[] | null;
 }
 
 export type PageSectionsInstitutionIntroBlock = PageSectionsInstitutionIntroV1Block;
@@ -61,8 +57,7 @@ export interface PageSectionsPathwaySpotlightV1Block {
   "lead"?: string | null;
   "steps"?: { "step_number": string; "title": string; "description": string }[] | null;
   "image"?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } } | null;
-  "cta_label"?: string | null;
-  "cta_url"?: string | null;
+  "buttons"?: { "label": string; "to": string; "color"?: "brand" | "dark" | "outline" | "outline-light" | "link" | null; "icon"?: "arrow" | "none" | "whatsapp" | "external" | null; "new_tab"?: boolean | null }[] | null;
 }
 
 export type PageSectionsPathwaySpotlightBlock = PageSectionsPathwaySpotlightV1Block;
@@ -89,8 +84,7 @@ export interface PageSectionsProgramShowcaseV1Block {
   "intro"?: string | null;
   "only_featured"?: boolean | null;
   "limit"?: number | null;
-  "view_all_label"?: string | null;
-  "view_all_url"?: string | null;
+  "buttons"?: { "label": string; "to": string; "color"?: "brand" | "dark" | "outline" | "outline-light" | "link" | null; "icon"?: "arrow" | "none" | "whatsapp" | "external" | null; "new_tab"?: boolean | null }[] | null;
 }
 
 export type PageSectionsProgramShowcaseBlock = PageSectionsProgramShowcaseV1Block;
@@ -126,9 +120,7 @@ export interface PageSectionsCtaBannerV1Block {
   "eyebrow"?: string | null;
   "heading": string;
   "lead"?: string | null;
-  "primary_cta_label"?: string | null;
-  "primary_cta_url"?: string | null;
-  "show_whatsapp_cta"?: boolean | null;
+  "buttons"?: { "label": string; "to": string; "color"?: "brand" | "dark" | "outline" | "outline-light" | "link" | null; "icon"?: "arrow" | "none" | "whatsapp" | "external" | null; "new_tab"?: boolean | null }[] | null;
 }
 
 export type PageSectionsCtaBannerBlock = PageSectionsCtaBannerV1Block;
@@ -140,7 +132,7 @@ export interface PageSectionsNewsShowcaseV1Block {
   "eyebrow"?: string | null;
   "heading": string;
   "limit"?: number | null;
-  "view_all_label"?: string | null;
+  "buttons"?: { "label": string; "to": string; "color"?: "brand" | "dark" | "outline" | "outline-light" | "link" | null; "icon"?: "arrow" | "none" | "whatsapp" | "external" | null; "new_tab"?: boolean | null }[] | null;
 }
 
 export type PageSectionsNewsShowcaseBlock = PageSectionsNewsShowcaseV1Block;
@@ -163,9 +155,8 @@ export interface PageSectionsPartnerShowcaseV1Block {
   "eyebrow"?: string | null;
   "heading": string;
   "intro"?: string | null;
-  "cta_label"?: string | null;
-  "cta_url"?: string | null;
   "mode"?: "accreditation" | "grouped" | null;
+  "buttons"?: { "label": string; "to": string; "color"?: "brand" | "dark" | "outline" | "outline-light" | "link" | null; "icon"?: "arrow" | "none" | "whatsapp" | "external" | null; "new_tab"?: boolean | null }[] | null;
 }
 
 export type PageSectionsPartnerShowcaseBlock = PageSectionsPartnerShowcaseV1Block;
@@ -181,6 +172,7 @@ export interface PageSectionsGalleryShowcaseV1Block {
   "limit"?: number | null;
   "enable_album_filter"?: boolean | null;
   "show_visit_campus"?: boolean | null;
+  "buttons"?: { "label": string; "to": string; "color"?: "brand" | "dark" | "outline" | "outline-light" | "link" | null; "icon"?: "arrow" | "none" | "whatsapp" | "external" | null; "new_tab"?: boolean | null }[] | null;
 }
 
 export type PageSectionsGalleryShowcaseBlock = PageSectionsGalleryShowcaseV1Block;

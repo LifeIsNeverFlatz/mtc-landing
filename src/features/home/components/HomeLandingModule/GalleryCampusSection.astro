@@ -4,6 +4,7 @@ import type { TaxonomyTerm } from "emdash";
 import type { PageSectionsGalleryShowcaseBlock } from "../../../../../emdash-env";
 import Band from "../../../../components/ui/Band.astro";
 import Button from "../../../../components/ui/Button.astro";
+import ButtonGroup from "../../../../components/ui/ButtonGroup.astro";
 import SectionHeader from "../../../../components/ui/SectionHeader.astro";
 import type { SiteConfigData } from "../../../../utils/site-config";
 import { buildWhatsappHref, isExternalHref } from "../../../../utils/site-config";
@@ -75,9 +76,19 @@ function resolveBentoSpan(index: number, totalItems: number): string {
 			kicker={block.eyebrow}
 			title={block.heading}
 			titleId="gallery-heading"
-			actionLabel="Lihat semua galeri"
-			actionHref="/gallery"
-		/>
+		>
+			{
+				block.buttons && block.buttons.length > 0 && (
+					<ButtonGroup
+						slot="actions"
+						buttons={block.buttons}
+						registrationUrl={siteConfig.registrationUrl}
+						whatsappNumber={siteConfig.whatsappNumber}
+						defaultColor="link"
+					/>
+				)
+			}
+		</SectionHeader>
 	</div>
 
 	{

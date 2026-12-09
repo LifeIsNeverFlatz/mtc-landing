@@ -29,7 +29,7 @@ const {
 const fallbackWaHref = buildWhatsappHref(whatsappNumber);
 ---
 
-<div class="mtc-form-box">
+<div class="mtc-form-box contact-form-card">
 	<div class="contact-form-head">
 		{eyebrow && <p class="mtc-kicker">{eyebrow}</p>}
 		<h2 id={headingId} class="mtc-heading mtc-h2">
@@ -91,9 +91,6 @@ const fallbackWaHref = buildWhatsappHref(whatsappNumber);
 				<label for={`${idPrefix}-whatsapp`}>
 					Nomor WhatsApp <span class="contact-req" aria-hidden="true">*</span>
 				</label>
-				<span id={`${idPrefix}-whatsapp-hint`} class="contact-hint">
-					Masukkan 9–16 digit nomor aktif (contoh: 081234567890).
-				</span>
 				<input
 					id={`${idPrefix}-whatsapp`}
 					name="whatsapp"
@@ -106,6 +103,9 @@ const fallbackWaHref = buildWhatsappHref(whatsappNumber);
 					aria-describedby={`${idPrefix}-whatsapp-hint`}
 					data-error={`${idPrefix}-whatsapp-error`}
 				/>
+				<span id={`${idPrefix}-whatsapp-hint`} class="contact-hint">
+					9–16 digit nomor aktif (mis. 081234567890)
+				</span>
 				<p
 					id={`${idPrefix}-whatsapp-error`}
 					class="contact-error"
@@ -119,9 +119,6 @@ const fallbackWaHref = buildWhatsappHref(whatsappNumber);
 
 			<div class="mtc-field">
 				<label for={`${idPrefix}-email`}>Email (Opsional)</label>
-				<span id={`${idPrefix}-email-hint`} class="contact-hint">
-					Format: nama@domain.com
-				</span>
 				<input
 					id={`${idPrefix}-email`}
 					name="email"
@@ -136,6 +133,9 @@ const fallbackWaHref = buildWhatsappHref(whatsappNumber);
 					aria-describedby={`${idPrefix}-email-hint`}
 					data-error={`${idPrefix}-email-error`}
 				/>
+				<span id={`${idPrefix}-email-hint`} class="contact-hint">
+					Format: nama@domain.com
+				</span>
 				<p
 					id={`${idPrefix}-email-error`}
 					class="contact-error"
@@ -467,12 +467,39 @@ const fallbackWaHref = buildWhatsappHref(whatsappNumber);
 </script>
 
 <style>
+	.contact-form-card {
+		border-radius: var(--radius-xl);
+		border: 1px solid var(--color-border);
+		background: var(--surface-grey);
+		box-shadow: none;
+		padding: clamp(1.5rem, 3vw, 2.25rem);
+	}
+
+	.contact-form-card :global(.mtc-field) :is(input, select, textarea) {
+		border-radius: var(--radius-lg);
+		background: var(--color-surface);
+		border-color: var(--color-border);
+		transition:
+			border-color 200ms ease,
+			box-shadow 200ms ease;
+	}
+
+	.contact-form-card :global(.mtc-field) :is(input, select, textarea):focus {
+		border-color: var(--color-brand);
+		box-shadow: 0 0 0 3px var(--color-brand-ring);
+	}
+
+	.contact-form-card :global(.mtc-btn) {
+		border-radius: var(--radius-full);
+	}
+
 	.contact-form-head {
 		display: grid;
 		gap: var(--spacing-2);
 	}
 
 	.contact-form-intro {
+		margin: 0;
 		font-size: var(--font-size-sm);
 		line-height: var(--leading-relaxed);
 		color: var(--color-text-secondary);
@@ -489,7 +516,7 @@ const fallbackWaHref = buildWhatsappHref(whatsappNumber);
 
 	.contact-hint {
 		font-size: var(--font-size-xs);
-		color: var(--color-text-secondary);
+		color: var(--color-muted);
 	}
 
 	.contact-error {
@@ -528,6 +555,7 @@ const fallbackWaHref = buildWhatsappHref(whatsappNumber);
 		display: grid;
 		gap: var(--spacing-3);
 		justify-items: start;
+		border-radius: var(--radius-lg);
 		border-inline-start: 3px solid var(--color-brand);
 	}
 

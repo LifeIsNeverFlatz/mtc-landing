@@ -9,12 +9,15 @@ interface Props {
 	featured?: boolean;
 }
 
-const { program, index = 0, headingLevel = 3, featured = false } = Astro.props;
+const { program, headingLevel = 3, featured = false } = Astro.props;
 
 const Heading = `h${headingLevel}` as const;
 const href = `/programs/${program.id}`;
-const fallbackNumber = String(index + 1).padStart(2, "0");
-const eyebrowLabel = program.data.eyebrow || `Program ${fallbackNumber}`;
+const rawEyebrow = program.data.eyebrow?.trim() ?? "";
+const eyebrowLabel =
+	rawEyebrow.replace(/^program\s+\d+\s*[•\-–—|:]\s*/i, "").trim() ||
+	rawEyebrow ||
+	"Program Vokasi";
 const prospects = (program.data.career_prospects ?? []).slice(0, 3);
 const imageSizes = featured
 	? "(min-width: 1024px) 580px, (min-width: 680px) 46vw, 100vw"
@@ -35,16 +38,15 @@ const imageSizes = featured
 			<span class="program-card__scrim" aria-hidden="true" />
 		</div>
 
-		<div class="program-card__badges" aria-hidden="true">
-			<span class="mtc-mono program-card__num">{fallbackNumber}</span>
-			{
-				program.data.duration && (
+		{
+			program.data.duration && (
+				<div class="program-card__badges" aria-hidden="true">
 					<span class="mtc-mono program-card__duration" {...program.edit.duration}>
 						{program.data.duration}
 					</span>
-				)
-			}
-		</div>
+				</div>
+			)
+		}
 	</div>
 
 	<div class="program-card__body">
@@ -175,7 +177,7 @@ const imageSizes = featured
 		pointer-events: none;
 	}
 
-	/* Floating Frosted Badges over Photo (prevents 2-line meta wrap above title) */
+	/* Floating Frosted Badge over Photo */
 	.program-card__badges {
 		position: absolute;
 		top: var(--spacing-3);
@@ -183,34 +185,9 @@ const imageSizes = featured
 		z-index: 2;
 		display: flex;
 		align-items: center;
-		justify-content: space-between;
+		justify-content: flex-end;
 		gap: var(--spacing-2);
 		pointer-events: none;
-	}
-
-	.program-card__num {
-		display: inline-grid;
-		place-items: center;
-		width: 2rem;
-		height: 2rem;
-		border-radius: var(--radius-full);
-		background: rgb(20 19 24 / 0.72);
-		border: 1px solid rgb(255 255 255 / 0.24);
-		backdrop-filter: blur(8px);
-		-webkit-backdrop-filter: blur(8px);
-		color: var(--on-charcoal);
-		font-size: 0.68rem;
-		font-weight: 600;
-		flex-shrink: 0;
-		transition:
-			background-color var(--transition-fast),
-			border-color var(--transition-fast);
-	}
-
-	.program-card:hover .program-card__num {
-		background: var(--brand-fixed);
-		border-color: var(--on-charcoal-accent-border-soft);
-		color: var(--on-brand-fixed);
 	}
 
 	.program-card__duration {

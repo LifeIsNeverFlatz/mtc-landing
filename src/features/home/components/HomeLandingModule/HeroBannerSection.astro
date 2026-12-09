@@ -1,22 +1,17 @@
 ---
 import { Image } from "emdash/ui";
 import type { PageSectionsHeroBannerBlock } from "../../../../../emdash-env";
-import Button from "../../../../components/ui/Button.astro";
-import { isExternalHref } from "../../../../utils/site-config";
+import ButtonGroup from "../../../../components/ui/ButtonGroup.astro";
 
 interface Props {
 	block: PageSectionsHeroBannerBlock;
-	fallbackRegistrationUrl: string;
-	fallbackRegistrationLabel: string;
+	registrationUrl: string;
+	whatsappNumber: string;
 }
 
-const { block, fallbackRegistrationUrl, fallbackRegistrationLabel } =
-	Astro.props;
+const { block, registrationUrl, whatsappNumber } = Astro.props;
 
-const primaryHref = block.primary_cta_url || fallbackRegistrationUrl;
-const primaryLabel = block.primary_cta_label || fallbackRegistrationLabel;
-const secondaryHref = block.secondary_cta_url || "/programs";
-const secondaryLabel = block.secondary_cta_label || "Jelajahi 5 Program";
+const buttons = block.buttons ?? [];
 const quickFacts = (block.quick_facts ?? []).slice(0, 4);
 ---
 
@@ -53,30 +48,18 @@ const quickFacts = (block.quick_facts ?? []).slice(0, 4);
 			</h1>
 			{block.description && <p class="mtc-lead hero__desc">{block.description}</p>}
 
-			<div class="hero__actions">
-				{
-					primaryHref && primaryLabel && (
-						<Button
-							href={primaryHref}
-							external={isExternalHref(primaryHref)}
-							arrow
-						>
-							{primaryLabel}
-						</Button>
-					)
-				}
-				{
-					secondaryHref && secondaryLabel && (
-						<Button
-							href={secondaryHref}
-							variant="outline-light"
-							external={isExternalHref(secondaryHref)}
-						>
-							{secondaryLabel}
-						</Button>
-					)
-				}
-			</div>
+			{
+				buttons.length > 0 && (
+					<div class="hero__actions">
+						<ButtonGroup
+							buttons={buttons}
+							registrationUrl={registrationUrl}
+							whatsappNumber={whatsappNumber}
+							defaultColor="brand"
+						/>
+					</div>
+				)
+			}
 		</div>
 
 		{

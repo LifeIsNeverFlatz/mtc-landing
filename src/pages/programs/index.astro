@@ -13,6 +13,7 @@ const [
 	programsResult,
 	galleryItemsResult,
 	homePageResult,
+	programsPageResult,
 	siteConfigResult,
 	siteSettingsResult,
 ] = await Promise.all([
@@ -22,6 +23,7 @@ const [
 		limit: 1,
 	}),
 	getEmDashEntry("pages", "home"),
+	getEmDashEntry("pages", "programs"),
 	getEmDashEntry("site_config", "main"),
 	getSiteSettingsWithCacheHint(),
 ]);
@@ -31,6 +33,7 @@ if (Astro.cache?.enabled) {
 		programsResult.cacheHint,
 		galleryItemsResult.cacheHint,
 		homePageResult.cacheHint,
+		programsPageResult.cacheHint,
 		siteConfigResult.cacheHint,
 		siteSettingsResult.cacheHint,
 	];
@@ -41,38 +44,70 @@ if (Astro.cache?.enabled) {
 	}
 }
 
-const homeHeroSection = (homePageResult.entry?.data.sections ?? []).find(
-	(s) => s._type === "hero_banner",
-);
+const homeSections = homePageResult.entry?.data.sections ?? [];
+const programsPageSections = programsPageResult.entry?.data.sections ?? [];
+
+const headerSection = programsPageSections.find((s) => s._type === "page_header");
+const headerBlock =
+	headerSection && headerSection._type === "page_header" ? headerSection : null;
+
+const showcaseSection =
+	programsPageSections.find((s) => s._type === "program_showcase") ??
+	homeSections.find((s) => s._type === "program_showcase");
+const programShowcaseBlock =
+	showcaseSection && showcaseSection._type === "program_showcase"
+		? showcaseSection
+		: null;
+
+const pathwaySection =
+	programsPageSections.find((s) => s._type === "pathway_spotlight") ??
+	homeSections.find((s) => s._type === "pathway_spotlight");
+const pathwayBlock =
+	pathwaySection && pathwaySection._type === "pathway_spotlight"
+		? pathwaySection
+		: null;
+
+const ctaSection =
+	programsPageSections.find((s) => s._type === "cta_banner") ??
+	homeSections.find((s) => s._type === "cta_banner");
+const ctaBlock =
+	ctaSection && ctaSection._type === "cta_banner" ? ctaSection : null;
+
+const homeHeroSection = homeSections.find((s) => s._type === "hero_banner");
 const homeHeroImage =
 	homeHeroSection && homeHeroSection._type === "hero_banner"
 		? (homeHeroSection.hero_image ?? null)
 		: null;
-const culinaryProgram = programsResult.entries.find(
-	(p) => p.id === "culinary",
-);
-const fbProgram = programsResult.entries.find(
-	(p) => p.id === "food-and-beverage-service",
-);
 const bannerImage =
-	culinaryProgram?.data.featured_image ??
-	fbProgram?.data.featured_image ??
+	headerBlock?.background_image ??
 	programsResult.entries[0]?.data.featured_image ??
 	galleryItemsResult.entries[0]?.data.image ??
 	homeHeroImage ??
 	null;
 
 const siteConfig = resolveSiteConfig(siteConfigResult.entry?.data);
-const { siteTitle } = resolveBlogSiteIdentity(siteSettingsResult.data);
+const { siteTitle, siteTagline } = resolveBlogSiteIdentity(siteSettingsResult.data);
+const pageTitle =
+	headerBlock?.heading ||
+	programsPageResult.entry?.data.title ||
+	programShowcaseBlock?.heading ||
+	"Program Pelatihan";
+const pageDescription =
+	headerBlock?.lead ||
+	programsPageResult.entry?.data.subtitle ||
+	programShowcaseBlock?.intro ||
+	siteTagline;
 ---
 
-<Base
-	title="Program Pelatihan Vokasi"
-	description={`Lima program pelatihan vokasi perhotelan dan spa siap kerja di ${siteTitle}: Housekeeping, F&B Service, Bartending, Culinary, dan Spa Therapist.`}
->
+<Base title={pageTitle} description={pageDescription}>
 	<ProgramListModule
 		programs={programsResult.entries}
 		siteConfig={siteConfig}
+		siteTitle={siteTitle}
+		headerBlock={headerBlock}
+		programShowcaseBlock={programShowcaseBlock}
+		pathwayBlock={pathwayBlock}
+		ctaBlock={ctaBlock}
 		bannerImage={bannerImage}
 	/>
 </Base>

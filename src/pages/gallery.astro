@@ -92,6 +92,10 @@ const headerBlock =
 	headerSection && headerSection._type === "page_header"
 		? headerSection
 		: null;
+const visibleItems =
+	galleryBlock?.limit && galleryBlock.limit > 0 && !activeAlbum
+		? filteredItems.slice(0, galleryBlock.limit)
+		: filteredItems;
 const bannerImage =
 	headerBlock?.background_image ??
 	allItems[1]?.entry.data.image ??
@@ -130,16 +134,18 @@ const seo = galleryPage
 		: undefined}
 >
 	<GalleryModule
-		items={filteredItems}
+		items={visibleItems}
 		albumTerms={albumTerms}
 		albumCounts={albumCounts}
 		totalCount={allItems.length}
 		activeAlbum={activeAlbum}
 		siteConfig={siteConfig}
-		eyebrow={galleryBlock?.eyebrow}
-		heading={galleryBlock?.heading}
-		lead={galleryPage?.data.subtitle}
+		eyebrow={headerBlock?.eyebrow ?? galleryBlock?.eyebrow}
+		heading={headerBlock?.heading ?? galleryBlock?.heading ?? galleryPage?.data.title}
+		lead={headerBlock?.lead ?? galleryPage?.data.subtitle}
 		watermark={galleryBlock?.watermark}
+		enableAlbumFilter={galleryBlock?.enable_album_filter}
+		showVisitCampus={galleryBlock?.show_visit_campus}
 		bannerImage={bannerImage}
 		headerTheme={headerTheme}
 	/>

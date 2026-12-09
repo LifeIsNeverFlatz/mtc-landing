@@ -115,6 +115,18 @@ for (const absPath of walk(SRC_DIR)) {
 					`${relPath}:${line}: Hardcoded hex color (${forbiddenHexes.join(", ")}) in "${prop}"; use a token from src/styles/theme.css`,
 				);
 			}
+
+			// 4. Forbid non-design-system font-family declarations outside token files
+			if (
+				prop === "font-family" &&
+				!/^(?:var\(--font-(?:heading|body|mono)\)(?:\s*!important)?|inherit(?:\s*!important)?)$/i.test(
+					value,
+				)
+			) {
+				errors.push(
+					`${relPath}:${line}: Non-standard font-family (${value}); use var(--font-heading), var(--font-body), or var(--font-mono)`,
+				);
+			}
 		}
 	}
 }
@@ -125,5 +137,5 @@ if (errors.length > 0) {
 }
 
 console.log(
-	"Style lint passed: 0 hardcoded radius, hex, or HSL violations across all CSS & Astro <style> blocks.",
+	"Style lint passed: 0 hardcoded radius, hex, HSL, or non-standard font violations across all CSS & Astro <style> blocks.",
 );

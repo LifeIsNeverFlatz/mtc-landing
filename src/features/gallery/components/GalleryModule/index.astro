@@ -33,6 +33,8 @@ interface Props {
 	heading?: string | null;
 	lead?: string | null;
 	watermark?: string | null;
+	enableAlbumFilter?: boolean | null;
+	showVisitCampus?: boolean | null;
 	bannerImage?: ImageValue | null;
 	headerTheme?: "charcoal" | "white" | "grey" | null;
 }
@@ -44,13 +46,18 @@ const {
 	totalCount,
 	activeAlbum,
 	siteConfig,
-	eyebrow = "Dokumentasi Kampus",
-	heading = "Galeri Praktik & Kegiatan MTC Internasional",
-	lead = "Dokumentasi nyata sesi praktik laboratorium housekeeping, layanan restoran, bartending, tata boga, dan spa therapist di Denpasar, Bali.",
-	watermark = "Life on campus",
+	eyebrow = null,
+	heading = "Galeri",
+	lead = null,
+	watermark = null,
+	enableAlbumFilter = true,
+	showVisitCampus = true,
 	bannerImage = null,
 	headerTheme = "charcoal",
 } = Astro.props;
+
+const showFilterNav = Boolean(enableAlbumFilter ?? true);
+const showVisitBand = Boolean(showVisitCampus ?? true);
 
 const visibleAlbumTerms = albumTerms.filter(
 	(term) => (albumCounts[term.slug] ?? 0) > 0 || activeAlbum?.slug === term.slug,
@@ -93,7 +100,7 @@ function resolveBentoSpan(index: number, totalItems: number): string {
 	watermark={watermark}
 >
 	{
-		visibleAlbumTerms.length > 0 && (
+		showFilterNav && visibleAlbumTerms.length > 0 && (
 			<nav class="gallery-filter-nav" aria-label="Filter album galeri">
 				<div class="mtc-filter-bar">
 					<a
@@ -312,86 +319,87 @@ function resolveBentoSpan(index: number, totalItems: number): string {
 	}
 </Band>
 
-<Band id="kunjungi-kampus" surface="mist" labelledBy="gallery-visit-heading">
-	<div class="visit-campus" data-reveal>
-		<div class="visit-campus__info">
-			<p class="mtc-kicker">Visit Our Campus</p>
-			<h2 id="gallery-visit-heading" class="mtc-heading mtc-h2 visit-campus__title">
-				{siteConfig.institutionName}
-			</h2>
-			<p class="mtc-lead">
-				Calon peserta dan orang tua dipersilakan berkunjung langsung untuk melihat ruang kelas, laboratorium praktik perhotelan, serta berdiskusi bersama tim konsultan kami.
-			</p>
-			<dl class="visit-campus__details">
-				<div class="visit-campus__detail">
-					<dt class="mtc-mono">Alamat Kampus</dt>
-					<dd>
-						<address class="visit-campus__address">{siteConfig.address}</address>
-					</dd>
-				</div>
-				{
-					siteConfig.officeHours && (
+{
+	showVisitBand && (
+		<Band id="kunjungi-kampus" surface="mist" labelledBy="gallery-visit-heading">
+			<div class="visit-campus" data-reveal>
+				<div class="visit-campus__info">
+					<p class="mtc-kicker">Visit Our Campus</p>
+					<h2 id="gallery-visit-heading" class="mtc-heading mtc-h2 visit-campus__title">
+						{siteConfig.institutionName}
+					</h2>
+					<dl class="visit-campus__details">
 						<div class="visit-campus__detail">
-							<dt class="mtc-mono">Jam Operasional</dt>
-							<dd>{siteConfig.officeHours}</dd>
-						</div>
-					)
-				}
-				{
-					siteConfig.phoneDisplay && (
-						<div class="visit-campus__detail">
-							<dt class="mtc-mono">Telepon &amp; WhatsApp</dt>
+							<dt class="mtc-mono">Alamat Kampus</dt>
 							<dd>
-								<a
-									href={whatsappHref}
-									target={isExternalHref(whatsappHref) ? "_blank" : undefined}
-									rel={isExternalHref(whatsappHref) ? "noopener noreferrer" : undefined}
-								>
-									{siteConfig.phoneDisplay}
-								</a>
+								<address class="visit-campus__address">{siteConfig.address}</address>
 							</dd>
 						</div>
-					)
-				}
-			</dl>
-			<div class="visit-campus__actions">
-				{
-					siteConfig.mapsDirectionsUrl && (
-						<Button
-							href={siteConfig.mapsDirectionsUrl}
-							external={isExternalHref(siteConfig.mapsDirectionsUrl)}
-							arrow
-						>
-							Petunjuk Arah Google Maps
+						{
+							siteConfig.officeHours && (
+								<div class="visit-campus__detail">
+									<dt class="mtc-mono">Jam Operasional</dt>
+									<dd>{siteConfig.officeHours}</dd>
+								</div>
+							)
+						}
+						{
+							siteConfig.phoneDisplay && (
+								<div class="visit-campus__detail">
+									<dt class="mtc-mono">Telepon &amp; WhatsApp</dt>
+									<dd>
+										<a
+											href={whatsappHref}
+											target={isExternalHref(whatsappHref) ? "_blank" : undefined}
+											rel={isExternalHref(whatsappHref) ? "noopener noreferrer" : undefined}
+										>
+											{siteConfig.phoneDisplay}
+										</a>
+									</dd>
+								</div>
+							)
+						}
+					</dl>
+					<div class="visit-campus__actions">
+						{
+							siteConfig.mapsDirectionsUrl && (
+								<Button
+									href={siteConfig.mapsDirectionsUrl}
+									external={isExternalHref(siteConfig.mapsDirectionsUrl)}
+									arrow
+								>
+									Petunjuk Arah Google Maps
+								</Button>
+							)
+						}
+						<Button href="/contact-us" variant="outline">
+							Jadwalkan Kunjungan
 						</Button>
-					)
-				}
-				<Button href="/contact-us" variant="outline">
-					Jadwalkan Kunjungan
-				</Button>
-			</div>
-		</div>
-
-		<div class="visit-campus__map">
-			{
-				siteConfig.mapsEmbedUrl ? (
-					<iframe
-						title="Peta Lokasi Kampus MTC Internasional Denpasar"
-						src={siteConfig.mapsEmbedUrl}
-						loading="lazy"
-						referrerpolicy="no-referrer-when-downgrade"
-						allowfullscreen
-					/>
-				) : (
-					<div class="visit-campus__map-fallback">
-						<p class="mtc-mono">Denpasar Selatan, Bali</p>
-						<p>{siteConfig.address}</p>
 					</div>
-				)
-			}
-		</div>
-	</div>
-</Band>
+				</div>
+
+				<div class="visit-campus__map">
+					{
+						siteConfig.mapsEmbedUrl ? (
+							<iframe
+								title={`Peta Lokasi ${siteConfig.institutionName}`}
+								src={siteConfig.mapsEmbedUrl}
+								loading="lazy"
+								referrerpolicy="no-referrer-when-downgrade"
+								allowfullscreen
+							/>
+						) : (
+							<div class="visit-campus__map-fallback">
+								<p class="mtc-mono">{siteConfig.institutionName}</p>
+								<p>{siteConfig.address}</p>
+							</div>
+						)
+					}
+				</div>
+			</div>
+		</Band>
+	)
+}
 
 <script>
 	const roots = document.querySelectorAll<HTMLElement>("[data-gallery-page-root]");

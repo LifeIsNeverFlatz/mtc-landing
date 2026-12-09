@@ -54,26 +54,6 @@
 							"type": "text"
 						},
 						{
-							"slug": "primary_cta_label",
-							"label": "Label CTA Utama",
-							"type": "string"
-						},
-						{
-							"slug": "primary_cta_url",
-							"label": "URL CTA Utama",
-							"type": "url"
-						},
-						{
-							"slug": "secondary_cta_label",
-							"label": "Label CTA Sekunder",
-							"type": "string"
-						},
-						{
-							"slug": "secondary_cta_url",
-							"label": "URL CTA Sekunder",
-							"type": "string"
-						},
-						{
 							"slug": "hero_image",
 							"label": "Foto Latar / Utama",
 							"type": "image"
@@ -95,6 +75,55 @@
 										"label": "Keterangan",
 										"type": "string",
 										"required": true
+									}
+								]
+							}
+						},
+						{
+							"slug": "buttons",
+							"label": "Tombol / CTA",
+							"type": "repeater",
+							"validation": {
+								"subFields": [
+									{
+										"slug": "label",
+										"label": "Label Tombol",
+										"type": "string",
+										"required": true
+									},
+									{
+										"slug": "to",
+										"label": "Tujuan / URL (path, https://, whatsapp, atau register)",
+										"type": "string",
+										"required": true
+									},
+									{
+										"slug": "color",
+										"label": "Warna / Gaya",
+										"type": "select",
+										"options": [
+											"brand",
+											"dark",
+											"outline",
+											"outline-light",
+											"link"
+										]
+									},
+									{
+										"slug": "icon",
+										"label": "Ikon",
+										"type": "select",
+										"options": [
+											"arrow",
+											"none",
+											"whatsapp",
+											"external"
+										]
+									},
+									{
+										"slug": "new_tab",
+										"label": "Buka di Tab Baru",
+										"type": "boolean"
 									}
 								]
 							}
@@ -212,14 +241,53 @@
 							}
 						},
 						{
-							"slug": "cta_label",
-							"label": "Label Tombol (Opsional)",
-							"type": "string"
-						},
-						{
-							"slug": "cta_url",
-							"label": "URL Tombol (Opsional)",
-							"type": "string"
+							"slug": "buttons",
+							"label": "Tombol / CTA",
+							"type": "repeater",
+							"validation": {
+								"subFields": [
+									{
+										"slug": "label",
+										"label": "Label Tombol",
+										"type": "string",
+										"required": true
+									},
+									{
+										"slug": "to",
+										"label": "Tujuan / URL (path, https://, whatsapp, atau register)",
+										"type": "string",
+										"required": true
+									},
+									{
+										"slug": "color",
+										"label": "Warna / Gaya",
+										"type": "select",
+										"options": [
+											"brand",
+											"dark",
+											"outline",
+											"outline-light",
+											"link"
+										]
+									},
+									{
+										"slug": "icon",
+										"label": "Ikon",
+										"type": "select",
+										"options": [
+											"arrow",
+											"none",
+											"whatsapp",
+											"external"
+										]
+									},
+									{
+										"slug": "new_tab",
+										"label": "Buka di Tab Baru",
+										"type": "boolean"
+									}
+								]
+							}
 						}
 					]
 				}
@@ -284,14 +352,53 @@
 							"type": "image"
 						},
 						{
-							"slug": "cta_label",
-							"label": "Label CTA",
-							"type": "string"
-						},
-						{
-							"slug": "cta_url",
-							"label": "URL CTA",
-							"type": "string"
+							"slug": "buttons",
+							"label": "Tombol / CTA",
+							"type": "repeater",
+							"validation": {
+								"subFields": [
+									{
+										"slug": "label",
+										"label": "Label Tombol",
+										"type": "string",
+										"required": true
+									},
+									{
+										"slug": "to",
+										"label": "Tujuan / URL (path, https://, whatsapp, atau register)",
+										"type": "string",
+										"required": true
+									},
+									{
+										"slug": "color",
+										"label": "Warna / Gaya",
+										"type": "select",
+										"options": [
+											"brand",
+											"dark",
+											"outline",
+											"outline-light",
+											"link"
+										]
+									},
+									{
+										"slug": "icon",
+										"label": "Ikon",
+										"type": "select",
+										"options": [
+											"arrow",
+											"none",
+											"whatsapp",
+											"external"
+										]
+									},
+									{
+										"slug": "new_tab",
+										"label": "Buka di Tab Baru",
+										"type": "boolean"
+									}
+								]
+							}
 						}
 					]
 				}
@@ -386,14 +493,53 @@
 							"type": "integer"
 						},
 						{
-							"slug": "view_all_label",
-							"label": "Label Tautan Kanan",
-							"type": "string"
-						},
-						{
-							"slug": "view_all_url",
-							"label": "URL Tautan Kanan",
-							"type": "string"
+							"slug": "buttons",
+							"label": "Tombol / CTA",
+							"type": "repeater",
+							"validation": {
+								"subFields": [
+									{
+										"slug": "label",
+										"label": "Label Tombol",
+										"type": "string",
+										"required": true
+									},
+									{
+										"slug": "to",
+										"label": "Tujuan / URL (path, https://, whatsapp, atau register)",
+										"type": "string",
+										"required": true
+									},
+									{
+										"slug": "color",
+										"label": "Warna / Gaya",
+										"type": "select",
+										"options": [
+											"brand",
+											"dark",
+											"outline",
+											"outline-light",
+											"link"
+										]
+									},
+									{
+										"slug": "icon",
+										"label": "Ikon",
+										"type": "select",
+										"options": [
+											"arrow",
+											"none",
+											"whatsapp",
+											"external"
+										]
+									},
+									{
+										"slug": "new_tab",
+										"label": "Buka di Tab Baru",
+										"type": "boolean"
+									}
+								]
+							}
 						}
 					]
 				}
@@ -496,19 +642,53 @@
 							"type": "text"
 						},
 						{
-							"slug": "primary_cta_label",
-							"label": "Label CTA Utama",
-							"type": "string"
-						},
-						{
-							"slug": "primary_cta_url",
-							"label": "URL CTA Utama",
-							"type": "string"
-						},
-						{
-							"slug": "show_whatsapp_cta",
-							"label": "Tampilkan Tombol WhatsApp",
-							"type": "boolean"
+							"slug": "buttons",
+							"label": "Tombol / CTA",
+							"type": "repeater",
+							"validation": {
+								"subFields": [
+									{
+										"slug": "label",
+										"label": "Label Tombol",
+										"type": "string",
+										"required": true
+									},
+									{
+										"slug": "to",
+										"label": "Tujuan / URL (path, https://, whatsapp, atau register)",
+										"type": "string",
+										"required": true
+									},
+									{
+										"slug": "color",
+										"label": "Warna / Gaya",
+										"type": "select",
+										"options": [
+											"brand",
+											"dark",
+											"outline",
+											"outline-light",
+											"link"
+										]
+									},
+									{
+										"slug": "icon",
+										"label": "Ikon",
+										"type": "select",
+										"options": [
+											"arrow",
+											"none",
+											"whatsapp",
+											"external"
+										]
+									},
+									{
+										"slug": "new_tab",
+										"label": "Buka di Tab Baru",
+										"type": "boolean"
+									}
+								]
+							}
 						}
 					]
 				}
@@ -541,9 +721,53 @@
 							"type": "integer"
 						},
 						{
-							"slug": "view_all_label",
-							"label": "Label Lihat Semua",
-							"type": "string"
+							"slug": "buttons",
+							"label": "Tombol / CTA",
+							"type": "repeater",
+							"validation": {
+								"subFields": [
+									{
+										"slug": "label",
+										"label": "Label Tombol",
+										"type": "string",
+										"required": true
+									},
+									{
+										"slug": "to",
+										"label": "Tujuan / URL (path, https://, whatsapp, atau register)",
+										"type": "string",
+										"required": true
+									},
+									{
+										"slug": "color",
+										"label": "Warna / Gaya",
+										"type": "select",
+										"options": [
+											"brand",
+											"dark",
+											"outline",
+											"outline-light",
+											"link"
+										]
+									},
+									{
+										"slug": "icon",
+										"label": "Ikon",
+										"type": "select",
+										"options": [
+											"arrow",
+											"none",
+											"whatsapp",
+											"external"
+										]
+									},
+									{
+										"slug": "new_tab",
+										"label": "Buka di Tab Baru",
+										"type": "boolean"
+									}
+								]
+							}
 						}
 					]
 				}
@@ -606,16 +830,6 @@
 							"type": "text"
 						},
 						{
-							"slug": "cta_label",
-							"label": "Label Tautan",
-							"type": "string"
-						},
-						{
-							"slug": "cta_url",
-							"label": "URL Tautan",
-							"type": "string"
-						},
-						{
 							"slug": "mode",
 							"label": "Mode Tampilan",
 							"type": "select",
@@ -623,6 +837,55 @@
 								"options": [
 									"accreditation",
 									"grouped"
+								]
+							}
+						},
+						{
+							"slug": "buttons",
+							"label": "Tombol / CTA",
+							"type": "repeater",
+							"validation": {
+								"subFields": [
+									{
+										"slug": "label",
+										"label": "Label Tombol",
+										"type": "string",
+										"required": true
+									},
+									{
+										"slug": "to",
+										"label": "Tujuan / URL (path, https://, whatsapp, atau register)",
+										"type": "string",
+										"required": true
+									},
+									{
+										"slug": "color",
+										"label": "Warna / Gaya",
+										"type": "select",
+										"options": [
+											"brand",
+											"dark",
+											"outline",
+											"outline-light",
+											"link"
+										]
+									},
+									{
+										"slug": "icon",
+										"label": "Ikon",
+										"type": "select",
+										"options": [
+											"arrow",
+											"none",
+											"whatsapp",
+											"external"
+										]
+									},
+									{
+										"slug": "new_tab",
+										"label": "Buka di Tab Baru",
+										"type": "boolean"
+									}
 								]
 							}
 						}
@@ -675,6 +938,55 @@
 							"slug": "show_visit_campus",
 							"label": "Tampilkan Panel Kunjungi Kampus + Peta",
 							"type": "boolean"
+						},
+						{
+							"slug": "buttons",
+							"label": "Tombol / CTA",
+							"type": "repeater",
+							"validation": {
+								"subFields": [
+									{
+										"slug": "label",
+										"label": "Label Tombol",
+										"type": "string",
+										"required": true
+									},
+									{
+										"slug": "to",
+										"label": "Tujuan / URL (path, https://, whatsapp, atau register)",
+										"type": "string",
+										"required": true
+									},
+									{
+										"slug": "color",
+										"label": "Warna / Gaya",
+										"type": "select",
+										"options": [
+											"brand",
+											"dark",
+											"outline",
+											"outline-light",
+											"link"
+										]
+									},
+									{
+										"slug": "icon",
+										"label": "Ikon",
+										"type": "select",
+										"options": [
+											"arrow",
+											"none",
+											"whatsapp",
+											"external"
+										]
+									},
+									{
+										"slug": "new_tab",
+										"label": "Buka di Tab Baru",
+										"type": "boolean"
+									}
+								]
+							}
 						}
 					]
 				}
@@ -3681,10 +3993,6 @@
 							"heading": "Gerbang Karir Global",
 							"heading_accent": "Perhotelan & Spa",
 							"description": "MTC Internasional membentuk kamu menjadi tenaga profesional siap kerja melalui pelatihan vokasi praktik intensif, penguasaan bahasa asing, dan penempatan luar negeri yang resmi serta terverifikasi.",
-							"primary_cta_label": "Daftar Online",
-							"primary_cta_url": "https://forms.gle/J7xnLrJRk5d6ZJRD9",
-							"secondary_cta_label": "Jelajahi 5 Program",
-							"secondary_cta_url": "/programs",
 							"hero_image": {
 								"$media": {
 									"url": "https://mtcinternasional.com/wp-content/uploads/2025/12/DSC03596-1.jpg",
@@ -3708,6 +4016,22 @@
 								{
 									"value": "100% Resmi",
 									"label": "Verifikasi langsung user asing & payung hukum P3MI"
+								}
+							],
+							"buttons": [
+								{
+									"label": "Daftar Online",
+									"to": "register",
+									"color": "brand",
+									"icon": "arrow",
+									"new_tab": true
+								},
+								{
+									"label": "Jelajahi 5 Program",
+									"to": "/programs",
+									"color": "outline-light",
+									"icon": "none",
+									"new_tab": false
 								}
 							]
 						},
@@ -3735,7 +4059,8 @@
 									"title": "P3MI Resmi",
 									"description": "Setiap dokumen, visa, dan kontrak kerja terlindungi undang-undang."
 								}
-							]
+							],
+							"buttons": []
 						},
 						{
 							"_type": "partner_showcase",
@@ -3744,9 +4069,16 @@
 							"eyebrow": "Verifikasi & Kemitraan Resmi",
 							"heading": "Dipercaya mitra industri internasional dan P3MI resmi.",
 							"intro": "Sejak berdiri pada 15 September 2023 di Denpasar Selatan, MTC Internasional aktif menerima kunjungan verifikasi kualitas langsung dari delegasi pemerintah, grup hotel bintang 5 luar negeri, serta institusi pendidikan hospitality Eropa.",
-							"cta_label": "Lihat dokumentasi verifikasi resmi",
-							"cta_url": "/posts",
-							"mode": "accreditation"
+							"mode": "accreditation",
+							"buttons": [
+								{
+									"label": "Lihat dokumentasi verifikasi resmi",
+									"to": "/posts",
+									"color": "link",
+									"icon": "arrow",
+									"new_tab": false
+								}
+							]
 						},
 						{
 							"_type": "program_showcase",
@@ -3757,8 +4089,15 @@
 							"intro": "Dirancang dengan porsi praktik laboratorium intensif, pembiasaan bahasa asing, dan standar pelayanan hotel bintang lima maupun kapal pesiar.",
 							"only_featured": true,
 							"limit": 5,
-							"view_all_label": "Bandingkan semua program",
-							"view_all_url": "/programs"
+							"buttons": [
+								{
+									"label": "Bandingkan semua program",
+									"to": "/programs",
+									"color": "link",
+									"icon": "arrow",
+									"new_tab": false
+								}
+							]
 						},
 						{
 							"_type": "pathway_spotlight",
@@ -3791,8 +4130,15 @@
 									"filename": "home-pathway.jpg"
 								}
 							},
-							"cta_label": "Pelajari Jalur Casa College",
-							"cta_url": "/posts/mtc-international-bali-x-casa-college-cyprus"
+							"buttons": [
+								{
+									"label": "Pelajari Jalur Casa College",
+									"to": "/posts/mtc-international-bali-x-casa-college-cyprus",
+									"color": "brand",
+									"icon": "arrow",
+									"new_tab": false
+								}
+							]
 						},
 						{
 							"_type": "stats_cta",
@@ -3809,9 +4155,22 @@
 							"eyebrow": "Let's Get Started",
 							"heading": "Siap memulai langkah menuju karir global kamu?",
 							"lead": "Diskusikan pilihan program, jadwal gelombang terdekat, dan alur penempatan resmi bersama tim konsultan MTC Internasional.",
-							"primary_cta_label": "Daftar Online Sekarang",
-							"primary_cta_url": "/contact-us",
-							"show_whatsapp_cta": true
+							"buttons": [
+								{
+									"label": "Daftar Online Sekarang",
+									"to": "/contact-us",
+									"color": "brand",
+									"icon": "arrow",
+									"new_tab": false
+								},
+								{
+									"label": "Konsultasi WhatsApp",
+									"to": "whatsapp",
+									"color": "outline-light",
+									"icon": "whatsapp",
+									"new_tab": true
+								}
+							]
 						},
 						{
 							"_type": "gallery_showcase",
@@ -3823,7 +4182,16 @@
 							"only_home_selection": true,
 							"limit": 8,
 							"enable_album_filter": true,
-							"show_visit_campus": true
+							"show_visit_campus": true,
+							"buttons": [
+								{
+									"label": "Lihat semua galeri",
+									"to": "/gallery",
+									"color": "link",
+									"icon": "arrow",
+									"new_tab": false
+								}
+							]
 						},
 						{
 							"_type": "testimonial_showcase",
@@ -3842,7 +4210,15 @@
 							"eyebrow": "Latest News",
 							"heading": "MTC Event & News",
 							"limit": 3,
-							"view_all_label": "Semua berita & artikel"
+							"buttons": [
+								{
+									"label": "Semua berita & artikel",
+									"to": "/posts",
+									"color": "link",
+									"icon": "arrow",
+									"new_tab": false
+								}
+							]
 						},
 						{
 							"_type": "event_showcase",
@@ -3925,7 +4301,8 @@
 									"title": "Mahir Bahasa Asing",
 									"description": "Hospitality English dan pembinaan bahasa negara tujuan."
 								}
-							]
+							],
+							"buttons": []
 						},
 						{
 							"_type": "vision_mission",
@@ -3953,7 +4330,8 @@
 							"_key": "about-partners",
 							"eyebrow": "Ekosistem Kemitraan",
 							"heading": "Mitra Global & Payung Hukum Resmi",
-							"mode": "grouped"
+							"mode": "grouped",
+							"buttons": []
 						},
 						{
 							"_type": "program_showcase",
@@ -3963,8 +4341,15 @@
 							"heading": "Lima Jalur Kompetensi Vokasi",
 							"only_featured": false,
 							"limit": 5,
-							"view_all_label": "Lihat perbandingan program",
-							"view_all_url": "/programs"
+							"buttons": [
+								{
+									"label": "Lihat perbandingan program",
+									"to": "/programs",
+									"color": "link",
+									"icon": "arrow",
+									"new_tab": false
+								}
+							]
 						},
 						{
 							"_type": "testimonial_showcase",
@@ -3981,9 +4366,22 @@
 							"eyebrow": "Let's Get Started",
 							"heading": "Kunjungi kampus kami atau konsultasi hari ini.",
 							"lead": "Tim konsultan MTC siap mendampingi kamu dan orang tua memahami alur belajar hingga penempatan kerja resmi.",
-							"primary_cta_label": "Hubungi Kami",
-							"primary_cta_url": "/contact-us",
-							"show_whatsapp_cta": true
+							"buttons": [
+								{
+									"label": "Hubungi Kami",
+									"to": "/contact-us",
+									"color": "brand",
+									"icon": "arrow",
+									"new_tab": false
+								},
+								{
+									"label": "Konsultasi WhatsApp",
+									"to": "whatsapp",
+									"color": "outline-light",
+									"icon": "whatsapp",
+									"new_tab": true
+								}
+							]
 						}
 					]
 				}
@@ -4006,7 +4404,8 @@
 							"only_home_selection": false,
 							"limit": 24,
 							"enable_album_filter": true,
-							"show_visit_campus": true
+							"show_visit_campus": true,
+							"buttons": []
 						}
 					]
 				}

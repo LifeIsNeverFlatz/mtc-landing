@@ -2,15 +2,18 @@
 import { Image } from "emdash/ui";
 import type { PageSectionsPathwaySpotlightBlock } from "../../../../../emdash-env";
 import Band from "../../../../components/ui/Band.astro";
-import Button from "../../../../components/ui/Button.astro";
-import { isExternalHref } from "../../../../utils/site-config";
+import ButtonGroup from "../../../../components/ui/ButtonGroup.astro";
+import type { SiteConfigData } from "../../../../utils/site-config";
 
 interface Props {
 	block: PageSectionsPathwaySpotlightBlock;
+	siteConfig?: SiteConfigData;
 }
 
-const { block } = Astro.props;
+const { block, siteConfig } = Astro.props;
 const steps = (block.steps ?? []).slice(0, 3);
+const buttons = block.buttons ?? [];
+const mediaCaption = block.image?.caption || block.image?.alt || null;
 ---
 
 <Band id="pathway" surface="mist" labelledBy="pathway-heading">
@@ -27,39 +30,44 @@ const steps = (block.steps ?? []).slice(0, 3);
 			{
 				steps.length > 0 && (
 					<ol class="pathway-steps">
-						{steps.map((step, index) => (
-							<li class="pathway-step" data-reveal>
-								<span class="mtc-mono pathway-step__num">
-									{step.step_number || String(index + 1).padStart(2, "0")}
-								</span>
-								<div class="pathway-step__body">
-									<h3 class="mtc-heading mtc-h3 pathway-step__title">
-										{step.title}
-									</h3>
-									<p class="pathway-step__desc">{step.description}</p>
-								</div>
-							</li>
-						))}
+						{steps.map((step, index) => {
+							const stepNum =
+								step.step_number || String(index + 1).padStart(2, "0");
+							const isLast = index === steps.length - 1;
+							return (
+								<li class="pathway-step" data-reveal>
+									<div class="pathway-step__track" aria-hidden="true">
+										<span class="mtc-mono pathway-step__node">{stepNum}</span>
+										{!isLast && <span class="pathway-step__line" />}
+									</div>
+									<div class="pathway-step__card">
+										<h3 class="mtc-heading mtc-h3 pathway-step__title">
+											{step.title}
+										</h3>
+										<p class="pathway-step__desc">{step.description}</p>
+									</div>
+								</li>
+							);
+						})}
 					</ol>
 				)
 			}
 
 			{
-				block.cta_label && block.cta_url && (
+				buttons.length > 0 && (
 					<div class="pathway-actions" data-reveal>
-						<Button
-							href={block.cta_url}
-							external={isExternalHref(block.cta_url)}
-							arrow
-						>
-							{block.cta_label}
-						</Button>
+						<ButtonGroup
+							buttons={buttons}
+							registrationUrl={siteConfig?.registrationUrl}
+							whatsappNumber={siteConfig?.whatsappNumber}
+							defaultColor="brand"
+						/>
 					</div>
 				)
 			}
 		</div>
 
-		<div class="pathway-visual" data-reveal>
+		<figure class="pathway-visual" data-reveal>
 			<div class="mtc-media mtc-media--4x3 pathway-media">
 				{
 					block.image && (
@@ -70,17 +78,24 @@ const steps = (block.steps ?? []).slice(0, 3);
 					)
 				}
 			</div>
-			<p class="mtc-mono pathway-caption">
-				Denpasar, Bali — Nicosia, Cyprus • Jalur Pendidikan Hospitality Eropa
-			</p>
-		</div>
+			{(mediaCaption || block.eyebrow) && (
+				<figcaption class="pathway-route">
+					{mediaCaption && (
+						<span class="pathway-route__city">{mediaCaption}</span>
+					)}
+					{block.eyebrow && (
+						<span class="mtc-mono pathway-caption">{block.eyebrow}</span>
+					)}
+				</figcaption>
+			)}
+		</figure>
 	</div>
 </Band>
 
 <style>
 	.pathway-grid {
 		display: grid;
-		grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+		grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
 		align-items: center;
 		gap: clamp(2rem, 4vw, 4rem);
 	}
@@ -95,41 +110,101 @@ const steps = (block.steps ?? []).slice(0, 3);
 		gap: var(--spacing-3);
 	}
 
+	/* Connected Vertical Stepper (21st.dev Feature Steps) */
 	.pathway-steps {
 		display: grid;
+		gap: var(--spacing-4);
 		list-style: none;
 		margin: 0;
 		padding: 0;
-		border-top: 1px solid var(--surface-mist-border);
 	}
 
 	.pathway-step {
 		display: grid;
-		grid-template-columns: 3.25rem minmax(0, 1fr);
+		grid-template-columns: 2.65rem minmax(0, 1fr);
 		gap: var(--spacing-4);
-		padding-block: var(--spacing-5);
-		border-bottom: 1px solid var(--surface-mist-border);
+		align-items: stretch;
 	}
 
-	.pathway-step__num {
-		padding-top: 0.25rem;
-		font-size: var(--font-size-sm);
-		font-weight: 600;
+	.pathway-step__track {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+	}
+
+	.pathway-step__node {
+		width: 2.65rem;
+		height: 2.65rem;
+		flex-shrink: 0;
+		border-radius: var(--radius-full);
+		background: var(--color-surface);
+		border: 1px solid var(--surface-mist-border);
 		color: var(--color-brand);
+		font-weight: 600;
 		font-variant-numeric: tabular-nums;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		box-shadow: var(--shadow-card);
+		transition:
+			background-color 220ms ease,
+			color 220ms ease,
+			border-color 220ms ease,
+			transform 220ms ease;
 	}
 
-	.pathway-step__body {
+	.pathway-step__line {
+		width: 1px;
+		flex: 1;
+		margin-top: var(--spacing-2);
+		background: linear-gradient(
+			180deg,
+			var(--surface-mist-border) 0%,
+			color-mix(in srgb, var(--color-brand) 30%, transparent) 100%
+		);
+	}
+
+	.pathway-step__card {
 		display: grid;
-		gap: var(--spacing-1);
+		align-content: start;
+		gap: var(--spacing-2);
+		padding: var(--spacing-5);
+		border-radius: var(--radius-xl);
+		background: var(--color-surface);
+		border: 1px solid var(--surface-mist-border);
+		box-shadow: var(--shadow-card);
+		transition:
+			transform 240ms ease,
+			box-shadow 240ms ease,
+			border-color 240ms ease;
+	}
+
+	.pathway-step:hover .pathway-step__node {
+		background: var(--color-brand);
+		color: var(--color-on-brand);
+		border-color: var(--color-brand);
+		transform: scale(1.06);
+	}
+
+	.pathway-step:hover .pathway-step__card {
+		transform: translateY(-2px);
+		box-shadow: var(--shadow-card-hover);
+		border-color: var(--color-brand);
 	}
 
 	.pathway-step__title {
+		margin: 0;
 		font-size: var(--font-size-lg);
 		color: var(--color-text);
+		transition: color 220ms ease;
+	}
+
+	.pathway-step:hover .pathway-step__title {
+		color: var(--color-brand);
 	}
 
 	.pathway-step__desc {
+		margin: 0;
 		font-size: var(--font-size-sm);
 		line-height: var(--leading-relaxed);
 		color: var(--color-text-secondary);
@@ -139,22 +214,88 @@ const steps = (block.steps ?? []).slice(0, 3);
 		padding-top: var(--spacing-1);
 	}
 
+	/* Concentric Visual Frame + Route Plate */
 	.pathway-visual {
 		display: grid;
-		gap: var(--spacing-3);
+		gap: 0;
+		margin: 0;
+		padding: var(--spacing-2);
+		border-radius: var(--radius-xl);
+		background: var(--color-surface);
+		border: 1px solid var(--surface-mist-border);
+		box-shadow: var(--shadow-card);
 	}
 
 	.pathway-media {
-		border: 1px solid var(--surface-mist-border);
+		position: relative;
+		border: 0;
+		border-radius: var(--radius-lg);
+		overflow: hidden;
+	}
+
+	.pathway-route {
+		display: grid;
+		gap: var(--spacing-2);
+		padding: var(--spacing-4) var(--spacing-3) var(--spacing-2);
+	}
+
+	.pathway-route__stops {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--spacing-2);
+	}
+
+	.pathway-route__city {
+		font-family: var(--font-heading);
+		font-size: var(--font-size-base);
+		font-weight: 600;
+		color: var(--color-text);
+	}
+
+	.pathway-route__city--dest {
+		color: var(--color-brand);
+	}
+
+	.pathway-route__arrow {
+		width: 1.05rem;
+		height: 1.05rem;
+		color: var(--color-brand);
+		flex-shrink: 0;
 	}
 
 	.pathway-caption {
-		color: var(--color-text-secondary);
+		color: var(--color-muted);
 	}
 
 	@media (max-width: 960px) {
 		.pathway-grid {
 			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+
+	@media (max-width: 560px) {
+		.pathway-step {
+			grid-template-columns: 2.35rem minmax(0, 1fr);
+			gap: var(--spacing-3);
+		}
+
+		.pathway-step__node {
+			width: 2.35rem;
+			height: 2.35rem;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.pathway-step__node,
+		.pathway-step__card,
+		.pathway-step__title {
+			transition: none;
+		}
+
+		.pathway-step:hover .pathway-step__node,
+		.pathway-step:hover .pathway-step__card {
+			transform: none;
 		}
 	}
 </style>

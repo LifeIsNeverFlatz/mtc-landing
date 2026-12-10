@@ -1,0 +1,113 @@
+---
+import {
+	getEmDashCollection,
+	getEmDashEntry,
+	getSiteSettingsWithCacheHint,
+} from "emdash";
+import Base from "../../layouts/Base.astro";
+import ProgramListModule from "../../features/programs/components/ProgramListModule/index.astro";
+import { resolveSiteConfig } from "../../utils/site-config";
+import { resolveBlogSiteIdentity } from "../../utils/site-identity";
+
+const [
+	programsResult,
+	galleryItemsResult,
+	homePageResult,
+	programsPageResult,
+	siteConfigResult,
+	siteSettingsResult,
+] = await Promise.all([
+	getEmDashCollection("programs", { orderBy: { display_order: "asc" } }),
+	getEmDashCollection("gallery_items", {
+		orderBy: { display_order: "asc" },
+		limit: 1,
+	}),
+	getEmDashEntry("pages", "home"),
+	getEmDashEntry("pages", "programs"),
+	getEmDashEntry("site_config", "main"),
+	getSiteSettingsWithCacheHint(),
+]);
+
+if (Astro.cache?.enabled) {
+	const cacheHints = [
+		programsResult.cacheHint,
+		galleryItemsResult.cacheHint,
+		homePageResult.cacheHint,
+		programsPageResult.cacheHint,
+		siteConfigResult.cacheHint,
+		siteSettingsResult.cacheHint,
+	];
+	for (const hint of cacheHints) {
+		if (hint) {
+			Astro.cache.set(hint);
+		}
+	}
+}
+
+const homeSections = homePageResult.entry?.data.sections ?? [];
+const programsPageSections = programsPageResult.entry?.data.sections ?? [];
+
+const headerSection = programsPageSections.find((s) => s._type === "page_header");
+const headerBlock =
+	headerSection && headerSection._type === "page_header" ? headerSection : null;
+
+const showcaseSection =
+	programsPageSections.find((s) => s._type === "program_showcase") ??
+	homeSections.find((s) => s._type === "program_showcase");
+const programShowcaseBlock =
+	showcaseSection && showcaseSection._type === "program_showcase"
+		? showcaseSection
+		: null;
+
+const pathwaySection =
+	programsPageSections.find((s) => s._type === "pathway_spotlight") ??
+	homeSections.find((s) => s._type === "pathway_spotlight");
+const pathwayBlock =
+	pathwaySection && pathwaySection._type === "pathway_spotlight"
+		? pathwaySection
+		: null;
+
+const ctaSection =
+	programsPageSections.find((s) => s._type === "cta_banner") ??
+	homeSections.find((s) => s._type === "cta_banner");
+const ctaBlock =
+	ctaSection && ctaSection._type === "cta_banner" ? ctaSection : null;
+
+const homeHeroSection = homeSections.find((s) => s._type === "hero_banner");
+const homeHeroImage =
+	homeHeroSection && homeHeroSection._type === "hero_banner"
+		? (homeHeroSection.hero_image ?? null)
+		: null;
+const bannerImage =
+	headerBlock?.background_image ??
+	programsResult.entries[0]?.data.featured_image ??
+	galleryItemsResult.entries[0]?.data.image ??
+	homeHeroImage ??
+	null;
+
+const siteConfig = resolveSiteConfig(siteConfigResult.entry?.data);
+const { siteTitle, siteTagline } = resolveBlogSiteIdentity(siteSettingsResult.data);
+const pageTitle =
+	headerBlock?.heading ||
+	programsPageResult.entry?.data.title ||
+	programShowcaseBlock?.heading ||
+	"Program Pelatihan";
+const pageDescription =
+	headerBlock?.lead ||
+	programsPageResult.entry?.data.subtitle ||
+	programShowcaseBlock?.intro ||
+	siteTagline;
+---
+
+<Base title={pageTitle} description={pageDescription}>
+	<ProgramListModule
+		programs={programsResult.entries}
+		siteConfig={siteConfig}
+		siteTitle={siteTitle}
+		headerBlock={headerBlock}
+		programShowcaseBlock={programShowcaseBlock}
+		pathwayBlock={pathwayBlock}
+		ctaBlock={ctaBlock}
+		bannerImage={bannerImage}
+	/>
+</Base>

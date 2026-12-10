@@ -1,0 +1,41 @@
+---
+interface Props {
+	id?: string;
+	surface?: "white" | "grey" | "mist" | "charcoal";
+	compact?: boolean;
+	labelledBy?: string;
+	class?: string;
+}
+
+const {
+	id,
+	surface = "white",
+	compact = false,
+	labelledBy,
+	class: className,
+} = Astro.props;
+
+const surfaceClass =
+	surface === "grey"
+		? "mtc-section--grey"
+		: surface === "mist"
+			? "mtc-section--mist"
+			: surface === "charcoal"
+				? "mtc-section--charcoal"
+				: "";
+---
+
+<section
+	id={id}
+	aria-labelledby={labelledBy}
+	class:list={[
+		"mtc-section",
+		surfaceClass,
+		compact && "mtc-section--compact",
+		className,
+	]}
+>
+	<div class="mtc-wrap">
+		<slot />
+	</div>
+</section>

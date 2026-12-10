@@ -1,0 +1,137 @@
+---
+import {
+	decodeSlug,
+	getEmDashCollection,
+	getEmDashEntry,
+	getEmDashReferences,
+	getSeoMeta,
+	getSiteSettingsWithCacheHint,
+} from "emdash";
+import type { ImageValue } from "emdash";
+import type { Program } from "../../../emdash-env";
+import Base from "../../layouts/Base.astro";
+import ProgramDetailModule from "../../features/programs/components/ProgramDetailModule/index.astro";
+import { resolveSiteConfig } from "../../utils/site-config";
+import { resolveBlogSiteIdentity } from "../../utils/site-identity";
+
+const slug = decodeSlug(Astro.params.slug);
+if (!slug) {
+	return Astro.rewrite("/404");
+}
+
+const [
+	programResult,
+	allProgramsResult,
+	testimonialsResult,
+	siteConfigResult,
+	siteSettingsResult,
+] = await Promise.all([
+	getEmDashEntry("programs", slug),
+	getEmDashCollection("programs", { orderBy: { display_order: "asc" } }),
+	getEmDashCollection("testimonials", { orderBy: { display_order: "asc" } }),
+	getEmDashEntry("site_config", "main"),
+	getSiteSettingsWithCacheHint(),
+]);
+
+const program = programResult.entry;
+if (!program) {
+	return Astro.rewrite("/404");
+}
+
+const testimonialRefs = await Promise.all(
+	testimonialsResult.entries.map(async (testimonial) => ({
+		testimonial,
+		refs: await getEmDashReferences<Program>(
+			"testimonials",
+			testimonial.data.id,
+			"program",
+		),
+	})),
+);
+
+if (Astro.cache?.enabled) {
+	const cacheHints = [
+		programResult.cacheHint,
+		allProgramsResult.cacheHint,
+		testimonialsResult.cacheHint,
+		siteConfigResult.cacheHint,
+		siteSettingsResult.cacheHint,
+		...testimonialRefs.map((item) => item.refs.cacheHint),
+	];
+	for (const hint of cacheHints) {
+		if (hint) {
+			Astro.cache.set(hint);
+		}
+	}
+}
+
+const matchingTestimonials = testimonialRefs
+	.filter(({ refs }) =>
+		refs.entries.some(
+			(refProg) =>
+				refProg.data.id === program.data.id || refProg.id === program.id,
+		),
+	)
+	.map(({ testimonial }) => testimonial);
+
+const isProgramSpecificTestimonials = matchingTestimonials.length > 0;
+const featuredTestimonials = testimonialsResult.entries.filter(
+	(t) => t.data.is_featured !== false,
+);
+const visibleTestimonials = (
+	isProgramSpecificTestimonials
+		? matchingTestimonials
+		: featuredTestimonials.length > 0
+			? featuredTestimonials
+			: testimonialsResult.entries
+).slice(0, 3);
+
+const otherPrograms = allProgramsResult.entries
+	.filter((p) => p.id !== program.id)
+	.slice(0, 3);
+
+const siteConfig = resolveSiteConfig(siteConfigResult.entry?.data);
+const { siteTitle } = resolveBlogSiteIdentity(siteSettingsResult.data);
+
+function resolveOgImageUrl(img?: ImageValue | null): string | undefined {
+	if (!img || typeof img !== "object") return undefined;
+	if (typeof img.src === "string" && img.src) {
+		return img.src.startsWith("http")
+			? img.src
+			: `${Astro.url.origin}${img.src}`;
+	}
+	const storageKey =
+		typeof img.meta?.storageKey === "string" ? img.meta.storageKey : img.id;
+	return storageKey
+		? `${Astro.url.origin}/_emdash/api/media/file/${storageKey}`
+		: undefined;
+}
+
+const featuredImageUrl = resolveOgImageUrl(program.data.featured_image);
+const seo = getSeoMeta(program, {
+	siteTitle,
+	siteUrl: Astro.url.origin,
+	path: `/programs/${slug}`,
+	defaultTitle: `${program.data.title} — Program Pelatihan Vokasi`,
+	defaultDescription: program.data.short_description,
+	defaultOgImage: featuredImageUrl,
+});
+---
+
+<Base
+	title={seo.title}
+	pageTitle={seo.ogTitle}
+	description={seo.description}
+	image={seo.ogImage}
+	canonical={seo.canonical}
+	robots={seo.robots}
+	content={{ collection: "programs", id: program.data.id, slug }}
+>
+	<ProgramDetailModule
+		program={program}
+		otherPrograms={otherPrograms}
+		testimonials={visibleTestimonials}
+		isProgramSpecificTestimonials={isProgramSpecificTestimonials}
+		siteConfig={siteConfig}
+	/>
+</Base>

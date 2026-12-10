@@ -1,0 +1,778 @@
+/*
+  design-system.css -- Universal Swiss Editorial Hospitality Design System
+  for MTC Internasional (Les Roches visual architecture x MTC Royal Blue).
+
+  Imported once globally in src/layouts/Base.astro so every page, route, and
+  feature module shares identical tokens, surfaces, typography, buttons, cards,
+  grids, native accordions, and form controls.
+
+  All selectors are scoped with `.mtc-*` to stay cleanly isolated from EmDash
+  admin and packaged `.emdash-*` / `.ec-*` styles.
+*/
+
+/* ============================================================================
+ * 1. CONTAINERS & ARCHITECTURAL SURFACE BANDS
+ * ============================================================================ */
+
+.mtc-wrap {
+	width: min(100% - 2 * clamp(1.25rem, 4vw, 3rem), 1260px);
+	margin-inline: auto;
+}
+
+/* Ensure non-hero pages starting with .intro clear the fixed floating pill header */
+main > .intro:first-child {
+	padding-block-start: calc(
+		var(--header-height, 5rem) + clamp(2rem, 1.5rem + 2.5vw, 3.25rem)
+	);
+}
+
+.mtc-section {
+	position: relative;
+	padding-block: clamp(3.5rem, 2.4rem + 3.2vw, 5.5rem);
+	background: var(--color-surface);
+	color: var(--color-text);
+}
+
+.mtc-section--compact {
+	padding-block: clamp(1.75rem, 1.25rem + 1.2vw, 2.75rem);
+}
+
+.mtc-section--grey {
+	background: var(--surface-grey);
+}
+
+.mtc-section--mist {
+	background: var(--surface-mist);
+}
+
+.mtc-section--charcoal {
+	background: var(--surface-charcoal);
+	color: var(--on-charcoal);
+}
+
+.mtc-section--charcoal :is(h1, h2, h3, h4) {
+	color: var(--on-charcoal);
+}
+
+/* ============================================================================
+ * 2. EDITORIAL TYPOGRAPHY PRIMITIVES
+ * ============================================================================ */
+
+.mtc-kicker {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.65rem;
+	font-family: var(--font-body);
+	font-size: var(--font-size-label);
+	font-weight: 600;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--color-brand);
+}
+
+.mtc-kicker::before {
+	content: "";
+	inline-size: 1.5rem;
+	block-size: 2px;
+	background: currentColor;
+	flex-shrink: 0;
+}
+
+.mtc-section--charcoal .mtc-kicker {
+	color: var(--on-charcoal-link);
+}
+
+.mtc-heading {
+	font-family: var(--font-heading);
+	font-weight: var(--font-weight-heading);
+	line-height: 1.12;
+	letter-spacing: -0.02em;
+	text-wrap: balance;
+	overflow-wrap: break-word;
+}
+
+.mtc-h1 {
+	font-size: clamp(2.35rem, 1.65rem + 2.8vw, 4.25rem);
+	line-height: 1.04;
+	letter-spacing: -0.025em;
+}
+
+.mtc-h2 {
+	font-size: clamp(1.85rem, 1.35rem + 1.7vw, 2.75rem);
+}
+
+.mtc-h3 {
+	font-size: clamp(1.25rem, 1.08rem + 0.5vw, 1.5rem);
+	line-height: 1.22;
+}
+
+.mtc-lead {
+	font-size: clamp(1rem, 0.95rem + 0.3vw, 1.125rem);
+	line-height: 1.65;
+	color: var(--color-text-secondary);
+	max-width: 58ch;
+}
+
+.mtc-section--charcoal .mtc-lead {
+	color: var(--on-charcoal-muted);
+}
+
+.mtc-mono {
+	font-family: var(--font-mono);
+	font-size: var(--font-size-label);
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--color-muted);
+	font-variant-numeric: tabular-nums;
+}
+
+/* ============================================================================
+ * 3. SECTION HEADER
+ * ============================================================================ */
+
+.mtc-section-head {
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: var(--spacing-6);
+	margin-bottom: var(--spacing-10);
+}
+
+.mtc-section-head__group {
+	display: grid;
+	gap: var(--spacing-3);
+	max-width: 640px;
+}
+
+/* ============================================================================
+ * 4. BUTTONS, LINKS & FILTER CONTROLS
+ * ============================================================================ */
+
+.mtc-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.6rem;
+	min-height: 2.9rem;
+	padding: 0.7rem 1.45rem;
+	border: 1px solid transparent;
+	border-radius: var(--radius-sharp);
+	background: var(--color-brand);
+	color: var(--color-on-brand);
+	font-family: var(--font-body);
+	font-size: var(--font-size-sm);
+	font-weight: 600;
+	letter-spacing: 0.02em;
+	line-height: 1;
+	text-decoration: none;
+	white-space: nowrap;
+	cursor: pointer;
+	transition:
+		background-color var(--transition-fast),
+		border-color var(--transition-fast),
+		color var(--transition-fast),
+		scale var(--transition-fast);
+}
+
+.mtc-btn:hover {
+	background: var(--color-brand-hover);
+	text-decoration: none;
+}
+
+.mtc-btn:active {
+	scale: 0.98;
+}
+
+.mtc-btn svg {
+	width: 16px;
+	height: 16px;
+	flex-shrink: 0;
+	transition: translate var(--transition-fast);
+}
+
+.mtc-btn:hover svg {
+	translate: 3px 0;
+}
+
+.mtc-btn--outline {
+	background: transparent;
+	border-color: var(--color-border-strong);
+	color: var(--color-text);
+}
+
+.mtc-btn--outline:hover {
+	background: var(--color-text);
+	border-color: var(--color-text);
+	color: var(--color-bg);
+}
+
+.mtc-btn--outline-light {
+	background: transparent;
+	border-color: rgb(255 255 255 / 0.45);
+	color: var(--on-charcoal);
+}
+
+.mtc-btn--outline-light:hover {
+	background: var(--on-charcoal);
+	border-color: var(--on-charcoal);
+	color: var(--surface-charcoal-deep);
+}
+
+.mtc-btn--sm {
+	min-height: 2.25rem;
+	padding: 0.45rem 1rem;
+	font-size: var(--font-size-xs);
+}
+
+.mtc-text-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45rem;
+	font-size: var(--font-size-sm);
+	font-weight: 600;
+	color: var(--color-text);
+	text-decoration: none;
+	border-bottom: 1.5px solid var(--color-brand);
+	padding-bottom: 2px;
+	white-space: nowrap;
+	transition:
+		color var(--transition-fast),
+		gap var(--transition-fast);
+}
+
+.mtc-text-link:hover {
+	color: var(--color-brand);
+	gap: 0.65rem;
+	text-decoration: none;
+}
+
+.mtc-section--charcoal .mtc-text-link {
+	color: var(--on-charcoal);
+	border-bottom-color: var(--on-charcoal-link);
+}
+
+.mtc-section--charcoal .mtc-text-link:hover {
+	color: var(--on-charcoal-link);
+}
+
+.mtc-text-link svg {
+	width: 15px;
+	height: 15px;
+	flex-shrink: 0;
+}
+
+.mtc-filter-bar {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--spacing-2);
+}
+
+.mtc-filter-btn {
+	padding: 0.45rem 0.95rem;
+	border: 1px solid var(--color-border-strong);
+	border-radius: var(--radius-sharp);
+	background: var(--color-surface);
+	color: var(--color-text-secondary);
+	font-family: var(--font-body);
+	font-size: var(--font-size-xs);
+	font-weight: 500;
+	text-decoration: none;
+	cursor: pointer;
+	transition:
+		background-color var(--transition-fast),
+		color var(--transition-fast),
+		border-color var(--transition-fast);
+}
+
+.mtc-filter-btn:hover {
+	border-color: var(--color-text);
+	color: var(--color-text);
+	text-decoration: none;
+}
+
+.mtc-filter-btn[aria-pressed="true"],
+.mtc-filter-btn[aria-current="page"] {
+	background: var(--color-brand);
+	border-color: var(--color-brand);
+	color: var(--color-on-brand);
+}
+
+/* ============================================================================
+ * 5. ARCHITECTURAL CARDS, BADGES & MEDIA FRAMES
+ * ============================================================================ */
+
+.mtc-card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	background: var(--color-surface);
+	border: 1px solid var(--color-border);
+	transition:
+		border-color var(--transition-fast),
+		translate var(--transition-base);
+}
+
+.mtc-card--interactive::before {
+	content: "";
+	position: absolute;
+	inset-block-start: 0;
+	inset-inline: 0;
+	height: 3px;
+	background: var(--color-brand);
+	scale: 0 1;
+	transform-origin: left;
+	transition: scale var(--transition-base);
+	z-index: 2;
+}
+
+.mtc-card--interactive:hover {
+	border-color: var(--color-border-strong);
+	translate: 0 -3px;
+}
+
+.mtc-card--interactive:hover::before {
+	scale: 1 1;
+}
+
+.mtc-card--interactive:hover .mtc-media img,
+.mtc-card--interactive:focus-within .mtc-media img {
+	transform: scale(1.04);
+}
+
+.mtc-card--accent-top {
+	border-top: 3px solid var(--color-brand);
+}
+
+.mtc-badge {
+	display: inline-flex;
+	align-items: center;
+	padding: 0.22rem 0.6rem;
+	font-size: var(--font-size-xs);
+	font-weight: 500;
+	line-height: 1.3;
+	white-space: nowrap;
+}
+
+.mtc-badge--neutral {
+	background: var(--surface-grey);
+	color: var(--color-text-secondary);
+}
+
+.mtc-badge--mist {
+	background: var(--surface-mist);
+	color: var(--color-text);
+}
+
+.mtc-badge--mono {
+	font-family: var(--font-mono);
+	font-size: 0.7rem;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	background: var(--surface-mist);
+	color: var(--color-text);
+}
+
+.mtc-media {
+	position: relative;
+	display: block;
+	width: 100%;
+	overflow: hidden;
+	background-color: var(--color-fill);
+}
+
+.mtc-media--16x10 {
+	aspect-ratio: 16 / 10;
+}
+
+.mtc-media--4x3 {
+	aspect-ratio: 4 / 3;
+}
+
+.mtc-media--4x5 {
+	aspect-ratio: 4 / 5;
+}
+
+.mtc-media picture {
+	position: absolute;
+	inset: 0;
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+
+.mtc-media img {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	max-height: none;
+	object-fit: cover;
+	display: block;
+	transition: transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ============================================================================
+ * 6. RESPONSIVE GRIDS
+ * ============================================================================ */
+
+.mtc-grid-2 {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--spacing-6);
+}
+
+.mtc-grid-3 {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: var(--spacing-6);
+}
+
+.mtc-grid-4 {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: var(--spacing-4);
+}
+
+/* 6-column Bento Features layout for 5 items (2 wide + 3 equal — zero orphan slot) */
+.mtc-bento-5 {
+	display: grid;
+	grid-template-columns: repeat(6, minmax(0, 1fr));
+	gap: var(--spacing-6);
+}
+
+.mtc-bento-5 > * {
+	grid-column: span 2;
+}
+
+.mtc-bento-5 > :nth-child(1),
+.mtc-bento-5 > :nth-child(2) {
+	grid-column: span 3;
+}
+
+/* ============================================================================
+ * 7. NATIVE ACCORDION (MWG-compliant <details> / <summary> — clean, boxless)
+ * ============================================================================ */
+
+.mtc-accordion {
+	display: block;
+	border-top: 1px solid var(--color-border-strong);
+}
+
+.mtc-accordion details {
+	background: transparent;
+	border: 0;
+	border-bottom: 1px solid var(--color-border);
+	border-radius: 0;
+	box-shadow: none;
+	transition: border-color var(--transition-fast);
+}
+
+.mtc-accordion details[open] {
+	border-bottom-color: var(--color-border-strong);
+}
+
+.mtc-accordion summary {
+	list-style: none;
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) 1.5rem;
+	align-items: center;
+	gap: var(--spacing-4);
+	padding: var(--spacing-5) 0;
+	font-size: clamp(0.96875rem, 0.92rem + 0.16vw, 1.0625rem);
+	font-weight: 500;
+	line-height: var(--leading-snug);
+	color: var(--color-text);
+	cursor: pointer;
+	transition: color var(--transition-fast);
+}
+
+.mtc-accordion summary::-webkit-details-marker {
+	display: none;
+}
+
+.mtc-accordion summary:hover {
+	color: var(--color-brand);
+}
+
+.mtc-accordion summary:focus-visible {
+	outline: 2px solid var(--color-brand);
+	outline-offset: 2px;
+	border-radius: var(--radius-sharp);
+}
+
+.mtc-accordion details[open] > summary {
+	color: var(--color-brand);
+}
+
+.mtc-accordion__num {
+	min-width: 1.5rem;
+	color: var(--color-muted);
+	font-weight: 500;
+	transition: color var(--transition-fast);
+}
+
+.mtc-accordion summary:hover .mtc-accordion__num,
+.mtc-accordion details[open] > summary .mtc-accordion__num {
+	color: var(--color-brand);
+}
+
+.mtc-accordion__question {
+	min-width: 0;
+	overflow-wrap: break-word;
+}
+
+.mtc-accordion__icon {
+	display: grid;
+	place-items: center;
+	width: 1.5rem;
+	height: 1.5rem;
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+	color: var(--color-text-secondary);
+	flex-shrink: 0;
+	transition: color var(--transition-fast);
+}
+
+.mtc-accordion__icon svg {
+	width: 15px;
+	height: 15px;
+}
+
+.mtc-accordion summary:hover .mtc-accordion__icon,
+.mtc-accordion details[open] .mtc-accordion__icon {
+	color: var(--color-brand);
+}
+
+.mtc-accordion__icon-v {
+	transform-box: fill-box;
+	transform-origin: center;
+}
+
+.mtc-accordion details[open] .mtc-accordion__icon-v {
+	opacity: 0;
+	transform: rotate(90deg) scaleY(0);
+}
+
+.mtc-accordion details::details-content {
+	interpolate-size: allow-keywords;
+	overflow: clip;
+	contain: layout;
+}
+
+.mtc-accordion details:not([open])::details-content {
+	block-size: 0;
+}
+
+.mtc-accordion__body {
+	padding: 0 var(--spacing-8) var(--spacing-6) calc(1.5rem + var(--spacing-4));
+	max-width: 66ch;
+	font-size: var(--font-size-sm);
+	line-height: var(--leading-relaxed);
+	color: var(--color-text-secondary);
+}
+
+.mtc-accordion__body p + p {
+	margin-top: var(--spacing-3);
+}
+
+.mtc-accordion__body a {
+	color: var(--color-brand);
+}
+
+@media (max-width: 640px) {
+	.mtc-accordion summary {
+		gap: var(--spacing-3);
+		padding: var(--spacing-4) 0;
+	}
+
+	.mtc-accordion__body {
+		padding: 0 0 var(--spacing-5) 0;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.mtc-accordion__icon-v {
+		transition:
+			transform 200ms var(--ease-out),
+			opacity 160ms var(--ease-out);
+	}
+
+	.mtc-accordion details::details-content {
+		transition: block-size, content-visibility, display;
+		transition-duration: 250ms;
+		transition-timing-function: var(--ease-out);
+		transition-behavior: allow-discrete;
+	}
+}
+
+/* ============================================================================
+ * 8. FORM CONTROLS
+ * ============================================================================ */
+
+.mtc-form-box {
+	background: var(--color-surface);
+	border: 1px solid var(--color-border);
+	border-top: 3px solid var(--color-brand);
+	padding: clamp(1.5rem, 3vw, 2.5rem);
+	display: grid;
+	gap: var(--spacing-5);
+}
+
+.mtc-form-row {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--spacing-4);
+}
+
+.mtc-field {
+	display: grid;
+	gap: var(--spacing-2);
+}
+
+.mtc-field label {
+	font-size: var(--font-size-xs);
+	font-weight: 600;
+	color: var(--color-text);
+}
+
+.mtc-field input,
+.mtc-field select,
+.mtc-field textarea {
+	width: 100%;
+	min-height: 2.75rem;
+	padding: 0.6rem 0.85rem;
+	border: 1px solid var(--color-border-strong);
+	border-radius: var(--radius-sharp);
+	background: var(--color-bg);
+	color: var(--color-text);
+	font-family: var(--font-body);
+	font-size: var(--font-size-sm);
+	transition:
+		border-color var(--transition-fast),
+		box-shadow var(--transition-fast);
+}
+
+.mtc-field textarea {
+	min-height: 6.5rem;
+	resize: vertical;
+}
+
+.mtc-field input:focus,
+.mtc-field select:focus,
+.mtc-field textarea:focus {
+	outline: 2px solid transparent;
+	border-color: var(--color-brand);
+	box-shadow: 0 0 0 3px var(--color-brand-ring);
+}
+
+.mtc-form-msg {
+	padding: var(--spacing-3) var(--spacing-4);
+	background: var(--surface-mist);
+	font-size: var(--font-size-sm);
+	color: var(--color-text);
+}
+
+/* ============================================================================
+ * 9. EMDASH VISUAL EDITING & ACCESSIBILITY HELPERS
+ * ============================================================================ */
+
+[data-emdash-editing] {
+	display: block !important;
+	-webkit-line-clamp: unset !important;
+	overflow: visible !important;
+}
+
+@media (max-width: 1024px) {
+	.mtc-grid-3 {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.mtc-grid-4 {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.mtc-bento-5 {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.mtc-bento-5 > *,
+	.mtc-bento-5 > :nth-child(1),
+	.mtc-bento-5 > :nth-child(2) {
+		grid-column: span 1;
+	}
+}
+
+@media (max-width: 680px) {
+	.mtc-grid-2,
+	.mtc-grid-3,
+	.mtc-bento-5,
+	.mtc-form-row {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@media (forced-colors: active) {
+	.mtc-filter-btn[aria-pressed="true"],
+	.mtc-filter-btn[aria-current="page"] {
+		border: 1px solid CanvasText;
+	}
+
+	.mtc-accordion {
+		border-top: 1px solid CanvasText;
+	}
+
+	.mtc-accordion details {
+		border-bottom: 1px solid CanvasText;
+	}
+
+	.mtc-accordion details[open] .mtc-accordion__icon {
+		color: Highlight;
+	}
+}
+
+/* ============================================================================
+ * 10. PAGE-LOAD & SCROLL-REVEAL MOTION
+ * ============================================================================ */
+
+html.mtc-anim .mtc-reveal,
+html.mtc-anim [data-reveal] {
+	opacity: 0;
+	transform: translate3d(0, 18px, 0);
+	transition:
+		opacity 580ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+		transform 580ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+		border-color var(--transition-fast),
+		translate var(--transition-base),
+		box-shadow var(--transition-base);
+}
+
+html.mtc-anim .mtc-reveal.is-revealed,
+html.mtc-anim [data-reveal].is-revealed {
+	opacity: 1;
+	transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html.mtc-anim .mtc-reveal,
+	html.mtc-anim [data-reveal],
+	.mtc-reveal,
+	[data-reveal] {
+		opacity: 1 !important;
+		transform: none !important;
+		transition: none !important;
+		animation: none !important;
+	}
+
+	.mtc-card--interactive:hover {
+		translate: none;
+	}
+
+	.mtc-card--interactive:hover .mtc-media img,
+	.mtc-card--interactive:focus-within .mtc-media img {
+		transform: none;
+	}
+}

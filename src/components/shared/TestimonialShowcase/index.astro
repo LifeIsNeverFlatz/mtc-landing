@@ -1,0 +1,815 @@
+---
+import type { ContentEntry, InferCollectionData } from "emdash";
+import { Image } from "emdash/ui";
+import Badge from "../../ui/Badge.astro";
+import { getInitials } from "../../../utils/site-config";
+
+type TestimonialEntry = ContentEntry<InferCollectionData<"testimonials">>;
+
+interface Props {
+	testimonials: TestimonialEntry[];
+	idPrefix?: string;
+	ariaLabel?: string;
+}
+
+const {
+	testimonials,
+	idPrefix = "editorial-testimonial",
+	ariaLabel = "Testimoni Alumni MTC Internasional",
+} = Astro.props;
+
+const total = testimonials.length;
+const isInteractive = total > 1;
+const formatIndex = (n: number) => String(n + 1).padStart(2, "0");
+---
+
+{
+	total > 0 && (
+		<div
+			class="at-showcase"
+			data-stacked-testimonials
+			data-reveal
+			role={isInteractive ? "region" : undefined}
+			aria-roledescription={isInteractive ? "carousel" : undefined}
+			aria-label={isInteractive ? ariaLabel : undefined}
+		>
+			<div class="at-deck-col">
+				<div class="at-deck" data-at-deck>
+					{testimonials.map((testimonial, index) => {
+						const initials = getInitials(testimonial.data.alumni_name || "MT");
+						const badgeText = [
+							testimonial.data.placement_country,
+							testimonial.data.placement_duration,
+						]
+							.filter(Boolean)
+							.join(" • ");
+
+						return (
+							<div
+								class:list={["at-card", index === 0 && "is-active"]}
+								data-at-card
+								data-at-index={index}
+								data-deck-offset={Math.min(index, 4)}
+								aria-hidden={index === 0 ? "false" : "true"}
+							>
+								<div class="at-card__media" {...testimonial.edit.photo}>
+									{testimonial.data.photo ? (
+										<Image
+											image={testimonial.data.photo}
+											width={480}
+											height={600}
+											sizes="(min-width: 960px) 384px, 300px"
+										/>
+									) : (
+										<div class="at-card__fallback" aria-hidden="true">
+											<span>{initials}</span>
+										</div>
+									)}
+								</div>
+								{badgeText && (
+									<span class="mtc-mono at-card__pill">{badgeText}</span>
+								)}
+							</div>
+						);
+					})}
+				</div>
+				{isInteractive && (
+					<p class="mtc-mono at-deck__hint" aria-hidden="true">
+						Klik foto atau gunakan panah untuk mengganti cerita
+					</p>
+				)}
+			</div>
+
+			<div class="at-content-col">
+				<div class="at-meta-bar">
+					<div
+						class="at-rating"
+						role="img"
+						aria-label="Rating 5 dari 5 bintang — Alumni terverifikasi"
+					>
+						<div class="at-rating__stars" aria-hidden="true">
+							{Array.from({ length: 5 }).map(() => (
+								<svg
+									viewBox="0 0 24 24"
+									fill="currentColor"
+									width="16"
+									height="16"
+								>
+									<path d="M12 2.25l2.92 5.92 6.53.95-4.72 4.6 1.11 6.5L12 17.15l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.25z" />
+								</svg>
+							))}
+						</div>
+						<span class="mtc-mono at-rating__label">5.0 • Alumni MTC</span>
+					</div>
+
+					<p class="mtc-mono at-counter" aria-live="polite" aria-atomic="true">
+						<span class="at-counter__current" data-at-current>
+							{formatIndex(0)}
+						</span>
+						<span class="at-counter__sep" aria-hidden="true">/</span>
+						<span class="at-counter__total">{formatIndex(total - 1)}</span>
+					</p>
+				</div>
+
+				<div class="at-stories">
+					{testimonials.map((testimonial, index) => {
+						const isActive = index === 0;
+						const panelId = `${idPrefix}-panel-${index}`;
+						const tabId = `${idPrefix}-tab-${index}`;
+
+						return (
+							<article
+								id={panelId}
+								class:list={["at-story", isActive && "is-active"]}
+								role={isInteractive ? "tabpanel" : undefined}
+								aria-labelledby={isInteractive ? tabId : undefined}
+								aria-hidden={isActive ? "false" : "true"}
+								data-at-story
+								data-at-index={index}
+							>
+								<header class="at-story__head">
+									<h3 class="mtc-heading at-story__name" {...testimonial.edit.alumni_name}>
+										{testimonial.data.alumni_name}
+									</h3>
+									<div class="at-story__sub">
+										{testimonial.data.role_label && (
+											<span class="at-story__role" {...testimonial.edit.role_label}>
+												{testimonial.data.role_label}
+											</span>
+										)}
+										{testimonial.data.placement_country && (
+											<Badge variant="mist">
+												<span {...testimonial.edit.placement_country}>
+													{testimonial.data.placement_country}
+												</span>
+											</Badge>
+										)}
+										{testimonial.data.placement_duration && (
+											<Badge variant="mono">
+												{testimonial.data.placement_duration}
+											</Badge>
+										)}
+									</div>
+								</header>
+
+								<blockquote class="at-story__quote" {...testimonial.edit.quote}>
+									<p>“{testimonial.data.quote}”</p>
+								</blockquote>
+							</article>
+						);
+					})}
+				</div>
+
+				{isInteractive && (
+					<div class="at-controls-row">
+						<div class="at-nav-group" aria-label="Navigasi testimoni">
+							<button
+								type="button"
+								class="at-nav-btn"
+								aria-label="Testimoni sebelumnya"
+								data-at-prev
+							>
+								<svg
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="2"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									aria-hidden="true"
+								>
+									<path d="M19 12H5" />
+									<path d="m12 19-7-7 7-7" />
+								</svg>
+							</button>
+							<button
+								type="button"
+								class="at-nav-btn"
+								aria-label="Testimoni berikutnya"
+								data-at-next
+							>
+								<svg
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="2"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									aria-hidden="true"
+								>
+									<path d="M5 12h14" />
+									<path d="m12 5 7 7-7 7" />
+								</svg>
+							</button>
+						</div>
+
+						<div
+							class="at-dots"
+							role="tablist"
+							aria-label="Pilih alumni"
+							data-at-dots
+						>
+							{testimonials.map((testimonial, index) => {
+								const isActive = index === 0;
+								const panelId = `${idPrefix}-panel-${index}`;
+								const tabId = `${idPrefix}-tab-${index}`;
+
+								return (
+									<button
+										type="button"
+										id={tabId}
+										role="tab"
+										class:list={["at-dot", isActive && "is-active"]}
+										aria-selected={isActive ? "true" : "false"}
+										aria-controls={panelId}
+										aria-label={`Lihat testimoni ${testimonial.data.alumni_name}`}
+										tabindex={isActive ? 0 : -1}
+										data-at-dot
+										data-at-index={index}
+									/>
+								);
+							})}
+						</div>
+					</div>
+				)}
+			</div>
+		</div>
+	)
+}
+
+<script>
+	const decks = document.querySelectorAll<HTMLElement>(
+		"[data-stacked-testimonials]",
+	);
+
+	decks.forEach((root) => {
+		const cards = Array.from(root.querySelectorAll<HTMLElement>("[data-at-card]"));
+		const stories = Array.from(
+			root.querySelectorAll<HTMLElement>("[data-at-story]"),
+		);
+		const dots = Array.from(
+			root.querySelectorAll<HTMLButtonElement>("[data-at-dot]"),
+		);
+		const deckEl = root.querySelector<HTMLElement>("[data-at-deck]");
+		const prevBtn = root.querySelector<HTMLButtonElement>("[data-at-prev]");
+		const nextBtn = root.querySelector<HTMLButtonElement>("[data-at-next]");
+		const currentEl = root.querySelector<HTMLElement>("[data-at-current]");
+
+		const total = stories.length;
+		if (total <= 1) return;
+
+		let activeIndex = 0;
+		let autoTimer: number | undefined;
+		let isHovered = false;
+		let isFocusedInside = false;
+		const AUTO_INTERVAL_MS = 3000;
+		const motionMql = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+
+		function stopAuto() {
+			if (autoTimer !== undefined) {
+				window.clearInterval(autoTimer);
+				autoTimer = undefined;
+			}
+		}
+
+		function startAuto() {
+			stopAuto();
+			if (motionMql?.matches || document.hidden || isHovered || isFocusedInside) {
+				return;
+			}
+			autoTimer = window.setInterval(() => {
+				setActive(activeIndex + 1);
+			}, AUTO_INTERVAL_MS);
+		}
+
+		function setActive(nextIdx: number, focusDot = false, resetAuto = false) {
+			const normalized = ((nextIdx % total) + total) % total;
+			activeIndex = normalized;
+
+			cards.forEach((card, i) => {
+				const offset = (i - normalized + total) % total;
+				const active = offset === 0;
+				card.classList.toggle("is-active", active);
+				card.dataset.deckOffset = String(Math.min(offset, 4));
+				card.setAttribute("aria-hidden", active ? "false" : "true");
+			});
+
+			stories.forEach((story, i) => {
+				const active = i === normalized;
+				story.classList.toggle("is-active", active);
+				story.setAttribute("aria-hidden", active ? "false" : "true");
+			});
+
+			dots.forEach((dot, i) => {
+				const active = i === normalized;
+				dot.classList.toggle("is-active", active);
+				dot.setAttribute("aria-selected", active ? "true" : "false");
+				dot.tabIndex = active ? 0 : -1;
+				if (active && focusDot) {
+					dot.focus();
+				}
+			});
+
+			if (currentEl) {
+				currentEl.textContent = String(normalized + 1).padStart(2, "0");
+			}
+
+			if (resetAuto) {
+				startAuto();
+			}
+		}
+
+		prevBtn?.addEventListener("click", () => setActive(activeIndex - 1, false, true));
+		nextBtn?.addEventListener("click", () => setActive(activeIndex + 1, false, true));
+
+		deckEl?.addEventListener("click", () => {
+			setActive(activeIndex + 1, false, true);
+		});
+
+		dots.forEach((dot, index) => {
+			dot.addEventListener("click", () => setActive(index, false, true));
+			dot.addEventListener("keydown", (e) => {
+				if (e.key === "ArrowRight") {
+					e.preventDefault();
+					setActive(index + 1, true, true);
+				} else if (e.key === "ArrowLeft") {
+					e.preventDefault();
+					setActive(index - 1, true, true);
+				} else if (e.key === "Home") {
+					e.preventDefault();
+					setActive(0, true, true);
+				} else if (e.key === "End") {
+					e.preventDefault();
+					setActive(total - 1, true, true);
+				}
+			});
+		});
+
+		root.addEventListener("keydown", (e) => {
+			const target = e.target as HTMLElement | null;
+			if (target?.matches("[data-at-dot]")) return;
+			if (e.key === "ArrowRight") {
+				setActive(activeIndex + 1, false, true);
+			} else if (e.key === "ArrowLeft") {
+				setActive(activeIndex - 1, false, true);
+			}
+		});
+
+		root.addEventListener("mouseenter", () => {
+			isHovered = true;
+			stopAuto();
+		});
+
+		root.addEventListener("mouseleave", () => {
+			isHovered = false;
+			startAuto();
+		});
+
+		root.addEventListener("focusin", () => {
+			isFocusedInside = true;
+			stopAuto();
+		});
+
+		root.addEventListener("focusout", (e) => {
+			const nextTarget = e.relatedTarget as Node | null;
+			if (!nextTarget || !root.contains(nextTarget)) {
+				isFocusedInside = false;
+				startAuto();
+			}
+		});
+
+		document.addEventListener("visibilitychange", () => {
+			if (document.hidden) {
+				stopAuto();
+			} else {
+				startAuto();
+			}
+		});
+
+		motionMql?.addEventListener?.("change", () => {
+			if (motionMql.matches) {
+				stopAuto();
+			} else {
+				startAuto();
+			}
+		});
+
+		startAuto();
+	});
+</script>
+
+<style>
+	/* Open-Canvas 3D Stacked Photo Deck (Animated Testimonials) */
+	.at-showcase {
+		display: grid;
+		grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+		align-items: center;
+		gap: clamp(2.5rem, 5vw, 5.5rem);
+		padding-block: var(--spacing-4);
+	}
+
+	/* Left Column: 3D Stacked Photo Deck */
+	.at-deck-col {
+		display: grid;
+		justify-items: center;
+		gap: var(--spacing-6);
+		padding-inline: var(--spacing-4);
+	}
+
+	.at-deck {
+		position: relative;
+		width: 100%;
+		max-width: 22.5rem;
+		aspect-ratio: 4 / 5;
+		perspective: 1000px;
+		cursor: pointer;
+	}
+
+	.at-card {
+		position: absolute;
+		inset: 0;
+		border-radius: var(--radius-xl);
+		overflow: hidden;
+		background: var(--surface-mist);
+		border: 1px solid var(--color-ring);
+		box-shadow: var(--shadow-lg);
+		transform-origin: center bottom;
+		will-change: transform, opacity;
+		transition:
+			transform 520ms cubic-bezier(0.22, 1, 0.36, 1),
+			opacity 420ms cubic-bezier(0.22, 1, 0.36, 1),
+			filter 420ms ease;
+	}
+
+	.at-card[data-deck-offset="0"] {
+		z-index: 30;
+		opacity: 1;
+		filter: brightness(1);
+		transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+	}
+
+	.at-deck:hover .at-card[data-deck-offset="0"] {
+		transform: translate3d(0, -4px, 0) scale(1.01) rotate(0deg);
+	}
+
+	.at-card[data-deck-offset="1"] {
+		z-index: 20;
+		opacity: 0.86;
+		filter: brightness(0.92);
+		transform: translate3d(20px, 10px, -40px) scale(0.94) rotate(5deg);
+	}
+
+	.at-card[data-deck-offset="2"] {
+		z-index: 15;
+		opacity: 0.68;
+		filter: brightness(0.84);
+		transform: translate3d(-18px, 16px, -80px) scale(0.89) rotate(-6deg);
+	}
+
+	.at-card[data-deck-offset="3"] {
+		z-index: 10;
+		opacity: 0.45;
+		filter: brightness(0.76);
+		transform: translate3d(14px, 22px, -110px) scale(0.84) rotate(3.5deg);
+	}
+
+	.at-card[data-deck-offset="4"] {
+		z-index: 5;
+		opacity: 0.25;
+		filter: brightness(0.7);
+		transform: translate3d(-10px, 26px, -130px) scale(0.8) rotate(-3.5deg);
+	}
+
+	.at-card__media {
+		position: relative;
+		width: 100%;
+		height: 100%;
+	}
+
+	.at-card__media::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(
+			180deg,
+			transparent 55%,
+			rgb(20 19 24 / 0.52) 100%
+		);
+		pointer-events: none;
+	}
+
+	.at-card__media :global(picture),
+	.at-card__media :global(img) {
+		width: 100%;
+		height: 100%;
+		max-width: none;
+		max-height: none;
+		object-fit: cover;
+		object-position: center top;
+		display: block;
+	}
+
+	.at-card__fallback {
+		position: absolute;
+		inset: 0;
+		display: grid;
+		place-items: center;
+		font-family: var(--font-heading);
+		font-size: 3.5rem;
+		font-weight: 500;
+		color: var(--color-brand);
+	}
+
+	.at-card__pill {
+		position: absolute;
+		inset-block-end: var(--spacing-4);
+		inset-inline-start: var(--spacing-4);
+		z-index: 2;
+		padding: 0.35rem 0.75rem;
+		border-radius: var(--radius-full);
+		background: rgb(20 19 24 / 0.72);
+		border: 1px solid rgb(255 255 255 / 0.2);
+		backdrop-filter: blur(8px);
+		-webkit-backdrop-filter: blur(8px);
+		color: var(--on-charcoal);
+		font-size: 0.68rem;
+		letter-spacing: var(--tracking-wider);
+		opacity: 0;
+		transform: translate3d(0, 6px, 0);
+		transition:
+			opacity 320ms cubic-bezier(0.22, 1, 0.36, 1),
+			transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	.at-card.is-active .at-card__pill {
+		opacity: 1;
+		transform: translate3d(0, 0, 0);
+	}
+
+	.at-deck__hint {
+		margin: 0;
+		font-size: 0.68rem;
+		color: var(--color-muted);
+		text-align: center;
+	}
+
+	/* Right Column: Open Editorial Story & Minimalist Controls */
+	.at-content-col {
+		display: grid;
+		gap: var(--spacing-6);
+		align-content: center;
+		min-width: 0;
+	}
+
+	.at-meta-bar {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--spacing-4);
+		padding-bottom: var(--spacing-4);
+		border-bottom: 1px solid var(--color-border);
+	}
+
+	.at-rating {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--spacing-2);
+	}
+
+	.at-rating__stars {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.18rem;
+		color: var(--color-rating);
+	}
+
+	.at-rating__stars svg {
+		display: block;
+		flex-shrink: 0;
+	}
+
+	.at-rating__label {
+		color: var(--color-muted);
+	}
+
+	.at-counter {
+		display: inline-flex;
+		align-items: baseline;
+		gap: 0.3rem;
+		margin: 0;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.at-counter__current {
+		font-size: var(--font-size-base);
+		font-weight: 600;
+		color: var(--color-brand);
+	}
+
+	.at-counter__sep,
+	.at-counter__total {
+		color: var(--color-muted);
+	}
+
+	/* Zero-CLS Stacked Story Text */
+	.at-stories {
+		display: grid;
+	}
+
+	.at-story {
+		grid-area: 1 / 1;
+		display: grid;
+		gap: var(--spacing-5);
+		align-content: start;
+		opacity: 0;
+		visibility: hidden;
+		pointer-events: none;
+		transform: translate3d(0, 12px, 0);
+		transition:
+			opacity 360ms cubic-bezier(0.22, 1, 0.36, 1),
+			transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
+			visibility 0s linear 360ms;
+	}
+
+	.at-story.is-active {
+		opacity: 1;
+		visibility: visible;
+		pointer-events: auto;
+		transform: translate3d(0, 0, 0);
+		transition:
+			opacity 420ms cubic-bezier(0.22, 1, 0.36, 1) 60ms,
+			transform 420ms cubic-bezier(0.22, 1, 0.36, 1) 60ms,
+			visibility 0s linear 0s;
+	}
+
+	.at-story__head {
+		display: grid;
+		gap: var(--spacing-2);
+	}
+
+	.at-story__name {
+		font-size: clamp(1.65rem, 1.35rem + 1vw, 2.25rem);
+		line-height: 1.15;
+		color: var(--color-text);
+	}
+
+	.at-story__sub {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--spacing-2);
+	}
+
+	.at-story__role {
+		font-size: var(--font-size-sm);
+		font-weight: 500;
+		color: var(--color-text-secondary);
+		margin-inline-end: var(--spacing-1);
+	}
+
+	.at-story__quote {
+		margin: 0;
+		padding-inline-start: var(--spacing-5);
+		border-inline-start: 2px solid var(--color-brand);
+		font-family: var(--font-heading);
+		font-size: clamp(1.15rem, 1rem + 0.65vw, 1.48rem);
+		font-weight: 400;
+		line-height: 1.58;
+		letter-spacing: -0.01em;
+		color: var(--color-text);
+		max-width: 44ch;
+	}
+
+	/* Bottom Controls Row */
+	.at-controls-row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--spacing-4);
+		padding-top: var(--spacing-3);
+	}
+
+	.at-nav-group {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--spacing-3);
+	}
+
+	.at-nav-btn {
+		display: inline-grid;
+		place-items: center;
+		width: 2.75rem;
+		height: 2.75rem;
+		padding: 0;
+		border: 1px solid var(--color-border-strong);
+		border-radius: var(--radius-full);
+		background: var(--color-surface);
+		color: var(--color-text);
+		cursor: pointer;
+		transition:
+			background-color var(--transition-fast),
+			border-color var(--transition-fast),
+			color var(--transition-fast),
+			transform var(--transition-fast);
+	}
+
+	.at-nav-btn:hover {
+		background: var(--color-brand);
+		border-color: var(--color-brand);
+		color: var(--color-on-brand);
+	}
+
+	.at-nav-btn:active {
+		transform: scale(0.94);
+	}
+
+	.at-nav-btn svg {
+		width: 17px;
+		height: 17px;
+	}
+
+	/* Interactive Pill Dots */
+	.at-dots {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45rem;
+	}
+
+	.at-dot {
+		width: 0.55rem;
+		height: 0.55rem;
+		padding: 0;
+		border: 0;
+		border-radius: var(--radius-full);
+		background: var(--color-border-strong);
+		cursor: pointer;
+		transition:
+			width 300ms cubic-bezier(0.22, 1, 0.36, 1),
+			background-color var(--transition-fast);
+	}
+
+	.at-dot:hover {
+		background: var(--color-text-secondary);
+	}
+
+	.at-dot.is-active {
+		width: 2rem;
+		background: var(--color-brand);
+	}
+
+	.at-dot:focus-visible {
+		outline: 2px solid var(--color-brand);
+		outline-offset: 3px;
+	}
+
+	@media (max-width: 900px) {
+		.at-showcase {
+			grid-template-columns: minmax(0, 1fr);
+			gap: var(--spacing-10);
+		}
+
+		.at-deck-col {
+			padding-inline: var(--spacing-6);
+		}
+
+		.at-deck {
+			max-width: 19rem;
+		}
+	}
+
+	@media (max-width: 560px) {
+		.at-deck {
+			max-width: 16.5rem;
+		}
+
+		.at-story__quote {
+			padding-inline-start: var(--spacing-4);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.at-card,
+		.at-card__pill,
+		.at-story,
+		.at-story.is-active,
+		.at-dot,
+		.at-nav-btn {
+			transition: none !important;
+		}
+
+		.at-deck:hover .at-card[data-deck-offset="0"],
+		.at-story,
+		.at-story.is-active {
+			transform: none !important;
+		}
+	}
+
+	@media (forced-colors: active) {
+		.at-dot.is-active {
+			background: Highlight;
+			outline: 1px solid Highlight;
+		}
+	}
+</style>

@@ -1,0 +1,488 @@
+---
+import { Image, PortableText } from "emdash/ui";
+import type { PageSectionsInstitutionIntroBlock } from "../../../../../emdash-env";
+import ButtonGroup from "../../../../components/ui/ButtonGroup.astro";
+import Band from "../../../../components/ui/Band.astro";
+import {
+	getInitials,
+	type SiteConfigData,
+} from "../../../../utils/site-config";
+import "../../../../styles/prose.css";
+
+interface Props {
+	block: PageSectionsInstitutionIntroBlock;
+	siteConfig: SiteConfigData;
+}
+
+const { block, siteConfig } = Astro.props;
+
+const showCeo = Boolean(block.show_ceo_profile ?? true);
+const highlights = block.highlights ?? [];
+const ceoInitials = getInitials(siteConfig.ceoName || "PM");
+const pillarIcons = ["award", "globe", "shield", "message"] as const;
+---
+
+<Band id="profil-lembaga" surface="white" labelledBy="about-intro-heading">
+	<div class="about-intro">
+		<div class:list={["about-intro__split", !showCeo && "about-intro__split--single"]}>
+			{
+				showCeo && (
+					<aside class="about-intro__aside">
+						<figure class="about-intro__figure">
+							<div class="mtc-media mtc-media--4x5 about-intro__photo">
+								{siteConfig.ceoPhoto ? (
+									<Image
+										image={siteConfig.ceoPhoto}
+										sizes="(min-width: 960px) 320px, 100vw"
+									/>
+								) : (
+									<div class="about-intro__photo-fallback" aria-hidden="true">
+										<span>{ceoInitials}</span>
+									</div>
+								)}
+							</div>
+							{(siteConfig.ceoName || siteConfig.ceoTitle) && (
+								<figcaption class="about-intro__figcaption">
+									{siteConfig.ceoName && (
+										<span class="about-intro__ceo-name">
+											{siteConfig.ceoName}
+										</span>
+									)}
+									{siteConfig.ceoTitle && (
+										<span class="mtc-mono about-intro__ceo-role">
+											{siteConfig.ceoTitle}
+										</span>
+									)}
+								</figcaption>
+							)}
+						</figure>
+
+						{siteConfig.foundedDate && (
+							<dl class="about-intro__facts">
+								<div class="about-intro__fact">
+									<dt class="mtc-mono">Resmi Berdiri</dt>
+									<dd>{siteConfig.foundedDate}</dd>
+								</div>
+								<div class="about-intro__fact">
+									<dt class="mtc-mono">Lokasi Kampus</dt>
+									<dd>{siteConfig.address}</dd>
+								</div>
+							</dl>
+						)}
+					</aside>
+				)
+			}
+
+			<div class="about-intro__content">
+				{block.eyebrow && <p class="mtc-kicker">{block.eyebrow}</p>}
+				<h2 id="about-intro-heading" class="mtc-heading mtc-h2">
+					{block.heading}
+				</h2>
+
+				{
+					block.ceo_quote && (
+						<blockquote class="about-intro__quote">
+							<svg
+								class="about-intro__quote-mark"
+								viewBox="0 0 24 24"
+								fill="currentColor"
+								aria-hidden="true"
+							>
+								<path d="M9.983 3v7.391c0 5.704-3.731 9.57-8.983 10.609l-.995-2.151c2.432-.917 3.995-3.638 3.995-5.849h-4v-10h9.983zm14.017 0v7.391c0 5.704-3.748 9.571-9 10.609l-.996-2.151c2.433-.917 3.996-3.638 3.996-5.849h-3.983v-10h9.983z" />
+							</svg>
+							<p>“{block.ceo_quote}”</p>
+						</blockquote>
+					)
+				}
+
+				{
+					block.body && block.body.length > 0 && (
+						<div class="prose about-intro__prose">
+							<PortableText value={block.body} />
+						</div>
+					)
+				}
+
+				{
+					block.buttons && block.buttons.length > 0 && (
+						<div class="about-intro__actions">
+							<ButtonGroup
+								buttons={block.buttons}
+								registrationUrl={siteConfig.registrationUrl}
+								whatsappNumber={siteConfig.whatsappNumber}
+								defaultColor="outline"
+							/>
+						</div>
+					)
+				}
+			</div>
+		</div>
+
+		{
+			highlights.length > 0 && (
+				<div
+					class:list={[
+						"about-pillars",
+						highlights.length >= 4
+							? "about-pillars--cols-4"
+							: "about-pillars--cols-3",
+					]}
+					aria-label="Pilar keunggulan MTC Internasional"
+				>
+					{highlights.map((item, index) => {
+						const icon = pillarIcons[index % pillarIcons.length];
+						return (
+							<article class="about-pillar">
+								<div class="about-pillar__top">
+									<span class="about-pillar__icon" aria-hidden="true">
+										{icon === "award" && (
+											<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+												<path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526" />
+												<circle cx="12" cy="8" r="6" />
+											</svg>
+										)}
+										{icon === "globe" && (
+											<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+												<circle cx="12" cy="12" r="10" />
+												<path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+												<path d="M2 12h20" />
+											</svg>
+										)}
+										{icon === "shield" && (
+											<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+												<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+												<path d="m9 12 2 2 4-4" />
+											</svg>
+										)}
+										{icon === "message" && (
+											<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+												<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+											</svg>
+										)}
+									</span>
+								</div>
+								<h3 class="mtc-heading mtc-h3 about-pillar__title">
+									{item.title}
+								</h3>
+								{item.description && (
+									<p class="about-pillar__desc">{item.description}</p>
+								)}
+							</article>
+						);
+					})}
+				</div>
+			)
+		}
+	</div>
+</Band>
+
+<style>
+	.about-intro {
+		display: grid;
+		gap: clamp(2.5rem, 4vw, 4rem);
+	}
+
+	.about-intro__split {
+		display: grid;
+		grid-template-columns: minmax(0, 21rem) minmax(0, 1fr);
+		align-items: start;
+		gap: clamp(2rem, 4vw, 4.5rem);
+	}
+
+	.about-intro__split--single {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.about-intro__aside {
+		display: grid;
+		gap: var(--spacing-4);
+	}
+
+	.about-intro__figure {
+		display: grid;
+		gap: 0;
+		margin: 0;
+		padding: var(--spacing-2);
+		border-radius: var(--radius-xl);
+		background: var(--color-surface);
+		border: 1px solid var(--color-border);
+		box-shadow: var(--shadow-card);
+	}
+
+	.about-intro__photo {
+		position: relative;
+		border: 0;
+		border-radius: var(--radius-lg);
+		overflow: hidden;
+	}
+
+	.about-intro__photo :global(img) {
+		object-position: center top;
+	}
+
+	.about-intro__photo-fallback {
+		position: absolute;
+		inset: 0;
+		display: grid;
+		place-items: center;
+		background: var(--surface-mist);
+		font-family: var(--font-heading);
+		font-size: 3rem;
+		font-weight: 600;
+		color: var(--color-brand);
+	}
+
+	.about-intro__figcaption {
+		display: grid;
+		gap: 0.25rem;
+		padding: var(--spacing-4) var(--spacing-3) var(--spacing-2);
+	}
+
+	.about-intro__ceo-name {
+		font-family: var(--font-heading);
+		font-size: var(--font-size-lg);
+		font-weight: 600;
+		line-height: 1.25;
+		color: var(--color-text);
+	}
+
+	.about-intro__ceo-role {
+		color: var(--color-muted);
+	}
+
+	.about-intro__facts {
+		display: grid;
+		gap: var(--spacing-3);
+		margin: 0;
+		padding: var(--spacing-4) var(--spacing-5);
+		border-radius: var(--radius-xl);
+		background: var(--color-surface);
+		border: 1px solid var(--color-border);
+		box-shadow: var(--shadow-card);
+	}
+
+	.about-intro__fact {
+		display: grid;
+		gap: 0.2rem;
+	}
+
+	.about-intro__fact + .about-intro__fact {
+		padding-top: var(--spacing-3);
+		border-top: 1px solid var(--color-border-subtle);
+	}
+
+	.about-intro__fact dt {
+		color: var(--color-brand);
+		font-weight: 600;
+	}
+
+	.about-intro__fact dd {
+		margin: 0;
+		font-size: var(--font-size-sm);
+		color: var(--color-text-secondary);
+	}
+
+	.about-intro__content {
+		display: grid;
+		gap: var(--spacing-5);
+		align-content: start;
+	}
+
+	.about-intro__quote {
+		position: relative;
+		margin: 0;
+		padding: var(--spacing-5) var(--spacing-6);
+		border-radius: var(--radius-xl);
+		background: var(--surface-mist);
+		border: 1px solid var(--surface-mist-border);
+		font-family: var(--font-heading);
+		font-size: clamp(1.15rem, 1rem + 0.5vw, 1.45rem);
+		line-height: 1.55;
+		color: var(--color-text);
+	}
+
+	.about-intro__quote::before {
+		content: "";
+		position: absolute;
+		inset-inline-start: 0;
+		top: var(--spacing-5);
+		bottom: var(--spacing-5);
+		width: 0.25rem;
+		border-start-end-radius: var(--radius-full);
+		border-end-end-radius: var(--radius-full);
+		background: var(--color-brand);
+	}
+
+	.about-intro__quote-mark {
+		width: 1.35rem;
+		height: 1.35rem;
+		color: var(--color-brand);
+		opacity: 0.35;
+		margin-bottom: var(--spacing-2);
+		display: block;
+	}
+
+	.about-intro__quote p {
+		margin: 0;
+	}
+
+	.about-intro__prose {
+		font-size: var(--font-size-base);
+	}
+
+	.about-intro__actions {
+		padding-top: var(--spacing-2);
+	}
+
+	/* Pilar Keunggulan — Bento Feature Cards */
+	.about-pillars {
+		display: grid;
+		gap: var(--spacing-5);
+	}
+
+	.about-pillars--cols-3 {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	.about-pillars--cols-4 {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+
+	.about-pillar {
+		position: relative;
+		overflow: hidden;
+		display: grid;
+		align-content: start;
+		gap: var(--spacing-3);
+		padding: var(--spacing-6);
+		border-radius: var(--radius-xl);
+		background: var(--color-surface);
+		border: 1px solid var(--color-border);
+		box-shadow: var(--shadow-card);
+		transition:
+			transform 240ms ease,
+			box-shadow 240ms ease,
+			border-color 240ms ease;
+	}
+
+	.about-pillar::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+		background: linear-gradient(180deg, var(--surface-mist) 0%, transparent 72%);
+		opacity: 0;
+		transition: opacity 240ms ease;
+	}
+
+	.about-pillar:hover {
+		transform: translateY(-3px);
+		box-shadow: var(--shadow-card-hover);
+		border-color: var(--surface-mist-border);
+	}
+
+	.about-pillar:hover::before {
+		opacity: 1;
+	}
+
+	.about-pillar__top {
+		position: relative;
+		z-index: 1;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--spacing-3);
+		margin-bottom: var(--spacing-1);
+	}
+
+	.about-pillar__icon {
+		width: 2.5rem;
+		height: 2.5rem;
+		border-radius: var(--radius-lg);
+		background: var(--surface-mist);
+		border: 1px solid var(--surface-mist-border);
+		color: var(--color-brand);
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		transition:
+			background-color 220ms ease,
+			color 220ms ease,
+			border-color 220ms ease,
+			transform 220ms ease;
+	}
+
+	.about-pillar__icon svg {
+		width: 1.2rem;
+		height: 1.2rem;
+	}
+
+	.about-pillar:hover .about-pillar__icon {
+		background: var(--color-brand);
+		color: var(--color-on-brand);
+		border-color: var(--color-brand);
+		transform: translateY(-1px);
+	}
+
+	.about-pillar__title {
+		position: relative;
+		z-index: 1;
+		margin: 0;
+		font-size: var(--font-size-lg);
+		color: var(--color-text);
+		transition: color 220ms ease;
+	}
+
+	.about-pillar:hover .about-pillar__title {
+		color: var(--color-brand);
+	}
+
+	.about-pillar__desc {
+		position: relative;
+		z-index: 1;
+		margin: 0;
+		font-size: var(--font-size-sm);
+		line-height: var(--leading-relaxed);
+		color: var(--color-text-secondary);
+	}
+
+	@media (max-width: 1080px) {
+		.about-pillars--cols-4 {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	@media (max-width: 960px) {
+		.about-intro__split {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.about-intro__aside {
+			max-width: 22rem;
+		}
+
+		.about-pillars--cols-3 {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+
+	@media (max-width: 600px) {
+		.about-pillars--cols-4 {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.about-pillar,
+		.about-pillar::before,
+		.about-pillar__icon,
+		.about-pillar__title {
+			transition: none;
+		}
+
+		.about-pillar:hover,
+		.about-pillar:hover .about-pillar__icon {
+			transform: none;
+		}
+	}
+</style>

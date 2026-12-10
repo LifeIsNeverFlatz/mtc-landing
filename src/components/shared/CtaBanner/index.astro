@@ -1,0 +1,117 @@
+---
+import type { PageSectionsCtaBannerBlock } from "../../../../emdash-env";
+import Band from "../../ui/Band.astro";
+import ButtonGroup from "../../ui/ButtonGroup.astro";
+import type { CmsButtonItem } from "../../../utils/site-config";
+
+interface Props {
+	block?: PageSectionsCtaBannerBlock;
+	eyebrow?: string | null;
+	heading?: string | null;
+	lead?: string | null;
+	buttons?: CmsButtonItem[] | null;
+	primaryCtaLabel?: string | null;
+	primaryCtaUrl?: string | null;
+	showWhatsappCta?: boolean | null;
+	whatsappNumber: string;
+	registrationUrl: string;
+	whatsappMessage?: string;
+	id?: string;
+	headingId?: string;
+}
+
+const {
+	block,
+	eyebrow,
+	heading,
+	lead,
+	buttons,
+	primaryCtaLabel,
+	primaryCtaUrl,
+	showWhatsappCta,
+	whatsappNumber,
+	registrationUrl,
+	whatsappMessage = "Halo MTC Internasional, saya ingin konsultasi pendaftaran program vokasi.",
+	id = "mulai-karir",
+	headingId = "cta-banner-heading",
+} = Astro.props;
+
+const resolvedEyebrow = eyebrow ?? block?.eyebrow ?? "Let's Get Started";
+const resolvedHeading =
+	heading ?? block?.heading ?? "Siap memulai langkah menuju karir global kamu?";
+const resolvedLead = lead ?? block?.lead ?? null;
+
+const resolvedButtons: CmsButtonItem[] = (() => {
+	if (buttons !== undefined && buttons !== null) return buttons;
+	if (block && Array.isArray(block.buttons)) return block.buttons;
+	const fallback: CmsButtonItem[] = [];
+	const label = primaryCtaLabel || "Daftar Online Sekarang";
+	const to = primaryCtaUrl || "register";
+	fallback.push({ label, to, color: "brand", icon: "arrow" });
+	if (showWhatsappCta !== false) {
+		fallback.push({
+			label: "Konsultasi WhatsApp",
+			to: "whatsapp",
+			color: "outline-light",
+			icon: "whatsapp",
+			new_tab: true,
+		});
+	}
+	return fallback;
+})();
+---
+
+<Band id={id} surface="charcoal" labelledBy={headingId}>
+	<div class="cta-banner">
+		<div class="cta-banner__copy" data-reveal>
+			{resolvedEyebrow && <p class="mtc-kicker">{resolvedEyebrow}</p>}
+			<h2 id={headingId} class="mtc-heading mtc-h2 cta-banner__title">
+				{resolvedHeading}
+			</h2>
+			{resolvedLead && <p class="mtc-lead cta-banner__lead">{resolvedLead}</p>}
+		</div>
+
+		{
+			resolvedButtons.length > 0 && (
+				<div class="cta-banner__actions" data-reveal>
+					<ButtonGroup
+						buttons={resolvedButtons}
+						registrationUrl={registrationUrl}
+						whatsappNumber={whatsappNumber}
+						whatsappMessage={whatsappMessage}
+						defaultColor="brand"
+					/>
+				</div>
+			)
+		}
+	</div>
+</Band>
+
+<style>
+	.cta-banner {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--spacing-8);
+	}
+
+	.cta-banner__copy {
+		display: grid;
+		gap: var(--spacing-3);
+		max-width: 40rem;
+	}
+
+	.cta-banner__actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--spacing-3);
+	}
+
+	.cta-banner__actions :global(a:focus-visible),
+	.cta-banner__actions :global(button:focus-visible) {
+		outline: 2px solid var(--on-charcoal);
+		outline-offset: 3px;
+	}
+</style>

@@ -1,0 +1,338 @@
+---
+import { Image } from "emdash/ui";
+import type { PageSectionsHeroBannerBlock } from "../../../../../emdash-env";
+import ButtonGroup from "../../../../components/ui/ButtonGroup.astro";
+
+interface Props {
+	block: PageSectionsHeroBannerBlock;
+	registrationUrl: string;
+	whatsappNumber: string;
+}
+
+const { block, registrationUrl, whatsappNumber } = Astro.props;
+
+const buttons = block.buttons ?? [];
+const quickFacts = (block.quick_facts ?? []).slice(0, 4);
+---
+
+<section class="hero" aria-labelledby="home-hero-title">
+	<div class="hero__backdrop">
+		{
+			block.hero_image ? (
+				<Image
+					image={block.hero_image}
+					priority
+					sizes="100vw"
+					class="hero__img"
+				/>
+			) : (
+				<div class="hero__fallback-bg" aria-hidden="true" />
+			)
+		}
+		<div class="hero__scrim" aria-hidden="true" />
+	</div>
+
+	<div class="mtc-wrap hero__inner">
+		<div class="hero__content">
+			{block.eyebrow && <p class="mtc-kicker hero__kicker">{block.eyebrow}</p>}
+			<h1 id="home-hero-title" class="mtc-heading mtc-h1 hero__title">
+				<span class="hero__title-line">{block.heading}</span>
+				{
+					block.heading_accent && (
+						<>
+							{" "}
+							<em class="hero__title-accent">{block.heading_accent}</em>
+						</>
+					)
+				}
+			</h1>
+			{block.description && <p class="mtc-lead hero__desc">{block.description}</p>}
+
+			{
+				buttons.length > 0 && (
+					<div class="hero__actions">
+						<ButtonGroup
+							buttons={buttons}
+							registrationUrl={registrationUrl}
+							whatsappNumber={whatsappNumber}
+							defaultColor="brand"
+						/>
+					</div>
+				)
+			}
+		</div>
+
+		{
+			quickFacts.length > 0 && (
+				<dl class="hero__facts" aria-label="Ringkasan fakta MTC Internasional">
+					{quickFacts.map((fact) => (
+						<div class="hero__fact">
+							<dt class="hero__fact-label">{fact.label}</dt>
+							<dd class="hero__fact-value">{fact.value}</dd>
+						</div>
+					))}
+				</dl>
+			)
+		}
+	</div>
+</section>
+
+<style>
+	.hero {
+		position: relative;
+		overflow: hidden;
+		background: var(--surface-charcoal-deep);
+		color: var(--on-charcoal);
+	}
+
+	.hero__backdrop {
+		position: absolute;
+		inset: 0;
+		z-index: 0;
+	}
+
+	.hero__backdrop :global(.hero__img),
+	.hero__backdrop :global(picture),
+	.hero__backdrop :global(img) {
+		width: 100%;
+		height: 100%;
+		max-width: none;
+		max-height: none;
+		object-fit: cover;
+		object-position: center 35%;
+		display: block;
+	}
+
+	.hero__fallback-bg {
+		width: 100%;
+		height: 100%;
+		background:
+			radial-gradient(
+				ellipse 70% 60% at 75% 25%,
+				var(--hero-tint),
+				transparent 70%
+			),
+			var(--hero-gradient);
+	}
+
+	.hero__scrim {
+		position: absolute;
+		inset: 0;
+		background:
+			linear-gradient(
+				100deg,
+				rgb(20 19 24 / 0.92) 0%,
+				rgb(20 19 24 / 0.8) 46%,
+				rgb(20 19 24 / 0.45) 100%
+			),
+			linear-gradient(
+				180deg,
+				rgb(20 19 24 / 0.35) 0%,
+				rgb(20 19 24 / 0.15) 45%,
+				rgb(20 19 24 / 0.88) 100%
+			);
+	}
+
+	.hero__inner {
+		position: relative;
+		z-index: 1;
+		display: grid;
+		gap: clamp(2.5rem, 4vw, 4rem);
+		padding-block: calc(var(--header-height, 5rem) + clamp(2.5rem, 4.5vw, 4.75rem))
+			clamp(2rem, 3vw, 3rem);
+	}
+
+	.hero__content {
+		display: grid;
+		gap: var(--spacing-5);
+		max-width: 44rem;
+	}
+
+	.hero__kicker {
+		color: var(--on-charcoal-accent);
+	}
+
+	.hero__title {
+		color: var(--on-charcoal);
+	}
+
+	.hero__title-line {
+		display: block;
+	}
+
+	.hero__title-accent {
+		display: block;
+		font-style: italic;
+		font-weight: 400;
+		color: var(--on-charcoal-accent-soft);
+	}
+
+	.hero__desc {
+		color: var(--on-charcoal-secondary);
+		max-width: 56ch;
+	}
+
+	.hero__actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--spacing-3);
+		padding-top: var(--spacing-2);
+	}
+
+	.hero__actions :global(a:focus-visible),
+	.hero__actions :global(button:focus-visible) {
+		outline: 2px solid var(--on-charcoal);
+		outline-offset: 3px;
+	}
+
+	/* Quick Facts Strip */
+	.hero__facts {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		margin: 0;
+		border-top: 1px solid rgb(255 255 255 / 0.2);
+		background: rgb(20 19 24 / 0.52);
+		backdrop-filter: blur(8px);
+		-webkit-backdrop-filter: blur(8px);
+	}
+
+	.hero__fact {
+		display: flex;
+		flex-direction: column-reverse;
+		justify-content: space-between;
+		gap: var(--spacing-2);
+		padding: var(--spacing-5);
+		border-inline-end: 1px solid rgb(255 255 255 / 0.14);
+	}
+
+	.hero__fact:last-child {
+		border-inline-end: 0;
+	}
+
+	.hero__fact-value {
+		margin: 0;
+		font-family: var(--font-heading);
+		font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.85rem);
+		font-weight: 500;
+		line-height: 1.1;
+		color: var(--on-charcoal);
+		font-variant-numeric: tabular-nums;
+	}
+
+	.hero__fact-label {
+		font-size: var(--font-size-xs);
+		line-height: 1.45;
+		color: var(--on-charcoal-muted);
+	}
+
+	@media (max-width: 960px) {
+		.hero__facts {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.hero__fact:nth-child(2n) {
+			border-inline-end: 0;
+		}
+
+		.hero__fact:nth-child(-n + 2) {
+			border-bottom: 1px solid rgb(255 255 255 / 0.14);
+		}
+	}
+
+	@media (max-width: 560px) {
+		.hero__facts {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.hero__fact {
+			border-inline-end: 0;
+			border-bottom: 1px solid rgb(255 255 255 / 0.14);
+			padding: var(--spacing-4);
+		}
+
+		.hero__fact:last-child {
+			border-bottom: 0;
+		}
+	}
+
+	@keyframes hero-enter {
+		from {
+			opacity: 0;
+			transform: translate3d(0, 16px, 0);
+		}
+		to {
+			opacity: 1;
+			transform: translate3d(0, 0, 0);
+		}
+	}
+
+	@keyframes hero-facts-fade {
+		from {
+			opacity: 0;
+		}
+		to {
+			opacity: 1;
+		}
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		:global(html.mtc-anim) .hero__kicker,
+		:global(html.mtc-anim) .hero__title,
+		:global(html.mtc-anim) .hero__desc,
+		:global(html.mtc-anim) .hero__actions,
+		:global(html.mtc-anim) .hero__fact {
+			animation: hero-enter 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
+			animation-delay: var(--hero-delay, 0ms);
+		}
+
+		:global(html.mtc-anim) .hero__facts {
+			animation: hero-facts-fade 480ms cubic-bezier(0.22, 1, 0.36, 1) 300ms both;
+		}
+
+		:global(html.mtc-anim) .hero__kicker {
+			--hero-delay: 0ms;
+		}
+
+		:global(html.mtc-anim) .hero__title {
+			--hero-delay: 80ms;
+		}
+
+		:global(html.mtc-anim) .hero__desc {
+			--hero-delay: 160ms;
+		}
+
+		:global(html.mtc-anim) .hero__actions {
+			--hero-delay: 240ms;
+		}
+
+		:global(html.mtc-anim) .hero__fact:nth-child(1) {
+			--hero-delay: 300ms;
+		}
+
+		:global(html.mtc-anim) .hero__fact:nth-child(2) {
+			--hero-delay: 360ms;
+		}
+
+		:global(html.mtc-anim) .hero__fact:nth-child(3) {
+			--hero-delay: 420ms;
+		}
+
+		:global(html.mtc-anim) .hero__fact:nth-child(4) {
+			--hero-delay: 480ms;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.hero__kicker,
+		.hero__title,
+		.hero__desc,
+		.hero__actions,
+		.hero__facts,
+		.hero__fact {
+			opacity: 1 !important;
+			transform: none !important;
+			animation: none !important;
+		}
+	}
+</style>

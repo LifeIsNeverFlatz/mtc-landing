@@ -1,0 +1,868 @@
+---
+import { Image } from "emdash/ui";
+import type { PageSectionsPartnerShowcaseBlock } from "../../../../../emdash-env";
+import Band from "../../../../components/ui/Band.astro";
+import ButtonGroup from "../../../../components/ui/ButtonGroup.astro";
+import SectionHeader from "../../../../components/ui/SectionHeader.astro";
+import type { SiteConfigData } from "../../../../utils/site-config";
+import type { PartnerEntry } from "../../types";
+
+interface Props {
+	block: PageSectionsPartnerShowcaseBlock;
+	partners: PartnerEntry[];
+	siteConfig?: SiteConfigData;
+	surface?: "white" | "grey" | "mist";
+}
+
+const { block, partners, siteConfig, surface = "white" } = Astro.props;
+
+const mode = block.mode ?? "accreditation";
+
+const PARTNER_TYPE_LABELS: Record<PartnerEntry["data"]["partner_type"], string> =
+	{
+		education: "Kampus Eropa",
+		employer: "Mitra Industri",
+		p3mi: "P3MI Resmi",
+		industry: "Jejaring Industri",
+	};
+
+const GROUPED_CATEGORIES: Array<{
+	type: PartnerEntry["data"]["partner_type"];
+	code: string;
+	title: string;
+}> = [
+	{ type: "education", code: "01", title: "Kampus Mitra Eropa" },
+	{ type: "employer", code: "02", title: "User / Grup Hotel" },
+	{ type: "p3mi", code: "03", title: "P3MI Resmi" },
+	{ type: "industry", code: "04", title: "Jejaring Industri Global" },
+];
+
+const primaryPartners = partners
+	.filter((p) => p.data.partner_type !== "industry")
+	.slice(0, 4);
+
+const industryPartners = partners.filter(
+	(p) => p.data.partner_type === "industry",
+);
+
+const marqueeRepeatCount =
+	industryPartners.length > 0
+		? Math.max(3, Math.ceil(16 / industryPartners.length))
+		: 0;
+
+const marqueeTrackItems = Array.from(
+	{ length: marqueeRepeatCount },
+	(_, cycleIdx) =>
+		industryPartners.map((partner) => ({ partner, cycleIdx })),
+).flat();
+
+const marqueeDurationSeconds = Math.max(30, marqueeTrackItems.length * 3);
+
+const groupedPartners = GROUPED_CATEGORIES.map((category) => ({
+	...category,
+	items: partners.filter((p) => p.data.partner_type === category.type),
+})).filter((group) => group.items.length > 0);
+---
+
+<Band id="kemitraan" surface={surface} labelledBy="partners-heading" class="partners-band">
+	{
+		mode === "grouped" ? (
+			<>
+				<SectionHeader
+					kicker={block.eyebrow}
+					title={block.heading}
+					lead={block.intro}
+					titleId="partners-heading"
+				>
+					{
+						block.buttons && block.buttons.length > 0 && (
+							<ButtonGroup
+								slot="actions"
+								buttons={block.buttons}
+								registrationUrl={siteConfig?.registrationUrl}
+								whatsappNumber={siteConfig?.whatsappNumber}
+								defaultColor="link"
+							/>
+						)
+					}
+				</SectionHeader>
+
+				{groupedPartners.length > 0 ? (
+					<div class="partner-groups">
+						{groupedPartners.map((group) => (
+							<section
+								class="partner-group"
+								aria-labelledby={`partner-group-${group.type}`}
+							>
+								<div class="partner-group__head" data-reveal>
+									<span class="mtc-mono partner-group__code">
+										{group.code}
+									</span>
+									<h3
+										id={`partner-group-${group.type}`}
+										class="mtc-heading mtc-h3 partner-group__title"
+									>
+										{group.title}
+									</h3>
+									<span class="mtc-mono partner-group__count">
+										{group.items.length} Mitra
+									</span>
+								</div>
+
+								{group.type === "industry" ? (
+									<ul class="mtc-grid-4 industry-group-grid">
+										{group.items.map((partner) => (
+											<li class="industry-group-card" data-reveal>
+												{partner.data.logo ? (
+													<div
+														class="industry-group-card__logo"
+														{...partner.edit.logo}
+													>
+														<Image
+															image={partner.data.logo}
+															sizes="180px"
+														/>
+													</div>
+												) : (
+													<div class="industry-group-card__logo industry-group-card__logo--empty">
+														<span class="mtc-mono">
+															{partner.data.name.slice(0, 3)}
+														</span>
+													</div>
+												)}
+												<div class="industry-group-card__meta">
+													<span
+														class="industry-group-card__name"
+														{...partner.edit.name}
+													>
+														{partner.data.name}
+													</span>
+													{partner.data.country && (
+														<span class="mtc-mono industry-group-card__country">
+															{partner.data.country}
+														</span>
+													)}
+												</div>
+											</li>
+										))}
+									</ul>
+								) : (
+									<div class="mtc-grid-2 partners-grid">
+										{group.items.map((partner) => (
+											<article class="partner-card" data-reveal>
+												<div class="partner-card__head">
+													{partner.data.logo ? (
+														<div
+															class="partner-card__logo"
+															{...partner.edit.logo}
+														>
+															<Image
+																image={partner.data.logo}
+																sizes="120px"
+															/>
+														</div>
+													) : (
+														<div class="partner-card__logo partner-card__logo--empty">
+															<span class="mtc-mono">
+																{partner.data.name.slice(0, 3)}
+															</span>
+														</div>
+													)}
+													<div class="partner-card__badges">
+														<span class="mtc-mono partner-pill partner-pill--type">
+															{PARTNER_TYPE_LABELS[partner.data.partner_type]}
+														</span>
+														{partner.data.country && (
+															<span class="mtc-mono partner-pill partner-pill--country">
+																{partner.data.country}
+															</span>
+														)}
+													</div>
+												</div>
+
+												<h4
+													class="mtc-heading mtc-h3 partner-card__name"
+													{...partner.edit.name}
+												>
+													{partner.data.website_url ? (
+														<a
+															href={partner.data.website_url}
+															target="_blank"
+															rel="noopener noreferrer"
+															class="partner-card__link"
+														>
+															<span>{partner.data.name}</span>
+															<svg
+																class="partner-card__ext"
+																viewBox="0 0 24 24"
+																fill="none"
+																stroke="currentColor"
+																stroke-width="2"
+																stroke-linecap="round"
+																stroke-linejoin="round"
+																aria-hidden="true"
+															>
+																<path d="M7 17 17 7" />
+																<path d="M7 7h10v10" />
+															</svg>
+														</a>
+													) : (
+														partner.data.name
+													)}
+												</h4>
+
+												{partner.data.summary && (
+													<p
+														class="partner-card__summary"
+														{...partner.edit.summary}
+													>
+														{partner.data.summary}
+													</p>
+												)}
+											</article>
+										))}
+									</div>
+								)}
+							</section>
+						))}
+					</div>
+				) : (
+					<div class="mtc-card partner-empty">
+						<p class="partner-card__summary">
+							Data mitra resmi belum tersedia. Tambahkan entri pada koleksi Partners di admin EmDash.
+						</p>
+					</div>
+				)}
+			</>
+		) : (
+			<>
+				<div class="partners-split">
+					<div class="partners-intro" data-reveal>
+						{block.eyebrow && <p class="mtc-kicker">{block.eyebrow}</p>}
+						<h2 id="partners-heading" class="mtc-heading mtc-h2">
+							{block.heading}
+						</h2>
+						{block.intro && <p class="mtc-lead">{block.intro}</p>}
+						{
+							block.buttons && block.buttons.length > 0 && (
+								<div class="partners-intro__action">
+									<ButtonGroup
+										buttons={block.buttons}
+										registrationUrl={siteConfig?.registrationUrl}
+										whatsappNumber={siteConfig?.whatsappNumber}
+										defaultColor="link"
+									/>
+								</div>
+							)
+						}
+					</div>
+
+					<div class="partners-main">
+						{
+							primaryPartners.length > 0 ? (
+								<div class="mtc-grid-2 partners-grid">
+									{primaryPartners.map((partner) => {
+										const typeLabel =
+											PARTNER_TYPE_LABELS[partner.data.partner_type] ?? "Mitra";
+										return (
+											<article class="partner-card" data-reveal>
+												<div class="partner-card__head">
+													{partner.data.logo ? (
+														<div class="partner-card__logo" {...partner.edit.logo}>
+															<Image
+																image={partner.data.logo}
+																sizes="120px"
+															/>
+														</div>
+													) : (
+														<div class="partner-card__logo partner-card__logo--empty">
+															<span class="mtc-mono">{partner.data.name.slice(0, 3)}</span>
+														</div>
+													)}
+													<div class="partner-card__badges">
+														<span class="mtc-mono partner-pill partner-pill--type">
+															{typeLabel}
+														</span>
+														{partner.data.country && (
+															<span class="mtc-mono partner-pill partner-pill--country">
+																{partner.data.country}
+															</span>
+														)}
+													</div>
+												</div>
+
+												<h3
+													class="mtc-heading mtc-h3 partner-card__name"
+													{...partner.edit.name}
+												>
+													{partner.data.website_url ? (
+														<a
+															href={partner.data.website_url}
+															target="_blank"
+															rel="noopener noreferrer"
+															class="partner-card__link"
+														>
+															<span>{partner.data.name}</span>
+															<svg
+																class="partner-card__ext"
+																viewBox="0 0 24 24"
+																fill="none"
+																stroke="currentColor"
+																stroke-width="2"
+																stroke-linecap="round"
+																stroke-linejoin="round"
+																aria-hidden="true"
+															>
+																<path d="M7 17 17 7" />
+																<path d="M7 7h10v10" />
+															</svg>
+														</a>
+													) : (
+														partner.data.name
+													)}
+												</h3>
+
+												{partner.data.summary && (
+													<p class="partner-card__summary" {...partner.edit.summary}>
+														{partner.data.summary}
+													</p>
+												)}
+											</article>
+										);
+									})}
+								</div>
+							) : (
+								<div class="mtc-card partner-empty">
+									<p class="partner-card__summary">
+										Data mitra resmi belum tersedia. Tambahkan entri pada koleksi Partners di admin EmDash.
+									</p>
+								</div>
+							)
+						}
+					</div>
+				</div>
+
+				{
+					industryPartners.length > 0 && (
+						<div
+							class="industry-strip"
+							aria-label="Mitra industri perhotelan"
+							data-reveal
+							style={`--marquee-duration: ${marqueeDurationSeconds}s;`}
+						>
+							<p class="mtc-mono industry-strip__label">
+								Jejaring Mitra Industri &amp; Penempatan Global
+							</p>
+							<div class="industry-strip__viewport">
+								<div class="industry-strip__track">
+									<ul class="industry-strip__list">
+										{marqueeTrackItems.map(({ partner, cycleIdx }) => (
+											<li
+												class:list={[
+													"industry-strip__item",
+													cycleIdx > 0 && "industry-strip__item--repeat",
+												]}
+												aria-hidden={cycleIdx > 0 ? "true" : undefined}
+												{...(cycleIdx === 0 ? partner.edit.name : {})}
+											>
+												{partner.data.logo ? (
+													<div class="industry-strip__logo">
+														<Image
+															image={partner.data.logo}
+															alt={
+																cycleIdx === 0
+																	? partner.data.logo.alt || partner.data.name
+																	: ""
+															}
+															sizes="160px"
+														/>
+													</div>
+												) : (
+													<span class="industry-strip__text">{partner.data.name}</span>
+												)}
+											</li>
+										))}
+									</ul>
+									<ul
+										class="industry-strip__list industry-strip__list--clone"
+										aria-hidden="true"
+									>
+										{marqueeTrackItems.map(({ partner }) => (
+											<li class="industry-strip__item">
+												{partner.data.logo ? (
+													<div class="industry-strip__logo">
+														<Image
+															image={partner.data.logo}
+															alt=""
+															sizes="160px"
+														/>
+													</div>
+												) : (
+													<span class="industry-strip__text">{partner.data.name}</span>
+												)}
+											</li>
+										))}
+									</ul>
+								</div>
+							</div>
+						</div>
+					)
+				}
+			</>
+		)
+	}
+</Band>
+
+<style>
+	:global(.partners-band) {
+		overflow-x: clip;
+	}
+
+	.partners-split {
+		display: grid;
+		grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.35fr);
+		align-items: start;
+		gap: clamp(2rem, 4vw, 4rem);
+	}
+
+	.partners-intro {
+		display: grid;
+		gap: var(--spacing-4);
+	}
+
+	.partners-intro__action {
+		padding-top: var(--spacing-2);
+	}
+
+	/* Grouped mode styles */
+	.partner-groups {
+		display: grid;
+		gap: var(--spacing-10);
+	}
+
+	.partner-group {
+		display: grid;
+		gap: var(--spacing-5);
+		padding-top: var(--spacing-6);
+		border-top: 1px solid var(--color-border);
+	}
+
+	.partner-group:first-child {
+		padding-top: 0;
+		border-top: 0;
+	}
+
+	.partner-group__head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--spacing-3);
+	}
+
+	.partner-group__code {
+		padding: 0.25rem 0.65rem;
+		border-radius: var(--radius-full);
+		background: var(--surface-mist);
+		border: 1px solid var(--surface-mist-border);
+		color: var(--color-brand);
+		font-weight: 600;
+	}
+
+	.partner-group__title {
+		margin: 0;
+		color: var(--color-text);
+	}
+
+	.partner-group__count {
+		margin-inline-start: auto;
+		padding: 0.25rem 0.7rem;
+		border-radius: var(--radius-full);
+		background: var(--color-surface);
+		border: 1px solid var(--color-border);
+		color: var(--color-text-secondary);
+	}
+
+	.industry-group-grid {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.industry-group-card {
+		display: grid;
+		align-content: space-between;
+		gap: var(--spacing-3);
+		padding: var(--spacing-4);
+		border-radius: var(--radius-xl);
+		background: var(--color-surface);
+		border: 1px solid var(--color-border);
+		box-shadow: var(--shadow-card);
+		transition:
+			transform 220ms ease,
+			box-shadow 220ms ease,
+			border-color 220ms ease;
+	}
+
+	.industry-group-card:hover {
+		transform: translateY(-2px);
+		box-shadow: var(--shadow-card-hover);
+		border-color: var(--surface-mist-border);
+	}
+
+	.industry-group-card__logo {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		height: 3.75rem;
+		padding: var(--spacing-2) var(--spacing-3);
+		background: var(--surface-logo-plate);
+		border: 1px solid var(--color-border-subtle);
+		border-radius: var(--radius-lg);
+	}
+
+	.industry-group-card__logo :global(img) {
+		width: auto;
+		height: 100%;
+		max-width: 100%;
+		max-height: 2.75rem;
+		object-fit: contain;
+	}
+
+	.industry-group-card__logo--empty {
+		background: var(--surface-mist);
+	}
+
+	.industry-group-card__meta {
+		display: grid;
+		gap: 0.2rem;
+	}
+
+	.industry-group-card__name {
+		font-size: var(--font-size-sm);
+		font-weight: 600;
+		color: var(--color-text);
+	}
+
+	.industry-group-card__country {
+		font-size: 0.68rem;
+		color: var(--color-muted);
+	}
+
+	/* Primary Partner Cards (21st.dev Logo Cloud / Hairline Cards) */
+	.partner-card {
+		position: relative;
+		overflow: hidden;
+		display: grid;
+		align-content: start;
+		gap: var(--spacing-3);
+		padding: var(--spacing-6);
+		border-radius: var(--radius-xl);
+		background: var(--color-surface);
+		border: 1px solid var(--color-border);
+		box-shadow: var(--shadow-card);
+		transition:
+			transform 240ms ease,
+			box-shadow 240ms ease,
+			border-color 240ms ease;
+	}
+
+	.partner-card::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+		background: linear-gradient(180deg, var(--surface-mist) 0%, transparent 72%);
+		opacity: 0;
+		transition: opacity 240ms ease;
+	}
+
+	.partner-card:hover {
+		transform: translateY(-3px);
+		box-shadow: var(--shadow-card-hover);
+		border-color: var(--surface-mist-border);
+	}
+
+	.partner-card:hover::before {
+		opacity: 1;
+	}
+
+	.partner-card__head {
+		position: relative;
+		z-index: 1;
+		display: grid;
+		justify-items: start;
+		gap: var(--spacing-3);
+	}
+
+	.partner-card__logo {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 6rem;
+		height: 3.5rem;
+		padding: 0.45rem 0.75rem;
+		background: var(--surface-logo-plate);
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-lg);
+		overflow: hidden;
+		flex-shrink: 0;
+		transition: border-color 220ms ease;
+	}
+
+	.partner-card:hover .partner-card__logo {
+		border-color: var(--surface-mist-border);
+	}
+
+	.partner-card__logo :global(img) {
+		width: 100%;
+		height: 100%;
+		max-width: none;
+		max-height: none;
+		object-fit: contain;
+	}
+
+	.partner-card__logo--empty {
+		background: var(--surface-mist);
+		color: var(--color-brand);
+	}
+
+	.partner-card__badges {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--spacing-2);
+		justify-content: flex-start;
+	}
+
+	.partner-pill {
+		display: inline-flex;
+		align-items: center;
+		padding: 0.22rem 0.65rem;
+		border-radius: var(--radius-full);
+		font-weight: 600;
+	}
+
+	.partner-pill--type {
+		background: var(--surface-mist);
+		border: 1px solid var(--surface-mist-border);
+		color: var(--color-brand);
+	}
+
+	.partner-pill--country {
+		background: var(--color-fill);
+		border: 1px solid var(--color-border);
+		color: var(--color-text-secondary);
+	}
+
+	.partner-card__name {
+		position: relative;
+		z-index: 1;
+		margin: 0;
+		font-size: var(--font-size-lg);
+		color: var(--color-text);
+		transition: color 220ms ease;
+	}
+
+	.partner-card:hover .partner-card__name {
+		color: var(--color-brand);
+	}
+
+	.partner-card__link {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.partner-card__link:hover {
+		color: var(--color-brand);
+	}
+
+	.partner-card__ext {
+		width: 0.95rem;
+		height: 0.95rem;
+		color: var(--color-muted);
+		flex-shrink: 0;
+		transition:
+			transform 200ms ease,
+			color 200ms ease;
+	}
+
+	.partner-card__link:hover .partner-card__ext,
+	.partner-card:hover .partner-card__ext {
+		color: var(--color-brand);
+		transform: translate(2px, -2px);
+	}
+
+	.partner-card__summary {
+		position: relative;
+		z-index: 1;
+		margin: 0;
+		font-size: var(--font-size-sm);
+		line-height: var(--leading-relaxed);
+		color: var(--color-text-secondary);
+	}
+
+	.partner-empty {
+		padding: var(--spacing-6);
+		border-radius: var(--radius-xl);
+	}
+
+	/* Industry Logo Marquee Strip */
+	.industry-strip {
+		margin-top: clamp(2.5rem, 4vw, 3.5rem);
+		padding-top: var(--spacing-8);
+		border-top: 1px solid var(--color-border);
+		display: grid;
+		gap: var(--spacing-5);
+		min-width: 0;
+	}
+
+	.industry-strip__viewport {
+		position: relative;
+		width: 100vw;
+		margin-inline: calc(50% - 50vw);
+		padding-block: var(--spacing-2);
+		overflow: hidden;
+		mask-image: linear-gradient(
+			to right,
+			transparent 0%,
+			#000 3%,
+			#000 97%,
+			transparent 100%
+		);
+		-webkit-mask-image: linear-gradient(
+			to right,
+			transparent 0%,
+			#000 3%,
+			#000 97%,
+			transparent 100%
+		);
+	}
+
+	.industry-strip__track {
+		display: flex;
+		width: max-content;
+		will-change: transform;
+		animation: industry-marquee var(--marquee-duration, 42s) linear infinite;
+	}
+
+	.industry-strip__viewport:hover .industry-strip__track,
+	.industry-strip__viewport:focus-within .industry-strip__track {
+		animation-play-state: paused;
+	}
+
+	@keyframes industry-marquee {
+		from {
+			transform: translate3d(0, 0, 0);
+		}
+		to {
+			transform: translate3d(-50%, 0, 0);
+		}
+	}
+
+	.industry-strip__list {
+		display: flex;
+		align-items: stretch;
+		gap: var(--spacing-4);
+		padding: 0;
+		padding-inline-end: var(--spacing-4);
+		margin: 0;
+		list-style: none;
+	}
+
+	.industry-strip__item {
+		flex: 0 0 clamp(10rem, 15vw, 12.5rem);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		min-height: 4.75rem;
+		padding: var(--spacing-3) var(--spacing-4);
+		background: var(--surface-logo-plate);
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-xl);
+		box-shadow: var(--shadow-card);
+		transition:
+			border-color 220ms ease,
+			box-shadow 220ms ease,
+			transform 220ms ease;
+	}
+
+	.industry-strip__item:hover {
+		border-color: var(--surface-mist-border);
+		box-shadow: var(--shadow-card-hover);
+		transform: translateY(-2px);
+	}
+
+	.industry-strip__logo {
+		width: 100%;
+		height: 2.75rem;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+
+	.industry-strip__logo :global(img) {
+		width: auto;
+		height: 100%;
+		max-width: 100%;
+		max-height: 2.75rem;
+		object-fit: contain;
+	}
+
+	.industry-strip__text {
+		font-size: var(--font-size-xs);
+		font-weight: 600;
+		color: var(--on-logo-plate);
+		text-align: center;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.partner-card,
+		.partner-card::before,
+		.partner-card__logo,
+		.partner-card__name,
+		.partner-card__ext,
+		.industry-group-card,
+		.industry-strip__item {
+			transition: none;
+		}
+
+		.partner-card:hover,
+		.partner-card:hover .partner-card__ext,
+		.industry-group-card:hover,
+		.industry-strip__item:hover {
+			transform: none;
+		}
+
+		.industry-strip__list--clone,
+		.industry-strip__item--repeat {
+			display: none;
+		}
+
+		.industry-strip__viewport {
+			width: 100%;
+			margin-inline: 0;
+			overflow: visible;
+			mask-image: none;
+			-webkit-mask-image: none;
+		}
+
+		.industry-strip__track {
+			width: auto;
+			animation: none;
+			transform: none;
+		}
+
+		.industry-strip__list {
+			flex-wrap: wrap;
+			padding-inline-end: 0;
+		}
+	}
+
+	@media (max-width: 960px) {
+		.partners-split {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+</style>

@@ -31,4 +31,56 @@
 */
 
 :root {
+	/* Lock site to Light Mode only (overrides @layer base color-scheme: light dark in tokens.css) */
+	color-scheme: light;
+
+	/* MTC brand primary — official HSL triplet. Do not substitute another accent. */
+	--primary: 217.5 57.8% 32.5%;
+	--primary-hover: 217.5 57.8% 25.5%;
+
+	--color-brand: hsl(var(--primary));
+	--color-brand-hover: hsl(var(--primary-hover));
+	--color-on-brand: #ffffff;
+	--brand-fixed: hsl(var(--primary));
+	--brand-fixed-hover: hsl(var(--primary-hover));
+	--on-brand-fixed: #ffffff;
+	--color-brand-ring: color-mix(in srgb, var(--color-brand) 30%, transparent);
+
+	/* Swiss Hospitality architectural surfaces (Light Mode) */
+	--surface-grey: #f2f2f2;
+	--surface-mist: hsl(217.5 45% 95%);
+	--surface-mist-border: hsl(217.5 34% 80%);
+	--surface-charcoal: #2f2d32;
+	--surface-charcoal-deep: #222024;
+	--surface-logo-plate: #ffffff;
+	--on-logo-plate: #171717;
+
+	/* Charcoal surface typography & accents */
+	--on-charcoal: #f7f6f8;
+	--on-charcoal-secondary: #e2dfe7;
+	--on-charcoal-muted: #c2bfc7;
+	--on-charcoal-link: hsl(217.5 80% 76%);
+	--on-charcoal-accent: hsl(217.5 85% 78%);
+	--on-charcoal-accent-soft: hsl(217.5 85% 82%);
+	--on-charcoal-accent-border: hsl(217.5 85% 74%);
+	--on-charcoal-accent-border-soft: hsl(217.5 85% 74% / 0.65);
+	--on-charcoal-pill-bg: hsl(var(--primary) / 0.78);
+
+	/* Hero & banner atmospheric backdrop */
+	--hero-gradient: linear-gradient(135deg, #1b1a1f 0%, #2b2930 100%);
+	--hero-tint: hsl(217.5 45% 24% / 0.55);
+	--hero-tint-soft: hsl(217.5 45% 24% / 0.45);
+
+	/* Semantic validation & rating tokens */
+	--color-danger: #b42318;
+	--color-danger-border: #b42318;
+	--color-danger-bg: #fef3f2;
+	--color-rating: #b45309;
+
+	/* Humanist editorial serif heading (Source Serif 4) — bobot diturunkan per AGENTS.md */
+	--font-weight-heading: 500;
+	--font-weight-display: 500;
+
+	/* Crisp architectural corner token (without mutating prose --radius-sm / --radius) */
+	--radius-sharp: 2px;
 }

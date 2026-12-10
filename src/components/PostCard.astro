@@ -13,6 +13,8 @@ interface Props {
 	headingLevel?: 2 | 3;
 	/** Load the image eagerly; use for the largest image above the fold. */
 	priority?: boolean;
+	/** Enable scroll-reveal transition via Base.astro observer. */
+	reveal?: boolean;
 }
 
 const {
@@ -21,12 +23,13 @@ const {
 	variant = "card",
 	headingLevel = 2,
 	priority = false,
+	reveal = false,
 } = Astro.props;
 
 const Heading = `h${headingLevel}` as const;
 const href = `/posts/${post.id}`;
 const titleId = `post-${variant}-${post.id}`;
-const title = post.data.title || "Untitled";
+const title = post.data.title || "Tanpa Judul";
 const publishedAt = post.data.publishedAt ?? null;
 const readingTime = formatReadingTime(getReadingTime(post.data.content));
 const bylines = post.data.bylines ?? [];
@@ -39,7 +42,10 @@ const sizes = {
 }[variant];
 ---
 
-<article class:list={["post", `post--${variant}`]}>
+<article
+	class:list={["post", `post--${variant}`]}
+	data-reveal={reveal ? "" : undefined}
+>
 	<a href={href} class="post__media" tabindex="-1" aria-hidden="true">
 		{
 			post.data.featured_image ? (
@@ -80,7 +86,7 @@ const sizes = {
 			{
 				variant === "feature" && (
 					<span class="post__cta arrow-link" aria-hidden="true">
-						Read article
+						Baca selengkapnya
 						<svg
 							viewBox="0 0 24 24"
 							fill="none"
@@ -105,7 +111,7 @@ const sizes = {
 						size={variant === "feature" ? "sm" : "xs"}
 					/>
 					{visibleTags.length > 0 && (
-						<ul class="chips post__tags" aria-label="Tags">
+						<ul class="chips post__tags" aria-label="Tag">
 							{visibleTags.map((tag) => (
 								<li>
 									<a href={`/tag/${tag.slug}`} class="chip">
@@ -233,7 +239,13 @@ const sizes = {
 		text-decoration-thickness: 1px;
 		text-decoration-color: transparent;
 		text-underline-offset: 0.18em;
-		transition: text-decoration-color var(--transition-fast);
+		transition:
+			color var(--transition-fast),
+			text-decoration-color var(--transition-fast);
+	}
+
+	.post:has(.post__link:hover, .post__media:hover) .post__title {
+		color: var(--color-brand);
 	}
 
 	.post__excerpt {
@@ -276,10 +288,17 @@ const sizes = {
 		padding: var(--card-padding);
 		border-radius: var(--radius-xl);
 		background: var(--color-surface);
+		border: 1px solid var(--color-border);
 		box-shadow: var(--shadow-card);
+		transition:
+			transform 240ms ease,
+			box-shadow 240ms ease,
+			border-color 240ms ease;
 	}
 
 	.post--card:has(.post__link:hover, .post__media:hover) {
+		transform: translateY(-3px);
+		border-color: var(--surface-mist-border);
 		box-shadow: var(--shadow-card-hover);
 	}
 
@@ -444,6 +463,21 @@ const sizes = {
 		.post--row {
 			grid-template-columns: minmax(0, 1fr) 4.5rem;
 			gap: var(--spacing-3);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.post--card,
+		.post__image :global(img) {
+			transition: none;
+		}
+
+		.post--card:has(.post__link:hover, .post__media:hover) {
+			transform: none;
+		}
+
+		.post:has(.post__link:hover, .post__media:hover) .post__image :global(img) {
+			scale: none;
 		}
 	}
 </style>

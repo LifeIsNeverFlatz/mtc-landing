@@ -1,0 +1,343 @@
+---
+import type { ContentEntry, InferCollectionData } from "emdash";
+import { Image } from "emdash/ui";
+
+interface Props {
+	program: ContentEntry<InferCollectionData<"programs">>;
+	index?: number;
+	headingLevel?: 2 | 3;
+	featured?: boolean;
+}
+
+const { program, headingLevel = 3, featured = false } = Astro.props;
+
+const Heading = `h${headingLevel}` as const;
+const href = `/programs/${program.id}`;
+const rawEyebrow = program.data.eyebrow?.trim() ?? "";
+const eyebrowLabel =
+	rawEyebrow.replace(/^program\s+\d+\s*[•\-–—|:]\s*/i, "").trim() ||
+	rawEyebrow ||
+	"Program Vokasi";
+const prospects = (program.data.career_prospects ?? []).slice(0, 3);
+const imageSizes = featured
+	? "(min-width: 1024px) 580px, (min-width: 680px) 46vw, 100vw"
+	: "(min-width: 1024px) 380px, (min-width: 680px) 46vw, 100vw";
+---
+
+<article
+	class:list={["program-card", featured && "program-card--featured"]}
+	data-reveal
+>
+	<div class="program-card__media-wrap">
+		<div class="program-card__media" {...program.edit.featured_image}>
+			{
+				program.data.featured_image && (
+					<Image image={program.data.featured_image} sizes={imageSizes} />
+				)
+			}
+			<span class="program-card__scrim" aria-hidden="true" />
+		</div>
+
+		{
+			program.data.duration && (
+				<div class="program-card__badges" aria-hidden="true">
+					<span class="mtc-mono program-card__duration" {...program.edit.duration}>
+						{program.data.duration}
+					</span>
+				</div>
+			)
+		}
+	</div>
+
+	<div class="program-card__body">
+		<p class="mtc-mono program-card__eyebrow" {...program.edit.eyebrow}>
+			{eyebrowLabel}
+		</p>
+
+		<Heading class="mtc-heading mtc-h3 program-card__title">
+			<a href={href} class="program-card__link" {...program.edit.title}>
+				{program.data.title}
+			</a>
+		</Heading>
+
+		<p class="program-card__desc" {...program.edit.short_description}>
+			{program.data.short_description}
+		</p>
+
+		{
+			prospects.length > 0 && (
+				<ul class="program-card__prospects" aria-label="Prospek karir">
+					{prospects.map((prospect) => (
+						<li class="program-card__chip">{prospect.role}</li>
+					))}
+				</ul>
+			)
+		}
+
+		<div class="program-card__footer" aria-hidden="true">
+			<span class="program-card__cta-text">Lihat silabus &amp; prospek</span>
+			<span class="program-card__cta-circle">
+				<svg
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+				>
+					<path d="M5 12h14" />
+					<path d="m12 5 7 7-7 7" />
+				</svg>
+			</span>
+		</div>
+	</div>
+</article>
+
+<style>
+	/* Modern Elevated Card (21st.dev Bento Features + Concentric Inset Media) */
+	.program-card {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		height: 100%;
+		min-width: 0;
+		padding: var(--spacing-3);
+		border-radius: var(--radius-xl);
+		background: var(--color-surface);
+		border: 1px solid var(--color-border);
+		box-shadow: var(--shadow-card);
+		transition:
+			transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
+			border-color var(--transition-fast),
+			box-shadow 360ms cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	.program-card:hover {
+		transform: translate3d(0, -4px, 0);
+		border-color: var(--surface-mist-border);
+		box-shadow: var(--shadow-card-hover);
+	}
+
+	.program-card:has(.program-card__link:focus-visible) {
+		outline: 2px solid var(--color-brand);
+		outline-offset: 2px;
+	}
+
+	@supports selector(:has(*)) {
+		.program-card__link:focus-visible {
+			outline: none;
+		}
+	}
+
+	/* Concentric Inset Photo Frame */
+	.program-card__media-wrap {
+		position: relative;
+		border-radius: var(--radius-lg);
+		overflow: hidden;
+		background: var(--surface-grey);
+	}
+
+	.program-card__media {
+		position: relative;
+		aspect-ratio: 16 / 10;
+		width: 100%;
+		overflow: hidden;
+	}
+
+	.program-card--featured .program-card__media {
+		aspect-ratio: 16 / 9;
+	}
+
+	.program-card__media :global(picture),
+	.program-card__media :global(img) {
+		width: 100%;
+		height: 100%;
+		max-width: none;
+		max-height: none;
+		object-fit: cover;
+		object-position: center 22%;
+		display: block;
+		transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	.program-card:hover .program-card__media :global(img),
+	.program-card:focus-within .program-card__media :global(img) {
+		transform: scale(1.05);
+	}
+
+	.program-card__scrim {
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(
+			180deg,
+			rgb(16 15 20 / 0.36) 0%,
+			transparent 42%,
+			rgb(16 15 20 / 0.14) 100%
+		);
+		pointer-events: none;
+	}
+
+	/* Floating Frosted Badge over Photo */
+	.program-card__badges {
+		position: absolute;
+		top: var(--spacing-3);
+		inset-inline: var(--spacing-3);
+		z-index: 2;
+		display: flex;
+		align-items: center;
+		justify-content: flex-end;
+		gap: var(--spacing-2);
+		pointer-events: none;
+	}
+
+	.program-card__duration {
+		padding: 0.3rem 0.72rem;
+		border-radius: var(--radius-full);
+		background: rgb(20 19 24 / 0.72);
+		border: 1px solid rgb(255 255 255 / 0.22);
+		backdrop-filter: blur(8px);
+		-webkit-backdrop-filter: blur(8px);
+		color: var(--on-charcoal);
+		font-size: 0.64rem;
+		letter-spacing: var(--tracking-wider);
+		font-variant-numeric: tabular-nums;
+		white-space: nowrap;
+	}
+
+	/* Card Body */
+	.program-card__body {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		gap: var(--spacing-3);
+		padding: var(--spacing-5) var(--spacing-3) var(--spacing-3);
+	}
+
+	.program-card__eyebrow {
+		margin: 0;
+		color: var(--color-brand);
+		font-size: 0.68rem;
+		font-weight: 600;
+		letter-spacing: var(--tracking-wider);
+	}
+
+	.program-card__title {
+		color: var(--color-text);
+		transition: color var(--transition-fast);
+	}
+
+	.program-card--featured .program-card__title {
+		font-size: clamp(1.35rem, 1.15rem + 0.65vw, 1.7rem);
+	}
+
+	.program-card__link {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	/* Stretches clickable area across the whole card without nested links */
+	.program-card__link::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		z-index: 1;
+	}
+
+	.program-card:hover .program-card__title {
+		color: var(--color-brand);
+	}
+
+	.program-card__desc {
+		font-size: var(--font-size-sm);
+		line-height: var(--leading-relaxed);
+		color: var(--color-text-secondary);
+		max-width: 52ch;
+	}
+
+	.program-card__prospects {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem;
+		list-style: none;
+		margin: var(--spacing-1) 0 0;
+		padding: 0;
+	}
+
+	.program-card__chip {
+		padding: 0.28rem 0.68rem;
+		border-radius: var(--radius-full);
+		background: var(--surface-mist);
+		border: 1px solid var(--surface-mist-border);
+		font-size: 0.72rem;
+		font-weight: 500;
+		line-height: 1.3;
+		color: var(--color-brand);
+	}
+
+	/* Interactive Footer with Circular Arrow Button */
+	.program-card__footer {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--spacing-3);
+		margin-top: auto;
+		padding-top: var(--spacing-4);
+		border-top: 1px solid var(--color-border-subtle);
+	}
+
+	.program-card__cta-text {
+		font-size: var(--font-size-xs);
+		font-weight: 600;
+		letter-spacing: 0.015em;
+		color: var(--color-text);
+		transition: color var(--transition-fast);
+	}
+
+	.program-card__cta-circle {
+		display: inline-grid;
+		place-items: center;
+		width: 2rem;
+		height: 2rem;
+		border-radius: var(--radius-full);
+		background: var(--color-fill);
+		border: 1px solid var(--color-border);
+		color: var(--color-text);
+		flex-shrink: 0;
+		transition:
+			background-color var(--transition-fast),
+			border-color var(--transition-fast),
+			color var(--transition-fast),
+			transform var(--transition-fast);
+	}
+
+	.program-card__cta-circle svg {
+		width: 14px;
+		height: 14px;
+		transition: translate var(--transition-fast);
+	}
+
+	.program-card:hover .program-card__cta-text {
+		color: var(--color-brand);
+	}
+
+	.program-card:hover .program-card__cta-circle {
+		background: var(--color-brand);
+		border-color: var(--color-brand);
+		color: var(--color-on-brand);
+	}
+
+	.program-card:hover .program-card__cta-circle svg {
+		translate: 2px 0;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.program-card,
+		.program-card__media :global(img),
+		.program-card__cta-circle,
+		.program-card__cta-circle svg {
+			transition: none !important;
+			transform: none !important;
+			translate: none !important;
+		}
+	}
+</style>

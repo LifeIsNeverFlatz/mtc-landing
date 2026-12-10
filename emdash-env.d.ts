@@ -3,14 +3,326 @@
 
 /// <reference types="emdash/locals" />
 
-import type { BylineSummary, ContentBylineCredit, TaxonomyTerm, PortableTextBlock } from "emdash";
+import type { BylineSummary, ContentBylineCredit, TaxonomyTerm, PortableTextBlock, ReferencePage } from "emdash";
+
+export interface PageSectionsHeroBannerV1Block {
+  _type: "hero_banner";
+  _version: 1;
+  _key: string;
+  "eyebrow"?: string | null;
+  "heading": string;
+  "heading_accent"?: string | null;
+  "description"?: string | null;
+  "hero_image"?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } } | null;
+  "quick_facts"?: { "value": string; "label": string }[] | null;
+  "buttons"?: { "label": string; "to": string; "color"?: "brand" | "dark" | "outline" | "outline-light" | "link" | null; "icon"?: "arrow" | "none" | "whatsapp" | "external" | null; "new_tab"?: boolean | null }[] | null;
+}
+
+export type PageSectionsHeroBannerBlock = PageSectionsHeroBannerV1Block;
+
+export interface PageSectionsPageHeaderV1Block {
+  _type: "page_header";
+  _version: 1;
+  _key: string;
+  "eyebrow"?: string | null;
+  "heading": string;
+  "lead"?: string | null;
+  "theme"?: "charcoal" | "white" | "grey" | null;
+  "background_image"?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } } | null;
+}
+
+export type PageSectionsPageHeaderBlock = PageSectionsPageHeaderV1Block;
+
+export interface PageSectionsInstitutionIntroV1Block {
+  _type: "institution_intro";
+  _version: 1;
+  _key: string;
+  "eyebrow"?: string | null;
+  "heading": string;
+  "body"?: PortableTextBlock[] | null;
+  "show_ceo_profile"?: boolean | null;
+  "ceo_quote"?: string | null;
+  "highlights"?: { "code"?: string | null; "title": string; "description"?: string | null }[] | null;
+  "buttons"?: { "label": string; "to": string; "color"?: "brand" | "dark" | "outline" | "outline-light" | "link" | null; "icon"?: "arrow" | "none" | "whatsapp" | "external" | null; "new_tab"?: boolean | null }[] | null;
+}
+
+export type PageSectionsInstitutionIntroBlock = PageSectionsInstitutionIntroV1Block;
+
+export interface PageSectionsPathwaySpotlightV1Block {
+  _type: "pathway_spotlight";
+  _version: 1;
+  _key: string;
+  "eyebrow"?: string | null;
+  "heading": string;
+  "lead"?: string | null;
+  "steps"?: { "step_number": string; "title": string; "description": string }[] | null;
+  "image"?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } } | null;
+  "buttons"?: { "label": string; "to": string; "color"?: "brand" | "dark" | "outline" | "outline-light" | "link" | null; "icon"?: "arrow" | "none" | "whatsapp" | "external" | null; "new_tab"?: boolean | null }[] | null;
+}
+
+export type PageSectionsPathwaySpotlightBlock = PageSectionsPathwaySpotlightV1Block;
+
+export interface PageSectionsVisionMissionV1Block {
+  _type: "vision_mission";
+  _version: 1;
+  _key: string;
+  "eyebrow"?: string | null;
+  "vision_heading": string;
+  "vision_text": string;
+  "mission_heading": string;
+  "mission_items"?: { "text": string }[] | null;
+}
+
+export type PageSectionsVisionMissionBlock = PageSectionsVisionMissionV1Block;
+
+export interface PageSectionsProgramShowcaseV1Block {
+  _type: "program_showcase";
+  _version: 1;
+  _key: string;
+  "eyebrow"?: string | null;
+  "heading": string;
+  "intro"?: string | null;
+  "only_featured"?: boolean | null;
+  "limit"?: number | null;
+  "buttons"?: { "label": string; "to": string; "color"?: "brand" | "dark" | "outline" | "outline-light" | "link" | null; "icon"?: "arrow" | "none" | "whatsapp" | "external" | null; "new_tab"?: boolean | null }[] | null;
+}
+
+export type PageSectionsProgramShowcaseBlock = PageSectionsProgramShowcaseV1Block;
+
+export interface PageSectionsTestimonialShowcaseV1Block {
+  _type: "testimonial_showcase";
+  _version: 1;
+  _key: string;
+  "eyebrow"?: string | null;
+  "heading": string;
+  "intro"?: string | null;
+  "only_featured"?: boolean | null;
+  "limit"?: number | null;
+}
+
+export type PageSectionsTestimonialShowcaseBlock = PageSectionsTestimonialShowcaseV1Block;
+
+export interface PageSectionsStatsCtaV1Block {
+  _type: "stats_cta";
+  _version: 1;
+  _key: string;
+  "eyebrow"?: string | null;
+  "heading": string;
+  "use_global_stats"?: boolean | null;
+}
+
+export type PageSectionsStatsCtaBlock = PageSectionsStatsCtaV1Block;
+
+export interface PageSectionsCtaBannerV1Block {
+  _type: "cta_banner";
+  _version: 1;
+  _key: string;
+  "eyebrow"?: string | null;
+  "heading": string;
+  "lead"?: string | null;
+  "buttons"?: { "label": string; "to": string; "color"?: "brand" | "dark" | "outline" | "outline-light" | "link" | null; "icon"?: "arrow" | "none" | "whatsapp" | "external" | null; "new_tab"?: boolean | null }[] | null;
+}
+
+export type PageSectionsCtaBannerBlock = PageSectionsCtaBannerV1Block;
+
+export interface PageSectionsNewsShowcaseV1Block {
+  _type: "news_showcase";
+  _version: 1;
+  _key: string;
+  "eyebrow"?: string | null;
+  "heading": string;
+  "limit"?: number | null;
+  "buttons"?: { "label": string; "to": string; "color"?: "brand" | "dark" | "outline" | "outline-light" | "link" | null; "icon"?: "arrow" | "none" | "whatsapp" | "external" | null; "new_tab"?: boolean | null }[] | null;
+}
+
+export type PageSectionsNewsShowcaseBlock = PageSectionsNewsShowcaseV1Block;
+
+export interface PageSectionsEventShowcaseV1Block {
+  _type: "event_showcase";
+  _version: 1;
+  _key: string;
+  "eyebrow"?: string | null;
+  "heading": string;
+  "limit"?: number | null;
+}
+
+export type PageSectionsEventShowcaseBlock = PageSectionsEventShowcaseV1Block;
+
+export interface PageSectionsPartnerShowcaseV1Block {
+  _type: "partner_showcase";
+  _version: 1;
+  _key: string;
+  "eyebrow"?: string | null;
+  "heading": string;
+  "intro"?: string | null;
+  "mode"?: "accreditation" | "grouped" | null;
+  "buttons"?: { "label": string; "to": string; "color"?: "brand" | "dark" | "outline" | "outline-light" | "link" | null; "icon"?: "arrow" | "none" | "whatsapp" | "external" | null; "new_tab"?: boolean | null }[] | null;
+}
+
+export type PageSectionsPartnerShowcaseBlock = PageSectionsPartnerShowcaseV1Block;
+
+export interface PageSectionsGalleryShowcaseV1Block {
+  _type: "gallery_showcase";
+  _version: 1;
+  _key: string;
+  "watermark"?: string | null;
+  "eyebrow"?: string | null;
+  "heading": string;
+  "only_home_selection"?: boolean | null;
+  "limit"?: number | null;
+  "enable_album_filter"?: boolean | null;
+  "show_visit_campus"?: boolean | null;
+  "buttons"?: { "label": string; "to": string; "color"?: "brand" | "dark" | "outline" | "outline-light" | "link" | null; "icon"?: "arrow" | "none" | "whatsapp" | "external" | null; "new_tab"?: boolean | null }[] | null;
+}
+
+export type PageSectionsGalleryShowcaseBlock = PageSectionsGalleryShowcaseV1Block;
+
+export interface PageSectionsContactSectionV1Block {
+  _type: "contact_section";
+  _version: 1;
+  _key: string;
+  "eyebrow"?: string | null;
+  "heading": string;
+  "intro"?: string | null;
+  "submit_label"?: string | null;
+  "show_faq_beside"?: boolean | null;
+  "show_direct_contacts"?: boolean | null;
+}
+
+export type PageSectionsContactSectionBlock = PageSectionsContactSectionV1Block;
+
+export interface PageSectionsFaqShowcaseV1Block {
+  _type: "faq_showcase";
+  _version: 1;
+  _key: string;
+  "eyebrow"?: string | null;
+  "heading": string;
+  "intro"?: string | null;
+  "topic_filter"?: "all" | "pendaftaran" | "program" | "penempatan-luar-negeri" | "biaya-durasi" | "legalitas" | null;
+  "limit"?: number | null;
+}
+
+export type PageSectionsFaqShowcaseBlock = PageSectionsFaqShowcaseV1Block;
+
+export interface PageSectionsRichTextSectionV1Block {
+  _type: "rich_text_section";
+  _version: 1;
+  _key: string;
+  "eyebrow"?: string | null;
+  "heading"?: string | null;
+  "body": PortableTextBlock[];
+}
+
+export type PageSectionsRichTextSectionBlock = PageSectionsRichTextSectionV1Block;
+
+export type PageSectionsBlock = PageSectionsHeroBannerBlock | PageSectionsPageHeaderBlock | PageSectionsInstitutionIntroBlock | PageSectionsPathwaySpotlightBlock | PageSectionsVisionMissionBlock | PageSectionsProgramShowcaseBlock | PageSectionsTestimonialShowcaseBlock | PageSectionsStatsCtaBlock | PageSectionsCtaBannerBlock | PageSectionsNewsShowcaseBlock | PageSectionsEventShowcaseBlock | PageSectionsPartnerShowcaseBlock | PageSectionsGalleryShowcaseBlock | PageSectionsContactSectionBlock | PageSectionsFaqShowcaseBlock | PageSectionsRichTextSectionBlock;
 
 export interface Page {
   id: string;
   slug: string | null;
   status: string;
   title: string;
+  subtitle?: string;
+  sections?: PageSectionsBlock[];
   content?: PortableTextBlock[];
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
+export interface SiteConfig {
+  id: string;
+  slug: string | null;
+  status: string;
+  institution_name: string;
+  founded_date?: string;
+  ceo_name?: string;
+  ceo_title?: string;
+  ceo_photo?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
+  address: string;
+  phone_display: string;
+  phone_tel: string;
+  whatsapp_number: string;
+  email: string;
+  office_hours?: string;
+  registration_url: string;
+  registration_cta_label: string;
+  maps_embed_url?: string;
+  maps_directions_url?: string;
+  copyright_text?: string;
+  stats?: { "value": string; "label": string; "footnote"?: string | null }[];
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
+export interface Program {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  eyebrow?: string;
+  short_description: string;
+  description: PortableTextBlock[];
+  featured_image: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
+  duration?: string;
+  learning_mode?: string;
+  certification?: string;
+  target_destinations?: string;
+  curriculum_highlights?: { "topic": string; "detail"?: string | null }[];
+  career_prospects?: { "role": string; "summary"?: string | null }[];
+  career_summary?: string;
+  requirements?: { "item": string }[];
+  gallery?: { "image": { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } }; "caption"?: string | null }[];
+  registration_url?: string;
+  display_order?: number;
+  is_featured?: boolean;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
+export interface Testimonial {
+  id: string;
+  slug: string | null;
+  status: string;
+  alumni_name: string;
+  role_label: string;
+  quote: string;
+  photo?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
+  placement_country?: string;
+  placement_duration?: string;
+  is_featured?: boolean;
+  display_order?: number;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
+export interface Partner {
+  id: string;
+  slug: string | null;
+  status: string;
+  name: string;
+  partner_type: "education" | "employer" | "p3mi" | "industry";
+  country?: string;
+  logo?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
+  summary?: string;
+  website_url?: string;
+  display_order?: number;
+  is_featured?: boolean;
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;
@@ -25,8 +337,11 @@ export interface Post {
   status: string;
   title: string;
   featured_image?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
-  content?: PortableTextBlock[];
-  excerpt?: string;
+  excerpt: string;
+  content: PortableTextBlock[];
+  event_location?: string;
+  partner_country?: string;
+  is_featured?: boolean;
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;
@@ -35,9 +350,88 @@ export interface Post {
   terms?: Record<string, TaxonomyTerm[]>;
 }
 
+export interface Event {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  event_type: "training" | "recruitment" | "visit" | "campus";
+  event_date: string;
+  time_label?: string;
+  location: string;
+  summary: string;
+  image?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
+  registration_url?: string;
+  is_featured?: boolean;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
+export interface GalleryItem {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  image: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
+  caption?: string;
+  show_on_home?: boolean;
+  display_order?: number;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
+export interface Faq {
+  id: string;
+  slug: string | null;
+  status: string;
+  question: string;
+  answer: PortableTextBlock[];
+  topic: "pendaftaran" | "program" | "penempatan-luar-negeri" | "biaya-durasi" | "legalitas";
+  display_order?: number;
+  is_featured?: boolean;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
+export interface TestimonialReferences {
+  program: ReferencePage<Program>;
+}
+
+export interface EventReferences {
+  program: ReferencePage<Program>;
+}
+
+export interface GalleryItemReferences {
+  program: ReferencePage<Program>;
+}
+
 declare module "emdash" {
   interface EmDashCollections {
     pages: Page;
+    site_config: SiteConfig;
+    programs: Program;
+    testimonials: Testimonial;
+    partners: Partner;
     posts: Post;
+    events: Event;
+    gallery_items: GalleryItem;
+    faqs: Faq;
+  }
+  interface EmDashCollectionReferences {
+    testimonials: TestimonialReferences;
+    events: EventReferences;
+    gallery_items: GalleryItemReferences;
   }
 }

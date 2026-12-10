@@ -1,0 +1,453 @@
+---
+import { Image } from "emdash/ui";
+import type {
+	PageSectionsEventShowcaseBlock,
+	PageSectionsNewsShowcaseBlock,
+} from "../../../../../emdash-env";
+import PostCard from "../../../../components/PostCard.astro";
+import Band from "../../../../components/ui/Band.astro";
+import ButtonGroup from "../../../../components/ui/ButtonGroup.astro";
+import SectionHeader from "../../../../components/ui/SectionHeader.astro";
+import type { EventEntry, HomePostItem } from "../../types";
+import {
+	formatEventDateParts,
+	isExternalHref,
+	type SiteConfigData,
+} from "../../../../utils/site-config";
+
+interface Props {
+	newsBlock?: PageSectionsNewsShowcaseBlock | null;
+	eventBlock?: PageSectionsEventShowcaseBlock | null;
+	posts: HomePostItem[];
+	events: EventEntry[];
+	siteConfig?: SiteConfigData;
+}
+
+const { newsBlock, eventBlock, posts, events, siteConfig } = Astro.props;
+
+const EVENT_TYPE_LABELS: Record<EventEntry["data"]["event_type"], string> = {
+	training: "Pelatihan",
+	recruitment: "Rekrutmen",
+	visit: "Kunjungan",
+	campus: "Kampus",
+};
+
+const visiblePosts = posts.slice(0, newsBlock?.limit && newsBlock.limit > 0 ? newsBlock.limit : 3);
+const visibleEvents = events.slice(0, eventBlock?.limit && eventBlock.limit > 0 ? eventBlock.limit : 3);
+---
+
+<Band id="berita-agenda" surface="white" labelledBy="news-events-heading">
+	{
+		newsBlock && (
+			<div class="news-block">
+				<SectionHeader
+					kicker={newsBlock.eyebrow || "Latest News"}
+					title={newsBlock.heading}
+					titleId="news-events-heading"
+				>
+					{
+						newsBlock.buttons && newsBlock.buttons.length > 0 && (
+							<ButtonGroup
+								slot="actions"
+								buttons={newsBlock.buttons}
+								registrationUrl={siteConfig?.registrationUrl}
+								whatsappNumber={siteConfig?.whatsappNumber}
+								defaultColor="link"
+							/>
+						)
+					}
+				</SectionHeader>
+
+				{visiblePosts.length > 0 ? (
+					<div class="mtc-grid-3 news-grid">
+						{visiblePosts.map(({ post, tags }) => (
+							<PostCard
+								post={post}
+								tags={tags}
+								variant="card"
+								headingLevel={3}
+								reveal
+							/>
+						))}
+					</div>
+				) : (
+					<div class="mtc-card news-empty">
+						<p>Belum ada artikel berita yang dipublikasikan.</p>
+					</div>
+				)}
+			</div>
+		)
+	}
+
+	{
+		eventBlock && (
+			<div class:list={["events-block", newsBlock && "events-block--divided"]}>
+				<div class="events-head" data-reveal>
+					{eventBlock.eyebrow && <p class="mtc-kicker">{eventBlock.eyebrow}</p>}
+					{newsBlock ? (
+						<h3 class="mtc-heading mtc-h2">{eventBlock.heading}</h3>
+					) : (
+						<h2 id="news-events-heading" class="mtc-heading mtc-h2">
+							{eventBlock.heading}
+						</h2>
+					)}
+				</div>
+
+				{visibleEvents.length > 0 ? (
+					<ol class="events-list">
+						{visibleEvents.map((event) => {
+							const dateParts = formatEventDateParts(event.data.event_date);
+							const typeLabel =
+								EVENT_TYPE_LABELS[event.data.event_type] ?? event.data.event_type;
+							const actionHref = event.data.registration_url || "/contact-us";
+							const actionLabel = event.data.registration_url
+								? "Daftar Agenda"
+								: "Tanya Jadwal";
+							const isActionExternal = isExternalHref(actionHref);
+							return (
+								<li class="event-row" data-reveal>
+									<div class="event-row__date">
+										<time datetime={dateParts.isoAttr} class="event-row__date-box">
+											<span class="event-row__day">{dateParts.day}</span>
+											<span class="mtc-mono event-row__month">
+												{dateParts.monthYear}
+											</span>
+										</time>
+										{event.data.time_label && (
+											<span class="mtc-mono event-row__time" {...event.edit.time_label}>
+												<svg
+													viewBox="0 0 24 24"
+													fill="none"
+													stroke="currentColor"
+													stroke-width="1.75"
+													stroke-linecap="round"
+													stroke-linejoin="round"
+													aria-hidden="true"
+												>
+													<circle cx="12" cy="12" r="10" />
+													<polyline points="12 6 12 12 16 14" />
+												</svg>
+												<span>{event.data.time_label}</span>
+											</span>
+										)}
+									</div>
+
+									<div class="event-row__body">
+										<div class="event-row__meta">
+											<span class="mtc-mono event-row__type">{typeLabel}</span>
+											{event.data.location && (
+												<>
+													<span class="event-row__sep" aria-hidden="true">·</span>
+													<span class="event-row__location" {...event.edit.location}>
+														{event.data.location}
+													</span>
+												</>
+											)}
+										</div>
+
+										{newsBlock ? (
+											<h4 class="mtc-heading mtc-h3 event-row__title" {...event.edit.title}>
+												{event.data.title}
+											</h4>
+										) : (
+											<h3 class="mtc-heading mtc-h3 event-row__title" {...event.edit.title}>
+												{event.data.title}
+											</h3>
+										)}
+
+										{event.data.summary && (
+											<p class="event-row__summary" {...event.edit.summary}>
+												{event.data.summary}
+											</p>
+										)}
+									</div>
+
+									<div class="event-row__aside">
+										{event.data.image && (
+											<div class="event-row__thumb" {...event.edit.image}>
+												<Image
+													image={event.data.image}
+													sizes="(min-width: 860px) 128px, 100vw"
+												/>
+											</div>
+										)}
+										<div class="event-row__action">
+											<a
+												href={actionHref}
+												target={isActionExternal ? "_blank" : undefined}
+												rel={isActionExternal ? "noopener noreferrer" : undefined}
+												class="event-row__btn"
+											>
+												<span>{actionLabel}</span>
+												<svg
+													viewBox="0 0 24 24"
+													fill="none"
+													stroke="currentColor"
+													stroke-width="2"
+													stroke-linecap="round"
+													stroke-linejoin="round"
+													aria-hidden="true"
+												>
+													<path d="M5 12h14" />
+													<path d="m12 5 7 7-7 7" />
+												</svg>
+											</a>
+										</div>
+									</div>
+								</li>
+							);
+						})}
+					</ol>
+				) : (
+					<div class="mtc-card news-empty">
+						<p>Belum ada agenda kampus atau seleksi terjadwal saat ini.</p>
+					</div>
+				)}
+			</div>
+		)
+	}
+</Band>
+
+<style>
+	.news-block {
+		display: grid;
+	}
+
+	.news-empty {
+		padding: var(--spacing-6);
+		border-radius: var(--radius-xl);
+		color: var(--color-text-secondary);
+	}
+
+	/* Upcoming Events — Clean Minimalist Hairline Schedule */
+	.events-block {
+		display: grid;
+		gap: var(--spacing-8);
+	}
+
+	.events-block--divided {
+		margin-top: clamp(2.5rem, 4vw, 4rem);
+		padding-top: clamp(2.5rem, 4vw, 4rem);
+		border-top: 1px solid var(--color-border);
+	}
+
+	.events-head {
+		display: grid;
+		gap: var(--spacing-3);
+	}
+
+	.events-list {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		border-top: 1px solid var(--color-border);
+	}
+
+	.event-row {
+		display: grid;
+		grid-template-columns: minmax(10.5rem, 12.5rem) minmax(0, 1fr) auto;
+		align-items: center;
+		gap: var(--spacing-6);
+		padding: var(--spacing-6) var(--spacing-4);
+		border-bottom: 1px solid var(--color-border);
+		border-radius: var(--radius-lg);
+		transition: background-color 200ms ease;
+	}
+
+	.event-row:hover {
+		background: color-mix(in srgb, var(--surface-mist) 55%, transparent);
+	}
+
+	.event-row__date {
+		display: grid;
+		gap: 0.35rem;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.event-row__date-box {
+		display: flex;
+		align-items: baseline;
+		gap: var(--spacing-2);
+	}
+
+	.event-row__day {
+		font-family: var(--font-heading);
+		font-size: clamp(1.75rem, 1.35rem + 0.9vw, 2.25rem);
+		font-weight: 500;
+		line-height: 1;
+		letter-spacing: -0.02em;
+		color: var(--color-brand);
+	}
+
+	.event-row__month {
+		color: var(--color-text);
+		font-weight: 600;
+		white-space: nowrap;
+	}
+
+	.event-row__time {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
+		color: var(--color-muted);
+		white-space: nowrap;
+	}
+
+	.event-row__time svg {
+		width: 0.8rem;
+		height: 0.8rem;
+		color: var(--color-muted);
+		flex-shrink: 0;
+	}
+
+	.event-row__body {
+		display: grid;
+		gap: 0.35rem;
+		min-width: 0;
+	}
+
+	.event-row__meta {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.45rem;
+	}
+
+	.event-row__type {
+		color: var(--color-brand);
+		font-weight: 600;
+	}
+
+	.event-row__sep {
+		color: var(--color-border-strong);
+	}
+
+	.event-row__location {
+		font-size: var(--font-size-xs);
+		color: var(--color-muted);
+	}
+
+	.event-row__title {
+		margin: 0;
+		font-size: var(--font-size-lg);
+		color: var(--color-text);
+		transition: color 200ms ease;
+	}
+
+	.event-row:hover .event-row__title {
+		color: var(--color-brand);
+	}
+
+	.event-row__summary {
+		margin: 0;
+		font-size: var(--font-size-sm);
+		line-height: var(--leading-relaxed);
+		color: var(--color-text-secondary);
+		max-width: 60ch;
+	}
+
+	.event-row__aside {
+		display: flex;
+		align-items: center;
+		gap: var(--spacing-4);
+		justify-self: end;
+	}
+
+	.event-row__thumb {
+		width: 5.25rem;
+		aspect-ratio: 4 / 3;
+		border-radius: var(--radius-lg);
+		overflow: hidden;
+		border: 1px solid var(--color-border);
+		background: var(--surface-grey);
+		flex-shrink: 0;
+	}
+
+	.event-row__thumb :global(picture),
+	.event-row__thumb :global(img) {
+		width: 100%;
+		height: 100%;
+		max-width: none;
+		max-height: none;
+		object-fit: cover;
+		display: block;
+	}
+
+	.event-row__action {
+		justify-self: end;
+	}
+
+	.event-row__btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: var(--spacing-2);
+		min-height: 2.35rem;
+		padding: 0.45rem 1.05rem;
+		border-radius: var(--radius-full);
+		background: transparent;
+		border: 1px solid var(--color-border-strong);
+		color: var(--color-text);
+		font-size: var(--font-size-sm);
+		font-weight: 600;
+		text-decoration: none;
+		white-space: nowrap;
+		transition:
+			background-color 200ms ease,
+			border-color 200ms ease,
+			color 200ms ease;
+	}
+
+	.event-row__btn svg {
+		width: 0.9rem;
+		height: 0.9rem;
+		flex-shrink: 0;
+		transition: transform 200ms ease;
+	}
+
+	.event-row__btn:hover {
+		background: var(--color-brand);
+		border-color: var(--color-brand);
+		color: var(--color-on-brand);
+		text-decoration: none;
+	}
+
+	.event-row__btn:hover svg {
+		transform: translateX(2px);
+	}
+
+	.event-row__btn:focus-visible {
+		outline: 2px solid var(--color-brand);
+		outline-offset: 2px;
+	}
+
+	@media (max-width: 860px) {
+		.event-row {
+			grid-template-columns: minmax(0, 1fr);
+			gap: var(--spacing-4);
+			padding-inline: 0;
+		}
+
+		.event-row__aside {
+			justify-self: start;
+			flex-wrap: wrap;
+		}
+
+		.event-row__action {
+			justify-self: start;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.event-row,
+		.event-row__title,
+		.event-row__btn,
+		.event-row__btn svg {
+			transition: none;
+		}
+
+		.event-row__btn:hover svg {
+			transform: none;
+		}
+	}
+</style>

@@ -436,6 +436,22 @@ main > .intro:first-child {
 	gap: var(--spacing-4);
 }
 
+/* 6-column Bento Features layout for 5 items (2 wide + 3 equal — zero orphan slot) */
+.mtc-bento-5 {
+	display: grid;
+	grid-template-columns: repeat(6, minmax(0, 1fr));
+	gap: var(--spacing-6);
+}
+
+.mtc-bento-5 > * {
+	grid-column: span 2;
+}
+
+.mtc-bento-5 > :nth-child(1),
+.mtc-bento-5 > :nth-child(2) {
+	grid-column: span 3;
+}
+
 /* ============================================================================
  * 7. NATIVE ACCORDION (MWG-compliant <details> / <summary> — clean, boxless)
  * ============================================================================ */
@@ -678,11 +694,22 @@ main > .intro:first-child {
 	.mtc-grid-4 {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
+
+	.mtc-bento-5 {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.mtc-bento-5 > *,
+	.mtc-bento-5 > :nth-child(1),
+	.mtc-bento-5 > :nth-child(2) {
+		grid-column: span 1;
+	}
 }
 
 @media (max-width: 680px) {
 	.mtc-grid-2,
 	.mtc-grid-3,
+	.mtc-bento-5,
 	.mtc-form-row {
 		grid-template-columns: minmax(0, 1fr);
 	}

@@ -4,6 +4,8 @@ import type { MediaReference } from "../../utils/site-identity";
 
 interface Props {
 	siteTitle: string;
+	siteTagline: string;
+	institutionName: string;
 	siteLogo: MediaReference | null;
 	monogram: string;
 	address: string;
@@ -22,6 +24,8 @@ interface Props {
 
 const {
 	siteTitle,
+	siteTagline,
+	institutionName,
 	siteLogo,
 	monogram,
 	address,
@@ -51,14 +55,12 @@ const isRegistrationExternal = /^https?:\/\//i.test(registrationUrl);
 		<div class="site-footer__cta">
 			<div class="site-footer__cta-copy">
 				<p class="mtc-mono site-footer__cta-kicker">
-					MTC Internasional • Denpasar, Bali
+					{institutionName}
 				</p>
 				<h2 class="mtc-heading site-footer__cta-title">
-					Siap memulai karier perhotelan &amp; spa global?
+					{siteTitle}
 				</h2>
-				<p class="site-footer__cta-lead">
-					Diskusikan pilihan program vokasi, jadwal gelombang terdekat, dan jalur penempatan resmi P3MI bersama tim konsultan kami.
-				</p>
+				{siteTagline && <p class="site-footer__cta-lead">{siteTagline}</p>}
 			</div>
 
 			<div class="site-footer__cta-actions">

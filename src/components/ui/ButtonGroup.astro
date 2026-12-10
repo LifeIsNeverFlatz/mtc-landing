@@ -1,0 +1,242 @@
+---
+import {
+	isExternalHref,
+	resolveCmsButtonHref,
+	type CmsButtonColor,
+	type CmsButtonIcon,
+	type CmsButtonItem,
+} from "../../utils/site-config";
+
+interface Props {
+	buttons?: CmsButtonItem[] | null;
+	registrationUrl?: string | null;
+	whatsappNumber?: string | null;
+	whatsappMessage?: string;
+	defaultColor?: CmsButtonColor;
+	defaultIcon?: CmsButtonIcon;
+	class?: string;
+}
+
+const {
+	buttons = [],
+	registrationUrl,
+	whatsappNumber,
+	whatsappMessage,
+	defaultColor = "brand",
+	defaultIcon = "arrow",
+	class: className,
+} = Astro.props;
+
+const items = (buttons ?? []).filter((btn) => btn?.label?.trim() && btn?.to?.trim());
+---
+
+{
+	items.length > 0 && (
+		<div class:list={["cms-btn-group", className]}>
+			{items.map((btn) => {
+				const href = resolveCmsButtonHref(btn.to, {
+					registrationUrl,
+					whatsappNumber,
+					whatsappMessage,
+				});
+				const color: CmsButtonColor = btn.color ?? defaultColor;
+				const icon: CmsButtonIcon = btn.icon ?? defaultIcon;
+				const openNewTab =
+					btn.new_tab === true || (btn.new_tab !== false && isExternalHref(href));
+
+				return (
+					<a
+						href={href}
+						target={openNewTab ? "_blank" : undefined}
+						rel={openNewTab ? "noopener noreferrer" : undefined}
+						class:list={["cms-btn", `cms-btn--${color}`]}
+					>
+						{icon === "whatsapp" && (
+							<svg
+								class="cms-btn__icon cms-btn__icon--lead"
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="1.85"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								aria-hidden="true"
+							>
+								<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+							</svg>
+						)}
+						<span>{btn.label}</span>
+						{icon === "arrow" && (
+							<svg
+								class="cms-btn__icon cms-btn__icon--trail"
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="2"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								aria-hidden="true"
+							>
+								<path d="M5 12h14" />
+								<path d="m12 5 7 7-7 7" />
+							</svg>
+						)}
+						{icon === "external" && (
+							<svg
+								class="cms-btn__icon cms-btn__icon--ext"
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="2"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								aria-hidden="true"
+							>
+								<path d="M7 17 17 7" />
+								<path d="M7 7h10v10" />
+							</svg>
+						)}
+					</a>
+				);
+			})}
+		</div>
+	)
+}
+
+<style>
+	.cms-btn-group {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--spacing-3);
+	}
+
+	.cms-btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: var(--spacing-2);
+		min-height: 2.75rem;
+		padding: 0.6rem 1.4rem;
+		border-radius: var(--radius-full);
+		font-family: var(--font-body);
+		font-size: var(--font-size-sm);
+		font-weight: 600;
+		line-height: 1;
+		text-decoration: none;
+		white-space: nowrap;
+		border: 1px solid transparent;
+		transition:
+			background-color 200ms ease,
+			border-color 200ms ease,
+			color 200ms ease,
+			transform 200ms ease;
+	}
+
+	.cms-btn:focus-visible {
+		outline: 2px solid var(--color-brand);
+		outline-offset: 2px;
+	}
+
+	.cms-btn__icon {
+		width: 1rem;
+		height: 1rem;
+		flex-shrink: 0;
+		transition: transform 200ms ease;
+	}
+
+	.cms-btn:hover .cms-btn__icon--trail {
+		transform: translateX(2px);
+	}
+
+	.cms-btn:hover .cms-btn__icon--ext {
+		transform: translate(2px, -2px);
+	}
+
+	/* Color: brand */
+	.cms-btn--brand {
+		background: var(--color-brand);
+		color: var(--color-on-brand);
+		border-color: var(--color-brand);
+	}
+
+	.cms-btn--brand:hover {
+		background: var(--color-brand-hover);
+		border-color: var(--color-brand-hover);
+		color: var(--color-on-brand);
+		text-decoration: none;
+	}
+
+	/* Color: dark */
+	.cms-btn--dark {
+		background: var(--surface-charcoal-deep);
+		color: var(--on-charcoal);
+		border-color: var(--surface-charcoal);
+	}
+
+	.cms-btn--dark:hover {
+		background: var(--surface-charcoal);
+		color: var(--on-charcoal);
+		text-decoration: none;
+	}
+
+	/* Color: outline (light surface) */
+	.cms-btn--outline {
+		background: var(--color-surface);
+		color: var(--color-text);
+		border-color: var(--color-border-strong);
+	}
+
+	.cms-btn--outline:hover {
+		border-color: var(--color-brand);
+		color: var(--color-brand);
+		text-decoration: none;
+	}
+
+	/* Color: outline-light (dark / charcoal surface) */
+	.cms-btn--outline-light {
+		background: color-mix(in srgb, var(--on-charcoal) 6%, transparent);
+		color: var(--on-charcoal);
+		border-color: color-mix(in srgb, var(--on-charcoal) 38%, transparent);
+	}
+
+	.cms-btn--outline-light:hover {
+		background: color-mix(in srgb, var(--on-charcoal) 15%, transparent);
+		border-color: var(--on-charcoal);
+		color: var(--on-charcoal);
+		text-decoration: none;
+	}
+
+	.cms-btn--outline-light:focus-visible {
+		outline-color: var(--on-charcoal);
+	}
+
+	/* Color: link (editorial text action) */
+	.cms-btn--link {
+		min-height: auto;
+		padding: 0.25rem 0;
+		border: 0;
+		border-radius: 0;
+		border-bottom: 1px solid var(--color-border-strong);
+		background: transparent;
+		color: var(--color-text);
+	}
+
+	.cms-btn--link:hover {
+		color: var(--color-brand);
+		border-bottom-color: var(--color-brand);
+		text-decoration: none;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.cms-btn,
+		.cms-btn__icon {
+			transition: none;
+		}
+
+		.cms-btn:hover .cms-btn__icon--trail,
+		.cms-btn:hover .cms-btn__icon--ext {
+			transform: none;
+		}
+	}
+</style>

@@ -5,8 +5,9 @@ import type { PageSectionsBlock } from "../../../../../emdash-env";
 import CtaBanner from "../../../../components/shared/CtaBanner/index.astro";
 import EditorialPageHeader from "../../../../components/shared/EditorialPageHeader/index.astro";
 import ProgramCard from "../../../../components/shared/ProgramCard/index.astro";
-import TestimonialCard from "../../../../components/shared/TestimonialCard/index.astro";
+import TestimonialShowcase from "../../../../components/shared/TestimonialShowcase/index.astro";
 import Band from "../../../../components/ui/Band.astro";
+import ButtonGroup from "../../../../components/ui/ButtonGroup.astro";
 import SectionHeader from "../../../../components/ui/SectionHeader.astro";
 import type { SiteConfigData } from "../../../../utils/site-config";
 import PartnerGrid from "../../../home/components/PartnerGrid/index.astro";
@@ -36,110 +37,7 @@ const {
 	fallbackBackgroundImage = null,
 } = Astro.props;
 
-const FALLBACK_ABOUT_SECTIONS: PageSectionsBlock[] = [
-	{
-		_type: "page_header",
-		_version: 1,
-		_key: "fallback-about-header",
-		eyebrow: "Tentang Kami",
-		heading: "Mitra Training Center Internasional",
-		lead: "Lembaga Pelatihan Kerja (LPK) spesialisasi Perhotelan, Kuliner, Bartending, dan Spa yang resmi berdiri pada 15 September 2023 di Pedungan, Denpasar Selatan, Bali.",
-		theme: "charcoal",
-	},
-	{
-		_type: "institution_intro",
-		_version: 1,
-		_key: "fallback-about-intro",
-		eyebrow: "Innovates Knowledge and Skills",
-		heading: "Gerbang Karir Global untuk Talenta Muda Indonesia",
-		show_ceo_profile: true,
-		highlights: [
-			{
-				code: "01",
-				title: "Top Instructors",
-				description: "Instruktur praktisi berpengalaman industri dalam dan luar negeri.",
-			},
-			{
-				code: "02",
-				title: "Mitra Industri Luas",
-				description: "Terhubung ke hotel bintang lima, kapal pesiar, dan kampus Eropa.",
-			},
-			{
-				code: "03",
-				title: "Penempatan Kerja Resmi",
-				description: "Sinergi P3MI resmi untuk dokumen, visa, dan kontrak kerja legal.",
-			},
-			{
-				code: "04",
-				title: "Mahir Bahasa Asing",
-				description: "Hospitality English dan pembinaan bahasa negara tujuan.",
-			},
-		],
-	},
-	{
-		_type: "vision_mission",
-		_version: 1,
-		_key: "fallback-about-vm",
-		eyebrow: "Visi & Misi MTC Internasional",
-		vision_heading: "Visi",
-		vision_text:
-			"Menjadi Lembaga Pelatihan Kerja (LPK) profesional yang unggul dalam menyelenggarakan program belajar singkat untuk penempatan kerja cepat berstandar nasional dan internasional di industri perhotelan, kuliner, dan spa.",
-		mission_heading: "Misi",
-		mission_items: [
-			{
-				text: "Turut membantu pemerintah menekan tingkat pengangguran dengan mencetak tenaga kerja vokasi yang kompeten dan siap pakai.",
-			},
-			{
-				text: "Membentuk lulusan yang beriman, berkarakter kebangsaan, disiplin, dan berwawasan global sesuai standar pelayanan industri perhotelan dan spa internasional.",
-			},
-			{
-				text: "Menyelenggarakan sistem pendidikan dan pengajaran praktik yang efektif, terukur, serta terhubung langsung dengan mitra industri dan jalur penempatan resmi.",
-			},
-		],
-	},
-	{
-		_type: "partner_showcase",
-		_version: 1,
-		_key: "fallback-about-partners",
-		eyebrow: "Ekosistem Kemitraan",
-		heading: "Mitra Global & Payung Hukum Resmi",
-		mode: "grouped",
-	},
-	{
-		_type: "program_showcase",
-		_version: 1,
-		_key: "fallback-about-programs",
-		eyebrow: "Program Kami",
-		heading: "Lima Jalur Kompetensi Vokasi",
-		only_featured: false,
-		limit: 5,
-		view_all_label: "Lihat perbandingan program",
-		view_all_url: "/programs",
-	},
-	{
-		_type: "testimonial_showcase",
-		_version: 1,
-		_key: "fallback-about-testi",
-		eyebrow: "Testimonial",
-		heading: "Mereka Telah Membuktikannya",
-		only_featured: false,
-		limit: 5,
-	},
-	{
-		_type: "cta_banner",
-		_version: 1,
-		_key: "fallback-about-cta",
-		eyebrow: "Let's Get Started",
-		heading: "Kunjungi kampus kami atau konsultasi hari ini.",
-		lead: "Tim konsultan MTC siap mendampingi kamu dan orang tua memahami alur belajar hingga penempatan kerja resmi.",
-		primary_cta_label: "Hubungi Kami",
-		primary_cta_url: "/contact-us",
-		show_whatsapp_cta: true,
-	},
-];
-
-const activeSections =
-	sections.length > 0 ? sections : FALLBACK_ABOUT_SECTIONS;
+const activeSections = sections;
 
 function getVisiblePrograms(
 	onlyFeatured?: boolean | null,
@@ -160,7 +58,7 @@ function getVisibleTestimonials(
 		? testimonials.filter((t) => t.data.is_featured !== false)
 		: testimonials;
 	const pool = filtered.length > 0 ? filtered : testimonials;
-	return pool.slice(0, limit && limit > 0 ? limit : 5);
+	return limit && limit > 0 ? pool.slice(0, limit) : pool;
 }
 ---
 
@@ -190,6 +88,7 @@ function getVisibleTestimonials(
 					<PartnerGrid
 						block={{ ...block, mode: block.mode ?? "grouped" }}
 						partners={partners}
+						siteConfig={siteConfig}
 						surface="white"
 					/>
 				);
@@ -210,16 +109,31 @@ function getVisibleTestimonials(
 							title={block.heading}
 							lead={block.intro}
 							titleId="about-programs-heading"
-							actionLabel={block.view_all_label || "Lihat perbandingan program"}
-							actionHref={block.view_all_url || "/programs"}
-						/>
+						>
+							{
+								block.buttons && block.buttons.length > 0 && (
+									<ButtonGroup
+										slot="actions"
+										buttons={block.buttons}
+										registrationUrl={siteConfig.registrationUrl}
+										whatsappNumber={siteConfig.whatsappNumber}
+										defaultColor="link"
+									/>
+								)
+							}
+						</SectionHeader>
 						{visiblePrograms.length > 0 ? (
-							<div class="mtc-grid-3">
+							<div
+								class={
+									visiblePrograms.length === 5 ? "mtc-bento-5" : "mtc-grid-3"
+								}
+							>
 								{visiblePrograms.map((program, idx) => (
 									<ProgramCard
 										program={program}
 										index={idx}
 										headingLevel={3}
+										featured={visiblePrograms.length === 5 && idx < 2}
 									/>
 								))}
 							</div>
@@ -250,11 +164,10 @@ function getVisibleTestimonials(
 							titleId="about-testimonials-heading"
 						/>
 						{visibleTestimonials.length > 0 ? (
-							<div class="mtc-grid-3">
-								{visibleTestimonials.map((testimonial) => (
-									<TestimonialCard testimonial={testimonial} />
-								))}
-							</div>
+							<TestimonialShowcase
+								testimonials={visibleTestimonials}
+								idPrefix="about-testimonial"
+							/>
 						) : (
 							<div class="mtc-card about-empty-card">
 								<p>Testimoni alumni akan tampil di sini.</p>

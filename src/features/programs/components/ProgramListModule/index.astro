@@ -1,10 +1,15 @@
 ---
 import type { ContentEntry, ImageValue, InferCollectionData } from "emdash";
+import type {
+	PageSectionsCtaBannerBlock,
+	PageSectionsPageHeaderBlock,
+	PageSectionsPathwaySpotlightBlock,
+	PageSectionsProgramShowcaseBlock,
+} from "../../../../../emdash-env";
 import CtaBanner from "../../../../components/shared/CtaBanner/index.astro";
 import EditorialPageHeader from "../../../../components/shared/EditorialPageHeader/index.astro";
-import Badge from "../../../../components/ui/Badge.astro";
 import Band from "../../../../components/ui/Band.astro";
-import Button from "../../../../components/ui/Button.astro";
+import ButtonGroup from "../../../../components/ui/ButtonGroup.astro";
 import SectionHeader from "../../../../components/ui/SectionHeader.astro";
 import ProgramCard from "../../../../components/shared/ProgramCard/index.astro";
 import type { SiteConfigData } from "../../../../utils/site-config";
@@ -14,34 +19,55 @@ type ProgramEntry = ContentEntry<InferCollectionData<"programs">>;
 interface Props {
 	programs: ProgramEntry[];
 	siteConfig: SiteConfigData;
+	siteTitle: string;
+	headerBlock?: PageSectionsPageHeaderBlock | null;
+	programShowcaseBlock?: PageSectionsProgramShowcaseBlock | null;
+	pathwayBlock?: PageSectionsPathwaySpotlightBlock | null;
+	ctaBlock?: PageSectionsCtaBannerBlock | null;
 	bannerImage?: ImageValue | null;
 }
 
-const { programs, siteConfig, bannerImage = null } = Astro.props;
+const {
+	programs,
+	siteConfig,
+	siteTitle,
+	headerBlock = null,
+	programShowcaseBlock = null,
+	pathwayBlock = null,
+	ctaBlock = null,
+	bannerImage = null,
+} = Astro.props;
+
+const pathwaySteps = pathwayBlock?.steps ?? [];
 ---
 
 <EditorialPageHeader
 	breadcrumbs={[{ label: "Home", href: "/" }, { label: "Program" }]}
-	eyebrow="Akademik & Vokasi • Denpasar, Bali"
-	heading="Program Pelatihan Vokasi"
-	lead="Lima jurusan hospitality dan spa dengan porsi praktik laboratorium intensif, pembiasaan bahasa asing, serta kesiapan seleksi industri hotel bintang lima dan kapal pesiar."
-	theme="charcoal"
+	eyebrow={headerBlock?.eyebrow || programShowcaseBlock?.eyebrow || siteTitle}
+	heading={headerBlock?.heading || programShowcaseBlock?.heading || "Program"}
+	lead={headerBlock?.lead || programShowcaseBlock?.intro || null}
+	theme={headerBlock?.theme ?? "charcoal"}
 	backgroundImage={bannerImage}
 />
 
 <Band id="daftar-program" surface="grey" labelledBy="programs-list-heading">
 	<SectionHeader
-		kicker="5 Jurusan Siap Kerja"
-		title="Pilih Bidang Keahlian Kamu"
-		lead="Setiap program dirancang untuk membentuk kompetensi praktis yang terukur dan siap diuji langsung oleh user hotel luar negeri."
+		kicker={programShowcaseBlock?.eyebrow || "Program"}
+		title={programShowcaseBlock?.heading || "Daftar Program"}
+		lead={programShowcaseBlock?.intro || null}
 		titleId="programs-list-heading"
 	/>
 
 	{
 		programs.length > 0 ? (
-			<div class="mtc-grid-3">
+			<div class={programs.length === 5 ? "mtc-bento-5" : "mtc-grid-3"}>
 				{programs.map((program, idx) => (
-					<ProgramCard program={program} index={idx} headingLevel={3} />
+					<ProgramCard
+						program={program}
+						index={idx}
+						headingLevel={3}
+						featured={programs.length === 5 && idx < 2}
+					/>
 				))}
 			</div>
 		) : (
@@ -99,18 +125,18 @@ const { programs, siteConfig, bannerImage = null } = Astro.props;
 										</a>
 									</th>
 									<td class="programs-table__nowrap">
-										{program.data.duration || "3 Bulan Intensif"}
+										{program.data.duration ? (
+											<span class="mtc-mono programs-table__dur-pill">
+												{program.data.duration}
+											</span>
+										) : (
+											"—"
+										)}
 									</td>
-									<td>
-										{program.data.learning_mode || "Praktik Laboratorium & Simulasi"}
-									</td>
-									<td>
-										{program.data.certification || "Sertifikat Kompetensi LPK MTC"}
-									</td>
-									<td>
-										{program.data.target_destinations || "Hotel Bintang 5 & Kapal Pesiar"}
-									</td>
-									<td>{prospects || "Industri Hospitality & Spa"}</td>
+									<td>{program.data.learning_mode || "—"}</td>
+									<td>{program.data.certification || "—"}</td>
+									<td>{program.data.target_destinations || "—"}</td>
+									<td>{prospects || "—"}</td>
 									<td class="programs-table__action">
 										<a href={`/programs/${program.id}`} class="mtc-text-link">
 											Lihat detail
@@ -142,64 +168,71 @@ const { programs, siteConfig, bannerImage = null } = Astro.props;
 	}
 </Band>
 
-<Band id="jalur-eropa" surface="mist" labelledBy="programs-pathway-heading">
-	<div class="pathway-panel">
-		<div class="pathway-panel__intro">
-			<p class="mtc-kicker">International Pathway Education</p>
-			<h2 id="programs-pathway-heading" class="mtc-heading mtc-h2">
-				Jalur Pendidikan Eropa — Casa College Cyprus
-			</h2>
-			<p class="mtc-lead">
-				Selain jalur kerja cepat, lulusan MTC Internasional Bali berkesempatan melanjutkan studi hospitality di Nicosia, Cyprus berbasis European Credit Transfer System (ECTS) dengan akses mobilitas Erasmus+.
-			</p>
-			<div class="pathway-panel__actions">
-				<Button href="/posts/mtc-international-bali-x-casa-college-cyprus" arrow>
-					Pelajari Jalur Casa College
-				</Button>
+{
+	pathwayBlock && (
+		<Band id="jalur-eropa" surface="mist" labelledBy="programs-pathway-heading">
+			<div class="pathway-panel">
+				<div class="pathway-panel__intro">
+					{pathwayBlock.eyebrow && <p class="mtc-kicker">{pathwayBlock.eyebrow}</p>}
+					<h2 id="programs-pathway-heading" class="mtc-heading mtc-h2">
+						{pathwayBlock.heading}
+					</h2>
+					{pathwayBlock.lead && <p class="mtc-lead">{pathwayBlock.lead}</p>}
+
+					{pathwayBlock.buttons && pathwayBlock.buttons.length > 0 && (
+						<div class="pathway-panel__actions">
+							<ButtonGroup
+								buttons={pathwayBlock.buttons}
+								registrationUrl={siteConfig.registrationUrl}
+								whatsappNumber={siteConfig.whatsappNumber}
+								defaultColor="brand"
+							/>
+						</div>
+					)}
+				</div>
+
+				{pathwaySteps.length > 0 && (
+					<ol class="pathway-panel__tracks">
+						{pathwaySteps.map((step, index) => {
+							const stepNum =
+								step.step_number || String(index + 1).padStart(2, "0");
+							const isLast = index === pathwaySteps.length - 1;
+							return (
+								<li class="pathway-track-step">
+									<div class="pathway-track-step__rail" aria-hidden="true">
+										<span class="mtc-mono pathway-track-step__node">
+											{stepNum}
+										</span>
+										{!isLast && <span class="pathway-track-step__line" />}
+									</div>
+									<article class="pathway-track">
+										<h3 class="mtc-heading mtc-h3 pathway-track__title">
+											{step.title}
+										</h3>
+										{step.description && (
+											<p class="pathway-track__desc">{step.description}</p>
+										)}
+									</article>
+								</li>
+							);
+						})}
+					</ol>
+				)}
 			</div>
-			<p class="pathway-panel__notice">
-				MTC Internasional merupakan lembaga pelatihan vokasi &amp; persiapan jalur internasional; program kualifikasi akademik diselenggarakan oleh institusi mitra sesuai regulasi negara tujuan.
-			</p>
-		</div>
+		</Band>
+	)
+}
 
-		<div class="pathway-panel__tracks">
-			<article class="mtc-card mtc-card--accent-top pathway-track">
-				<div class="pathway-track__head">
-					<Badge variant="mono">60 ECTS</Badge>
-					<span class="mtc-mono pathway-track__dur">1 Tahun</span>
-				</div>
-				<h3 class="mtc-heading mtc-h3">Cruise Ship Hospitality Operations</h3>
-				<p class="pathway-track__desc">
-					Sertifikat spesialisasi operasional perhotelan dan layanan tamu untuk industri kapal pesiar internasional.
-				</p>
-			</article>
-
-			<article class="mtc-card mtc-card--accent-top pathway-track">
-				<div class="pathway-track__head">
-					<Badge variant="mono">240 ECTS</Badge>
-					<span class="mtc-mono pathway-track__dur">4 Tahun</span>
-				</div>
-				<h3 class="mtc-heading mtc-h3">BSc Hotel Administration</h3>
-				<p class="pathway-track__desc">
-					Jalur sarjana manajemen perhotelan Eropa dengan paparan magang industri hotel bintang lima &amp; peluang mobilitas Erasmus+.
-				</p>
-			</article>
-		</div>
-	</div>
-</Band>
-
-<CtaBanner
-	id="konsultasi-jurusan"
-	eyebrow="Konsultasi Akademik"
-	heading="Belum yakin pilih jurusan? Konsultasi gratis via WhatsApp."
-	lead="Ceritakan minat dan target karir kamu. Tim konsultan MTC Internasional siap membantu memilih program vokasi yang paling tepat bersama orang tua."
-	primaryCtaLabel={siteConfig.registrationCtaLabel}
-	primaryCtaUrl={siteConfig.registrationUrl}
-	showWhatsappCta={true}
-	whatsappNumber={siteConfig.whatsappNumber}
-	registrationUrl={siteConfig.registrationUrl}
-	whatsappMessage="Halo MTC Internasional, saya belum yakin memilih jurusan dan ingin konsultasi gratis."
-/>
+{
+	ctaBlock && (
+		<CtaBanner
+			id="konsultasi-jurusan"
+			block={ctaBlock}
+			whatsappNumber={siteConfig.whatsappNumber}
+			registrationUrl={siteConfig.registrationUrl}
+		/>
+	)
+}
 
 <style>
 	.programs-empty {
@@ -207,11 +240,13 @@ const { programs, siteConfig, bannerImage = null } = Astro.props;
 		color: var(--color-text-secondary);
 	}
 
-	/* Accessible Comparison Table */
+	/* Accessible Comparison Table (21st.dev Rounded Comparison Card) */
 	.programs-table-wrap {
 		overflow-x: auto;
 		border: 1px solid var(--color-border);
+		border-radius: var(--radius-xl);
 		background: var(--color-surface);
+		box-shadow: var(--shadow-card);
 	}
 
 	.programs-table-wrap:focus-visible {
@@ -230,20 +265,20 @@ const { programs, siteConfig, bannerImage = null } = Astro.props;
 
 	.programs-table thead th {
 		padding: var(--spacing-4) var(--spacing-5);
-		border-bottom: 2px solid var(--color-border-strong);
-		background: var(--surface-grey);
+		border-bottom: 1px solid var(--surface-mist-border);
+		background: var(--surface-mist);
 		font-family: var(--font-mono);
 		font-size: var(--font-size-label);
-		font-weight: 500;
+		font-weight: 600;
 		letter-spacing: 0.08em;
 		text-transform: uppercase;
-		color: var(--color-text-secondary);
+		color: var(--color-brand);
 		white-space: nowrap;
 	}
 
 	.programs-table tbody tr {
 		border-bottom: 1px solid var(--color-border);
-		transition: background-color var(--transition-fast);
+		transition: background-color 200ms ease;
 	}
 
 	.programs-table tbody tr:last-child {
@@ -251,13 +286,13 @@ const { programs, siteConfig, bannerImage = null } = Astro.props;
 	}
 
 	.programs-table tbody tr:hover {
-		background: var(--color-fill);
+		background: color-mix(in srgb, var(--surface-mist) 55%, transparent);
 	}
 
 	.programs-table tbody th,
 	.programs-table tbody td {
 		padding: var(--spacing-5);
-		vertical-align: top;
+		vertical-align: middle;
 		line-height: var(--leading-normal);
 		color: var(--color-text-secondary);
 	}
@@ -274,6 +309,7 @@ const { programs, siteConfig, bannerImage = null } = Astro.props;
 		color: var(--color-text);
 		text-decoration: none;
 		white-space: nowrap;
+		transition: color 200ms ease;
 	}
 
 	.programs-table__name:hover {
@@ -284,8 +320,17 @@ const { programs, siteConfig, bannerImage = null } = Astro.props;
 
 	.programs-table__nowrap {
 		white-space: nowrap;
-		font-weight: 500;
-		color: var(--color-text);
+	}
+
+	.programs-table__dur-pill {
+		display: inline-flex;
+		align-items: center;
+		padding: 0.25rem 0.65rem;
+		border-radius: var(--radius-full);
+		background: var(--surface-mist);
+		border: 1px solid var(--surface-mist-border);
+		color: var(--color-brand);
+		font-weight: 600;
 	}
 
 	.programs-table__action {
@@ -293,11 +338,11 @@ const { programs, siteConfig, bannerImage = null } = Astro.props;
 		text-align: end;
 	}
 
-	/* Casa College Mist Panel */
+	/* Casa College Mist Panel — Connected Vertical Pathway Tracks */
 	.pathway-panel {
 		display: grid;
-		grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-		align-items: start;
+		grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+		align-items: center;
 		gap: clamp(2rem, 4vw, 4rem);
 	}
 
@@ -306,27 +351,127 @@ const { programs, siteConfig, bannerImage = null } = Astro.props;
 		gap: var(--spacing-4);
 	}
 
+	.pathway-panel__route {
+		display: inline-flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--spacing-2);
+		width: fit-content;
+		padding: 0.45rem 0.9rem;
+		border-radius: var(--radius-full);
+		background: var(--color-surface);
+		border: 1px solid var(--surface-mist-border);
+		box-shadow: var(--shadow-card);
+	}
+
+	.pathway-panel__route-city {
+		font-weight: 600;
+		color: var(--color-text);
+	}
+
+	.pathway-panel__route-city--dest {
+		color: var(--color-brand);
+	}
+
+	.pathway-panel__route-arrow {
+		width: 1rem;
+		height: 1rem;
+		color: var(--color-brand);
+		flex-shrink: 0;
+	}
+
 	.pathway-panel__actions {
-		padding-top: var(--spacing-2);
+		padding-top: var(--spacing-1);
 	}
 
 	.pathway-panel__notice {
+		margin: 0;
 		font-size: var(--font-size-xs);
 		line-height: var(--leading-relaxed);
 		color: var(--color-text-secondary);
 		max-width: 58ch;
-		padding-top: var(--spacing-2);
+		padding-top: var(--spacing-3);
 		border-top: 1px solid var(--surface-mist-border);
 	}
 
 	.pathway-panel__tracks {
+		list-style: none;
+		margin: 0;
+		padding: 0;
 		display: grid;
 		gap: var(--spacing-4);
 	}
 
+	.pathway-track-step {
+		display: grid;
+		grid-template-columns: 2.65rem minmax(0, 1fr);
+		gap: var(--spacing-4);
+		align-items: stretch;
+	}
+
+	.pathway-track-step__rail {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+	}
+
+	.pathway-track-step__node {
+		width: 2.65rem;
+		height: 2.65rem;
+		flex-shrink: 0;
+		border-radius: var(--radius-full);
+		background: var(--color-surface);
+		border: 1px solid var(--surface-mist-border);
+		color: var(--color-brand);
+		font-weight: 600;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		box-shadow: var(--shadow-card);
+		transition:
+			background-color 220ms ease,
+			color 220ms ease,
+			border-color 220ms ease,
+			transform 220ms ease;
+	}
+
+	.pathway-track-step__line {
+		width: 1px;
+		flex: 1;
+		margin-top: var(--spacing-2);
+		background: linear-gradient(
+			180deg,
+			var(--surface-mist-border) 0%,
+			color-mix(in srgb, var(--color-brand) 30%, transparent) 100%
+		);
+	}
+
 	.pathway-track {
-		padding: var(--spacing-6);
+		display: grid;
+		align-content: start;
 		gap: var(--spacing-3);
+		padding: var(--spacing-6);
+		border-radius: var(--radius-xl);
+		background: var(--color-surface);
+		border: 1px solid var(--surface-mist-border);
+		box-shadow: var(--shadow-card);
+		transition:
+			transform 240ms ease,
+			box-shadow 240ms ease,
+			border-color 240ms ease;
+	}
+
+	.pathway-track-step:hover .pathway-track-step__node {
+		background: var(--color-brand);
+		color: var(--color-on-brand);
+		border-color: var(--color-brand);
+		transform: scale(1.06);
+	}
+
+	.pathway-track-step:hover .pathway-track {
+		transform: translateY(-3px);
+		box-shadow: var(--shadow-card-hover);
+		border-color: var(--color-brand);
 	}
 
 	.pathway-track__head {
@@ -336,12 +481,32 @@ const { programs, siteConfig, bannerImage = null } = Astro.props;
 		gap: var(--spacing-3);
 	}
 
-	.pathway-track__dur {
+	.pathway-track__ects {
+		padding: 0.25rem 0.7rem;
+		border-radius: var(--radius-full);
+		background: var(--surface-mist);
+		border: 1px solid var(--surface-mist-border);
 		color: var(--color-brand);
 		font-weight: 600;
 	}
 
+	.pathway-track__dur {
+		color: var(--color-muted);
+		font-weight: 600;
+	}
+
+	.pathway-track__title {
+		margin: 0;
+		color: var(--color-text);
+		transition: color 220ms ease;
+	}
+
+	.pathway-track-step:hover .pathway-track__title {
+		color: var(--color-brand);
+	}
+
 	.pathway-track__desc {
+		margin: 0;
 		font-size: var(--font-size-sm);
 		line-height: var(--leading-relaxed);
 		color: var(--color-text-secondary);
@@ -350,6 +515,31 @@ const { programs, siteConfig, bannerImage = null } = Astro.props;
 	@media (max-width: 960px) {
 		.pathway-panel {
 			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+
+	@media (max-width: 560px) {
+		.pathway-track-step {
+			grid-template-columns: 2.35rem minmax(0, 1fr);
+			gap: var(--spacing-3);
+		}
+
+		.pathway-track-step__node {
+			width: 2.35rem;
+			height: 2.35rem;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.pathway-track-step__node,
+		.pathway-track,
+		.pathway-track__title {
+			transition: none;
+		}
+
+		.pathway-track-step:hover .pathway-track-step__node,
+		.pathway-track-step:hover .pathway-track {
+			transform: none;
 		}
 	}
 </style>

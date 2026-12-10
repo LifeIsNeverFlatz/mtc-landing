@@ -239,7 +239,13 @@ const sizes = {
 		text-decoration-thickness: 1px;
 		text-decoration-color: transparent;
 		text-underline-offset: 0.18em;
-		transition: text-decoration-color var(--transition-fast);
+		transition:
+			color var(--transition-fast),
+			text-decoration-color var(--transition-fast);
+	}
+
+	.post:has(.post__link:hover, .post__media:hover) .post__title {
+		color: var(--color-brand);
 	}
 
 	.post__excerpt {
@@ -282,10 +288,17 @@ const sizes = {
 		padding: var(--card-padding);
 		border-radius: var(--radius-xl);
 		background: var(--color-surface);
+		border: 1px solid var(--color-border);
 		box-shadow: var(--shadow-card);
+		transition:
+			transform 240ms ease,
+			box-shadow 240ms ease,
+			border-color 240ms ease;
 	}
 
 	.post--card:has(.post__link:hover, .post__media:hover) {
+		transform: translateY(-3px);
+		border-color: var(--surface-mist-border);
 		box-shadow: var(--shadow-card-hover);
 	}
 
@@ -450,6 +463,21 @@ const sizes = {
 		.post--row {
 			grid-template-columns: minmax(0, 1fr) 4.5rem;
 			gap: var(--spacing-3);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.post--card,
+		.post__image :global(img) {
+			transition: none;
+		}
+
+		.post--card:has(.post__link:hover, .post__media:hover) {
+			transform: none;
+		}
+
+		.post:has(.post__link:hover, .post__media:hover) .post__image :global(img) {
+			scale: none;
 		}
 	}
 </style>

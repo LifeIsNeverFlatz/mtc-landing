@@ -15,19 +15,27 @@ const missionItems = block.mission_items ?? [];
 		{block.eyebrow && <p class="mtc-kicker">{block.eyebrow}</p>}
 
 		<div class="vm-grid">
-			<article class="mtc-card mtc-card--accent-top vm-vision">
-				<span class="mtc-mono vm-label">01 / Arah Lembaga</span>
+			<article class="vm-vision">
+				<span class="mtc-mono vm-pill">Arah Lembaga</span>
 				<h2 id="vision-mission-heading" class="mtc-heading mtc-h2 vm-title">
 					{block.vision_heading}
 				</h2>
 				<blockquote class="vm-vision__quote">
+					<svg
+						class="vm-vision__mark"
+						viewBox="0 0 24 24"
+						fill="currentColor"
+						aria-hidden="true"
+					>
+						<path d="M9.983 3v7.391c0 5.704-3.731 9.57-8.983 10.609l-.995-2.151c2.432-.917 3.995-3.638 3.995-5.849h-4v-10h9.983zm14.017 0v7.391c0 5.704-3.748 9.571-9 10.609l-.996-2.151c2.433-.917 3.996-3.638 3.996-5.849h-3.983v-10h9.983z" />
+					</svg>
 					<p>{block.vision_text}</p>
 				</blockquote>
 			</article>
 
 			<div class="vm-mission">
 				<div class="vm-mission__head">
-					<span class="mtc-mono vm-label">02 / Komitmen Nyata</span>
+					<span class="mtc-mono vm-pill">Komitmen Nyata</span>
 					<h2 class="mtc-heading mtc-h2 vm-title">{block.mission_heading}</h2>
 				</div>
 
@@ -64,25 +72,69 @@ const missionItems = block.mission_items ?? [];
 	}
 
 	.vm-vision {
-		padding: clamp(1.5rem, 3vw, 2.5rem);
+		position: relative;
+		overflow: hidden;
+		display: grid;
 		gap: var(--spacing-4);
+		padding: clamp(1.75rem, 3vw, 2.5rem);
+		border-radius: var(--radius-xl);
+		background: var(--color-surface);
+		border: 1px solid var(--color-border);
+		box-shadow: var(--shadow-card);
 	}
 
-	.vm-label {
+	.vm-vision::before {
+		content: "";
+		position: absolute;
+		inset-inline-start: 0;
+		top: var(--spacing-6);
+		bottom: var(--spacing-6);
+		width: 0.25rem;
+		border-start-end-radius: var(--radius-full);
+		border-end-end-radius: var(--radius-full);
+		background: var(--color-brand);
+	}
+
+	.vm-pill {
+		display: inline-flex;
+		align-items: center;
+		width: fit-content;
+		padding: 0.25rem 0.7rem;
+		border-radius: var(--radius-full);
+		background: var(--surface-mist);
+		border: 1px solid var(--surface-mist-border);
 		color: var(--color-brand);
 		font-weight: 600;
 	}
 
 	.vm-title {
+		margin: 0;
 		color: var(--color-text);
 	}
 
 	.vm-vision__quote {
 		margin: 0;
+		padding: var(--spacing-5);
+		border-radius: var(--radius-lg);
+		background: var(--surface-mist);
+		border: 1px solid var(--surface-mist-border);
 		font-family: var(--font-heading);
-		font-size: clamp(1.15rem, 1rem + 0.55vw, 1.45rem);
+		font-size: clamp(1.1rem, 0.98rem + 0.5vw, 1.38rem);
 		line-height: 1.55;
 		color: var(--color-text);
+	}
+
+	.vm-vision__mark {
+		width: 1.3rem;
+		height: 1.3rem;
+		color: var(--color-brand);
+		opacity: 0.35;
+		margin-bottom: var(--spacing-2);
+		display: block;
+	}
+
+	.vm-vision__quote p {
+		margin: 0;
 	}
 
 	.vm-mission {
@@ -92,40 +144,84 @@ const missionItems = block.mission_items ?? [];
 
 	.vm-mission__head {
 		display: grid;
-		gap: var(--spacing-2);
+		gap: var(--spacing-3);
 	}
 
 	.vm-mission__list {
 		list-style: none;
 		margin: 0;
 		padding: 0;
-		border-top: 1px solid var(--color-border-strong);
+		display: grid;
+		gap: var(--spacing-3);
 	}
 
 	.vm-mission__item {
 		display: grid;
-		grid-template-columns: 3rem minmax(0, 1fr);
+		grid-template-columns: 2.5rem minmax(0, 1fr);
 		gap: var(--spacing-4);
-		padding-block: var(--spacing-5);
-		border-bottom: 1px solid var(--color-border);
-		align-items: baseline;
+		padding: var(--spacing-5);
+		border-radius: var(--radius-xl);
+		background: var(--color-surface);
+		border: 1px solid var(--color-border);
+		box-shadow: var(--shadow-card);
+		align-items: start;
+		transition:
+			transform 220ms ease,
+			box-shadow 220ms ease,
+			border-color 220ms ease;
+	}
+
+	.vm-mission__item:hover {
+		transform: translateY(-2px);
+		box-shadow: var(--shadow-card-hover);
+		border-color: var(--surface-mist-border);
 	}
 
 	.vm-mission__num {
-		font-size: var(--font-size-sm);
-		font-weight: 600;
+		width: 2.5rem;
+		height: 2.5rem;
+		border-radius: var(--radius-full);
+		background: var(--surface-mist);
+		border: 1px solid var(--surface-mist-border);
 		color: var(--color-brand);
+		font-weight: 600;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		transition:
+			background-color 220ms ease,
+			color 220ms ease,
+			border-color 220ms ease;
+	}
+
+	.vm-mission__item:hover .vm-mission__num {
+		background: var(--color-brand);
+		color: var(--color-on-brand);
+		border-color: var(--color-brand);
 	}
 
 	.vm-mission__text {
+		margin: 0;
 		font-size: var(--font-size-base);
 		line-height: var(--leading-relaxed);
 		color: var(--color-text-secondary);
+		padding-top: 0.25rem;
 	}
 
 	@media (max-width: 960px) {
 		.vm-grid {
 			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.vm-mission__item,
+		.vm-mission__num {
+			transition: none;
+		}
+
+		.vm-mission__item:hover {
+			transform: none;
 		}
 	}
 </style>

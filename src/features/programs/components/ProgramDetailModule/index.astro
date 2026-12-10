@@ -3,7 +3,7 @@ import type { ContentEntry, InferCollectionData } from "emdash";
 import { Image, PortableText } from "emdash/ui";
 import CtaBanner from "../../../../components/shared/CtaBanner/index.astro";
 import ProgramCard from "../../../../components/shared/ProgramCard/index.astro";
-import TestimonialCard from "../../../../components/shared/TestimonialCard/index.astro";
+import TestimonialShowcase from "../../../../components/shared/TestimonialShowcase/index.astro";
 import Band from "../../../../components/ui/Band.astro";
 import Button from "../../../../components/ui/Button.astro";
 import SectionHeader from "../../../../components/ui/SectionHeader.astro";
@@ -40,30 +40,55 @@ const whatsappHref = buildWhatsappHref(siteConfig.whatsappNumber, whatsappMessag
 const keyFacts = [
 	{
 		label: "Durasi Pelatihan",
-		value: program.data.duration || "3 Bulan Intensif",
+		value: program.data.duration,
 		edit: program.edit.duration,
 	},
 	{
 		label: "Metode Belajar",
-		value: program.data.learning_mode || "Praktik Laboratorium & Simulasi",
+		value: program.data.learning_mode,
 		edit: program.edit.learning_mode,
 	},
 	{
 		label: "Sertifikasi",
-		value: program.data.certification || "Sertifikat Kompetensi LPK MTC",
+		value: program.data.certification,
 		edit: program.edit.certification,
 	},
 	{
 		label: "Target Industri / Negara",
-		value: program.data.target_destinations || "Hotel Bintang 5 & Kapal Pesiar",
+		value: program.data.target_destinations,
 		edit: program.edit.target_destinations,
 	},
-];
+].filter((fact) => Boolean(fact.value));
 
 const curriculum = (program.data.curriculum_highlights ?? []).slice(0, 6);
 const careerProspects = program.data.career_prospects ?? [];
 const requirements = program.data.requirements ?? [];
 const galleryPhotos = (program.data.gallery ?? []).filter((item) => item.image);
+
+const curriculumIconKeys = [
+	"layers",
+	"shield",
+	"clipboard",
+	"globe",
+	"award",
+	"compass",
+] as const;
+
+const curriculumColsClass =
+	curriculum.length === 1
+		? "curriculum-matrix--cols-1"
+		: curriculum.length === 2 || curriculum.length === 4
+			? "curriculum-matrix--cols-2"
+			: "curriculum-matrix--cols-3";
+
+const careerColsClass =
+	careerProspects.length <= 1
+		? "career-timeline--cols-1"
+		: careerProspects.length === 2
+			? "career-timeline--cols-2"
+			: careerProspects.length === 3
+				? "career-timeline--cols-3"
+				: "career-timeline--cols-4";
 ---
 
 <section class="program-hero" aria-labelledby="program-hero-title">
@@ -154,18 +179,20 @@ const galleryPhotos = (program.data.gallery ?? []).filter((item) => item.image);
 			</div>
 		</div>
 
-		<dl class="program-hero__facts" aria-label={`Fakta kunci ${program.data.title}`}>
-			{
-				keyFacts.map((fact) => (
-					<div class="program-hero__fact">
-						<dt class="program-hero__fact-label">{fact.label}</dt>
-						<dd class="program-hero__fact-value" {...fact.edit}>
-							{fact.value}
-						</dd>
-					</div>
-				))
-			}
-		</dl>
+		{
+			keyFacts.length > 0 && (
+				<dl class="program-hero__facts" aria-label={`Fakta kunci ${program.data.title}`}>
+					{keyFacts.map((fact) => (
+						<div class="program-hero__fact">
+							<dt class="program-hero__fact-label">{fact.label}</dt>
+							<dd class="program-hero__fact-value" {...fact.edit}>
+								{fact.value}
+							</dd>
+						</div>
+					))}
+				</dl>
+			)
+		}
 	</div>
 </section>
 
@@ -218,14 +245,22 @@ const galleryPhotos = (program.data.gallery ?? []).filter((item) => item.image);
 							</div>
 						))
 					}
-					<div class="sticky-panel__row">
-						<dt class="mtc-mono">Lokasi Kampus</dt>
-						<dd>Pedungan, Denpasar Selatan, Bali</dd>
-					</div>
-					<div class="sticky-panel__row">
-						<dt class="mtc-mono">Jam Konsultasi</dt>
-						<dd>{siteConfig.officeHours}</dd>
-					</div>
+					{
+						siteConfig.address && (
+							<div class="sticky-panel__row">
+								<dt class="mtc-mono">Lokasi Kampus</dt>
+								<dd>{siteConfig.address}</dd>
+							</div>
+						)
+					}
+					{
+						siteConfig.officeHours && (
+							<div class="sticky-panel__row">
+								<dt class="mtc-mono">Jam Konsultasi</dt>
+								<dd>{siteConfig.officeHours}</dd>
+							</div>
+						)
+					}
 				</dl>
 
 				<div class="sticky-panel__actions">
@@ -280,26 +315,72 @@ const galleryPhotos = (program.data.gallery ?? []).filter((item) => item.image);
 			/>
 
 			<div
-				class:list={[
-					curriculum.length === 2 || curriculum.length === 4
-						? "mtc-grid-2"
-						: "mtc-grid-3",
-				]}
+				class="curriculum-matrix"
 				{...program.edit.curriculum_highlights}
 			>
-				{curriculum.map((item, index) => (
-					<article class="mtc-card mtc-card--accent-top curriculum-card">
-						<span class="mtc-mono curriculum-card__num">
-							{String(index + 1).padStart(2, "0")}
-						</span>
-						<h3 class="mtc-heading mtc-h3 curriculum-card__title">
-							{item.topic}
-						</h3>
-						{item.detail && (
-							<p class="curriculum-card__detail">{item.detail}</p>
-						)}
-					</article>
-				))}
+				<div class:list={["curriculum-matrix__grid", curriculumColsClass]}>
+					{curriculum.map((item, index) => {
+						const iconKey = curriculumIconKeys[index % curriculumIconKeys.length];
+						return (
+							<article class="curriculum-cell">
+								<div class="curriculum-cell__top">
+									<span class="curriculum-cell__icon" aria-hidden="true">
+										{iconKey === "layers" && (
+											<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+												<path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z" />
+												<path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65" />
+												<path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65" />
+											</svg>
+										)}
+										{iconKey === "shield" && (
+											<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+												<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+												<path d="m9 12 2 2 4-4" />
+											</svg>
+										)}
+										{iconKey === "clipboard" && (
+											<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+												<rect width="8" height="4" x="8" y="2" rx="1" ry="1" />
+												<path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+												<path d="m9 14 2 2 4-4" />
+											</svg>
+										)}
+										{iconKey === "globe" && (
+											<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+												<circle cx="12" cy="12" r="10" />
+												<path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+												<path d="M2 12h20" />
+											</svg>
+										)}
+										{iconKey === "award" && (
+											<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+												<path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526" />
+												<circle cx="12" cy="8" r="6" />
+											</svg>
+										)}
+										{iconKey === "compass" && (
+											<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+												<circle cx="12" cy="12" r="10" />
+												<polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+											</svg>
+										)}
+									</span>
+									<span class="mtc-mono curriculum-cell__num">
+										{String(index + 1).padStart(2, "0")}
+									</span>
+								</div>
+								<div class="curriculum-cell__title-wrap">
+									<h3 class="mtc-heading mtc-h3 curriculum-cell__title">
+										{item.topic}
+									</h3>
+								</div>
+								{item.detail && (
+									<p class="curriculum-cell__detail">{item.detail}</p>
+								)}
+							</article>
+						);
+					})}
+				</div>
 			</div>
 		</Band>
 	)
@@ -316,30 +397,47 @@ const galleryPhotos = (program.data.gallery ?? []).filter((item) => item.image);
 			/>
 
 			{careerProspects.length > 0 && (
-				<div
-					class:list={[
-						careerProspects.length <= 2
-							? "mtc-grid-2"
-							: careerProspects.length === 4
-								? "mtc-grid-2"
-								: "mtc-grid-3",
-					]}
+				<ol
+					class:list={["career-timeline", careerColsClass]}
 					{...program.edit.career_prospects}
 				>
-					{careerProspects.map((prospect, index) => (
-						<article class="mtc-card career-card">
-							<span class="mtc-mono career-card__code">
-								Posisi {String(index + 1).padStart(2, "0")}
-							</span>
-							<h3 class="mtc-heading mtc-h3 career-card__role">
-								{prospect.role}
-							</h3>
-							{prospect.summary && (
-								<p class="career-card__summary">{prospect.summary}</p>
-							)}
-						</article>
-					))}
-				</div>
+					{careerProspects.map((prospect, index) => {
+						const stepNum = String(index + 1).padStart(2, "0");
+						const isLast = index === careerProspects.length - 1;
+						return (
+							<li class="career-step">
+								<div class="career-step__track" aria-hidden="true">
+									<span class="mtc-mono career-step__node">{stepNum}</span>
+									{!isLast && (
+										<span class="career-step__connector">
+											<span class="career-step__line" />
+											<svg
+												class="career-step__chevron"
+												viewBox="0 0 16 16"
+												fill="none"
+												stroke="currentColor"
+												stroke-width="1.75"
+												stroke-linecap="round"
+												stroke-linejoin="round"
+											>
+												<path d="m6 4 4 4-4 4" />
+											</svg>
+										</span>
+									)}
+								</div>
+
+								<article class="career-step__card">
+									<h3 class="mtc-heading mtc-h3 career-step__role">
+										{prospect.role}
+									</h3>
+									{prospect.summary && (
+										<p class="career-step__summary">{prospect.summary}</p>
+									)}
+								</article>
+							</li>
+						);
+					})}
+				</ol>
 			)}
 		</Band>
 	)
@@ -409,11 +507,10 @@ const galleryPhotos = (program.data.gallery ?? []).filter((item) => item.image);
 				titleId="program-testimonials-heading"
 			/>
 
-			<div class="program-testimonials-grid">
-				{testimonials.map((testimonial) => (
-					<TestimonialCard testimonial={testimonial} />
-				))}
-			</div>
+			<TestimonialShowcase
+				testimonials={testimonials}
+				idPrefix="program-testimonial"
+			/>
 		</Band>
 	)
 }
@@ -734,44 +831,285 @@ const galleryPhotos = (program.data.gallery ?? []).filter((item) => item.image);
 		padding-top: var(--spacing-1);
 	}
 
-	/* Band 3: Curriculum Cards */
-	.curriculum-card {
-		padding: var(--spacing-6);
+	/* Band 3: Competency Matrix (21st.dev Feature Section with Hover Effects) */
+	.curriculum-matrix {
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-xl);
+		background: var(--color-surface);
+		overflow: hidden;
+		box-shadow: var(--shadow-card);
+	}
+
+	.curriculum-matrix__grid {
+		display: grid;
+		margin-top: -1px;
+		margin-inline-start: -1px;
+	}
+
+	.curriculum-matrix--cols-1 {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.curriculum-matrix--cols-2 {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.curriculum-matrix--cols-3 {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	.curriculum-cell {
+		--cell-pad: clamp(1.5rem, 2.6vw, 2.25rem);
+		position: relative;
+		overflow: hidden;
+		display: grid;
+		align-content: start;
 		gap: var(--spacing-3);
+		padding: var(--cell-pad);
+		border-top: 1px solid var(--color-border);
+		border-inline-start: 1px solid var(--color-border);
+		background: var(--color-surface);
 	}
 
-	.curriculum-card__num {
+	.curriculum-cell::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+		background: linear-gradient(180deg, var(--surface-mist) 0%, transparent 90%);
+		opacity: 0;
+		transition: opacity 240ms ease;
+	}
+
+	.curriculum-cell:hover::before {
+		opacity: 1;
+	}
+
+	.curriculum-cell__top {
+		position: relative;
+		z-index: 1;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--spacing-3);
+		margin-bottom: var(--spacing-2);
+	}
+
+	.curriculum-cell__icon {
+		width: 2.5rem;
+		height: 2.5rem;
+		border-radius: var(--radius-lg);
+		background: var(--surface-mist);
 		color: var(--color-brand);
+		border: 1px solid var(--surface-mist-border);
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		transition:
+			background-color 220ms ease,
+			color 220ms ease,
+			border-color 220ms ease,
+			transform 220ms ease;
+	}
+
+	.curriculum-cell__icon svg {
+		width: 1.2rem;
+		height: 1.2rem;
+	}
+
+	.curriculum-cell:hover .curriculum-cell__icon {
+		background: var(--color-brand);
+		color: var(--color-on-brand);
+		border-color: var(--color-brand);
+		transform: translateY(-1px);
+	}
+
+	.curriculum-cell__num {
 		font-weight: 600;
+		color: var(--color-muted);
+		transition: color 220ms ease;
 	}
 
-	.curriculum-card__title {
+	.curriculum-cell:hover .curriculum-cell__num {
+		color: var(--color-brand);
+	}
+
+	.curriculum-cell__title-wrap {
+		position: relative;
+		z-index: 1;
+	}
+
+	.curriculum-cell__title-wrap::before {
+		content: "";
+		position: absolute;
+		inset-inline-start: calc(var(--cell-pad) * -1);
+		top: 50%;
+		transform: translateY(-50%);
+		width: 0.25rem;
+		height: 1.35rem;
+		border-start-end-radius: var(--radius-full);
+		border-end-end-radius: var(--radius-full);
+		background: var(--color-border);
+		transition:
+			height 220ms ease,
+			background-color 220ms ease;
+	}
+
+	.curriculum-cell__title {
+		margin: 0;
 		color: var(--color-text);
+		transition:
+			transform 220ms ease,
+			color 220ms ease;
 	}
 
-	.curriculum-card__detail {
+	.curriculum-cell:hover .curriculum-cell__title {
+		transform: translateX(0.35rem);
+		color: var(--color-brand);
+	}
+
+	.curriculum-cell:hover .curriculum-cell__title-wrap::before {
+		height: 2.1rem;
+		background: var(--color-brand);
+	}
+
+	.curriculum-cell__detail {
+		position: relative;
+		z-index: 1;
+		margin: 0;
 		font-size: var(--font-size-sm);
 		line-height: var(--leading-relaxed);
 		color: var(--color-text-secondary);
+		max-width: 46ch;
 	}
 
-	/* Band 4: Career Prospects */
-	.career-card {
-		padding: var(--spacing-6);
+	/* Band 4: Career Progression Timeline (21st.dev How It Works / Modern Timeline) */
+	.career-timeline {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		gap: var(--spacing-6);
+		align-items: stretch;
+	}
+
+	.career-timeline--cols-1 {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.career-timeline--cols-2 {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.career-timeline--cols-3 {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	.career-timeline--cols-4 {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: var(--spacing-5);
+	}
+
+	.career-timeline--cols-4 .career-step__card {
+		padding: var(--spacing-5);
+	}
+
+	.career-step {
+		display: grid;
+		grid-template-rows: auto minmax(0, 1fr);
+		gap: var(--spacing-4);
+	}
+
+	.career-step__track {
+		display: flex;
+		align-items: center;
 		gap: var(--spacing-3);
-		border-color: var(--surface-mist-border);
 	}
 
-	.career-card__code {
+	.career-step__node {
+		width: 2.65rem;
+		height: 2.65rem;
+		flex-shrink: 0;
+		border-radius: var(--radius-full);
+		background: var(--color-surface);
+		border: 1px solid var(--surface-mist-border);
 		color: var(--color-brand);
 		font-weight: 600;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		box-shadow: var(--shadow-card);
+		transition:
+			background-color 220ms ease,
+			color 220ms ease,
+			border-color 220ms ease,
+			transform 220ms ease;
 	}
 
-	.career-card__role {
+	.career-step:hover .career-step__node {
+		background: var(--color-brand);
+		color: var(--color-on-brand);
+		border-color: var(--color-brand);
+		transform: scale(1.06);
+	}
+
+	.career-step__connector {
+		flex: 1;
+		display: flex;
+		align-items: center;
+		gap: 0.15rem;
+		color: var(--surface-mist-border);
+		transition: color 220ms ease;
+	}
+
+	.career-step:hover .career-step__connector {
+		color: var(--color-brand);
+	}
+
+	.career-step__line {
+		flex: 1;
+		height: 1px;
+		background: linear-gradient(
+			90deg,
+			var(--surface-mist-border) 0%,
+			color-mix(in srgb, var(--color-brand) 42%, transparent) 100%
+		);
+	}
+
+	.career-step__chevron {
+		width: 1rem;
+		height: 1rem;
+		flex-shrink: 0;
+	}
+
+	.career-step__card {
+		display: grid;
+		align-content: start;
+		gap: var(--spacing-3);
+		padding: var(--spacing-6);
+		border-radius: var(--radius-xl);
+		background: var(--color-surface);
+		border: 1px solid var(--surface-mist-border);
+		box-shadow: var(--shadow-card);
+		transition:
+			transform 240ms ease,
+			box-shadow 240ms ease,
+			border-color 240ms ease;
+	}
+
+	.career-step:hover .career-step__card {
+		transform: translateY(-4px);
+		box-shadow: var(--shadow-card-hover);
+		border-color: var(--color-brand);
+	}
+
+	.career-step__role {
+		margin: 0;
 		color: var(--color-text);
 	}
 
-	.career-card__summary {
+	.career-step__summary {
+		margin: 0;
 		font-size: var(--font-size-sm);
 		line-height: var(--leading-relaxed);
 		color: var(--color-text-secondary);
@@ -797,11 +1135,49 @@ const galleryPhotos = (program.data.gallery ?? []).filter((item) => item.image);
 		color: var(--color-text-secondary);
 	}
 
-	/* Band 6: Testimonials Grid */
-	.program-testimonials-grid {
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
-		gap: var(--spacing-6);
+	@media (max-width: 1024px) {
+		.career-timeline--cols-4 {
+			grid-template-columns: minmax(0, 1fr);
+			gap: var(--spacing-4);
+		}
+
+		.career-timeline--cols-4 .career-step {
+			grid-template-columns: 2.5rem minmax(0, 1fr);
+			grid-template-rows: auto;
+			gap: var(--spacing-4);
+			align-items: stretch;
+		}
+
+		.career-timeline--cols-4 .career-step__track {
+			flex-direction: column;
+			align-items: center;
+			gap: 0;
+		}
+
+		.career-timeline--cols-4 .career-step__node {
+			width: 2.5rem;
+			height: 2.5rem;
+		}
+
+		.career-timeline--cols-4 .career-step__connector {
+			flex-direction: column;
+			margin-top: var(--spacing-2);
+			width: 1px;
+		}
+
+		.career-timeline--cols-4 .career-step__line {
+			width: 1px;
+			height: 100%;
+			background: linear-gradient(
+				180deg,
+				var(--surface-mist-border) 0%,
+				color-mix(in srgb, var(--color-brand) 28%, transparent) 100%
+			);
+		}
+
+		.career-timeline--cols-4 .career-step__chevron {
+			display: none;
+		}
 	}
 
 	@media (max-width: 960px) {
@@ -825,6 +1201,62 @@ const galleryPhotos = (program.data.gallery ?? []).filter((item) => item.image);
 		.program-hero__fact:nth-child(-n + 2) {
 			border-bottom: 1px solid rgb(255 255 255 / 0.14);
 		}
+
+		.curriculum-matrix--cols-3 {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	@media (max-width: 860px) {
+		.career-timeline {
+			grid-template-columns: minmax(0, 1fr);
+			gap: var(--spacing-4);
+		}
+
+		.career-step {
+			grid-template-columns: 2.5rem minmax(0, 1fr);
+			grid-template-rows: auto;
+			gap: var(--spacing-4);
+			align-items: stretch;
+		}
+
+		.career-step__track {
+			flex-direction: column;
+			align-items: center;
+			gap: 0;
+		}
+
+		.career-step__node {
+			width: 2.5rem;
+			height: 2.5rem;
+		}
+
+		.career-step__connector {
+			flex-direction: column;
+			margin-top: var(--spacing-2);
+			width: 1px;
+		}
+
+		.career-step__line {
+			width: 1px;
+			height: 100%;
+			background: linear-gradient(
+				180deg,
+				var(--surface-mist-border) 0%,
+				color-mix(in srgb, var(--color-brand) 28%, transparent) 100%
+			);
+		}
+
+		.career-step__chevron {
+			display: none;
+		}
+	}
+
+	@media (max-width: 680px) {
+		.curriculum-matrix--cols-2,
+		.curriculum-matrix--cols-3 {
+			grid-template-columns: minmax(0, 1fr);
+		}
 	}
 
 	@media (max-width: 560px) {
@@ -840,6 +1272,26 @@ const galleryPhotos = (program.data.gallery ?? []).filter((item) => item.image);
 
 		.program-hero__fact:last-child {
 			border-bottom: 0;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.curriculum-cell::before,
+		.curriculum-cell__icon,
+		.curriculum-cell__num,
+		.curriculum-cell__title,
+		.curriculum-cell__title-wrap::before,
+		.career-step__node,
+		.career-step__connector,
+		.career-step__card {
+			transition: none;
+		}
+
+		.curriculum-cell:hover .curriculum-cell__icon,
+		.curriculum-cell:hover .curriculum-cell__title,
+		.career-step:hover .career-step__node,
+		.career-step:hover .career-step__card {
+			transform: none;
 		}
 	}
 </style>

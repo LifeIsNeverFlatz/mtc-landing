@@ -16,6 +16,7 @@ interface Props {
 const { block, faqs, programs, siteConfig } = Astro.props;
 
 const showFaqBeside = block.show_faq_beside ?? true;
+const showDirectContacts = block.show_direct_contacts ?? false;
 const featuredFaqs = faqs.filter((f) => f.data.is_featured !== false);
 const visibleFaqs = (featuredFaqs.length > 0 ? featuredFaqs : faqs).slice(0, 5);
 const fallbackWaHref = buildWhatsappHref(siteConfig.whatsappNumber);
@@ -43,6 +44,29 @@ const fallbackWaHref = buildWhatsappHref(siteConfig.whatsappNumber);
 							<p class="contact-aside__empty">
 								Daftar FAQ belum tersedia saat ini.
 							</p>
+						)}
+
+						{showDirectContacts && (
+							<div class="contact-aside__direct">
+								{siteConfig.phoneDisplay && (
+									<a
+										href={fallbackWaHref}
+										target={isExternalHref(fallbackWaHref) ? "_blank" : undefined}
+										rel={isExternalHref(fallbackWaHref) ? "noopener noreferrer" : undefined}
+										class="mtc-mono contact-aside__direct-item"
+									>
+										WA: {siteConfig.phoneDisplay}
+									</a>
+								)}
+								{siteConfig.email && (
+									<a
+										href={`mailto:${siteConfig.email}`}
+										class="mtc-mono contact-aside__direct-item"
+									>
+										{siteConfig.email}
+									</a>
+								)}
+							</div>
 						)}
 
 						<div class="contact-aside__link">
@@ -519,6 +543,23 @@ const fallbackWaHref = buildWhatsappHref(siteConfig.whatsappNumber);
 		padding-block: var(--spacing-4);
 		border-top: 1px solid var(--color-border);
 		color: var(--color-text-secondary);
+	}
+
+	.contact-aside__direct {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--spacing-2) var(--spacing-4);
+		padding-top: var(--spacing-2);
+	}
+
+	.contact-aside__direct-item {
+		color: var(--color-text-secondary);
+		text-decoration: none;
+	}
+
+	.contact-aside__direct-item:hover {
+		color: var(--color-brand);
+		text-decoration: underline;
 	}
 
 	.contact-aside__link {

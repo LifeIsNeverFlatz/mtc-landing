@@ -130,18 +130,6 @@ const year = new Date().getFullYear();
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<meta name="color-scheme" content="light" />
 		<script is:inline>
-			// Apply stored light/dark preference before first paint (default: light).
-			(function () {
-				try {
-					var stored = localStorage.getItem("mtc-theme");
-					var meta = document.querySelector('meta[name="color-scheme"]');
-					if (meta) {
-						meta.setAttribute("content", stored === "dark" ? "dark" : "light");
-					}
-				} catch (e) {}
-			})();
-		</script>
-		<script is:inline>
 			// Enable progressive page-load and scroll-reveal animations only when motion is allowed.
 			(function () {
 				try {
@@ -159,6 +147,11 @@ const year = new Date().getFullYear();
 		<Font cssVariable="--font-mono" />
 		<title>{fullTitle}</title>
 		<EmDashHead page={pageCtx} />
+		<link rel="icon" href="/favicon.ico" sizes="any" />
+		<link rel="icon" type="image/png" href="/favicon-32x32.png" sizes="32x32" />
+		<link rel="icon" type="image/png" href="/favicon-192x192.png" sizes="192x192" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+		<meta name="msapplication-TileImage" content="/msapplication-icon.png" />
 		<link
 			rel="alternate"
 			type="application/rss+xml"
@@ -190,6 +183,8 @@ const year = new Date().getFullYear();
 
 		<SiteFooter
 			siteTitle={siteTitle}
+			siteTagline={siteTagline}
+			institutionName={siteConfig.institutionName}
 			siteLogo={siteLogo}
 			monogram={monogram}
 			address={siteConfig.address}
@@ -243,34 +238,6 @@ const year = new Date().getFullYear();
 				ul,
 				ol {
 					padding: 0;
-				}
-
-				/*
-				 * Reflect <meta name="color-scheme"> back onto :root so light-dark()
-				 * tokens and native UI default to light mode and switch cleanly to dark.
-				 */
-				@supports (color: light-dark(#000, #fff)) {
-					:root:has(> head > meta[name="color-scheme"][content="light"]) {
-						color-scheme: light;
-					}
-
-					:root:has(> head > meta[name="color-scheme"][content="dark"]) {
-						color-scheme: dark;
-					}
-				}
-
-				:root[data-theme-transition]::view-transition-old(root),
-				:root[data-theme-transition]::view-transition-new(root) {
-					animation: none;
-					mix-blend-mode: normal;
-				}
-
-				:root[data-theme-transition]::view-transition-old(root) {
-					z-index: 1;
-				}
-
-				:root[data-theme-transition]::view-transition-new(root) {
-					z-index: 2;
 				}
 
 				html {

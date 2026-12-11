@@ -4097,6 +4097,55 @@
             }
           ]
         }
+      },
+      {
+        "id": "page-not-found",
+        "slug": "not-found",
+        "status": "published",
+        "data": {
+          "title": "Halaman Tidak Ditemukan (404)",
+          "subtitle": "Halaman yang kamu cari tidak tersedia atau telah berpindah. Jelajahi program pelatihan vokasi atau hubungi tim MTC Internasional.",
+          "sections": [
+            {
+              "_type": "page_header",
+              "_version": 1,
+              "_key": "not-found-header",
+              "eyebrow": "Kesalahan 404 • Halaman Tidak Ditemukan",
+              "heading": "Halaman yang kamu cari tidak tersedia",
+              "lead": "Tautan mungkin sudah berpindah, dihapus, atau alamat URL yang kamu masukkan kurang tepat.",
+              "theme": "white"
+            },
+            {
+              "_type": "cta_banner",
+              "_version": 1,
+              "_key": "not-found-actions",
+              "heading": "Navigasi Cepat",
+              "buttons": [
+                {
+                  "label": "Kembali ke Beranda",
+                  "to": "/",
+                  "color": "brand",
+                  "icon": "arrow",
+                  "new_tab": false
+                },
+                {
+                  "label": "Jelajahi Program",
+                  "to": "/programs",
+                  "color": "outline",
+                  "icon": "none",
+                  "new_tab": false
+                },
+                {
+                  "label": "Konsultasi WhatsApp",
+                  "to": "whatsapp",
+                  "color": "outline",
+                  "icon": "none",
+                  "new_tab": true
+                }
+              ]
+            }
+          ]
+        }
       }
     ]
   }

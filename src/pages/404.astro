@@ -1,56 +1,141 @@
 ---
-import { getEmDashEntry, getSiteSettingsWithCacheHint } from "emdash";
+import {
+	getEmDashEntry,
+	getSeoMeta,
+	getSiteSettingsWithCacheHint,
+} from "emdash";
+import { PortableText } from "emdash/ui";
+import type {
+	PageSectionsCtaBannerBlock,
+	PageSectionsPageHeaderBlock,
+} from "../../emdash-env";
 import Base from "../layouts/Base.astro";
 import Button from "../components/ui/Button.astro";
+import ButtonGroup from "../components/ui/ButtonGroup.astro";
 import {
 	buildWhatsappHref,
 	isExternalHref,
 	resolveSiteConfig,
+	type CmsButtonItem,
 } from "../utils/site-config";
+import { resolveBlogSiteIdentity } from "../utils/site-identity";
 
 Astro.response.status = 404;
 
-const [siteConfigResult, siteSettingsResult] = await Promise.all([
-	getEmDashEntry("site_config", "main"),
-	getSiteSettingsWithCacheHint(),
-]);
+const [notFoundPageResult, siteConfigResult, siteSettingsResult] =
+	await Promise.all([
+		getEmDashEntry("pages", "not-found"),
+		getEmDashEntry("site_config", "main"),
+		getSiteSettingsWithCacheHint(),
+	]);
 
 if (Astro.cache?.enabled) {
+	if (notFoundPageResult.cacheHint) Astro.cache.set(notFoundPageResult.cacheHint);
 	if (siteConfigResult.cacheHint) Astro.cache.set(siteConfigResult.cacheHint);
 	if (siteSettingsResult.cacheHint) Astro.cache.set(siteSettingsResult.cacheHint);
 }
 
+const notFoundPage = notFoundPageResult.entry;
+const sections = notFoundPage?.data.sections ?? [];
+const headerBlock = sections.find(
+	(s): s is PageSectionsPageHeaderBlock => s._type === "page_header",
+);
+const actionsBlock = sections.find(
+	(s): s is PageSectionsCtaBannerBlock => s._type === "cta_banner",
+);
+
 const siteConfig = resolveSiteConfig(siteConfigResult.entry?.data);
+const { siteTitle, siteTagline } = resolveBlogSiteIdentity(
+	siteSettingsResult.data,
+);
+
+const seoMeta = notFoundPage
+	? getSeoMeta(notFoundPage, {
+			siteTitle,
+			siteUrl: Astro.url.origin,
+			path: "/404",
+			defaultTitle: notFoundPage.data.title || "Halaman Tidak Ditemukan (404)",
+			defaultDescription: notFoundPage.data.subtitle || siteTagline,
+		})
+	: null;
+
+const whatsappMessage =
+	"Halo MTC Internasional, saya membutuhkan bantuan menemukan informasi halaman.";
 const whatsappHref = buildWhatsappHref(
 	siteConfig.whatsappNumber,
-	"Halo MTC Internasional, saya membutuhkan bantuan menemukan informasi halaman.",
+	whatsappMessage,
 );
+
+const pageTitle =
+	seoMeta?.title || notFoundPage?.data.title || "Halaman Tidak Ditemukan (404)";
+const pageDescription =
+	seoMeta?.description ||
+	notFoundPage?.data.subtitle ||
+	"Halaman yang kamu cari tidak tersedia atau telah berpindah. Jelajahi program pelatihan vokasi atau hubungi tim MTC Internasional.";
+
+const eyebrow =
+	headerBlock?.eyebrow || "Kesalahan 404 • Halaman Tidak Ditemukan";
+const heading =
+	headerBlock?.heading ||
+	notFoundPage?.data.title ||
+	"Halaman yang kamu cari tidak tersedia";
+const lead =
+	headerBlock?.lead ||
+	notFoundPage?.data.subtitle ||
+	"Tautan mungkin sudah berpindah, dihapus, atau alamat URL yang kamu masukkan kurang tepat.";
+const cmsButtons: CmsButtonItem[] = actionsBlock?.buttons ?? [];
+const extraContent = notFoundPage?.data.content ?? [];
 ---
 
 <Base
-	title="Halaman Tidak Ditemukan (404)"
-	description="Halaman yang kamu cari tidak tersedia atau telah berpindah. Jelajahi program pelatihan vokasi atau hubungi tim MTC Internasional."
+	title={pageTitle}
+	description={pageDescription}
+	robots={seoMeta?.robots || "noindex, nofollow"}
+	content={notFoundPage
+		? { collection: "pages", id: notFoundPage.data.id, slug: "not-found" }
+		: undefined}
 >
 	<section class="band not-found">
 		<div class="not-found__backdrop" aria-hidden="true"></div>
 		<div class="frame not-found__inner">
 			<p class="not-found__numeral" aria-hidden="true">404</p>
-			<p class="eyebrow not-found__code">Kesalahan 404 • Halaman Tidak Ditemukan</p>
-			<h1 class="intro__title">Halaman yang kamu cari tidak tersedia</h1>
-			<p class="intro__lead">
-				Tautan mungkin sudah berpindah, dihapus, atau alamat URL yang kamu masukkan kurang tepat.
+			<p class="eyebrow not-found__code">{eyebrow}</p>
+			<h1 class="intro__title" {...notFoundPage?.edit.title}>
+				{heading}
+			</h1>
+			<p class="intro__lead" {...notFoundPage?.edit.subtitle}>
+				{lead}
 			</p>
-			<div class="not-found__actions">
-				<Button href="/" arrow>Kembali ke Beranda</Button>
-				<Button href="/programs" variant="outline">Jelajahi Program</Button>
-				<Button
-					href={whatsappHref}
-					variant="outline"
-					external={isExternalHref(whatsappHref)}
-				>
-					Konsultasi WhatsApp
-				</Button>
-			</div>
+			{
+				extraContent.length > 0 && (
+					<div class="not-found__body" {...notFoundPage?.edit.content}>
+						<PortableText value={extraContent} />
+					</div>
+				)
+			}
+			{
+				cmsButtons.length > 0 ? (
+					<ButtonGroup
+						buttons={cmsButtons}
+						registrationUrl={siteConfig.registrationUrl}
+						whatsappNumber={siteConfig.whatsappNumber}
+						whatsappMessage={whatsappMessage}
+						class="not-found__actions"
+					/>
+				) : (
+					<div class="not-found__actions">
+						<Button href="/" arrow>Kembali ke Beranda</Button>
+						<Button href="/programs" variant="outline">Jelajahi Program</Button>
+						<Button
+							href={whatsappHref}
+							variant="outline"
+							external={isExternalHref(whatsappHref)}
+						>
+							Konsultasi WhatsApp
+						</Button>
+					</div>
+				)
+			}
 			<form
 				method="get"
 				action="/search"
@@ -173,7 +258,16 @@ const whatsappHref = buildWhatsappHref(
 		text-wrap: balance;
 	}
 
-	.not-found__actions {
+	.not-found__body {
+		max-width: 48ch;
+		margin-top: var(--spacing-3);
+		color: var(--color-text-secondary);
+		font-size: var(--font-size-sm);
+		line-height: var(--leading-relaxed);
+	}
+
+	.not-found__actions,
+	:global(.not-found__actions) {
 		display: flex;
 		flex-wrap: wrap;
 		justify-content: center;

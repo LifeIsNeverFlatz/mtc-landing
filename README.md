@@ -45,10 +45,21 @@ A clean, minimal blog built with [EmDash](https://github.com/emdash-cms/emdash).
 
 ```bash
 bun install
+bun run db:seed
 bun dev
 ```
 
-Open http://localhost:4321/_emdash/admin and complete the setup wizard. EmDash runs database migrations and applies the blog seed during setup. The site is available at http://localhost:4321.
+Open http://localhost:4321/_emdash/admin and complete the setup wizard. EmDash runs database migrations and applies `seed/seed.json` during setup. The site is available at http://localhost:4321.
+
+### Updating Database Seed (Staging / Existing DB)
+
+EmDash only applies `seed/seed.json` automatically on first boot when the database is empty. When deploying or merging updates to `seed/seed.json` on an environment that already has an existing `data.db` (e.g., staging), run:
+
+```bash
+bun run db:seed
+```
+
+This runs `emdash seed seed/seed.json --on-conflict=update` to apply schema and seed updates to `./data.db`. Back up `data.db` beforehand and restart the server after seeding.
 
 ## Want Cloudflare Instead?
 

@@ -15,7 +15,8 @@
     "start": "node ./dist/server/entry.mjs",
     "typecheck": "astro check",
     "lint:styles": "node scripts/lint-styles.mjs",
-    "verify": "node scripts/lint-styles.mjs && astro check"
+    "verify": "node scripts/lint-styles.mjs && astro check",
+    "db:seed": "emdash seed seed/seed.json --on-conflict=update"
   },
   "dependencies": {
     "@astrojs/node": "^11.1.5",

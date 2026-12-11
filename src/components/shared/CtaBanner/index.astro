@@ -2,7 +2,10 @@
 import type { PageSectionsCtaBannerBlock } from "../../../../emdash-env";
 import Band from "../../ui/Band.astro";
 import ButtonGroup from "../../ui/ButtonGroup.astro";
-import type { CmsButtonItem } from "../../../utils/site-config";
+import {
+	DEFAULT_SITE_CONFIG_DATA,
+	type CmsButtonItem,
+} from "../../../utils/site-config";
 
 interface Props {
 	block?: PageSectionsCtaBannerBlock;
@@ -31,7 +34,7 @@ const {
 	showWhatsappCta,
 	whatsappNumber,
 	registrationUrl,
-	whatsappMessage = "Halo MTC Internasional, saya ingin konsultasi pendaftaran program vokasi.",
+	whatsappMessage = DEFAULT_SITE_CONFIG_DATA.whatsappDefaultMessage,
 	id = "mulai-karir",
 	headingId = "cta-banner-heading",
 } = Astro.props;

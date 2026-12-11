@@ -14,8 +14,11 @@ import type {
 	HomeGalleryItem,
 	HomePostItem,
 } from "../features/home/types";
+import { localizePath, normalizeLocale } from "../i18n/index";
 import { resolveSiteConfig } from "../utils/site-config";
 import { resolveBlogSiteIdentity } from "../utils/site-identity";
+
+const locale = normalizeLocale(Astro.currentLocale);
 
 const [
 	homePageResult,
@@ -30,16 +33,16 @@ const [
 	galleryAlbumsResult,
 	siteSettingsResult,
 ] = await Promise.all([
-	getEmDashEntry("pages", "home"),
-	getEmDashEntry("site_config", "main"),
-	getEmDashCollection("programs", { orderBy: { display_order: "asc" } }),
-	getEmDashCollection("partners", { orderBy: { display_order: "asc" } }),
-	getEmDashCollection("testimonials", { orderBy: { display_order: "asc" } }),
-	getEmDashCollection("posts", { orderBy: { published_at: "desc" }, limit: 3 }),
-	getEmDashCollection("events", { orderBy: { event_date: "asc" }, limit: 3 }),
-	getEmDashCollection("gallery_items", { orderBy: { display_order: "asc" } }),
-	getEmDashCollection("faqs", { orderBy: { display_order: "asc" } }),
-	getTaxonomyTermsWithCacheHint("gallery_album", { includeCounts: false }),
+	getEmDashEntry("pages", "home", { locale }),
+	getEmDashEntry("site_config", "main", { locale }),
+	getEmDashCollection("programs", { locale, orderBy: { display_order: "asc" } }),
+	getEmDashCollection("partners", { locale, orderBy: { display_order: "asc" } }),
+	getEmDashCollection("testimonials", { locale, orderBy: { display_order: "asc" } }),
+	getEmDashCollection("posts", { locale, orderBy: { published_at: "desc" }, limit: 3 }),
+	getEmDashCollection("events", { locale, orderBy: { event_date: "asc" }, limit: 3 }),
+	getEmDashCollection("gallery_items", { locale, orderBy: { display_order: "asc" } }),
+	getEmDashCollection("faqs", { locale, orderBy: { display_order: "asc" } }),
+	getTaxonomyTermsWithCacheHint("gallery_album", { locale, includeCounts: false }),
 	getSiteSettingsWithCacheHint(),
 ]);
 
@@ -120,7 +123,7 @@ const seo = homePage
 	? getSeoMeta(homePage, {
 			siteTitle,
 			siteUrl: Astro.url.origin,
-			path: "/",
+			path: localizePath("/", locale),
 			defaultTitle: homePage.data.title,
 			defaultDescription: homePage.data.subtitle || siteTagline,
 			defaultOgImage,

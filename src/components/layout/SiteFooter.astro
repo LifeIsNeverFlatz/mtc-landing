@@ -1,21 +1,23 @@
 ---
 import type { MenuItem } from "emdash";
+import { getUiCopy, localizePath, type AppLocale } from "../../i18n/index";
+import { buildWhatsappHref } from "../../utils/site-config";
 import type { MediaReference } from "../../utils/site-identity";
 
 interface Props {
+	locale?: AppLocale;
+	homeHref?: string;
 	siteTitle: string;
 	siteTagline: string;
-	institutionName: string;
 	siteLogo: MediaReference | null;
 	monogram: string;
 	address: string;
 	phoneDisplay: string;
 	whatsappNumber: string;
+	whatsappMessage?: string;
 	email: string;
 	officeHours: string;
 	mapsDirectionsUrl: string;
-	registrationUrl: string;
-	registrationCtaLabel: string;
 	copyrightText: string;
 	year: number;
 	exploreItems: MenuItem[];
@@ -23,82 +25,40 @@ interface Props {
 }
 
 const {
+	locale = "id",
+	homeHref = localizePath("/", locale),
 	siteTitle,
 	siteTagline,
-	institutionName,
 	siteLogo,
 	monogram,
 	address,
 	phoneDisplay,
 	whatsappNumber,
+	whatsappMessage,
 	email,
 	officeHours,
 	mapsDirectionsUrl,
-	registrationUrl,
-	registrationCtaLabel,
 	copyrightText,
 	year,
 	exploreItems,
 	programItems,
 } = Astro.props;
 
+const ui = getUiCopy(locale);
 const waDigits = whatsappNumber.replace(/\D/g, "");
-const whatsappHref = waDigits ? `https://wa.me/${waDigits}` : "/contact-us";
-const isWhatsappExternal = Boolean(waDigits);
-const isRegistrationExternal = /^https?:\/\//i.test(registrationUrl);
+const whatsappHref = waDigits
+	? buildWhatsappHref(whatsappNumber, whatsappMessage)
+	: localizePath("/contact-us", locale);
 ---
 
 <footer class="site-footer">
 	<div class="site-footer__glow" aria-hidden="true"></div>
 
 	<div class="mtc-wrap site-footer__shell">
-		<div class="site-footer__cta">
-			<div class="site-footer__cta-copy">
-				<p class="mtc-mono site-footer__cta-kicker">
-					{institutionName}
-				</p>
-				<h2 class="mtc-heading site-footer__cta-title">
-					{siteTitle}
-				</h2>
-				{siteTagline && <p class="site-footer__cta-lead">{siteTagline}</p>}
-			</div>
-
-			<div class="site-footer__cta-actions">
-				<a
-					href={registrationUrl}
-					target={isRegistrationExternal ? "_blank" : undefined}
-					rel={isRegistrationExternal ? "noopener noreferrer" : undefined}
-					class="site-footer__btn site-footer__btn--primary"
-				>
-					<span>{registrationCtaLabel}</span>
-					<svg
-						viewBox="0 0 24 24"
-						fill="none"
-						stroke="currentColor"
-						stroke-width="2"
-						stroke-linecap="round"
-						stroke-linejoin="round"
-						aria-hidden="true"
-					>
-						<path d="M5 12h14" />
-						<path d="m12 5 7 7-7 7" />
-					</svg>
-				</a>
-				<a
-					href={whatsappHref}
-					target={isWhatsappExternal ? "_blank" : undefined}
-					rel={isWhatsappExternal ? "noopener noreferrer" : undefined}
-					class="site-footer__btn site-footer__btn--ghost"
-				>
-					Konsultasi WhatsApp
-				</a>
-			</div>
-		</div>
-
 		<div class="site-footer__grid">
 			<div class="site-footer__brand">
-				<h2 class="sr-only">Tentang {siteTitle}</h2>
-				<a href="/" class="wordmark wordmark--footer">
+				<h2 class="sr-only">{siteTitle}</h2>
+				<a href={homeHref} class="wordmark wordmark--footer">
 					{
 						siteLogo ? (
 							<img
@@ -122,6 +82,7 @@ const isRegistrationExternal = /^https?:\/\//i.test(registrationUrl);
 					}
 				</a>
 
+				{siteTagline && <p class="site-footer__tagline">{siteTagline}</p>}
 				{address && <address class="site-footer__address">{address}</address>}
 
 				<div class="site-footer__widgets">
@@ -130,13 +91,13 @@ const isRegistrationExternal = /^https?:\/\//i.test(registrationUrl);
 			</div>
 
 			<nav class="site-footer__col" aria-labelledby="footer-explore">
-				<h2 id="footer-explore" class="site-footer__heading">Eksplorasi</h2>
+				<h2 id="footer-explore" class="site-footer__heading">{ui.footer.exploreTitle}</h2>
 				<ul class="site-footer__links">
 					{
 						exploreItems.map((item) => (
 							<li>
 								<a
-									href={item.url}
+									href={localizePath(item.url, locale)}
 									target={item.target || undefined}
 									rel={
 										item.target === "_blank"
@@ -172,7 +133,7 @@ const isRegistrationExternal = /^https?:\/\//i.test(registrationUrl);
 
 			<nav class="site-footer__col" aria-labelledby="footer-programs">
 				<h2 id="footer-programs" class="site-footer__heading">
-					Program Vokasi
+					{ui.footer.programsTitle}
 				</h2>
 				{
 					programItems.length > 0 && (
@@ -180,7 +141,7 @@ const isRegistrationExternal = /^https?:\/\//i.test(registrationUrl);
 							{programItems.map((item) => (
 								<li>
 									<a
-										href={item.url}
+										href={localizePath(item.url, locale)}
 										target={item.target || undefined}
 										rel={
 											item.target === "_blank"
@@ -198,7 +159,7 @@ const isRegistrationExternal = /^https?:\/\//i.test(registrationUrl);
 			</nav>
 
 			<div class="site-footer__col">
-				<h2 class="site-footer__heading">Kontak Resmi</h2>
+				<h2 class="site-footer__heading">{ui.footer.contactTitle}</h2>
 				<ul class="site-footer__links">
 					{
 						waDigits && (
@@ -231,7 +192,7 @@ const isRegistrationExternal = /^https?:\/\//i.test(registrationUrl);
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									Google Maps Kampus
+									{ui.footer.openInMaps}
 								</a>
 							</li>
 						)
@@ -253,7 +214,7 @@ const isRegistrationExternal = /^https?:\/\//i.test(registrationUrl);
 			<div class="site-footer__bottom-links">
 				<a href="/rss.xml" class="site-footer__bottom-link">RSS</a>
 				<a href="#" class="site-footer__bottom-link site-footer__top-link">
-					<span>Kembali ke atas</span>
+					<span>{ui.footer.backToTop}</span>
 					<svg
 						viewBox="0 0 24 24"
 						fill="none"
@@ -315,117 +276,6 @@ const isRegistrationExternal = /^https?:\/\//i.test(registrationUrl);
 	.site-footer__shell {
 		position: relative;
 		z-index: 1;
-		padding-block-start: clamp(3rem, 5vw, 4.5rem);
-	}
-
-	/* Elevated Top CTA Card */
-	.site-footer__cta {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		justify-content: space-between;
-		gap: var(--spacing-6) var(--spacing-8);
-		padding: clamp(1.5rem, 3vw, 2.5rem);
-		border-radius: var(--radius-xl);
-		background:
-			radial-gradient(
-				ellipse 60% 100% at 100% 0%,
-				var(--hero-tint-soft),
-				transparent 70%
-			),
-			rgb(255 255 255 / 0.035);
-		border: 1px solid rgb(255 255 255 / 0.11);
-		box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08);
-	}
-
-	.site-footer__cta-copy {
-		display: grid;
-		gap: var(--spacing-2);
-		max-width: 40rem;
-	}
-
-	.site-footer__cta-kicker {
-		color: var(--on-charcoal-accent);
-	}
-
-	.site-footer__cta-title {
-		font-size: clamp(1.45rem, 1.15rem + 1.1vw, 2rem);
-		line-height: 1.15;
-		color: var(--on-charcoal);
-	}
-
-	.site-footer__cta-lead {
-		font-size: var(--font-size-sm);
-		line-height: var(--leading-relaxed);
-		color: var(--on-charcoal-secondary);
-		max-width: 54ch;
-	}
-
-	.site-footer__cta-actions {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: var(--spacing-3);
-	}
-
-	.site-footer__btn {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		gap: var(--spacing-2);
-		min-height: 2.75rem;
-		padding: 0.6rem 1.35rem;
-		border-radius: var(--radius-full);
-		font-size: var(--font-size-sm);
-		font-weight: 600;
-		text-decoration: none;
-		white-space: nowrap;
-		transition:
-			background-color var(--transition-fast),
-			border-color var(--transition-fast),
-			color var(--transition-fast),
-			transform var(--transition-fast);
-	}
-
-	.site-footer__btn:focus-visible {
-		outline: 2px solid var(--on-charcoal);
-		outline-offset: 2px;
-	}
-
-	.site-footer__btn svg {
-		width: 15px;
-		height: 15px;
-		flex-shrink: 0;
-		transition: translate var(--transition-fast);
-	}
-
-	.site-footer__btn:hover svg {
-		translate: 2px 0;
-	}
-
-	.site-footer__btn--primary {
-		background: var(--brand-fixed);
-		color: var(--on-brand-fixed);
-		border: 1px solid var(--on-charcoal-accent-border-soft);
-	}
-
-	.site-footer__btn--primary:hover {
-		background: var(--brand-fixed-hover);
-		color: var(--on-brand-fixed);
-		text-decoration: none;
-	}
-
-	.site-footer__btn--ghost {
-		background: rgb(255 255 255 / 0.05);
-		color: var(--on-charcoal);
-		border: 1px solid rgb(255 255 255 / 0.2);
-	}
-
-	.site-footer__btn--ghost:hover {
-		background: rgb(255 255 255 / 0.14);
-		border-color: rgb(255 255 255 / 0.45);
-		color: var(--on-charcoal);
-		text-decoration: none;
 	}
 
 	/* Main 4-Column Architectural Grid */
@@ -433,8 +283,16 @@ const isRegistrationExternal = /^https?:\/\//i.test(registrationUrl);
 		display: grid;
 		grid-template-columns: minmax(0, 1.75fr) repeat(3, minmax(0, 1fr));
 		gap: var(--spacing-10);
-		padding-block: clamp(2.75rem, 4.5vw, 4rem) clamp(2rem, 3.5vw, 3rem);
+		padding-block: clamp(3rem, 5vw, 4.25rem) clamp(2rem, 3.5vw, 3rem);
 		border-bottom: 1px solid rgb(255 255 255 / 0.08);
+	}
+
+	.site-footer__tagline {
+		margin-top: var(--spacing-3);
+		font-size: var(--font-size-sm);
+		line-height: var(--leading-relaxed);
+		color: var(--on-charcoal-secondary);
+		max-width: 34ch;
 	}
 
 	.wordmark--footer {
@@ -715,14 +573,6 @@ const isRegistrationExternal = /^https?:\/\//i.test(registrationUrl);
 		.site-footer__grid {
 			grid-template-columns: minmax(0, 1fr);
 		}
-
-		.site-footer__cta-actions {
-			width: 100%;
-		}
-
-		.site-footer__btn {
-			flex: 1 1 auto;
-		}
 	}
 
 	@media print {
@@ -733,7 +583,6 @@ const isRegistrationExternal = /^https?:\/\//i.test(registrationUrl);
 		}
 
 		.site-footer__glow,
-		.site-footer__cta,
 		.site-footer__monument,
 		.site-footer__bottom-links {
 			display: none;

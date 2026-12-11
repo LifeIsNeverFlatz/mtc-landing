@@ -12,8 +12,11 @@ import Base from "../layouts/Base.astro";
 import GalleryModule, {
 	type GalleryPageItem,
 } from "../features/gallery/components/GalleryModule/index.astro";
+import { localizePath, normalizeLocale } from "../i18n/index";
 import { resolveSiteConfig } from "../utils/site-config";
 import { resolveBlogSiteIdentity } from "../utils/site-identity";
+
+const locale = normalizeLocale(Astro.currentLocale);
 
 const [
 	galleryPageResult,
@@ -22,10 +25,10 @@ const [
 	galleryAlbumsResult,
 	siteSettingsResult,
 ] = await Promise.all([
-	getEmDashEntry("pages", "gallery"),
-	getEmDashEntry("site_config", "main"),
-	getEmDashCollection("gallery_items", { orderBy: { display_order: "asc" } }),
-	getTaxonomyTermsWithCacheHint("gallery_album", { includeCounts: false }),
+	getEmDashEntry("pages", "gallery", { locale }),
+	getEmDashEntry("site_config", "main", { locale }),
+	getEmDashCollection("gallery_items", { locale, orderBy: { display_order: "asc" } }),
+	getTaxonomyTermsWithCacheHint("gallery_album", { locale, includeCounts: false }),
 	getSiteSettingsWithCacheHint(),
 ]);
 
@@ -112,7 +115,7 @@ const seo = galleryPage
 	? getSeoMeta(galleryPage, {
 			siteTitle,
 			siteUrl: Astro.url.origin,
-			path: "/gallery",
+			path: localizePath("/gallery", locale),
 			defaultTitle: activeAlbum
 				? `Galeri ${activeAlbum.label} — ${galleryPage.data.title}`
 				: galleryPage.data.title || "Gallery",
@@ -126,7 +129,7 @@ const seo = galleryPage
 	pageTitle={seo?.ogTitle ?? galleryPage?.data.title ?? "Gallery"}
 	description={seo?.description ??
 		galleryPage?.data.subtitle ??
-		"Dokumentasi kegiatan praktik laboratorium perhotelan, kuliner, bartending, dan spa di kampus MTC Internasional Bali."}
+		"Dokumentasi kegiatan praktik laboratorium perhotelan dan kuliner di kampus MTC Internasional Bali."}
 	canonical={seo?.canonical ?? null}
 	robots={seo?.robots ?? null}
 	content={galleryPage

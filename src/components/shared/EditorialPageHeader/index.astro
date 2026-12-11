@@ -1,6 +1,7 @@
 ---
 import type { ImageValue } from "emdash";
 import { Image } from "emdash/ui";
+import { localizePath, normalizeLocale } from "../../../i18n/index";
 
 export interface EditorialBreadcrumb {
 	label: string;
@@ -35,6 +36,7 @@ const {
 	class: className,
 } = Astro.props;
 
+const locale = normalizeLocale(Astro.currentLocale);
 const activeTheme = theme ?? "charcoal";
 const isCharcoal = activeTheme === "charcoal";
 const surfaceClass =
@@ -92,7 +94,7 @@ const hasSlot = Astro.slots.has("default");
 													{crumb.label}
 												</span>
 											) : (
-												<a href={crumb.href} class="editorial-breadcrumbs__link">
+												<a href={localizePath(crumb.href!, locale)} class="editorial-breadcrumbs__link">
 													{crumb.label}
 												</a>
 											)}

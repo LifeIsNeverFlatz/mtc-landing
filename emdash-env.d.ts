@@ -246,6 +246,7 @@ export interface SiteConfig {
   phone_display: string;
   phone_tel: string;
   whatsapp_number: string;
+  whatsapp_default_message?: string;
   email: string;
   office_hours?: string;
   registration_url: string;

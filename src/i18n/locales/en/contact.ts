@@ -1,0 +1,28 @@
+import type { ContactCopy } from "../../types";
+
+export const contactEn: ContactCopy = {
+	eyebrowFallback: "Contact Us",
+	headingFallback: "Plan Your Global Hospitality Career",
+	leadFallback:
+		"Your international career journey starts with one conversation. Our admissions team is ready to answer all questions from you and your parents.",
+	officialContactKicker: "Official Campus Contact",
+	officialContactLead:
+		"Reach our admissions and consulting team directly, or schedule a campus tour with your parents.",
+	addressLabel: "Campus Address",
+	whatsappPhoneLabel: "WhatsApp & Phone",
+	directCall: (phone) => `Direct call (${phone})`,
+	emailLabel: "Official Email",
+	officeHoursLabel: "Office Hours",
+	campusMapKicker: "Denpasar Campus Location",
+	campusMapHeading: "Visit MTC Internasional Campus",
+	mapsDirectionsBtn: "Google Maps Directions",
+	faqKickerFallback: "Frequently Asked Questions",
+	faqHeadingFallback: "Commonly Asked Questions",
+	faqTopics: {
+		pendaftaran: "Admission & Requirements",
+		program: "Vocational Training Programs",
+		"penempatan-luar-negeri": "Overseas Placement & Pathway",
+		"biaya-durasi": "Tuition & Training Duration",
+		legalitas: "Official P3MI Legal Framework",
+	},
+};

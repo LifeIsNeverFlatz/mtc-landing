@@ -7,8 +7,11 @@ import {
 } from "emdash";
 import Base from "../layouts/Base.astro";
 import ContactModule from "../features/contact/components/ContactModule/index.astro";
+import { localizePath, normalizeLocale } from "../i18n/index";
 import { resolveSiteConfig } from "../utils/site-config";
 import { resolveBlogSiteIdentity } from "../utils/site-identity";
+
+const locale = normalizeLocale(Astro.currentLocale);
 
 const [
 	contactPageResult,
@@ -18,11 +21,11 @@ const [
 	faqsResult,
 	siteSettingsResult,
 ] = await Promise.all([
-	getEmDashEntry("pages", "contact-us"),
-	getEmDashEntry("pages", "home"),
-	getEmDashEntry("site_config", "main"),
-	getEmDashCollection("programs", { orderBy: { display_order: "asc" } }),
-	getEmDashCollection("faqs", { orderBy: { display_order: "asc" } }),
+	getEmDashEntry("pages", "contact-us", { locale }),
+	getEmDashEntry("pages", "home", { locale }),
+	getEmDashEntry("site_config", "main", { locale }),
+	getEmDashCollection("programs", { locale, orderBy: { display_order: "asc" } }),
+	getEmDashCollection("faqs", { locale, orderBy: { display_order: "asc" } }),
 	getSiteSettingsWithCacheHint(),
 ]);
 
@@ -63,7 +66,7 @@ const seo = contactPage
 	? getSeoMeta(contactPage, {
 			siteTitle,
 			siteUrl: Astro.url.origin,
-			path: "/contact-us",
+			path: localizePath("/contact-us", locale),
 			defaultTitle: contactPage.data.title || "Contact Us",
 			defaultDescription: contactPage.data.subtitle || siteTagline,
 		})

@@ -10,13 +10,13 @@ import EditorialPageHeader from "../../../../components/shared/EditorialPageHead
 import Band from "../../../../components/ui/Band.astro";
 import Button from "../../../../components/ui/Button.astro";
 import SectionHeader from "../../../../components/ui/SectionHeader.astro";
+import { getUiCopy, localizePath, normalizeLocale } from "../../../../i18n/index";
 import {
 	buildWhatsappHref,
 	isExternalHref,
 	type SiteConfigData,
 } from "../../../../utils/site-config";
 import FaqAccordion from "../../../home/components/FaqAccordion/index.astro";
-import ContactForm from "./ContactForm.astro";
 
 type ProgramEntry = ContentEntry<InferCollectionData<"programs">>;
 type FaqEntry = ContentEntry<InferCollectionData<"faqs">>;
@@ -24,7 +24,7 @@ type FaqTopic = FaqEntry["data"]["topic"];
 
 interface Props {
 	sections: PageSectionsBlock[];
-	programs: ProgramEntry[];
+	programs?: ProgramEntry[];
 	faqs: FaqEntry[];
 	siteConfig: SiteConfigData;
 	fallbackBackgroundImage?: ImageValue | null;
@@ -32,7 +32,6 @@ interface Props {
 
 const {
 	sections,
-	programs,
 	faqs,
 	siteConfig,
 	fallbackBackgroundImage = null,
@@ -50,34 +49,37 @@ const faqBlock = sections.find(
 
 const whatsappHref = buildWhatsappHref(
 	siteConfig.whatsappNumber,
-	"Halo MTC Internasional, saya ingin konsultasi pendaftaran program vokasi.",
+	siteConfig.whatsappDefaultMessage,
 );
+
+const locale = normalizeLocale(Astro.currentLocale);
+const ui = getUiCopy(locale);
 
 const FAQ_TOPICS: Array<{ topic: FaqTopic; code: string; label: string }> = [
 	{
 		topic: "pendaftaran",
 		code: "01",
-		label: "Pendaftaran & Persyaratan",
+		label: ui.contact.faqTopics.pendaftaran,
 	},
 	{
 		topic: "program",
 		code: "02",
-		label: "Program Pelatihan Vokasi",
+		label: ui.contact.faqTopics.program,
 	},
 	{
 		topic: "penempatan-luar-negeri",
 		code: "03",
-		label: "Penempatan Luar Negeri & Pathway",
+		label: ui.contact.faqTopics["penempatan-luar-negeri"],
 	},
 	{
 		topic: "biaya-durasi",
 		code: "04",
-		label: "Biaya & Durasi Pelatihan",
+		label: ui.contact.faqTopics["biaya-durasi"],
 	},
 	{
 		topic: "legalitas",
 		code: "05",
-		label: "Legalitas & Payung Hukum P3MI",
+		label: ui.contact.faqTopics.legalitas,
 	},
 ];
 
@@ -101,153 +103,143 @@ const groupedFaqs = activeTopics
 ---
 
 <EditorialPageHeader
-	breadcrumbs={[{ label: "Home", href: "/" }, { label: "Contact Us" }]}
-	eyebrow={headerBlock?.eyebrow || "Come & Join Us"}
-	heading={headerBlock?.heading || "Rancang Masa Depan Karir Global Kamu"}
-	lead={headerBlock?.lead ||
-		"Mimpi besar kamu untuk bekerja di luar negeri dimulai dari satu langkah kecil. Kami siap mendengarkan aspirasi kamu dan menjawab semua pertanyaan kamu bersama orang tua."}
+	breadcrumbs={[
+		{ label: ui.nav.home, href: localizePath("/", locale) },
+		{ label: ui.nav.contact },
+	]}
+	eyebrow={headerBlock?.eyebrow || ui.contact.eyebrowFallback}
+	heading={headerBlock?.heading || ui.contact.headingFallback}
+	lead={headerBlock?.lead || ui.contact.leadFallback}
 	theme={headerBlock?.theme ?? "charcoal"}
 	backgroundImage={headerBlock?.background_image ?? fallbackBackgroundImage}
 />
 
-<Band id="konsultasi" surface="white" labelledBy="contact-heading">
-	<div class:list={["contact-split", !showDirectContacts && "contact-split--single"]}>
-		{
-			showDirectContacts && (
-				<aside class="contact-info" aria-labelledby="contact-info-heading">
-			<div class="contact-info__head">
-				<p class="mtc-kicker">Kontak Resmi Kampus</p>
-				<h2 id="contact-info-heading" class="mtc-heading mtc-h2">
-					{siteConfig.institutionName}
-				</h2>
-				<p class="mtc-lead">
-					Hubungi langsung tim admisi dan konsultan kami atau jadwalkan kunjungan kampus bersama orang tua.
-				</p>
-			</div>
-
-			<ul class="contact-info__list" aria-label="Informasi kontak resmi MTC Internasional">
-				<li class="contact-info__card">
-					<span class="contact-info__icon" aria-hidden="true">
-						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-							<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
-							<circle cx="12" cy="10" r="3" />
-						</svg>
-					</span>
-					<div class="contact-info__item">
-						<span class="mtc-mono contact-info__label">Alamat Kampus</span>
-						<address class="contact-info__address">{siteConfig.address}</address>
+{
+	showDirectContacts && (
+		<Band id="konsultasi" surface="white" labelledBy="contact-info-heading">
+			<div class="contact-split">
+				<div class="contact-info__intro">
+					<div class="contact-info__head">
+						<p class="mtc-kicker">{ui.contact.officialContactKicker}</p>
+						<h2 id="contact-info-heading" class="mtc-heading mtc-h2">
+							{siteConfig.institutionName}
+						</h2>
+						<p class="mtc-lead">
+							{ui.contact.officialContactLead}
+						</p>
 					</div>
-				</li>
 
-				<li class="contact-info__card">
-					<span class="contact-info__icon" aria-hidden="true">
-						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-							<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-						</svg>
-					</span>
-					<div class="contact-info__item">
-						<span class="mtc-mono contact-info__label">WhatsApp &amp; Telepon</span>
-						<div class="contact-info__links">
-							<a
-								href={whatsappHref}
-								target={isExternalHref(whatsappHref) ? "_blank" : undefined}
-								rel={isExternalHref(whatsappHref) ? "noopener noreferrer" : undefined}
-								class="contact-info__link"
+					<div class="contact-info__actions">
+						<a
+							href={siteConfig.registrationUrl}
+							target={isExternalHref(siteConfig.registrationUrl) ? "_blank" : undefined}
+							rel={isExternalHref(siteConfig.registrationUrl) ? "noopener noreferrer" : undefined}
+							class="contact-pill-btn contact-pill-btn--primary"
+						>
+							<span>{siteConfig.registrationCtaLabel || "Daftar Online"}</span>
+							<svg
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="2"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								aria-hidden="true"
 							>
-								WhatsApp: {siteConfig.phoneDisplay}
-							</a>
-							<a href={`tel:${siteConfig.phoneTel}`} class="contact-info__tel">
-								Telepon langsung ({siteConfig.phoneDisplay})
-							</a>
-						</div>
-					</div>
-				</li>
-
-				<li class="contact-info__card">
-					<span class="contact-info__icon" aria-hidden="true">
-						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-							<rect width="20" height="16" x="2" y="4" rx="2" />
-							<path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-						</svg>
-					</span>
-					<div class="contact-info__item">
-						<span class="mtc-mono contact-info__label">Email Resmi</span>
-						<a href={`mailto:${siteConfig.email}`} class="contact-info__link">
-							{siteConfig.email}
+								<path d="M5 12h14" />
+								<path d="m12 5 7 7-7 7" />
+							</svg>
+						</a>
+						<a
+							href={whatsappHref}
+							target={isExternalHref(whatsappHref) ? "_blank" : undefined}
+							rel={isExternalHref(whatsappHref) ? "noopener noreferrer" : undefined}
+							class="contact-pill-btn contact-pill-btn--outline"
+						>
+							{ui.whatsapp.chatWhatsapp}
 						</a>
 					</div>
-				</li>
+				</div>
 
-				{
-					siteConfig.officeHours && (
-						<li class="contact-info__card">
-							<span class="contact-info__icon" aria-hidden="true">
-								<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-									<circle cx="12" cy="12" r="10" />
-									<polyline points="12 6 12 12 16 14" />
-								</svg>
-							</span>
-							<div class="contact-info__item">
-								<span class="mtc-mono contact-info__label">Jam Operasional</span>
-								<p class="contact-info__value">{siteConfig.officeHours}</p>
+				<ul class="contact-info__list" aria-label={ui.contact.officialContactKicker}>
+					<li class="contact-info__card">
+						<span class="contact-info__icon" aria-hidden="true">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+								<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+								<circle cx="12" cy="10" r="3" />
+							</svg>
+						</span>
+						<div class="contact-info__item">
+							<span class="mtc-mono contact-info__label">{ui.contact.addressLabel}</span>
+							<address class="contact-info__address">{siteConfig.address}</address>
+						</div>
+					</li>
+
+					<li class="contact-info__card">
+						<span class="contact-info__icon" aria-hidden="true">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+								<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+							</svg>
+						</span>
+						<div class="contact-info__item">
+							<span class="mtc-mono contact-info__label">{ui.contact.whatsappPhoneLabel}</span>
+							<div class="contact-info__links">
+								<a
+									href={whatsappHref}
+									target={isExternalHref(whatsappHref) ? "_blank" : undefined}
+									rel={isExternalHref(whatsappHref) ? "noopener noreferrer" : undefined}
+									class="contact-info__link"
+								>
+									WhatsApp: {siteConfig.phoneDisplay}
+								</a>
+								<a href={`tel:${siteConfig.phoneTel}`} class="contact-info__tel">
+									{ui.contact.directCall(siteConfig.phoneDisplay)}
+								</a>
 							</div>
-						</li>
-					)
-				}
-			</ul>
+						</div>
+					</li>
 
-			<div class="contact-info__actions">
-				<a
-					href={siteConfig.registrationUrl}
-					target={isExternalHref(siteConfig.registrationUrl) ? "_blank" : undefined}
-					rel={isExternalHref(siteConfig.registrationUrl) ? "noopener noreferrer" : undefined}
-					class="contact-pill-btn contact-pill-btn--primary"
-				>
-					<span>{siteConfig.registrationCtaLabel || "Daftar Online"}</span>
-					<svg
-						viewBox="0 0 24 24"
-						fill="none"
-						stroke="currentColor"
-						stroke-width="2"
-						stroke-linecap="round"
-						stroke-linejoin="round"
-						aria-hidden="true"
-					>
-						<path d="M5 12h14" />
-						<path d="m12 5 7 7-7 7" />
-					</svg>
-				</a>
-				<a
-					href={whatsappHref}
-					target={isExternalHref(whatsappHref) ? "_blank" : undefined}
-					rel={isExternalHref(whatsappHref) ? "noopener noreferrer" : undefined}
-					class="contact-pill-btn contact-pill-btn--outline"
-				>
-					Chat WhatsApp
-				</a>
+					<li class="contact-info__card">
+						<span class="contact-info__icon" aria-hidden="true">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+								<rect width="20" height="16" x="2" y="4" rx="2" />
+								<path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+							</svg>
+						</span>
+						<div class="contact-info__item">
+							<span class="mtc-mono contact-info__label">{ui.contact.emailLabel}</span>
+							<a href={`mailto:${siteConfig.email}`} class="contact-info__link">
+								{siteConfig.email}
+							</a>
+						</div>
+					</li>
+
+					{
+						siteConfig.officeHours && (
+							<li class="contact-info__card">
+								<span class="contact-info__icon" aria-hidden="true">
+									<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+										<circle cx="12" cy="12" r="10" />
+										<polyline points="12 6 12 12 16 14" />
+									</svg>
+								</span>
+								<div class="contact-info__item">
+									<span class="mtc-mono contact-info__label">{ui.contact.officeHoursLabel}</span>
+									<p class="contact-info__value">{siteConfig.officeHours}</p>
+								</div>
+							</li>
+						)
+					}
+				</ul>
 			</div>
-		</aside>
-			)
-		}
-
-		<ContactForm
-			programs={programs}
-			whatsappNumber={siteConfig.whatsappNumber}
-			eyebrow={contactBlock?.eyebrow || "Get In Touch"}
-			heading={contactBlock?.heading || "Formulir Konsultasi & Pendaftaran"}
-			intro={contactBlock?.intro ||
-				"Isi data kamu di bawah atau hubungi langsung WhatsApp resmi kami untuk respons lebih cepat."}
-			submitLabel={contactBlock?.submit_label || "Kirim Pesan"}
-			headingId="contact-heading"
-			idPrefix="contact-page"
-		/>
-	</div>
-</Band>
+		</Band>
+	)
+}
 
 <Band id="lokasi-kampus" surface="mist" labelledBy="campus-map-heading">
 	<SectionHeader
-		kicker="Lokasi Kampus Denpasar"
-		title="Kunjungi Kampus MTC Internasional"
+		kicker={ui.contact.campusMapKicker}
+		title={ui.contact.campusMapHeading}
 		lead={siteConfig.address}
 		titleId="campus-map-heading"
 	>
@@ -259,7 +251,7 @@ const groupedFaqs = activeTopics
 					external={isExternalHref(siteConfig.mapsDirectionsUrl)}
 					arrow
 				>
-					Petunjuk Arah Google Maps
+					{ui.contact.mapsDirectionsBtn}
 				</Button>
 			)
 		}
@@ -359,7 +351,7 @@ const groupedFaqs = activeTopics
 		grid-template-columns: minmax(0, 44rem);
 	}
 
-	.contact-info {
+	.contact-info__intro {
 		display: grid;
 		gap: var(--spacing-6);
 	}

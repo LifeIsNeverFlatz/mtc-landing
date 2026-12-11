@@ -1,45 +1,80 @@
-# EmDash Blog Template
+# MTC Internasional — EmDash CMS Website
 
-A clean, minimal blog built with [EmDash](https://github.com/emdash-cms/emdash). Runs on any Node.js server with SQLite and local file storage.
+Official website for **LPK Mitra Training Center (MTC) Internasional** (Denpasar, Bali), built with [Astro](https://astro.build/) and [EmDash CMS](https://docs.emdashcms.com/) on Node.js with SQLite and local media storage.
 
-![Blog template homepage](https://raw.githubusercontent.com/emdash-cms/emdash/main/assets/templates/blog/latest/homepage-light-desktop.jpg)
+## Active Vocational Programs
+
+1. **Food & Beverage Production (COOKERY)** — `/programs/food-and-beverage-production`
+2. **Food & Beverage Service (WAITING)** — `/programs/food-and-beverage-service`
+3. **Housekeeping** — `/programs/housekeeping`
 
 ## What's Included
 
-- Featured post hero on the homepage
-- Post archive with reading time estimates
-- Category and tag archives
-- Full-text search
-- RSS feed
-- SEO metadata and JSON-LD
-- Dark/light mode
+- **Bilingual Support (Indonesian & English)** — Native Astro `i18n` + EmDash CMS translations (`id` default at `/`, `en` at `/en/...`, automatic `en -> id` fallback, `hreflang` tags, and header `ID | EN` pill switcher).
+- **Floating Pill Header & Footer** — Clean navigation in Indonesian/English with dropdown submenu for active programs, elevated CTA footer, and Light Mode design tokens (`src/styles/theme.css`).
+- **Floating WhatsApp Button & Universal Message** — Circular floating WhatsApp FAB on the bottom-right corner across all pages, powered by `whatsapp_number` and `whatsapp_default_message` in **EmDash Admin → Site Config**.
+- **CMS-Managed 404 Page** — Content and quick-action buttons on `/404` and `/en/404` come directly from the `not-found` entry in the `pages` collection.
+- **Program Detail Experience** — Open hairline competency hover matrix and connected step-by-step career progression timeline (`01 → 02 → 03 → 04`).
+- **Interactive Campus Gallery & Alumni Testimonials** — Responsive Bento gallery with album filtering and lightbox viewer, plus an interactive stacked alumni testimonial deck.
+- **Contact & Campus Info** — Direct campus contact cards, Google Maps embed, and categorized FAQ accordion (without redundant contact form clutter).
+- **Editorial Blog, Taxonomies, Search & RSS** — Posts with reading time, category/tag archives, SEO metadata, and `/rss.xml`.
 
-## Pages
+## Pages & Routes
 
-| Page | Route |
-|---|---|
-| Homepage | `/` |
-| All posts | `/posts` |
-| Single post | `/posts/:slug` |
-| Category archive | `/category/:slug` |
-| Tag archive | `/tag/:slug` |
-| Search | `/search` |
-| Static pages | `/pages/:slug` |
-| 404 | fallback |
+All public routes support Indonesian (default) and English (`/en/...`):
 
-## Screenshots
+| Page | Indonesian (Default) | English |
+| --- | --- | --- |
+| Homepage | `/` | `/en` |
+| About Us | `/about-us` | `/en/about-us` |
+| Programs List | `/programs` | `/en/programs` |
+| Program Detail | `/programs/:slug` | `/en/programs/:slug` |
+| Campus Gallery | `/gallery` | `/en/gallery` |
+| Contact & FAQ | `/contact-us` | `/en/contact-us` |
+| Articles / Blog | `/posts` | `/en/posts` |
+| Single Article | `/posts/:slug` | `/en/posts/:slug` |
+| Category Archive | `/category/:slug` | `/en/category/:slug` |
+| Tag Archive | `/tag/:slug` | `/en/tag/:slug` |
+| Dynamic CMS Pages | `/pages/:slug` | `/en/pages/:slug` |
+| Search | `/search` | `/en/search` |
+| 404 (CMS `not-found`) | `/404` | `/en/404` |
+| RSS Feed | `/rss.xml` | — |
+| EmDash Admin | `/_emdash/admin` | — |
 
-| | Desktop | Mobile |
-|---|---|---|
-| Light | ![homepage light desktop](https://raw.githubusercontent.com/emdash-cms/emdash/main/assets/templates/blog/latest/homepage-light-desktop.jpg) | ![homepage light mobile](https://raw.githubusercontent.com/emdash-cms/emdash/main/assets/templates/blog/latest/homepage-light-mobile.jpg) |
-| Dark | ![homepage dark desktop](https://raw.githubusercontent.com/emdash-cms/emdash/main/assets/templates/blog/latest/homepage-dark-desktop.jpg) | ![homepage dark mobile](https://raw.githubusercontent.com/emdash-cms/emdash/main/assets/templates/blog/latest/homepage-dark-mobile.jpg) |
+## Internationalization (i18n) Architecture
+
+Multilingual content is split cleanly between **EmDash CMS** and **static frontend UI copy**:
+
+- **Astro Config (`astro.config.mjs`):**
+  - `defaultLocale: "id"`, `locales: ["id", "en"]`, `fallback: { en: "id" }`, `routing: { prefixDefaultLocale: false }`.
+  - Keeping `prefixDefaultLocale: false` is required so `/_emdash/admin` stays unprefixed.
+- **Dynamic CMS Content (EmDash Admin & `seed/seed.json`):**
+  - Pages, programs, FAQs, menus (`primary`, `footer_explore`, `footer_programs`), site config, taxonomies, and articles are translated via EmDash's built-in **Translations** panel (`locale` + `translation_group`).
+  - Untranslated entries automatically fall back to Indonesian (`id`).
+- **Static Frontend UI Copy (`src/i18n/`):**
+  ```text
+  src/i18n/
+  ├── index.ts          # normalizeLocale, localizePath, switchLocalePath, getUiCopy
+  ├── types.ts          # Strict TypeScript contracts keeping ID & EN keys in sync
+  └── locales/
+      ├── id/           # common.ts, home.ts, programs.ts, contact.ts, gallery.ts, posts.ts, not-found.ts
+      └── en/           # common.ts, home.ts, programs.ts, contact.ts, gallery.ts, posts.ts, not-found.ts
+  ```
+
+## Managing Key Content in EmDash Admin
+
+Open `http://localhost:4321/_emdash/admin`:
+
+- **Universal WhatsApp Number & Default Message:** Go to **Site Config → `main`** and edit **Nomor WhatsApp (62...)** (`whatsapp_number`) and **Pesan Default WhatsApp** (`whatsapp_default_message`).
+- **404 Page Content:** Go to **Pages → `not-found`** (supports both `id` and `en` translations).
+- **Navigation Menus:** Edit `primary`, `footer_explore`, and `footer_programs` for each locale (`id` and `en`).
 
 ## Infrastructure
 
-- **Runtime:** Node.js
-- **Database:** SQLite (local file)
-- **Storage:** Local filesystem
-- **Framework:** Astro with `@astrojs/node`
+- **Runtime:** Node.js (`@astrojs/node` standalone adapter)
+- **Database:** SQLite (`./data.db`)
+- **Media Storage:** Local filesystem (`./uploads`)
+- **Framework:** Astro + EmDash CMS + Tailwind CSS 3 (`tw-` prefix, Preflight disabled)
 
 ## Getting Started
 
@@ -49,7 +84,7 @@ bun run db:seed
 bun dev
 ```
 
-Open http://localhost:4321/_emdash/admin and complete the setup wizard. EmDash runs database migrations and applies `seed/seed.json` during setup. The site is available at http://localhost:4321.
+Open `http://localhost:4321/_emdash/admin` for the admin UI, and `http://localhost:4321` (Indonesian) or `http://localhost:4321/en` (English) for the site.
 
 ### Updating Database Seed (Staging / Existing DB)
 
@@ -61,13 +96,18 @@ bun run db:seed
 
 This runs `emdash seed seed/seed.json --on-conflict=update` to apply schema and seed updates to `./data.db`. Back up `data.db` beforehand and restart the server after seeding.
 
-## Want Cloudflare Instead?
+## Scripts & Verification
 
-See the [Cloudflare variant](../blog-cloudflare) for a version that deploys to Cloudflare Workers with D1 and R2.
-
-[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/emdash-cms/templates/tree/main/blog-cloudflare)
+```bash
+bun dev              # Start Astro dev server
+bun run lint:styles  # Check CSS token compliance (no hardcoded hex, HSL, or px radii)
+bun run typecheck    # Run astro check
+bun run verify       # Run lint:styles + astro check
+bun run build        # Lint styles and build production SSR bundle
+npx emdash types     # Regenerate emdash-env.d.ts from the running instance
+```
 
 ## See Also
 
-- [All templates](../)
-- [EmDash documentation](https://docs.emdashcms.com/)
+- [EmDash Documentation](https://docs.emdashcms.com/)
+- [Project Standards (`AGENTS.md`)](./AGENTS.md)

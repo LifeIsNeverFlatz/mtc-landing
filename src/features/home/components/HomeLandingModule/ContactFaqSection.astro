@@ -9,657 +9,142 @@ import type { FaqEntry, ProgramEntry } from "../../types";
 interface Props {
 	block: PageSectionsContactSectionBlock;
 	faqs: FaqEntry[];
-	programs: ProgramEntry[];
+	programs?: ProgramEntry[];
 	siteConfig: SiteConfigData;
 }
 
-const { block, faqs, programs, siteConfig } = Astro.props;
+const { block, faqs, siteConfig } = Astro.props;
 
-const showFaqBeside = block.show_faq_beside ?? true;
 const showDirectContacts = block.show_direct_contacts ?? false;
 const featuredFaqs = faqs.filter((f) => f.data.is_featured !== false);
 const visibleFaqs = (featuredFaqs.length > 0 ? featuredFaqs : faqs).slice(0, 5);
 const fallbackWaHref = buildWhatsappHref(siteConfig.whatsappNumber);
 ---
 
-<Band id="konsultasi" surface="grey" labelledBy="contact-heading">
-	<div class="contact-grid">
-		<div class="contact-aside" data-reveal>
-			{
-				showFaqBeside ? (
-					<>
-						<div class="contact-aside__head">
-							<p class="mtc-kicker">Pertanyaan Umum</p>
-							<h2 id="faq-heading" class="mtc-heading mtc-h2">
-								Pertanyaan yang Sering Diajukan
-							</h2>
-							<p class="mtc-lead">
-								Informasi ringkas seputar legalitas P3MI, durasi pelatihan, dan alur penempatan global.
-							</p>
-						</div>
-
-						{visibleFaqs.length > 0 ? (
-							<FaqAccordion faqs={visibleFaqs} openFirst />
-						) : (
-							<p class="contact-aside__empty">
-								Daftar FAQ belum tersedia saat ini.
-							</p>
-						)}
-
-						{showDirectContacts && (
-							<div class="contact-aside__direct">
-								{siteConfig.phoneDisplay && (
-									<a
-										href={fallbackWaHref}
-										target={isExternalHref(fallbackWaHref) ? "_blank" : undefined}
-										rel={isExternalHref(fallbackWaHref) ? "noopener noreferrer" : undefined}
-										class="mtc-mono contact-aside__direct-item"
-									>
-										WA: {siteConfig.phoneDisplay}
-									</a>
-								)}
-								{siteConfig.email && (
-									<a
-										href={`mailto:${siteConfig.email}`}
-										class="mtc-mono contact-aside__direct-item"
-									>
-										{siteConfig.email}
-									</a>
-								)}
-							</div>
-						)}
-
-						<div class="contact-aside__link">
-							<a href="/contact-us#faq" class="mtc-text-link">
-								Lihat seluruh FAQ &amp; kontak kampus
-								<svg
-									viewBox="0 0 24 24"
-									fill="none"
-									stroke="currentColor"
-									stroke-width="2"
-									stroke-linecap="round"
-									stroke-linejoin="round"
-									aria-hidden="true"
-								>
-									<path d="M5 12h14" />
-									<path d="m12 5 7 7-7 7" />
-								</svg>
-							</a>
-						</div>
-					</>
-				) : (
-					<div class="contact-aside__head">
-						<p class="mtc-kicker">Kontak Resmi Kampus</p>
-						<h2 class="mtc-heading mtc-h2">{siteConfig.institutionName}</h2>
-						<p class="mtc-lead">{siteConfig.address}</p>
-						<p class="mtc-mono">{siteConfig.officeHours}</p>
-						<p>
-							<a
-								href={fallbackWaHref}
-								target={isExternalHref(fallbackWaHref) ? "_blank" : undefined}
-								rel={isExternalHref(fallbackWaHref) ? "noopener noreferrer" : undefined}
-								class="mtc-text-link"
-							>
-								WhatsApp {siteConfig.phoneDisplay}
-							</a>
-						</p>
-					</div>
-				)
-			}
-		</div>
-
-		<div class="mtc-form-box" data-reveal>
-			<div class="contact-form-head">
-				{block.eyebrow && <p class="mtc-kicker">{block.eyebrow}</p>}
-				<h2 id="contact-heading" class="mtc-heading mtc-h2">
-					{block.heading}
+<Band id="konsultasi" surface="grey" labelledBy="faq-heading">
+	<div class="faq-split">
+		<div class="faq-intro" data-reveal>
+			<div class="faq-intro__head">
+				<p class="mtc-kicker">Pertanyaan Umum</p>
+				<h2 id="faq-heading" class="mtc-heading mtc-h2">
+					Pertanyaan yang Sering Diajukan
 				</h2>
-				{block.intro && <p class="contact-form-intro">{block.intro}</p>}
+				<p class="mtc-lead">
+					Informasi ringkas seputar legalitas P3MI, durasi pelatihan, dan alur penempatan global.
+				</p>
 			</div>
 
-			<form
-				class="contact-form"
-				action="/api/contact"
-				method="POST"
-				aria-labelledby="contact-heading"
-				data-contact-form
-			>
-				<div class="mtc-form-row">
-					<div class="mtc-field">
-						<label for="contact-first-name">
-							Nama Depan <span class="contact-req" aria-hidden="true">*</span>
-						</label>
-						<input
-							id="contact-first-name"
-							name="firstName"
-							type="text"
-							required
-							minlength="2"
-							maxlength="100"
-							autocomplete="given-name"
-							placeholder="Contoh: Made"
-							aria-invalid="false"
-							data-error="contact-first-name-error"
-						/>
-						<p id="contact-first-name-error" class="contact-error" hidden>
-							<span aria-hidden="true">!</span>{" "}
-							<span data-error-text>Masukkan nama depan minimal 2 karakter.</span>
-						</p>
-					</div>
-
-					<div class="mtc-field">
-						<label for="contact-last-name">Nama Belakang</label>
-						<input
-							id="contact-last-name"
-							name="lastName"
-							type="text"
-							maxlength="100"
-							autocomplete="family-name"
-							placeholder="Contoh: Aditya"
-						/>
-					</div>
-				</div>
-
-				<div class="mtc-form-row">
-					<div class="mtc-field">
-						<label for="contact-whatsapp">
-							Nomor WhatsApp <span class="contact-req" aria-hidden="true">*</span>
-						</label>
-						<span id="contact-whatsapp-hint" class="contact-hint">
-							Masukkan 9–16 digit nomor aktif (contoh: 081234567890).
-						</span>
-						<input
-							id="contact-whatsapp"
-							name="whatsapp"
-							type="tel"
-							inputmode="tel"
-							required
-							autocomplete="tel"
-							placeholder="081234567890"
-							aria-invalid="false"
-							aria-describedby="contact-whatsapp-hint"
-							data-error="contact-whatsapp-error"
-						/>
-						<p id="contact-whatsapp-error" class="contact-error" hidden>
-							<span aria-hidden="true">!</span>{" "}
-							<span data-error-text>Masukkan nomor WhatsApp aktif antara 9–16 digit angka.</span>
-						</p>
-					</div>
-
-					<div class="mtc-field">
-						<label for="contact-email">Email (Opsional)</label>
-						<span id="contact-email-hint" class="contact-hint">
-							Format: nama@domain.com
-						</span>
-						<input
-							id="contact-email"
-							name="email"
-							type="email"
-							maxlength="160"
-							autocomplete="email"
-							autocorrect="off"
-							autocapitalize="none"
-							spellcheck="false"
-							placeholder="nama@email.com"
-							aria-invalid="false"
-							aria-describedby="contact-email-hint"
-							data-error="contact-email-error"
-						/>
-						<p id="contact-email-error" class="contact-error" hidden>
-							<span aria-hidden="true">!</span>{" "}
-							<span data-error-text>Format alamat email tidak valid.</span>
-						</p>
-					</div>
-				</div>
-
-				<div class="mtc-field">
-					<label for="contact-program">Program Vokasi yang Diminati</label>
-					<select id="contact-program" name="program">
-						<option value="">Konsultasi Umum / Belum Memutuskan</option>
-						{
-							programs.map((program) => (
-								<option value={program.data.title}>{program.data.title}</option>
-							))
-						}
-					</select>
-				</div>
-
-				<div class="mtc-field">
-					<label for="contact-message">
-						Pesan atau Pertanyaan <span class="contact-req" aria-hidden="true">*</span>
-					</label>
-					<textarea
-						id="contact-message"
-						name="message"
-						required
-						minlength="5"
-						maxlength="2000"
-						placeholder="Tulis pertanyaan mengenai jadwal gelombang, syarat pendaftaran, atau penempatan luar negeri..."
-						aria-invalid="false"
-						data-error="contact-message-error"
-					/>
-					<p id="contact-message-error" class="contact-error" hidden>
-						<span aria-hidden="true">!</span>{" "}
-						<span data-error-text>Tulis pesan konsultasi minimal 5 karakter.</span>
-					</p>
-				</div>
-
-				<div class="contact-honeypot" aria-hidden="true">
-					<label for="contact-website">Website</label>
-					<input
-						id="contact-website"
-						name="website"
-						type="text"
-						tabindex="-1"
-						autocomplete="off"
-					/>
-				</div>
-
-				<div class="contact-actions">
-					<button type="submit" class="mtc-btn" data-contact-submit>
-						<span data-submit-label>{block.submit_label || "Kirim Pesan"}</span>
-						<svg
-							viewBox="0 0 24 24"
-							fill="none"
-							stroke="currentColor"
-							stroke-width="2"
-							stroke-linecap="round"
-							stroke-linejoin="round"
-							aria-hidden="true"
+			{showDirectContacts && (
+				<div class="faq-intro__direct">
+					{siteConfig.phoneDisplay && (
+						<a
+							href={fallbackWaHref}
+							target={isExternalHref(fallbackWaHref) ? "_blank" : undefined}
+							rel={isExternalHref(fallbackWaHref) ? "noopener noreferrer" : undefined}
+							class="mtc-mono faq-intro__direct-item"
 						>
-							<path d="M5 12h14" />
-							<path d="m12 5 7 7-7 7" />
-						</svg>
-					</button>
+							WA: {siteConfig.phoneDisplay}
+						</a>
+					)}
+					{siteConfig.email && (
+						<a
+							href={`mailto:${siteConfig.email}`}
+							class="mtc-mono faq-intro__direct-item"
+						>
+							{siteConfig.email}
+						</a>
+					)}
 				</div>
+			)}
 
-				<div
-					class="mtc-form-msg contact-status"
-					role="status"
-					aria-live="polite"
-					hidden
-					data-contact-status
-				>
-					<p class="contact-status__text" data-contact-status-text />
-					<a
-						href={fallbackWaHref}
-						target="_blank"
-						rel="noopener noreferrer"
-						class="mtc-btn mtc-btn--sm contact-status__wa"
-						hidden
-						data-contact-wa
+			<div class="faq-intro__link">
+				<a href="/contact-us#faq" class="mtc-text-link">
+					Lihat seluruh FAQ &amp; kontak kampus
+					<svg
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						aria-hidden="true"
 					>
-						Lanjutkan ke WhatsApp
-						<svg
-							viewBox="0 0 24 24"
-							fill="none"
-							stroke="currentColor"
-							stroke-width="2"
-							stroke-linecap="round"
-							stroke-linejoin="round"
-							aria-hidden="true"
-						>
-							<path d="M5 12h14" />
-							<path d="m12 5 7 7-7 7" />
-						</svg>
-					</a>
-				</div>
-			</form>
+						<path d="M5 12h14" />
+						<path d="m12 5 7 7-7 7" />
+					</svg>
+				</a>
+			</div>
+		</div>
+
+		<div class="faq-list" data-reveal>
+			{visibleFaqs.length > 0 ? (
+				<FaqAccordion faqs={visibleFaqs} openFirst />
+			) : (
+				<p class="faq-list__empty">
+					Daftar FAQ belum tersedia saat ini.
+				</p>
+			)}
 		</div>
 	</div>
 </Band>
 
-<script>
-	const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-	type ValidatedControl = HTMLInputElement | HTMLTextAreaElement;
-
-	function getFieldError(control: ValidatedControl): string | null {
-		const value = control.value.trim();
-		switch (control.name) {
-			case "firstName":
-				return value.length >= 2
-					? null
-					: "Masukkan nama depan minimal 2 karakter.";
-			case "whatsapp": {
-				const digits = value.replace(/\D/g, "");
-				return digits.length >= 9 && digits.length <= 16
-					? null
-					: "Masukkan nomor WhatsApp aktif antara 9–16 digit angka.";
-			}
-			case "email":
-				if (!value) return null;
-				return EMAIL_RE.test(value)
-					? null
-					: "Format alamat email tidak valid (contoh: nama@domain.com).";
-			case "message":
-				return value.length >= 5
-					? null
-					: "Tulis pesan konsultasi minimal 5 karakter.";
-			default:
-				return null;
-		}
-	}
-
-	function syncErrorDescribedBy(control: ValidatedControl, showError: boolean) {
-		const errorId = control.dataset.error;
-		if (!errorId) return;
-		const existing = (control.getAttribute("aria-describedby") || "")
-			.split(/\s+/)
-			.filter((id) => id && id !== errorId);
-		if (showError) existing.push(errorId);
-		if (existing.length > 0) {
-			control.setAttribute("aria-describedby", existing.join(" "));
-		} else {
-			control.removeAttribute("aria-describedby");
-		}
-	}
-
-	function setFieldState(
-		control: ValidatedControl,
-		errorMsg: string | null,
-	): boolean {
-		const errorId = control.dataset.error;
-		const errorEl = errorId ? document.getElementById(errorId) : null;
-		const isInvalid = Boolean(errorMsg);
-
-		control.setAttribute("aria-invalid", isInvalid ? "true" : "false");
-		control.classList.toggle("is-invalid", isInvalid);
-		syncErrorDescribedBy(control, isInvalid);
-
-		if (errorEl) {
-			errorEl.hidden = !isInvalid;
-			if (errorMsg) {
-				const textTarget = errorEl.querySelector<HTMLElement>("[data-error-text]");
-				if (textTarget) {
-					textTarget.textContent = errorMsg;
-				} else {
-					errorEl.textContent = errorMsg;
-				}
-			}
-		}
-
-		return !isInvalid;
-	}
-
-	const forms = document.querySelectorAll<HTMLFormElement>("[data-contact-form]");
-
-	forms.forEach((form) => {
-		form.noValidate = true;
-
-		const controls = Array.from(
-			form.querySelectorAll<ValidatedControl>(
-				'input[name="firstName"], input[name="whatsapp"], input[name="email"], textarea[name="message"]',
-			),
-		);
-		const touched = new WeakSet<ValidatedControl>();
-		const submitBtn = form.querySelector<HTMLButtonElement>("[data-contact-submit]");
-		const submitLabel = form.querySelector<HTMLElement>("[data-submit-label]");
-		const statusBox = form.querySelector<HTMLElement>("[data-contact-status]");
-		const statusText = form.querySelector<HTMLElement>("[data-contact-status-text]");
-		const waLink = form.querySelector<HTMLAnchorElement>("[data-contact-wa]");
-		const defaultBtnLabel = submitLabel?.textContent || "Kirim Pesan";
-
-		controls.forEach((control) => {
-			control.addEventListener("blur", () => {
-				if (control.value.trim().length > 0 || touched.has(control)) {
-					touched.add(control);
-					setFieldState(control, getFieldError(control));
-				}
-			});
-
-			control.addEventListener("input", () => {
-				touched.add(control);
-				if (control.getAttribute("aria-invalid") === "true") {
-					setFieldState(control, getFieldError(control));
-				}
-			});
-		});
-
-		form.addEventListener("submit", async (e) => {
-			e.preventDefault();
-
-			let firstInvalid: ValidatedControl | null = null;
-			for (const control of controls) {
-				touched.add(control);
-				const ok = setFieldState(control, getFieldError(control));
-				if (!ok && !firstInvalid) {
-					firstInvalid = control;
-				}
-			}
-
-			if (firstInvalid) {
-				firstInvalid.focus();
-				return;
-			}
-
-			const formData = new FormData(form);
-			const payload = {
-				firstName: String(formData.get("firstName") || "").trim(),
-				lastName: String(formData.get("lastName") || "").trim(),
-				whatsapp: String(formData.get("whatsapp") || "").trim(),
-				email: String(formData.get("email") || "").trim(),
-				program: String(formData.get("program") || "").trim(),
-				message: String(formData.get("message") || "").trim(),
-				website: String(formData.get("website") || "").trim(),
-			};
-
-			if (submitBtn) submitBtn.disabled = true;
-			if (submitLabel) submitLabel.textContent = "Mengirim...";
-			if (statusBox) {
-				statusBox.hidden = true;
-				statusBox.classList.remove("contact-status--error", "contact-status--success");
-			}
-			if (waLink) waLink.hidden = true;
-
-			try {
-				const res = await fetch("/api/contact", {
-					method: "POST",
-					headers: { "Content-Type": "application/json" },
-					body: JSON.stringify(payload),
-				});
-
-				const data = (await res.json().catch(() => null)) as {
-					ok?: boolean;
-					message?: string;
-					error?: string;
-					errors?: Record<string, string>;
-					whatsappUrl?: string;
-				} | null;
-
-				if (!res.ok || !data?.ok) {
-					if (data?.errors) {
-						let serverFirstInvalid: ValidatedControl | null = null;
-						for (const control of controls) {
-							const serverErr = data.errors[control.name] ?? null;
-							if (serverErr) {
-								setFieldState(control, serverErr);
-								if (!serverFirstInvalid) serverFirstInvalid = control;
-							}
-						}
-						if (serverFirstInvalid) serverFirstInvalid.focus();
-					}
-
-					if (statusBox && statusText) {
-						statusBox.classList.add("contact-status--error");
-						statusText.textContent =
-							data?.error ||
-							data?.message ||
-							"Gagal mengirim pesan. Periksa data Anda dan coba kembali.";
-						statusBox.hidden = false;
-					}
-					return;
-				}
-
-				form.reset();
-				controls.forEach((control) => setFieldState(control, null));
-
-				if (statusBox && statusText) {
-					statusBox.classList.add("contact-status--success");
-					statusText.textContent =
-						data.message ||
-						"Terima kasih! Pesan konsultasi Anda telah diterima.";
-					if (waLink && data.whatsappUrl) {
-						waLink.href = data.whatsappUrl;
-						waLink.hidden = false;
-					}
-					statusBox.hidden = false;
-				}
-			} catch {
-				if (statusBox && statusText) {
-					statusBox.classList.add("contact-status--error");
-					statusText.textContent =
-						"Terjadi gangguan koneksi jaringan. Silakan coba lagi atau hubungi WhatsApp resmi kami.";
-					if (waLink) waLink.hidden = false;
-					statusBox.hidden = false;
-				}
-			} finally {
-				if (submitBtn) submitBtn.disabled = false;
-				if (submitLabel) submitLabel.textContent = defaultBtnLabel;
-			}
-		});
-	});
-</script>
-
 <style>
-	.contact-grid {
+	.faq-split {
 		display: grid;
-		grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+		grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
 		align-items: start;
-		gap: clamp(2rem, 4vw, 3.5rem);
+		gap: clamp(2rem, 4.5vw, 4.5rem);
 	}
 
-	.contact-aside {
+	.faq-intro {
 		display: grid;
 		gap: var(--spacing-5);
+		position: sticky;
+		top: calc(var(--header-height, 5rem) + var(--spacing-6));
 	}
 
-	.contact-aside__head {
+	.faq-intro__head {
 		display: grid;
 		gap: var(--spacing-3);
 	}
 
-	.contact-aside__empty {
+	.faq-intro__direct {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--spacing-2) var(--spacing-4);
+		padding-top: var(--spacing-1);
+	}
+
+	.faq-intro__direct-item {
+		color: var(--color-text-secondary);
+		text-decoration: none;
+	}
+
+	.faq-intro__direct-item:hover {
+		color: var(--color-brand);
+		text-decoration: underline;
+	}
+
+	.faq-intro__link {
+		display: flex;
+		align-items: center;
+		padding-top: var(--spacing-1);
+	}
+
+	.faq-list__empty {
 		padding-block: var(--spacing-4);
 		border-top: 1px solid var(--color-border);
 		color: var(--color-text-secondary);
 	}
 
-	.contact-aside__direct {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--spacing-2) var(--spacing-4);
-		padding-top: var(--spacing-2);
-	}
-
-	.contact-aside__direct-item {
-		color: var(--color-text-secondary);
-		text-decoration: none;
-	}
-
-	.contact-aside__direct-item:hover {
-		color: var(--color-brand);
-		text-decoration: underline;
-	}
-
-	.contact-aside__link {
-		display: flex;
-		align-items: center;
-		padding-top: var(--spacing-2);
-	}
-
-	.contact-form-head {
-		display: grid;
-		gap: var(--spacing-2);
-	}
-
-	.contact-form-intro {
-		font-size: var(--font-size-sm);
-		line-height: var(--leading-relaxed);
-		color: var(--color-text-secondary);
-	}
-
-	.contact-form {
-		display: grid;
-		gap: var(--spacing-4);
-	}
-
-	.contact-req {
-		color: var(--color-brand);
-	}
-
-	.contact-hint {
-		font-size: var(--font-size-xs);
-		color: var(--color-text-secondary);
-	}
-
-	.contact-error {
-		margin: 0;
-		font-size: var(--font-size-xs);
-		font-weight: 500;
-		color: var(--color-danger);
-	}
-
-	.contact-error[hidden] {
-		display: none;
-	}
-
-	:global(.mtc-field) :is(input, textarea).is-invalid {
-		border-color: var(--color-danger-border);
-		background: var(--color-danger-bg);
-	}
-
-	/* Keep honeypot direction-safe outside visual flow without display:none */
-	.contact-honeypot {
-		position: absolute;
-		width: 1px;
-		height: 1px;
-		padding: 0;
-		margin: -1px;
-		overflow: hidden;
-		clip-path: inset(50%);
-		white-space: nowrap;
-		border: 0;
-	}
-
-	.contact-actions {
-		padding-top: var(--spacing-1);
-	}
-
-	.contact-status {
-		display: grid;
-		gap: var(--spacing-3);
-		justify-items: start;
-		border-inline-start: 3px solid var(--color-brand);
-	}
-
-	.contact-status[hidden] {
-		display: none;
-	}
-
-	.contact-status--error {
-		border-inline-start-color: var(--color-danger-border);
-		background: var(--color-danger-bg);
-	}
-
-	.contact-status--success {
-		border-inline-start-color: var(--color-brand);
-		background: var(--surface-mist);
-	}
-
-	.contact-status__text {
-		margin: 0;
-		font-size: var(--font-size-sm);
-		line-height: var(--leading-normal);
-	}
-
-	.contact-status__wa[hidden] {
-		display: none;
-	}
-
 	@media (max-width: 960px) {
-		.contact-grid {
+		.faq-split {
 			grid-template-columns: minmax(0, 1fr);
+			gap: var(--spacing-6);
+		}
+
+		.faq-intro {
+			position: static;
 		}
 	}
 </style>

@@ -17,6 +17,7 @@ import { resolveSiteConfig } from "../utils/site-config";
 import { resolveBlogSiteIdentity } from "../utils/site-identity";
 import SiteHeader from "../components/layout/SiteHeader.astro";
 import SiteFooter from "../components/layout/SiteFooter.astro";
+import FloatingWhatsapp from "../components/layout/FloatingWhatsapp.astro";
 import "../styles/tokens.css";
 import "../styles/theme.css";
 import "../styles/design-system.css";
@@ -172,7 +173,6 @@ const year = new Date().getFullYear();
 			currentSearch={currentSearch}
 			currentOrigin={currentOrigin}
 			isLoggedIn={isLoggedIn}
-			whatsappNumber={siteConfig.whatsappNumber}
 			registrationUrl={siteConfig.registrationUrl}
 			registrationCtaLabel={siteConfig.registrationCtaLabel}
 		/>
@@ -202,6 +202,8 @@ const year = new Date().getFullYear();
 		>
 			<WidgetArea name="footer" slot="widgets" />
 		</SiteFooter>
+
+		<FloatingWhatsapp whatsappNumber={siteConfig.whatsappNumber} />
 
 		<style is:global>
 			/*

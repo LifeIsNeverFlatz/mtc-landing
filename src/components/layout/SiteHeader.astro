@@ -1,8 +1,15 @@
 ---
 import type { MenuItem } from "emdash";
+import {
+	getUiCopy,
+	localizePath,
+	switchLocalePath,
+	type AppLocale,
+} from "../../i18n/index";
 import type { MediaReference } from "../../utils/site-identity";
 
 interface Props {
+	locale?: AppLocale;
 	siteTitle: string;
 	siteLogo: MediaReference | null;
 	monogram: string;
@@ -16,6 +23,7 @@ interface Props {
 }
 
 const {
+	locale = "id",
 	siteTitle,
 	siteLogo,
 	monogram,
@@ -27,6 +35,11 @@ const {
 	registrationUrl,
 	registrationCtaLabel,
 } = Astro.props;
+
+const ui = getUiCopy(locale);
+const homeHref = localizePath("/", locale);
+const idHref = switchLocalePath(currentPath, "id", currentSearch);
+const enHref = switchLocalePath(currentPath, "en", currentSearch);
 
 const TRAILING_SLASH = /\/$/;
 
@@ -42,7 +55,7 @@ function navCurrent(url: string): "page" | "true" | undefined {
 	if (target.search && target.search !== currentSearch) return undefined;
 	const path = target.pathname.replace(TRAILING_SLASH, "") || "/";
 	if (path === currentPath) return "page";
-	if (path !== "/" && currentPath.startsWith(`${path}/`)) return "true";
+	if (path !== "/" && path !== "/en" && currentPath.startsWith(`${path}/`)) return "true";
 	return undefined;
 }
 
@@ -51,7 +64,7 @@ const isRegistrationExternal = /^https?:\/\//i.test(registrationUrl);
 
 <header class="site-header" data-site-header>
 	<div class="site-header__inner">
-		<a href="/" class="wordmark">
+		<a href={homeHref} class="wordmark">
 			{
 				siteLogo ? (
 					<img
@@ -78,18 +91,20 @@ const isRegistrationExternal = /^https?:\/\//i.test(registrationUrl);
 		<nav
 			id="primary-nav-panel"
 			class="site-nav"
-			aria-label="Navigasi utama"
+			aria-label={ui.nav.primaryNavLabel}
 			data-nav-panel
 		>
 			{
 				menuItems.length > 0 && (
 					<ul class="site-nav__list">
 						{menuItems.map((item, index) => {
+							const itemUrl = localizePath(item.url, locale);
 							const children = item.children ?? [];
 							const hasChildren = children.length > 0;
-							const directCurrent = navCurrent(item.url);
+							const directCurrent = navCurrent(itemUrl);
 							const hasActiveChild =
-								hasChildren && children.some((child) => Boolean(navCurrent(child.url)));
+								hasChildren &&
+								children.some((child) => Boolean(navCurrent(localizePath(child.url, locale))));
 							const parentCurrent =
 								directCurrent ?? (hasActiveChild ? "true" : undefined);
 							const safeId = (item.id || String(index)).replace(
@@ -102,7 +117,7 @@ const isRegistrationExternal = /^https?:\/\//i.test(registrationUrl);
 								return (
 									<li class="site-nav__item">
 										<a
-											href={item.url}
+											href={itemUrl}
 											target={item.target || undefined}
 											rel={
 												item.target === "_blank"
@@ -125,7 +140,7 @@ const isRegistrationExternal = /^https?:\/\//i.test(registrationUrl);
 								>
 									<div class="site-nav__parent">
 										<a
-											href={item.url}
+											href={itemUrl}
 											target={item.target || undefined}
 											rel={
 												item.target === "_blank"
@@ -142,7 +157,7 @@ const isRegistrationExternal = /^https?:\/\//i.test(registrationUrl);
 											class="site-nav__submenu-toggle"
 											aria-expanded="false"
 											aria-controls={submenuId}
-											aria-label={`Submenu ${item.label}`}
+											aria-label={ui.nav.submenuLabel(item.label)}
 											data-submenu-toggle
 										>
 											<svg
@@ -159,23 +174,26 @@ const isRegistrationExternal = /^https?:\/\//i.test(registrationUrl);
 										</button>
 									</div>
 									<ul id={submenuId} class="site-nav__submenu" hidden>
-										{children.map((child) => (
-											<li>
-												<a
-													href={child.url}
-													target={child.target || undefined}
-													rel={
-														child.target === "_blank"
-															? "noopener noreferrer"
-															: undefined
-													}
-													aria-current={navCurrent(child.url)}
-													class="site-nav__sublink"
-												>
-													{child.label}
-												</a>
-											</li>
-										))}
+										{children.map((child) => {
+											const childUrl = localizePath(child.url, locale);
+											return (
+												<li>
+													<a
+														href={childUrl}
+														target={child.target || undefined}
+														rel={
+															child.target === "_blank"
+																? "noopener noreferrer"
+																: undefined
+														}
+														aria-current={navCurrent(childUrl)}
+														class="site-nav__sublink"
+													>
+														{child.label}
+													</a>
+												</li>
+											);
+										})}
 									</ul>
 								</li>
 							);
@@ -185,6 +203,24 @@ const isRegistrationExternal = /^https?:\/\//i.test(registrationUrl);
 			}
 
 			<div class="site-nav__mobile-actions">
+				<div class="lang-switch lang-switch--mobile" role="group" aria-label={ui.nav.languageSwitcherLabel}>
+					<a
+						href={idHref}
+						class:list={["lang-switch__btn", locale === "id" && "is-active"]}
+						aria-current={locale === "id" ? "true" : undefined}
+						hreflang="id"
+					>
+						ID
+					</a>
+					<a
+						href={enHref}
+						class:list={["lang-switch__btn", locale === "en" && "is-active"]}
+						aria-current={locale === "en" ? "true" : undefined}
+						hreflang="en"
+					>
+						EN
+					</a>
+				</div>
 				<a
 					href={registrationUrl}
 					target={isRegistrationExternal ? "_blank" : undefined}
@@ -204,6 +240,25 @@ const isRegistrationExternal = /^https?:\/\//i.test(registrationUrl);
 		</nav>
 
 		<div class="site-header__actions">
+			<div class="lang-switch" role="group" aria-label={ui.nav.languageSwitcherLabel}>
+				<a
+					href={idHref}
+					class:list={["lang-switch__btn", locale === "id" && "is-active"]}
+					aria-current={locale === "id" ? "true" : undefined}
+					hreflang="id"
+				>
+					ID
+				</a>
+				<a
+					href={enHref}
+					class:list={["lang-switch__btn", locale === "en" && "is-active"]}
+					aria-current={locale === "en" ? "true" : undefined}
+					hreflang="en"
+				>
+					EN
+				</a>
+			</div>
+
 			<div class="header-cta-group">
 				{
 					isLoggedIn && (
@@ -227,7 +282,7 @@ const isRegistrationExternal = /^https?:\/\//i.test(registrationUrl);
 				class="nav-toggle"
 				aria-expanded="false"
 				aria-controls="primary-nav-panel"
-				aria-label="Menu navigasi"
+				aria-label={ui.nav.toggleMenu}
 				data-nav-toggle
 			>
 				<svg
@@ -1242,6 +1297,60 @@ const isRegistrationExternal = /^https?:\/\//i.test(registrationUrl);
 
 		.site-header__actions,
 		.nav-toggle {
+			display: none;
+		}
+	}
+	.lang-switch {
+		display: inline-flex;
+		align-items: center;
+		padding: 0.2rem;
+		border-radius: var(--radius-full);
+		background: var(--surface-mist);
+		border: 1px solid var(--surface-mist-border);
+		gap: 0.125rem;
+	}
+
+	.lang-switch__btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-width: 2rem;
+		height: 1.75rem;
+		padding-inline: 0.55rem;
+		border-radius: var(--radius-full);
+		font-family: var(--font-mono);
+		font-size: var(--font-size-label);
+		font-weight: 600;
+		letter-spacing: 0.06em;
+		color: var(--color-text-secondary);
+		text-decoration: none;
+		transition:
+			background-color 180ms ease,
+			color 180ms ease,
+			box-shadow 180ms ease;
+	}
+
+	.lang-switch__btn:hover {
+		color: var(--color-brand);
+	}
+
+	.lang-switch__btn.is-active {
+		background: var(--color-surface);
+		color: var(--color-brand);
+		box-shadow: var(--shadow-card);
+	}
+
+	.lang-switch__btn:focus-visible {
+		outline: 2px solid var(--color-brand);
+		outline-offset: 2px;
+	}
+
+	.lang-switch--mobile {
+		width: fit-content;
+	}
+
+	@media (max-width: 1120px) {
+		.site-header__actions > .lang-switch {
 			display: none;
 		}
 	}

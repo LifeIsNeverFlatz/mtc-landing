@@ -12,7 +12,12 @@ import {
 } from "emdash/ui";
 import { createPublicPageContext } from "emdash/page";
 import { Font } from "astro:assets";
-import { getSiteLocale } from "../utils/locale";
+import {
+	getUiCopy,
+	localizePath,
+	normalizeLocale,
+	switchLocalePath,
+} from "../i18n/index";
 import { resolveSiteConfig } from "../utils/site-config";
 import { resolveBlogSiteIdentity } from "../utils/site-identity";
 import SiteHeader from "../components/layout/SiteHeader.astro";
@@ -52,6 +57,9 @@ const {
 	content,
 } = Astro.props;
 
+const locale = normalizeLocale(Astro.currentLocale);
+const ui = getUiCopy(locale);
+
 const [
 	settingsResult,
 	primaryMenuResult,
@@ -60,10 +68,10 @@ const [
 	siteConfigResult,
 ] = await Promise.all([
 	getSiteSettingsWithCacheHint(),
-	getMenuWithCacheHint("primary"),
-	getMenuWithCacheHint("footer_explore"),
-	getMenuWithCacheHint("footer_programs"),
-	getEmDashEntry("site_config", "main"),
+	getMenuWithCacheHint("primary", { locale }),
+	getMenuWithCacheHint("footer_explore", { locale }),
+	getMenuWithCacheHint("footer_programs", { locale }),
+	getEmDashEntry("site_config", "main", { locale }),
 ]);
 
 if (Astro.cache?.enabled) {
@@ -117,11 +125,14 @@ const TRAILING_SLASH = /\/$/;
 const currentPath = Astro.url.pathname.replace(TRAILING_SLASH, "") || "/";
 const currentSearch = Astro.url.search;
 const currentOrigin = Astro.url.origin;
+const idAlternateUrl = `${currentOrigin}${switchLocalePath(currentPath, "id")}`;
+const enAlternateUrl = `${currentOrigin}${switchLocalePath(currentPath, "en")}`;
 
-const lang = getSiteLocale() ?? "id";
+const lang = locale;
 const monogram = [...siteTitle.trim()][0]?.toUpperCase() ?? "M";
 const isLoggedIn = !!Astro.locals.user;
 const year = new Date().getFullYear();
+const homeHref = localizePath("/", locale);
 ---
 
 <!doctype html>
@@ -147,6 +158,9 @@ const year = new Date().getFullYear();
 		<Font cssVariable="--font-body" preload />
 		<Font cssVariable="--font-mono" />
 		<title>{fullTitle}</title>
+		<link rel="alternate" hreflang="id" href={idAlternateUrl} />
+		<link rel="alternate" hreflang="en" href={enAlternateUrl} />
+		<link rel="alternate" hreflang="x-default" href={idAlternateUrl} />
 		<EmDashHead page={pageCtx} />
 		<link rel="icon" href="/favicon.ico" sizes="any" />
 		<link rel="icon" type="image/png" href="/favicon-32x32.png" sizes="32x32" />
@@ -162,9 +176,10 @@ const year = new Date().getFullYear();
 	</head>
 	<body>
 		<EmDashBodyStart page={pageCtx} />
-		<a href="#main" class="skip-link">Lewati ke konten</a>
+		<a href="#main" class="skip-link">{ui.nav.skipToContent}</a>
 
 		<SiteHeader
+			locale={locale}
 			siteTitle={siteTitle}
 			siteLogo={siteLogo}
 			monogram={monogram}
@@ -182,19 +197,19 @@ const year = new Date().getFullYear();
 		</main>
 
 		<SiteFooter
+			locale={locale}
+			homeHref={homeHref}
 			siteTitle={siteTitle}
 			siteTagline={siteTagline}
-			institutionName={siteConfig.institutionName}
 			siteLogo={siteLogo}
 			monogram={monogram}
 			address={siteConfig.address}
 			phoneDisplay={siteConfig.phoneDisplay}
 			whatsappNumber={siteConfig.whatsappNumber}
+			whatsappMessage={siteConfig.whatsappDefaultMessage}
 			email={siteConfig.email}
 			officeHours={siteConfig.officeHours}
 			mapsDirectionsUrl={siteConfig.mapsDirectionsUrl}
-			registrationUrl={siteConfig.registrationUrl}
-			registrationCtaLabel={siteConfig.registrationCtaLabel}
 			copyrightText={siteConfig.copyrightText}
 			year={year}
 			exploreItems={footerExploreItems}
@@ -204,6 +219,7 @@ const year = new Date().getFullYear();
 		</SiteFooter>
 
 		<FloatingWhatsapp
+			locale={locale}
 			whatsappNumber={siteConfig.whatsappNumber}
 			message={siteConfig.whatsappDefaultMessage}
 		/>

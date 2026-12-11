@@ -2073,7 +2073,8 @@
           "label": "Kontak",
           "url": "/contact-us"
         }
-      ]
+      ],
+      "locale": "id"
     },
     {
       "name": "footer_explore",
@@ -2104,7 +2105,8 @@
           "label": "Kontak",
           "url": "/contact-us"
         }
-      ]
+      ],
+      "locale": "id"
     },
     {
       "name": "footer_programs",
@@ -2125,7 +2127,116 @@
           "label": "Housekeeping",
           "url": "/programs/housekeeping"
         }
-      ]
+      ],
+      "locale": "id"
+    },
+    {
+      "name": "primary",
+      "label": "Primary Navigation (EN)",
+      "items": [
+        {
+          "type": "custom",
+          "label": "Home",
+          "url": "/en"
+        },
+        {
+          "type": "custom",
+          "label": "About Us",
+          "url": "/en/about-us"
+        },
+        {
+          "type": "custom",
+          "label": "Programs",
+          "url": "/en/programs",
+          "children": [
+            {
+              "type": "custom",
+              "label": "Food & Beverage Production (COOKERY)",
+              "url": "/en/programs/food-and-beverage-production"
+            },
+            {
+              "type": "custom",
+              "label": "Food & Beverage Service (WAITING)",
+              "url": "/en/programs/food-and-beverage-service"
+            },
+            {
+              "type": "custom",
+              "label": "Housekeeping",
+              "url": "/en/programs/housekeeping"
+            }
+          ]
+        },
+        {
+          "type": "custom",
+          "label": "Articles",
+          "url": "/en/posts"
+        },
+        {
+          "type": "custom",
+          "label": "Gallery",
+          "url": "/en/gallery"
+        },
+        {
+          "type": "custom",
+          "label": "Contact",
+          "url": "/en/contact-us"
+        }
+      ],
+      "locale": "en"
+    },
+    {
+      "name": "footer_explore",
+      "label": "Footer — Explore (EN)",
+      "items": [
+        {
+          "type": "custom",
+          "label": "About Us",
+          "url": "/en/about-us"
+        },
+        {
+          "type": "custom",
+          "label": "Training Programs",
+          "url": "/en/programs"
+        },
+        {
+          "type": "custom",
+          "label": "News & Articles",
+          "url": "/en/posts"
+        },
+        {
+          "type": "custom",
+          "label": "Campus Gallery",
+          "url": "/en/gallery"
+        },
+        {
+          "type": "custom",
+          "label": "Contact",
+          "url": "/en/contact-us"
+        }
+      ],
+      "locale": "en"
+    },
+    {
+      "name": "footer_programs",
+      "label": "Footer — Vocational Programs (EN)",
+      "items": [
+        {
+          "type": "custom",
+          "label": "Food & Beverage Production (COOKERY)",
+          "url": "/en/programs/food-and-beverage-production"
+        },
+        {
+          "type": "custom",
+          "label": "Food & Beverage Service (WAITING)",
+          "url": "/en/programs/food-and-beverage-service"
+        },
+        {
+          "type": "custom",
+          "label": "Housekeeping",
+          "url": "/en/programs/housekeeping"
+        }
+      ],
+      "locale": "en"
     }
   ],
   "widgetAreas": [
@@ -4144,6 +4255,57 @@
                 },
                 {
                   "label": "Konsultasi WhatsApp",
+                  "to": "whatsapp",
+                  "color": "outline",
+                  "icon": "none",
+                  "new_tab": true
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "page-not-found-en",
+        "slug": "not-found",
+        "locale": "en",
+        "translationOf": "$ref:page-not-found",
+        "status": "published",
+        "data": {
+          "title": "Page Not Found (404)",
+          "subtitle": "The page you are looking for is unavailable or has moved. Explore our vocational programs or contact MTC Internasional.",
+          "sections": [
+            {
+              "_type": "page_header",
+              "_version": 1,
+              "_key": "not-found-header-en",
+              "eyebrow": "Error 404 • Page Not Found",
+              "heading": "The page you are looking for is unavailable",
+              "lead": "The link may have moved, been removed, or the URL entered might be incorrect.",
+              "theme": "white"
+            },
+            {
+              "_type": "cta_banner",
+              "_version": 1,
+              "_key": "not-found-actions-en",
+              "heading": "Quick Navigation",
+              "buttons": [
+                {
+                  "label": "Back to Home",
+                  "to": "/",
+                  "color": "brand",
+                  "icon": "arrow",
+                  "new_tab": false
+                },
+                {
+                  "label": "Explore Programs",
+                  "to": "/programs",
+                  "color": "outline",
+                  "icon": "none",
+                  "new_tab": false
+                },
+                {
+                  "label": "WhatsApp Consultation",
                   "to": "whatsapp",
                   "color": "outline",
                   "icon": "none",

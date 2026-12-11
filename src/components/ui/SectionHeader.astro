@@ -1,4 +1,6 @@
 ---
+import { localizePath, normalizeLocale } from "../../i18n/index";
+
 interface Props {
 	kicker?: string | null;
 	title: string;
@@ -21,6 +23,8 @@ const {
 	class: className,
 } = Astro.props;
 
+const locale = normalizeLocale(Astro.currentLocale);
+const resolvedActionHref = actionHref ? localizePath(actionHref, locale) : null;
 const Heading = `h${headingLevel}` as const;
 const headingSizeClass =
 	headingLevel === 1 ? "mtc-h1" : headingLevel === 3 ? "mtc-h3" : "mtc-h2";
@@ -41,8 +45,8 @@ const hasActionSlot = Astro.slots.has("actions");
 			<slot name="actions" />
 		) : (
 			actionLabel &&
-			actionHref && (
-				<a href={actionHref} class="mtc-text-link">
+			resolvedActionHref && (
+				<a href={resolvedActionHref} class="mtc-text-link">
 					{actionLabel}
 					<svg
 						viewBox="0 0 24 24"

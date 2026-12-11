@@ -6,8 +6,11 @@ import {
 } from "emdash";
 import Base from "../../layouts/Base.astro";
 import ProgramListModule from "../../features/programs/components/ProgramListModule/index.astro";
+import { normalizeLocale } from "../../i18n/index";
 import { resolveSiteConfig } from "../../utils/site-config";
 import { resolveBlogSiteIdentity } from "../../utils/site-identity";
+
+const locale = normalizeLocale(Astro.currentLocale);
 
 const [
 	programsResult,
@@ -17,14 +20,15 @@ const [
 	siteConfigResult,
 	siteSettingsResult,
 ] = await Promise.all([
-	getEmDashCollection("programs", { orderBy: { display_order: "asc" } }),
+	getEmDashCollection("programs", { locale, orderBy: { display_order: "asc" } }),
 	getEmDashCollection("gallery_items", {
+		locale,
 		orderBy: { display_order: "asc" },
 		limit: 1,
 	}),
-	getEmDashEntry("pages", "home"),
-	getEmDashEntry("pages", "programs"),
-	getEmDashEntry("site_config", "main"),
+	getEmDashEntry("pages", "home", { locale }),
+	getEmDashEntry("pages", "programs", { locale }),
+	getEmDashEntry("site_config", "main", { locale }),
 	getSiteSettingsWithCacheHint(),
 ]);
 

@@ -2,6 +2,7 @@
 import type { PageSectionsContactSectionBlock } from "../../../../../emdash-env";
 import Band from "../../../../components/ui/Band.astro";
 import FaqAccordion from "../FaqAccordion/index.astro";
+import { getUiCopy, localizePath, normalizeLocale } from "../../../../i18n/index";
 import type { SiteConfigData } from "../../../../utils/site-config";
 import { buildWhatsappHref, isExternalHref } from "../../../../utils/site-config";
 import type { FaqEntry, ProgramEntry } from "../../types";
@@ -14,6 +15,8 @@ interface Props {
 }
 
 const { block, faqs, siteConfig } = Astro.props;
+const locale = normalizeLocale(Astro.currentLocale);
+const ui = getUiCopy(locale);
 
 const showDirectContacts = block.show_direct_contacts ?? false;
 const featuredFaqs = faqs.filter((f) => f.data.is_featured !== false);
@@ -28,12 +31,12 @@ const fallbackWaHref = buildWhatsappHref(
 	<div class="faq-split">
 		<div class="faq-intro" data-reveal>
 			<div class="faq-intro__head">
-				<p class="mtc-kicker">Pertanyaan Umum</p>
+				<p class="mtc-kicker">{ui.home.faqKicker}</p>
 				<h2 id="faq-heading" class="mtc-heading mtc-h2">
-					Pertanyaan yang Sering Diajukan
+					{ui.home.faqHeading}
 				</h2>
 				<p class="mtc-lead">
-					Informasi ringkas seputar legalitas P3MI, durasi pelatihan, dan alur penempatan global.
+					{ui.home.faqLead}
 				</p>
 			</div>
 
@@ -61,8 +64,8 @@ const fallbackWaHref = buildWhatsappHref(
 			)}
 
 			<div class="faq-intro__link">
-				<a href="/contact-us#faq" class="mtc-text-link">
-					Lihat seluruh FAQ &amp; kontak kampus
+				<a href={localizePath("/contact-us#faq", locale)} class="mtc-text-link">
+					{ui.home.faqViewAll}
 					<svg
 						viewBox="0 0 24 24"
 						fill="none"
@@ -84,7 +87,7 @@ const fallbackWaHref = buildWhatsappHref(
 				<FaqAccordion faqs={visibleFaqs} openFirst />
 			) : (
 				<p class="faq-list__empty">
-					Daftar FAQ belum tersedia saat ini.
+					{ui.home.faqEmpty}
 				</p>
 			)}
 		</div>

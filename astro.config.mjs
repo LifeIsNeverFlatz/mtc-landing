@@ -6,6 +6,16 @@ import { sqlite } from "emdash/db";
 
 export default defineConfig({
 	output: "server",
+	i18n: {
+		defaultLocale: "id",
+		locales: ["id", "en"],
+		fallback: {
+			en: "id",
+		},
+		routing: {
+			prefixDefaultLocale: false,
+		},
+	},
 	adapter: node({
 		mode: "standalone",
 	}),

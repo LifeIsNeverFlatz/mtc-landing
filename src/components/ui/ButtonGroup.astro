@@ -1,4 +1,5 @@
 ---
+import { localizePath, normalizeLocale, type AppLocale } from "../../i18n/index";
 import {
 	isExternalHref,
 	resolveCmsButtonHref,
@@ -8,6 +9,7 @@ import {
 } from "../../utils/site-config";
 
 interface Props {
+	locale?: AppLocale;
 	buttons?: CmsButtonItem[] | null;
 	registrationUrl?: string | null;
 	whatsappNumber?: string | null;
@@ -18,6 +20,7 @@ interface Props {
 }
 
 const {
+	locale = normalizeLocale(Astro.currentLocale),
 	buttons = [],
 	registrationUrl,
 	whatsappNumber,
@@ -34,11 +37,12 @@ const items = (buttons ?? []).filter((btn) => btn?.label?.trim() && btn?.to?.tri
 	items.length > 0 && (
 		<div class:list={["cms-btn-group", className]}>
 			{items.map((btn) => {
-				const href = resolveCmsButtonHref(btn.to, {
+				const rawHref = resolveCmsButtonHref(btn.to, {
 					registrationUrl,
 					whatsappNumber,
 					whatsappMessage,
 				});
+				const href = localizePath(rawHref, locale);
 				const color: CmsButtonColor = btn.color ?? defaultColor;
 				const icon: CmsButtonIcon = btn.icon ?? defaultIcon;
 				const openNewTab =

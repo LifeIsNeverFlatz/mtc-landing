@@ -2,10 +2,17 @@
 import type { ContentEntry, InferCollectionData } from "emdash";
 import { Image } from "emdash/ui";
 import Byline from "./Byline.astro";
+import {
+	getUiCopy,
+	localizePath,
+	normalizeLocale,
+	type AppLocale,
+} from "../i18n/index";
 import { formatDate } from "../utils/locale";
 import { formatReadingTime, getReadingTime } from "../utils/reading-time";
 
 interface Props {
+	locale?: AppLocale;
 	post: ContentEntry<InferCollectionData<"posts">>;
 	tags?: Array<{ slug: string; label: string }>;
 	/** card: grid tile. feature: large split card. row: archive list item. */
@@ -18,6 +25,7 @@ interface Props {
 }
 
 const {
+	locale = normalizeLocale(Astro.currentLocale),
 	post,
 	tags = [],
 	variant = "card",
@@ -26,8 +34,9 @@ const {
 	reveal = false,
 } = Astro.props;
 
+const ui = getUiCopy(locale);
 const Heading = `h${headingLevel}` as const;
-const href = `/posts/${post.id}`;
+const href = localizePath(`/posts/${post.id}`, locale);
 const titleId = `post-${variant}-${post.id}`;
 const title = post.data.title || "Tanpa Judul";
 const publishedAt = post.data.publishedAt ?? null;
@@ -67,7 +76,7 @@ const sizes = {
 				{
 					publishedAt && (
 						<time datetime={publishedAt.toISOString()}>
-							{formatDate(publishedAt, "short")}
+							{formatDate(publishedAt, "short", locale)}
 						</time>
 					)
 				}
@@ -86,7 +95,7 @@ const sizes = {
 			{
 				variant === "feature" && (
 					<span class="post__cta arrow-link" aria-hidden="true">
-						Baca selengkapnya
+						{ui.posts.readMore}
 						<svg
 							viewBox="0 0 24 24"
 							fill="none"

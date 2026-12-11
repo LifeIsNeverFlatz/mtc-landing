@@ -1,0 +1,16 @@
+---
+import { decodeSlug, getEmDashEntry } from "emdash";
+import Page from "../../programs/[slug].astro";
+
+const slug = decodeSlug(Astro.params.slug);
+if (!slug) {
+	return Astro.rewrite("/en/404");
+}
+
+const { entry } = await getEmDashEntry("programs", slug, { locale: "en" });
+if (!entry) {
+	return Astro.rewrite("/en/404");
+}
+---
+
+<Page />

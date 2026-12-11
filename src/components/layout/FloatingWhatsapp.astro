@@ -1,18 +1,23 @@
 ---
+import { getUiCopy, type AppLocale } from "../../i18n/index";
 import {
 	buildWhatsappHref,
 	DEFAULT_SITE_CONFIG_DATA,
 } from "../../utils/site-config";
 
 interface Props {
+	locale?: AppLocale;
 	whatsappNumber: string;
 	message?: string;
 }
 
 const {
+	locale = "id",
 	whatsappNumber,
 	message = DEFAULT_SITE_CONFIG_DATA.whatsappDefaultMessage,
 } = Astro.props;
+
+const ui = getUiCopy(locale);
 
 const waDigits = whatsappNumber.replace(/\D/g, "");
 const whatsappHref = waDigits ? buildWhatsappHref(whatsappNumber, message) : "";
@@ -25,8 +30,8 @@ const whatsappHref = waDigits ? buildWhatsappHref(whatsappNumber, message) : "";
 			target="_blank"
 			rel="noopener noreferrer"
 			class="floating-wa"
-			title="Konsultasi via WhatsApp"
-			aria-label="Konsultasi melalui WhatsApp MTC Internasional"
+			title={ui.whatsapp.floatingTitle}
+			aria-label={ui.whatsapp.floatingAriaLabel}
 		>
 			<span class="floating-wa__icon" aria-hidden="true">
 				<svg

@@ -7,8 +7,11 @@ import {
 } from "emdash";
 import Base from "../layouts/Base.astro";
 import AboutModule from "../features/about/components/AboutModule/index.astro";
+import { localizePath, normalizeLocale } from "../i18n/index";
 import { resolveSiteConfig } from "../utils/site-config";
 import { resolveBlogSiteIdentity } from "../utils/site-identity";
+
+const locale = normalizeLocale(Astro.currentLocale);
 
 const [
 	aboutPageResult,
@@ -19,12 +22,12 @@ const [
 	testimonialsResult,
 	siteSettingsResult,
 ] = await Promise.all([
-	getEmDashEntry("pages", "about-us"),
-	getEmDashEntry("pages", "home"),
-	getEmDashEntry("site_config", "main"),
-	getEmDashCollection("programs", { orderBy: { display_order: "asc" } }),
-	getEmDashCollection("partners", { orderBy: { display_order: "asc" } }),
-	getEmDashCollection("testimonials", { orderBy: { display_order: "asc" } }),
+	getEmDashEntry("pages", "about-us", { locale }),
+	getEmDashEntry("pages", "home", { locale }),
+	getEmDashEntry("site_config", "main", { locale }),
+	getEmDashCollection("programs", { locale, orderBy: { display_order: "asc" } }),
+	getEmDashCollection("partners", { locale, orderBy: { display_order: "asc" } }),
+	getEmDashCollection("testimonials", { locale, orderBy: { display_order: "asc" } }),
 	getSiteSettingsWithCacheHint(),
 ]);
 
@@ -85,7 +88,7 @@ const seo = aboutPage
 	? getSeoMeta(aboutPage, {
 			siteTitle,
 			siteUrl: Astro.url.origin,
-			path: "/about-us",
+			path: localizePath("/about-us", locale),
 			defaultTitle: aboutPage.data.title || "About Us",
 			defaultDescription: aboutPage.data.subtitle || siteTagline,
 			defaultOgImage,

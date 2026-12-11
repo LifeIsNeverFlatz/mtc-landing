@@ -9,11 +9,13 @@ import {
 import Base from "../../layouts/Base.astro";
 import PostCard from "../../components/PostCard.astro";
 import Pagination from "../../components/Pagination.astro";
+import { normalizeLocale } from "../../i18n/index";
 import { resolveBlogSiteIdentity } from "../../utils/site-identity";
 
+const locale = normalizeLocale(Astro.currentLocale);
 const slug = decodeSlug(Astro.params.slug);
 const [termsResult, siteSettingsResult] = await Promise.all([
-	getTaxonomyTermsWithCacheHint("category", { includeCounts: false }),
+	getTaxonomyTermsWithCacheHint("category", { locale, includeCounts: false }),
 	getSiteSettingsWithCacheHint(),
 ]);
 
@@ -29,6 +31,7 @@ const {
 	cacheHint,
 	nextCursor,
 } = await getEmDashCollection("posts", {
+	locale,
 	where: { category: term.slug },
 	orderBy: { published_at: "desc" },
 	limit: 20,

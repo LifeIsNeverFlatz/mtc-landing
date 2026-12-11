@@ -1,0 +1,28 @@
+import type { ContactCopy } from "../../types";
+
+export const contactId: ContactCopy = {
+	eyebrowFallback: "Hubungi Kami",
+	headingFallback: "Rancang Masa Depan Karir Global Kamu",
+	leadFallback:
+		"Mimpi besar kamu untuk bekerja di luar negeri dimulai dari satu langkah kecil. Kami siap mendengarkan aspirasi kamu dan menjawab semua pertanyaan kamu bersama orang tua.",
+	officialContactKicker: "Kontak Resmi Kampus",
+	officialContactLead:
+		"Hubungi langsung tim admisi dan konsultan kami atau jadwalkan kunjungan kampus bersama orang tua.",
+	addressLabel: "Alamat Kampus",
+	whatsappPhoneLabel: "WhatsApp & Telepon",
+	directCall: (phone) => `Telepon langsung (${phone})`,
+	emailLabel: "Email Resmi",
+	officeHoursLabel: "Jam Operasional",
+	campusMapKicker: "Lokasi Kampus Denpasar",
+	campusMapHeading: "Kunjungi Kampus MTC Internasional",
+	mapsDirectionsBtn: "Petunjuk Arah Google Maps",
+	faqKickerFallback: "Pertanyaan Umum",
+	faqHeadingFallback: "Hal yang Sering Ditanyakan",
+	faqTopics: {
+		pendaftaran: "Pendaftaran & Persyaratan",
+		program: "Program Pelatihan Vokasi",
+		"penempatan-luar-negeri": "Penempatan Luar Negeri & Pathway",
+		"biaya-durasi": "Biaya & Durasi Pelatihan",
+		legalitas: "Legalitas & Payung Hukum P3MI",
+	},
+};

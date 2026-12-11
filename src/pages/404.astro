@@ -12,6 +12,7 @@ import type {
 import Base from "../layouts/Base.astro";
 import Button from "../components/ui/Button.astro";
 import ButtonGroup from "../components/ui/ButtonGroup.astro";
+import { getUiCopy, localizePath, normalizeLocale } from "../i18n/index";
 import {
 	buildWhatsappHref,
 	isExternalHref,
@@ -22,10 +23,13 @@ import { resolveBlogSiteIdentity } from "../utils/site-identity";
 
 Astro.response.status = 404;
 
+const locale = normalizeLocale(Astro.currentLocale);
+const ui = getUiCopy(locale);
+
 const [notFoundPageResult, siteConfigResult, siteSettingsResult] =
 	await Promise.all([
-		getEmDashEntry("pages", "not-found"),
-		getEmDashEntry("site_config", "main"),
+		getEmDashEntry("pages", "not-found", { locale }),
+		getEmDashEntry("site_config", "main", { locale }),
 		getSiteSettingsWithCacheHint(),
 	]);
 
@@ -72,16 +76,15 @@ const pageDescription =
 	notFoundPage?.data.subtitle ||
 	"Halaman yang kamu cari tidak tersedia atau telah berpindah. Jelajahi program pelatihan vokasi atau hubungi tim MTC Internasional.";
 
-const eyebrow =
-	headerBlock?.eyebrow || "Kesalahan 404 • Halaman Tidak Ditemukan";
+const eyebrow = headerBlock?.eyebrow || ui.notFound.codeFallback;
 const heading =
 	headerBlock?.heading ||
 	notFoundPage?.data.title ||
-	"Halaman yang kamu cari tidak tersedia";
+	ui.notFound.headingFallback;
 const lead =
 	headerBlock?.lead ||
 	notFoundPage?.data.subtitle ||
-	"Tautan mungkin sudah berpindah, dihapus, atau alamat URL yang kamu masukkan kurang tepat.";
+	ui.notFound.leadFallback;
 const cmsButtons: CmsButtonItem[] = actionsBlock?.buttons ?? [];
 const extraContent = notFoundPage?.data.content ?? [];
 ---
@@ -123,27 +126,29 @@ const extraContent = notFoundPage?.data.content ?? [];
 					/>
 				) : (
 					<div class="not-found__actions">
-						<Button href="/" arrow>Kembali ke Beranda</Button>
-						<Button href="/programs" variant="outline">Jelajahi Program</Button>
+						<Button href={localizePath("/", locale)} arrow>{ui.notFound.backHome}</Button>
+						<Button href={localizePath("/programs", locale)} variant="outline">
+							{ui.program.explorePrograms}
+						</Button>
 						<Button
 							href={whatsappHref}
 							variant="outline"
 							external={isExternalHref(whatsappHref)}
 						>
-							Konsultasi WhatsApp
+							{ui.footer.ctaWhatsapp}
 						</Button>
 					</div>
 				)
 			}
 			<form
 				method="get"
-				action="/search"
+				action={localizePath("/search", locale)}
 				role="search"
-				aria-label="Pencarian MTC Internasional"
+				aria-label={ui.notFound.searchLabel}
 				class="not-found__search"
 			>
 				<label for="not-found-query" class="sr-only">
-					Cari program, berita, atau FAQ
+					{ui.notFound.searchLabel}
 				</label>
 				<svg
 					class="not-found__search-icon"
@@ -163,12 +168,12 @@ const extraContent = notFoundPage?.data.content ?? [];
 					class="not-found__search-input"
 					type="search"
 					name="q"
-					placeholder="Cari program, berita, atau FAQ..."
+					placeholder={ui.notFound.searchPlaceholder}
 				/>
 				<button
 					type="submit"
 					class="mtc-btn not-found__search-submit"
-					aria-label="Cari"
+					aria-label={ui.notFound.searchSubmit}
 				>
 					<svg
 						viewBox="0 0 24 24"

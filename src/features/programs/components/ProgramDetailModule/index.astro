@@ -7,6 +7,7 @@ import TestimonialShowcase from "../../../../components/shared/TestimonialShowca
 import Band from "../../../../components/ui/Band.astro";
 import Button from "../../../../components/ui/Button.astro";
 import SectionHeader from "../../../../components/ui/SectionHeader.astro";
+import { getUiCopy, localizePath, normalizeLocale } from "../../../../i18n/index";
 import {
 	buildWhatsappHref,
 	isExternalHref,
@@ -33,28 +34,34 @@ const {
 	siteConfig,
 } = Astro.props;
 
+const locale = normalizeLocale(Astro.currentLocale);
+const ui = getUiCopy(locale);
+
 const registerHref = program.data.registration_url || siteConfig.registrationUrl;
-const whatsappMessage = `Halo MTC Internasional, saya tertarik dengan program ${program.data.title}. Mohon informasi jadwal gelombang terdekat dan persyaratannya.`;
+const whatsappMessage =
+	locale === "en"
+		? `Hello MTC Internasional, I am interested in the ${program.data.title} program. Could you share upcoming intake dates and admission requirements?`
+		: `Halo MTC Internasional, saya tertarik dengan program ${program.data.title}. Mohon informasi jadwal gelombang terdekat dan persyaratannya.`;
 const whatsappHref = buildWhatsappHref(siteConfig.whatsappNumber, whatsappMessage);
 
 const keyFacts = [
 	{
-		label: "Durasi Pelatihan",
+		label: ui.program.durationLabel,
 		value: program.data.duration,
 		edit: program.edit.duration,
 	},
 	{
-		label: "Metode Belajar",
+		label: ui.program.learningModeLabel,
 		value: program.data.learning_mode,
 		edit: program.edit.learning_mode,
 	},
 	{
-		label: "Sertifikasi",
+		label: ui.program.certificationLabel,
 		value: program.data.certification,
 		edit: program.edit.certification,
 	},
 	{
-		label: "Target Industri / Negara",
+		label: ui.program.targetDestinationsLabel,
 		value: program.data.target_destinations,
 		edit: program.edit.target_destinations,
 	},
@@ -110,11 +117,11 @@ const careerColsClass =
 				<nav class="program-breadcrumbs" aria-label="Breadcrumb">
 					<ol class="program-breadcrumbs__list">
 						<li class="program-breadcrumbs__item">
-							<a href="/" class="program-breadcrumbs__link">Beranda</a>
+							<a href={localizePath("/", locale)} class="program-breadcrumbs__link">{ui.nav.home}</a>
 						</li>
 						<li class="program-breadcrumbs__item">
 							<span class="program-breadcrumbs__sep" aria-hidden="true">/</span>
-							<a href="/programs" class="program-breadcrumbs__link">Program</a>
+							<a href={localizePath("/programs", locale)} class="program-breadcrumbs__link">{ui.nav.programs}</a>
 						</li>
 						<li class="program-breadcrumbs__item">
 							<span class="program-breadcrumbs__sep" aria-hidden="true">/</span>
@@ -158,7 +165,7 @@ const careerColsClass =
 						variant="outline-light"
 						external={isExternalHref(whatsappHref)}
 					>
-						Konsultasi Program via WA
+						{ui.whatsapp.consultViaWa}
 					</Button>
 				</div>
 			</div>
@@ -200,9 +207,9 @@ const careerColsClass =
 	<div class="overview-split">
 		<div class="overview-main">
 			<div class="overview-head">
-				<p class="mtc-kicker">Tentang Program</p>
+				<p class="mtc-kicker">{ui.program.aboutKicker}</p>
 				<h2 id="program-overview-heading" class="mtc-heading mtc-h2">
-					Gambaran Pelatihan &amp; Kesiapan Industri
+					{ui.program.aboutHeading}
 				</h2>
 			</div>
 
@@ -213,7 +220,7 @@ const careerColsClass =
 			{
 				requirements.length > 0 && (
 					<div class="overview-requirements">
-						<h3 class="mtc-heading mtc-h3">Persyaratan Pendaftaran</h3>
+						<h3 class="mtc-heading mtc-h3">{ui.program.requirementsHeading}</h3>
 						<ul class="requirements-list" {...program.edit.requirements}>
 							{requirements.map((req, index) => (
 								<li class="requirements-list__item">
@@ -248,7 +255,7 @@ const careerColsClass =
 					{
 						siteConfig.address && (
 							<div class="sticky-panel__row">
-								<dt class="mtc-mono">Lokasi Kampus</dt>
+								<dt class="mtc-mono">{ui.program.campusLocationLabel}</dt>
 								<dd>{siteConfig.address}</dd>
 							</div>
 						)
@@ -256,7 +263,7 @@ const careerColsClass =
 					{
 						siteConfig.officeHours && (
 							<div class="sticky-panel__row">
-								<dt class="mtc-mono">Jam Konsultasi</dt>
+								<dt class="mtc-mono">{ui.program.consultHoursLabel}</dt>
 								<dd>{siteConfig.officeHours}</dd>
 							</div>
 						)
@@ -278,13 +285,13 @@ const careerColsClass =
 						external={isExternalHref(whatsappHref)}
 						class="sticky-panel__btn"
 					>
-						Konsultasi WhatsApp
+						{ui.footer.ctaWhatsapp}
 					</Button>
 				</div>
 
 				<div class="sticky-panel__footer">
-					<a href="/programs" class="mtc-text-link">
-						Bandingkan semua program
+					<a href={localizePath("/programs", locale)} class="mtc-text-link">
+						{ui.program.compareAll}
 						<svg
 							viewBox="0 0 24 24"
 							fill="none"
@@ -308,9 +315,9 @@ const careerColsClass =
 	curriculum.length > 0 && (
 		<Band id="fokus-materi" surface="grey" labelledBy="curriculum-heading">
 			<SectionHeader
-				kicker="Fokus Materi & Praktik"
-				title="Kompetensi Inti yang Dipelajari"
-				lead="Kurikulum disusun langsung dari standar operasional industri perhotelan bintang lima, resort, dan kapal pesiar."
+				kicker={ui.program.competencyKicker}
+				title={ui.program.competencyHeading}
+				lead={ui.program.competencyLead}
 				titleId="curriculum-heading"
 			/>
 
@@ -390,8 +397,8 @@ const careerColsClass =
 	(careerProspects.length > 0 || program.data.career_summary) && (
 		<Band id="prospek-karir" surface="mist" labelledBy="career-heading">
 			<SectionHeader
-				kicker="Peluang Karir Global"
-				title="Prospek Jabatan Lulusan"
+				kicker={ui.program.careerKicker}
+				title={ui.program.careerHeading}
 				lead={program.data.career_summary}
 				titleId="career-heading"
 			/>
@@ -447,10 +454,10 @@ const careerColsClass =
 	galleryPhotos.length > 0 && (
 		<Band id="galeri-praktik" surface="white" labelledBy="program-gallery-heading">
 			<SectionHeader
-				kicker="Dokumentasi Praktik"
-				title={`Aktivitas Laboratorium ${program.data.title}`}
-				actionLabel="Lihat galeri kampus lengkap"
-				actionHref="/gallery"
+				kicker={ui.program.galleryKicker}
+				title={`${ui.program.galleryHeadingPrefix} ${program.data.title}`}
+				actionLabel={ui.program.galleryAction}
+				actionHref={localizePath("/gallery", locale)}
 				titleId="program-gallery-heading"
 			/>
 
@@ -493,16 +500,16 @@ const careerColsClass =
 	testimonials.length > 0 && (
 		<Band id="testimoni-program" surface="grey" labelledBy="program-testimonials-heading">
 			<SectionHeader
-				kicker="Alumni Voices"
+				kicker={ui.program.testimonialsKicker}
 				title={
 					isProgramSpecificTestimonials
-						? `Cerita Alumni ${program.data.title}`
-						: "Mereka Telah Membuktikan"
+						? `${ui.program.testimonialsHeadingPrefix} ${program.data.title}`
+						: ui.program.testimonialsFallbackHeading
 				}
 				lead={
 					isProgramSpecificTestimonials
-						? `Pengalaman nyata lulusan program ${program.data.title} MTC Internasional di industri perhotelan & kuliner global.`
-						: "Kisah nyata lulusan MTC Internasional yang menembus standar kerja hotel dan kuliner internasional."
+						? ui.program.testimonialsLeadSpecific(program.data.title)
+						: ui.program.testimonialsLeadFallback
 				}
 				titleId="program-testimonials-heading"
 			/>
@@ -519,10 +526,10 @@ const careerColsClass =
 	otherPrograms.length > 0 && (
 		<Band id="program-lainnya" surface="white" labelledBy="other-programs-heading">
 			<SectionHeader
-				kicker="Eksplorasi Jurusan"
-				title="Jelajahi Program Lainnya"
-				actionLabel="Bandingkan semua program"
-				actionHref="/programs"
+				kicker={ui.program.otherProgramsKicker}
+				title={ui.program.otherProgramsHeading}
+				actionLabel={ui.program.compareAll}
+				actionHref={localizePath("/programs", locale)}
 				titleId="other-programs-heading"
 			/>
 
@@ -537,10 +544,10 @@ const careerColsClass =
 
 <CtaBanner
 	id="daftar-program-ini"
-	eyebrow="Langkah Selanjutnya"
-	heading={`Siap mulai pelatihan ${program.data.title} di MTC Bali?`}
-	lead="Diskusikan jadwal gelombang terdekat, kesiapan dokumen, dan alur penempatan luar negeri resmi bersama konsultan kami."
-	primaryCtaLabel={siteConfig.registrationCtaLabel || "Daftar Online Sekarang"}
+	eyebrow={ui.program.ctaEyebrow}
+	heading={ui.program.ctaHeading(program.data.title)}
+	lead={ui.program.ctaLead}
+	primaryCtaLabel={siteConfig.registrationCtaLabel || (locale === "en" ? "Register Online Now" : "Daftar Online Sekarang")}
 	primaryCtaUrl={registerHref}
 	showWhatsappCta={true}
 	whatsappNumber={siteConfig.whatsappNumber}

@@ -1,0 +1,28 @@
+---
+import { decodeSlug, getEmDashEntry } from "emdash";
+import Page from "../../pages/[slug].astro";
+
+const CANONICAL_PAGE_REDIRECTS: Record<string, string> = {
+	home: "/en",
+	"about-us": "/en/about-us",
+	gallery: "/en/gallery",
+	"contact-us": "/en/contact-us",
+};
+
+const slug = decodeSlug(Astro.params.slug);
+if (!slug) {
+	return Astro.rewrite("/en/404");
+}
+
+const canonicalTarget = CANONICAL_PAGE_REDIRECTS[slug];
+if (canonicalTarget) {
+	return Astro.redirect(canonicalTarget, 301);
+}
+
+const { entry } = await getEmDashEntry("pages", slug, { locale: "en" });
+if (!entry) {
+	return Astro.rewrite("/en/404");
+}
+---
+
+<Page />

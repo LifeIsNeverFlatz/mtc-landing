@@ -1,18 +1,31 @@
 ---
 import type { ContentEntry, InferCollectionData } from "emdash";
 import { Image } from "emdash/ui";
+import {
+	getUiCopy,
+	localizePath,
+	normalizeLocale,
+	type AppLocale,
+} from "../../../i18n/index";
 
 interface Props {
+	locale?: AppLocale;
 	program: ContentEntry<InferCollectionData<"programs">>;
 	index?: number;
 	headingLevel?: 2 | 3;
 	featured?: boolean;
 }
 
-const { program, headingLevel = 3, featured = false } = Astro.props;
+const {
+	locale = normalizeLocale(Astro.currentLocale),
+	program,
+	headingLevel = 3,
+	featured = false,
+} = Astro.props;
 
+const ui = getUiCopy(locale);
 const Heading = `h${headingLevel}` as const;
-const href = `/programs/${program.id}`;
+const href = localizePath(`/programs/${program.id}`, locale);
 const rawEyebrow = program.data.eyebrow?.trim() ?? "";
 const eyebrowLabel =
 	rawEyebrow.replace(/^program\s+\d+\s*[•\-–—|:]\s*/i, "").trim() ||
@@ -75,7 +88,7 @@ const imageSizes = featured
 		}
 
 		<div class="program-card__footer" aria-hidden="true">
-			<span class="program-card__cta-text">Lihat silabus &amp; prospek</span>
+			<span class="program-card__cta-text">{ui.program.cardCta}</span>
 			<span class="program-card__cta-circle">
 				<svg
 					viewBox="0 0 24 24"

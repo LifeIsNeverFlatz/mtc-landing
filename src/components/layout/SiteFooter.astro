@@ -1,8 +1,12 @@
 ---
 import type { MenuItem } from "emdash";
+import { getUiCopy, localizePath, type AppLocale } from "../../i18n/index";
+import { buildWhatsappHref } from "../../utils/site-config";
 import type { MediaReference } from "../../utils/site-identity";
 
 interface Props {
+	locale?: AppLocale;
+	homeHref?: string;
 	siteTitle: string;
 	siteTagline: string;
 	institutionName: string;
@@ -11,6 +15,7 @@ interface Props {
 	address: string;
 	phoneDisplay: string;
 	whatsappNumber: string;
+	whatsappMessage?: string;
 	email: string;
 	officeHours: string;
 	mapsDirectionsUrl: string;
@@ -23,6 +28,8 @@ interface Props {
 }
 
 const {
+	locale = "id",
+	homeHref = localizePath("/", locale),
 	siteTitle,
 	siteTagline,
 	institutionName,
@@ -31,6 +38,7 @@ const {
 	address,
 	phoneDisplay,
 	whatsappNumber,
+	whatsappMessage,
 	email,
 	officeHours,
 	mapsDirectionsUrl,
@@ -42,8 +50,11 @@ const {
 	programItems,
 } = Astro.props;
 
+const ui = getUiCopy(locale);
 const waDigits = whatsappNumber.replace(/\D/g, "");
-const whatsappHref = waDigits ? `https://wa.me/${waDigits}` : "/contact-us";
+const whatsappHref = waDigits
+	? buildWhatsappHref(whatsappNumber, whatsappMessage)
+	: localizePath("/contact-us", locale);
 const isWhatsappExternal = Boolean(waDigits);
 const isRegistrationExternal = /^https?:\/\//i.test(registrationUrl);
 ---
@@ -90,15 +101,15 @@ const isRegistrationExternal = /^https?:\/\//i.test(registrationUrl);
 					rel={isWhatsappExternal ? "noopener noreferrer" : undefined}
 					class="site-footer__btn site-footer__btn--ghost"
 				>
-					Konsultasi WhatsApp
+					{ui.footer.ctaWhatsapp}
 				</a>
 			</div>
 		</div>
 
 		<div class="site-footer__grid">
 			<div class="site-footer__brand">
-				<h2 class="sr-only">Tentang {siteTitle}</h2>
-				<a href="/" class="wordmark wordmark--footer">
+				<h2 class="sr-only">{siteTitle}</h2>
+				<a href={homeHref} class="wordmark wordmark--footer">
 					{
 						siteLogo ? (
 							<img
@@ -130,13 +141,13 @@ const isRegistrationExternal = /^https?:\/\//i.test(registrationUrl);
 			</div>
 
 			<nav class="site-footer__col" aria-labelledby="footer-explore">
-				<h2 id="footer-explore" class="site-footer__heading">Eksplorasi</h2>
+				<h2 id="footer-explore" class="site-footer__heading">{ui.footer.exploreTitle}</h2>
 				<ul class="site-footer__links">
 					{
 						exploreItems.map((item) => (
 							<li>
 								<a
-									href={item.url}
+									href={localizePath(item.url, locale)}
 									target={item.target || undefined}
 									rel={
 										item.target === "_blank"
@@ -172,7 +183,7 @@ const isRegistrationExternal = /^https?:\/\//i.test(registrationUrl);
 
 			<nav class="site-footer__col" aria-labelledby="footer-programs">
 				<h2 id="footer-programs" class="site-footer__heading">
-					Program Vokasi
+					{ui.footer.programsTitle}
 				</h2>
 				{
 					programItems.length > 0 && (
@@ -180,7 +191,7 @@ const isRegistrationExternal = /^https?:\/\//i.test(registrationUrl);
 							{programItems.map((item) => (
 								<li>
 									<a
-										href={item.url}
+										href={localizePath(item.url, locale)}
 										target={item.target || undefined}
 										rel={
 											item.target === "_blank"
@@ -198,7 +209,7 @@ const isRegistrationExternal = /^https?:\/\//i.test(registrationUrl);
 			</nav>
 
 			<div class="site-footer__col">
-				<h2 class="site-footer__heading">Kontak Resmi</h2>
+				<h2 class="site-footer__heading">{ui.footer.contactTitle}</h2>
 				<ul class="site-footer__links">
 					{
 						waDigits && (
@@ -231,7 +242,7 @@ const isRegistrationExternal = /^https?:\/\//i.test(registrationUrl);
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									Google Maps Kampus
+									{ui.footer.openInMaps}
 								</a>
 							</li>
 						)
@@ -253,7 +264,7 @@ const isRegistrationExternal = /^https?:\/\//i.test(registrationUrl);
 			<div class="site-footer__bottom-links">
 				<a href="/rss.xml" class="site-footer__bottom-link">RSS</a>
 				<a href="#" class="site-footer__bottom-link site-footer__top-link">
-					<span>Kembali ke atas</span>
+					<span>{ui.footer.backToTop}</span>
 					<svg
 						viewBox="0 0 24 24"
 						fill="none"

@@ -1,4 +1,6 @@
 ---
+import { localizePath, normalizeLocale } from "../../i18n/index";
+
 interface Props {
 	href?: string;
 	variant?: "primary" | "outline" | "outline-light";
@@ -19,6 +21,8 @@ const {
 	class: className,
 } = Astro.props;
 
+const locale = normalizeLocale(Astro.currentLocale);
+const resolvedHref = href ? localizePath(href, locale) : undefined;
 const classes = [
 	"mtc-btn",
 	variant === "outline" && "mtc-btn--outline",
@@ -29,9 +33,9 @@ const classes = [
 ---
 
 {
-	href ? (
+	resolvedHref ? (
 		<a
-			href={href}
+			href={resolvedHref}
 			target={external ? "_blank" : undefined}
 			rel={external ? "noopener noreferrer" : undefined}
 			class:list={classes}

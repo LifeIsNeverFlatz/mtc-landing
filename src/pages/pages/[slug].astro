@@ -11,6 +11,7 @@ import EditorialPageHeader from "../../components/shared/EditorialPageHeader/ind
 import Band from "../../components/ui/Band.astro";
 import SectionHeader from "../../components/ui/SectionHeader.astro";
 import Base from "../../layouts/Base.astro";
+import { localizePath, normalizeLocale } from "../../i18n/index";
 import { resolveSiteConfig } from "../../utils/site-config";
 import { resolveBlogSiteIdentity } from "../../utils/site-identity";
 import "../../styles/prose.css";
@@ -22,6 +23,7 @@ const CANONICAL_PAGE_REDIRECTS: Record<string, string> = {
 	"contact-us": "/contact-us",
 };
 
+const locale = normalizeLocale(Astro.currentLocale);
 const slug = decodeSlug(Astro.params.slug);
 
 if (!slug) {
@@ -30,12 +32,12 @@ if (!slug) {
 
 const canonicalTarget = CANONICAL_PAGE_REDIRECTS[slug];
 if (canonicalTarget) {
-	return Astro.redirect(canonicalTarget, 301);
+	return Astro.redirect(localizePath(canonicalTarget, locale), 301);
 }
 
 const [pageResult, siteConfigResult, siteSettingsResult] = await Promise.all([
-	getEmDashEntry("pages", slug),
-	getEmDashEntry("site_config", "main"),
+	getEmDashEntry("pages", slug, { locale }),
+	getEmDashEntry("site_config", "main", { locale }),
 	getSiteSettingsWithCacheHint(),
 ]);
 

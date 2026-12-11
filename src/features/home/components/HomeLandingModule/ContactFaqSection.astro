@@ -18,7 +18,10 @@ const { block, faqs, siteConfig } = Astro.props;
 const showDirectContacts = block.show_direct_contacts ?? false;
 const featuredFaqs = faqs.filter((f) => f.data.is_featured !== false);
 const visibleFaqs = (featuredFaqs.length > 0 ? featuredFaqs : faqs).slice(0, 5);
-const fallbackWaHref = buildWhatsappHref(siteConfig.whatsappNumber);
+const fallbackWaHref = buildWhatsappHref(
+	siteConfig.whatsappNumber,
+	siteConfig.whatsappDefaultMessage,
+);
 ---
 
 <Band id="konsultasi" surface="grey" labelledBy="faq-heading">

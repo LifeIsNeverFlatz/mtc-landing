@@ -1273,6 +1273,12 @@
           "required": true
         },
         {
+          "slug": "whatsapp_default_message",
+          "label": "Pesan Default WhatsApp",
+          "type": "text",
+          "required": false
+        },
+        {
           "slug": "email",
           "label": "Email Resmi",
           "type": "string",
@@ -2326,7 +2332,8 @@
               "label": "Legalitas P3MI",
               "footnote": "Visa, dokumen & kontrak kerja resmi negara"
             }
-          ]
+          ],
+          "whatsapp_default_message": "Halo MTC Internasional, saya ingin berkonsultasi mengenai program pelatihan vokasi dan pendaftaran."
         }
       }
     ],

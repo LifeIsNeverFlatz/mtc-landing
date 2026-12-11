@@ -203,7 +203,10 @@ const year = new Date().getFullYear();
 			<WidgetArea name="footer" slot="widgets" />
 		</SiteFooter>
 
-		<FloatingWhatsapp whatsappNumber={siteConfig.whatsappNumber} />
+		<FloatingWhatsapp
+			whatsappNumber={siteConfig.whatsappNumber}
+			message={siteConfig.whatsappDefaultMessage}
+		/>
 
 		<style is:global>
 			/*

@@ -1,5 +1,8 @@
 ---
-import { buildWhatsappHref } from "../../utils/site-config";
+import {
+	buildWhatsappHref,
+	DEFAULT_SITE_CONFIG_DATA,
+} from "../../utils/site-config";
 
 interface Props {
 	whatsappNumber: string;
@@ -8,7 +11,7 @@ interface Props {
 
 const {
 	whatsappNumber,
-	message = "Halo MTC Internasional, saya ingin berkonsultasi mengenai program pelatihan dan pendaftaran.",
+	message = DEFAULT_SITE_CONFIG_DATA.whatsappDefaultMessage,
 } = Astro.props;
 
 const waDigits = whatsappNumber.replace(/\D/g, "");
@@ -22,6 +25,7 @@ const whatsappHref = waDigits ? buildWhatsappHref(whatsappNumber, message) : "";
 			target="_blank"
 			rel="noopener noreferrer"
 			class="floating-wa"
+			title="Konsultasi via WhatsApp"
 			aria-label="Konsultasi melalui WhatsApp MTC Internasional"
 		>
 			<span class="floating-wa__icon" aria-hidden="true">
@@ -37,7 +41,6 @@ const whatsappHref = waDigits ? buildWhatsappHref(whatsappNumber, message) : "";
 					<path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" />
 				</svg>
 			</span>
-			<span class="floating-wa__label">Chat WhatsApp</span>
 		</a>
 	)
 }
@@ -48,20 +51,18 @@ const whatsappHref = waDigits ? buildWhatsappHref(whatsappNumber, message) : "";
 		inset-block-end: clamp(1.1rem, 2.5vw, 1.75rem);
 		inset-inline-end: clamp(1.1rem, 2.5vw, 1.75rem);
 		z-index: 45;
+		width: 3.35rem;
+		height: 3.35rem;
+		padding: 0;
 		display: inline-flex;
 		align-items: center;
-		gap: var(--spacing-2);
-		padding: 0.7rem 1.15rem 0.7rem 0.85rem;
+		justify-content: center;
 		border-radius: var(--radius-full);
 		background: var(--color-brand);
 		color: var(--color-on-brand);
 		border: 1px solid color-mix(in srgb, var(--color-on-brand) 18%, transparent);
 		box-shadow: var(--shadow-card-hover);
 		text-decoration: none;
-		font-family: var(--font-body);
-		font-size: var(--font-size-sm);
-		font-weight: 600;
-		line-height: 1;
 		transition:
 			transform 200ms ease,
 			background-color 200ms ease,
@@ -70,7 +71,7 @@ const whatsappHref = waDigits ? buildWhatsappHref(whatsappNumber, message) : "";
 
 	.floating-wa:hover {
 		background: var(--color-brand-hover);
-		transform: translateY(-2px);
+		transform: translateY(-2px) scale(1.04);
 		color: var(--color-on-brand);
 	}
 
@@ -80,8 +81,8 @@ const whatsappHref = waDigits ? buildWhatsappHref(whatsappNumber, message) : "";
 	}
 
 	.floating-wa__icon {
-		width: 1.35rem;
-		height: 1.35rem;
+		width: 1.55rem;
+		height: 1.55rem;
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
@@ -95,19 +96,13 @@ const whatsappHref = waDigits ? buildWhatsappHref(whatsappNumber, message) : "";
 
 	@media (max-width: 640px) {
 		.floating-wa {
-			width: 3.25rem;
-			height: 3.25rem;
-			padding: 0;
-			justify-content: center;
-		}
-
-		.floating-wa__label {
-			display: none;
+			width: 3.15rem;
+			height: 3.15rem;
 		}
 
 		.floating-wa__icon {
-			width: 1.5rem;
-			height: 1.5rem;
+			width: 1.45rem;
+			height: 1.45rem;
 		}
 	}
 

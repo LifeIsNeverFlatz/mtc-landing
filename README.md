@@ -59,7 +59,7 @@ EmDash only applies `seed/seed.json` automatically on first boot when the databa
 bun run db:seed
 ```
 
-This runs `npx emdash seed seed/seed.json --on-conflict=update` to apply schema and seed updates to `./data.db`. Back up `data.db` beforehand and restart the server after seeding.
+This runs `emdash seed seed/seed.json --on-conflict=update` to apply schema and seed updates to `./data.db`. Back up `data.db` beforehand and restart the server after seeding.
 
 ## Want Cloudflare Instead?
 

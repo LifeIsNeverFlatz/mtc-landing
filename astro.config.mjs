@@ -26,14 +26,15 @@ export default defineConfig({
 	fonts: [
 		{
 			provider: fontProviders.google(),
-			name: "Source Serif 4",
+			name: "Lora",
 			cssVariable: "--font-heading",
 			weights: [400, 500, 600],
+			styles: ["normal", "italic"],
 			fallbacks: ["Georgia", "serif"],
 		},
 		{
 			provider: fontProviders.google(),
-			name: "Inter",
+			name: "Onest",
 			cssVariable: "--font-body",
 			weights: [400, 500, 600, 700],
 			fallbacks: ["sans-serif"],

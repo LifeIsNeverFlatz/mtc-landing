@@ -1118,6 +1118,35 @@
 			]
 		}
 	],
+	"relations": [
+		{
+			"slug": "testimonials_program",
+			"parentCollection": "testimonials",
+			"childCollection": "programs",
+			"parentLabel": "Testimonials",
+			"parentLabelSingular": "Testimonial",
+			"childLabel": "Program Asal",
+			"maxChildrenPerParent": 1
+		},
+		{
+			"slug": "events_program",
+			"parentCollection": "events",
+			"childCollection": "programs",
+			"parentLabel": "Events",
+			"parentLabelSingular": "Event",
+			"childLabel": "Program Terkait",
+			"maxChildrenPerParent": 1
+		},
+		{
+			"slug": "gallery_items_program",
+			"parentCollection": "gallery_items",
+			"childCollection": "programs",
+			"parentLabel": "Gallery Items",
+			"parentLabelSingular": "Gallery Item",
+			"childLabel": "Program Terkait",
+			"maxChildrenPerParent": 1
+		}
+	],
 	"collections": [
 		{
 			"slug": "pages",
@@ -1499,7 +1528,7 @@
 					"label": "Program Asal",
 					"type": "reference",
 					"validation": {
-						"targetCollection": "programs"
+						"relation": "testimonials_program"
 					}
 				},
 				{
@@ -1738,7 +1767,7 @@
 					"label": "Program Terkait",
 					"type": "reference",
 					"validation": {
-						"targetCollection": "programs"
+						"relation": "events_program"
 					}
 				},
 				{
@@ -1788,7 +1817,7 @@
 					"label": "Program Terkait",
 					"type": "reference",
 					"validation": {
-						"targetCollection": "programs"
+						"relation": "gallery_items_program"
 					}
 				},
 				{

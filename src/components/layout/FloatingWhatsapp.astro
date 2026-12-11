@@ -1,0 +1,118 @@
+---
+import {
+	buildWhatsappHref,
+	DEFAULT_SITE_CONFIG_DATA,
+} from "../../utils/site-config";
+
+interface Props {
+	whatsappNumber: string;
+	message?: string;
+}
+
+const {
+	whatsappNumber,
+	message = DEFAULT_SITE_CONFIG_DATA.whatsappDefaultMessage,
+} = Astro.props;
+
+const waDigits = whatsappNumber.replace(/\D/g, "");
+const whatsappHref = waDigits ? buildWhatsappHref(whatsappNumber, message) : "";
+---
+
+{
+	whatsappHref && (
+		<a
+			href={whatsappHref}
+			target="_blank"
+			rel="noopener noreferrer"
+			class="floating-wa"
+			title="Konsultasi via WhatsApp"
+			aria-label="Konsultasi melalui WhatsApp MTC Internasional"
+		>
+			<span class="floating-wa__icon" aria-hidden="true">
+				<svg
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.9"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+				>
+					<path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" />
+					<path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" />
+				</svg>
+			</span>
+		</a>
+	)
+}
+
+<style>
+	.floating-wa {
+		position: fixed;
+		inset-block-end: clamp(1.1rem, 2.5vw, 1.75rem);
+		inset-inline-end: clamp(1.1rem, 2.5vw, 1.75rem);
+		z-index: 45;
+		width: 3.35rem;
+		height: 3.35rem;
+		padding: 0;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		border-radius: var(--radius-full);
+		background: var(--color-brand);
+		color: var(--color-on-brand);
+		border: 1px solid color-mix(in srgb, var(--color-on-brand) 18%, transparent);
+		box-shadow: var(--shadow-card-hover);
+		text-decoration: none;
+		transition:
+			transform 200ms ease,
+			background-color 200ms ease,
+			box-shadow 200ms ease;
+	}
+
+	.floating-wa:hover {
+		background: var(--color-brand-hover);
+		transform: translateY(-2px) scale(1.04);
+		color: var(--color-on-brand);
+	}
+
+	.floating-wa:focus-visible {
+		outline: 2px solid var(--color-brand);
+		outline-offset: 3px;
+	}
+
+	.floating-wa__icon {
+		width: 1.55rem;
+		height: 1.55rem;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		flex-shrink: 0;
+	}
+
+	.floating-wa__icon svg {
+		width: 100%;
+		height: 100%;
+	}
+
+	@media (max-width: 640px) {
+		.floating-wa {
+			width: 3.15rem;
+			height: 3.15rem;
+		}
+
+		.floating-wa__icon {
+			width: 1.45rem;
+			height: 1.45rem;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.floating-wa {
+			transition: none;
+		}
+
+		.floating-wa:hover {
+			transform: none;
+		}
+	}
+</style>

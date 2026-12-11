@@ -38,7 +38,7 @@ const showFilters = Boolean(block.enable_album_filter ?? true) && activeAlbums.l
 const showVisitCampus = Boolean(block.show_visit_campus ?? true);
 const whatsappHref = buildWhatsappHref(
 	siteConfig.whatsappNumber,
-	"Halo MTC Internasional, saya ingin menjadwalkan kunjungan ke kampus Bali.",
+	siteConfig.whatsappDefaultMessage,
 );
 
 const initialCount = visibleItems.length;

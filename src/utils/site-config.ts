@@ -53,6 +53,7 @@ export interface SiteConfigData {
 	phoneDisplay: string;
 	phoneTel: string;
 	whatsappNumber: string;
+	whatsappDefaultMessage: string;
 	email: string;
 	officeHours: string;
 	registrationUrl: string;
@@ -74,6 +75,8 @@ export const DEFAULT_SITE_CONFIG_DATA: SiteConfigData = {
 	phoneDisplay: "0823-4249-6889",
 	phoneTel: "+6282342496889",
 	whatsappNumber: "6282342496889",
+	whatsappDefaultMessage:
+		"Halo MTC Internasional, saya ingin berkonsultasi mengenai program pelatihan vokasi dan pendaftaran.",
 	email: "info@mtcinternasional.com",
 	officeHours: "Senin – Sabtu, 08:00 – 17:00 WITA",
 	registrationUrl: "https://forms.gle/J7xnLrJRk5d6ZJRD9",
@@ -123,6 +126,9 @@ export function resolveSiteConfig(
 		phoneTel: rawConfig?.phone_tel || DEFAULT_SITE_CONFIG_DATA.phoneTel,
 		whatsappNumber:
 			rawConfig?.whatsapp_number || DEFAULT_SITE_CONFIG_DATA.whatsappNumber,
+		whatsappDefaultMessage:
+			rawConfig?.whatsapp_default_message ||
+			DEFAULT_SITE_CONFIG_DATA.whatsappDefaultMessage,
 		email: rawConfig?.email || DEFAULT_SITE_CONFIG_DATA.email,
 		officeHours:
 			rawConfig?.office_hours || DEFAULT_SITE_CONFIG_DATA.officeHours,
@@ -151,7 +157,7 @@ export function isExternalHref(href?: string | null): boolean {
 
 export function buildWhatsappHref(
 	whatsappNumber?: string | null,
-	presetMessage?: string,
+	presetMessage?: string | null,
 ): string {
 	const digits = (whatsappNumber ?? "").replace(/\D/g, "");
 	if (!digits) return "/contact-us";

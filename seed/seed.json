@@ -1675,14 +1675,14 @@
           "slug": "excerpt",
           "label": "Ringkasan",
           "type": "text",
-          "required": true,
+          "required": false,
           "searchable": true
         },
         {
           "slug": "content",
           "label": "Isi Artikel",
           "type": "portableText",
-          "required": true,
+          "required": false,
           "searchable": true
         },
         {
@@ -1709,13 +1709,15 @@
       "labelSingular": "Event",
       "group": "Berita & Agenda",
       "sortOrder": 7,
-      "routable": false,
+      "routable": true,
       "titleField": "title",
       "dateField": "event_date",
       "supports": [
         "drafts",
         "revisions",
-        "search"
+        "preview",
+        "search",
+        "seo"
       ],
       "fields": [
         {
@@ -1786,7 +1788,8 @@
           "label": "Tampilkan di Beranda",
           "type": "boolean"
         }
-      ]
+      ],
+      "urlPattern": "/events/{slug}"
     },
     {
       "slug": "gallery_items",
@@ -3486,7 +3489,8 @@
             }
           },
           "is_featured": true
-        }
+        },
+        "slug": "turkish-program-speaking-presentation"
       },
       {
         "id": "evt-final-interview",
@@ -3499,7 +3503,8 @@
           "location": "Ruang Seleksi MTC Internasional, Denpasar",
           "summary": "Seleksi langsung bersama mitra resmi Zenz Global Montenegro dan Tayga Group Turki didampingi P3MI resmi.",
           "is_featured": true
-        }
+        },
+        "slug": "final-interview-mitra-eropa-timur-tengah"
       }
     ],
     "gallery_items": [

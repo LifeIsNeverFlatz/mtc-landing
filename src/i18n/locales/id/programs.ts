@@ -38,4 +38,27 @@ export const programsId: ProgramsCopy = {
 	ctaHeading: (title) => `Siap mulai pelatihan ${title} di MTC Bali?`,
 	ctaLead:
 		"Diskusikan jadwal gelombang terdekat, kesiapan dokumen, dan alur penempatan luar negeri resmi bersama konsultan kami.",
+	eyebrowFallback: "Program Vokasi",
+	careerProspectsAria: "Prospek karir",
+	listTitleFallback: "Daftar Program",
+	emptyList:
+		"Daftar program pelatihan belum tersedia. Tambahkan entri pada koleksi Programs di admin EmDash.",
+	comparisonKicker: "Perbandingan Program",
+	comparisonHeading: "Matriks Kurikulum & Penempatan",
+	comparisonLead:
+		"Bandingkan durasi pelatihan, metode praktik, sertifikasi, negara tujuan, dan prospek karir untuk menemukan jurusan paling sesuai.",
+	comparisonCaption:
+		"Tabel perbandingan program pelatihan vokasi MTC Internasional meliputi durasi, metode belajar, sertifikasi, destinasi industri, dan prospek karir.",
+	colProgram: "Program",
+	colDuration: "Durasi",
+	colLearningMode: "Metode Belajar",
+	colCertification: "Sertifikasi",
+	colDestinations: "Target Destinasi",
+	colProspects: "Prospek Karir",
+	colSyllabusSr: "Detail Silabus",
+	viewDetail: "Lihat detail",
+	comparisonEmpty: "Data perbandingan akan muncul setelah program ditambahkan.",
+	registerProgramFallback: "Daftar Program",
+	whatsappInquiry: (title) =>
+		`Halo MTC Internasional, saya tertarik dengan program ${title}. Mohon informasi jadwal gelombang terdekat dan persyaratannya.`,
 };

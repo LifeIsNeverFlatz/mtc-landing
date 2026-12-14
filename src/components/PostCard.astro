@@ -40,7 +40,7 @@ const href = localizePath(`/posts/${post.id}`, locale);
 const titleId = `post-${variant}-${post.id}`;
 const title = post.data.title || "Tanpa Judul";
 const publishedAt = post.data.publishedAt ?? null;
-const readingTime = formatReadingTime(getReadingTime(post.data.content));
+const readingTime = formatReadingTime(getReadingTime(post.data.content), locale);
 const bylines = post.data.bylines ?? [];
 const visibleTags = tags.slice(0, variant === "card" ? 2 : 3);
 
@@ -123,7 +123,7 @@ const sizes = {
 						<ul class="chips post__tags" aria-label="Tag">
 							{visibleTags.map((tag) => (
 								<li>
-									<a href={`/tag/${tag.slug}`} class="chip">
+									<a href={localizePath(`/tag/${tag.slug}`, locale)} class="chip">
 										{tag.label}
 									</a>
 								</li>

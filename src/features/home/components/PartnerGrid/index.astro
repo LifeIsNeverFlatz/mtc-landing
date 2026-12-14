@@ -4,6 +4,7 @@ import type { PageSectionsPartnerShowcaseBlock } from "../../../../../emdash-env
 import Band from "../../../../components/ui/Band.astro";
 import ButtonGroup from "../../../../components/ui/ButtonGroup.astro";
 import SectionHeader from "../../../../components/ui/SectionHeader.astro";
+import { getUiCopy, normalizeLocale } from "../../../../i18n/index";
 import type { SiteConfigData } from "../../../../utils/site-config";
 import type { PartnerEntry } from "../../types";
 
@@ -15,26 +16,21 @@ interface Props {
 }
 
 const { block, partners, siteConfig, surface = "white" } = Astro.props;
+const ui = getUiCopy(normalizeLocale(Astro.currentLocale));
 
 const mode = block.mode ?? "accreditation";
 
-const PARTNER_TYPE_LABELS: Record<PartnerEntry["data"]["partner_type"], string> =
-	{
-		education: "Kampus Eropa",
-		employer: "Mitra Industri",
-		p3mi: "P3MI Resmi",
-		industry: "Jejaring Industri",
-	};
+const PARTNER_TYPE_LABELS = ui.partners.typeLabels;
 
 const GROUPED_CATEGORIES: Array<{
 	type: PartnerEntry["data"]["partner_type"];
 	code: string;
 	title: string;
 }> = [
-	{ type: "education", code: "01", title: "Kampus Mitra Eropa" },
-	{ type: "employer", code: "02", title: "User / Grup Hotel" },
-	{ type: "p3mi", code: "03", title: "P3MI Resmi" },
-	{ type: "industry", code: "04", title: "Jejaring Industri Global" },
+	{ type: "education", code: "01", title: ui.partners.groupedTitles.education },
+	{ type: "employer", code: "02", title: ui.partners.groupedTitles.employer },
+	{ type: "p3mi", code: "03", title: ui.partners.groupedTitles.p3mi },
+	{ type: "industry", code: "04", title: ui.partners.groupedTitles.industry },
 ];
 
 const primaryPartners = partners
@@ -105,7 +101,7 @@ const groupedPartners = GROUPED_CATEGORIES.map((category) => ({
 										{group.title}
 									</h3>
 									<span class="mtc-mono partner-group__count">
-										{group.items.length} Mitra
+										{ui.partners.countLabel(group.items.length)}
 									</span>
 								</div>
 
@@ -229,7 +225,7 @@ const groupedPartners = GROUPED_CATEGORIES.map((category) => ({
 				) : (
 					<div class="mtc-card partner-empty">
 						<p class="partner-card__summary">
-							Data mitra resmi belum tersedia. Tambahkan entri pada koleksi Partners di admin EmDash.
+							{ui.partners.empty}
 						</p>
 					</div>
 				)}
@@ -263,7 +259,7 @@ const groupedPartners = GROUPED_CATEGORIES.map((category) => ({
 								<div class="mtc-grid-2 partners-grid">
 									{primaryPartners.map((partner) => {
 										const typeLabel =
-											PARTNER_TYPE_LABELS[partner.data.partner_type] ?? "Mitra";
+											PARTNER_TYPE_LABELS[partner.data.partner_type] ?? ui.partners.partnerFallback;
 										return (
 											<article class="partner-card" data-reveal>
 												<div class="partner-card__head">
@@ -334,7 +330,7 @@ const groupedPartners = GROUPED_CATEGORIES.map((category) => ({
 							) : (
 								<div class="mtc-card partner-empty">
 									<p class="partner-card__summary">
-										Data mitra resmi belum tersedia. Tambahkan entri pada koleksi Partners di admin EmDash.
+										{ui.partners.empty}
 									</p>
 								</div>
 							)
@@ -346,12 +342,12 @@ const groupedPartners = GROUPED_CATEGORIES.map((category) => ({
 					industryPartners.length > 0 && (
 						<div
 							class="industry-strip"
-							aria-label="Mitra industri perhotelan"
+							aria-label={ui.partners.industryAriaLabel}
 							data-reveal
 							style={`--marquee-duration: ${marqueeDurationSeconds}s;`}
 						>
 							<p class="mtc-mono industry-strip__label">
-								Jejaring Mitra Industri &amp; Penempatan Global
+								{ui.partners.industryStripLabel}
 							</p>
 							<div class="industry-strip__viewport">
 								<div class="industry-strip__track">

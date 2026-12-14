@@ -1,28 +1,31 @@
 ---
 import {
 	decodeSlug,
-	getEmDashCollection,
 	getSiteSettingsWithCacheHint,
-	getTaxonomyTermsWithCacheHint,
 	getTermsForEntries,
 } from "emdash";
 import Base from "../../layouts/Base.astro";
 import PostCard from "../../components/PostCard.astro";
 import Pagination from "../../components/Pagination.astro";
-import { normalizeLocale } from "../../i18n/index";
+import { getUiCopy, localizePath, normalizeLocale } from "../../i18n/index";
+import {
+	getLocalizedCollection,
+	getLocalizedTaxonomyTerms,
+} from "../../utils/localized-content";
 import { resolveBlogSiteIdentity } from "../../utils/site-identity";
 
 const locale = normalizeLocale(Astro.currentLocale);
+const ui = getUiCopy(locale);
 const slug = decodeSlug(Astro.params.slug);
 const [termsResult, siteSettingsResult] = await Promise.all([
-	getTaxonomyTermsWithCacheHint("tag", { locale, includeCounts: false }),
+	getLocalizedTaxonomyTerms("tag", { locale, includeCounts: false }),
 	getSiteSettingsWithCacheHint(),
 ]);
 
 const term = slug ? termsResult.data.find((item) => item.slug === slug) : null;
 
 if (!term) {
-	return Astro.rewrite("/404");
+	return Astro.rewrite(locale === "en" ? "/en/404" : "/404");
 }
 
 const cursor = Astro.url.searchParams.get("cursor") || undefined;
@@ -30,7 +33,7 @@ const {
 	entries: posts,
 	cacheHint,
 	nextCursor,
-} = await getEmDashCollection("posts", {
+} = await getLocalizedCollection("posts", {
 	locale,
 	where: { tag: term.slug },
 	orderBy: { published_at: "desc" },
@@ -62,9 +65,9 @@ const filteredPosts = posts.map((post) => ({
 ---
 
 <Base
-	title={`Tag: ${term.label}`}
+	title={`${ui.posts.tagLabel}: ${term.label}`}
 	description={term.description ||
-		`Artikel dengan tag ${term.label} di ${siteTitle}.`}
+		ui.posts.tagDescriptionFallback(term.label, siteTitle)}
 >
 	<header class="band intro">
 		<div class="frame archive-intro">
@@ -72,32 +75,31 @@ const filteredPosts = posts.map((post) => ({
 				<nav class="archive-breadcrumbs" aria-label="Breadcrumb">
 					<ol class="archive-breadcrumbs__list">
 						<li class="archive-breadcrumbs__item">
-							<a href="/" class="archive-breadcrumbs__link">Home</a>
+							<a href={localizePath("/", locale)} class="archive-breadcrumbs__link">{ui.nav.home}</a>
 						</li>
 						<li class="archive-breadcrumbs__item">
 							<span class="archive-breadcrumbs__sep" aria-hidden="true">/</span>
-							<a href="/posts" class="archive-breadcrumbs__link">Blog</a>
+							<a href={localizePath("/posts", locale)} class="archive-breadcrumbs__link">Blog</a>
 						</li>
 						<li class="archive-breadcrumbs__item">
 							<span class="archive-breadcrumbs__sep" aria-hidden="true">/</span>
 							<span aria-current="page" class="archive-breadcrumbs__current">
-								Tag
+								{ui.posts.tagLabel}
 							</span>
 						</li>
 					</ol>
 				</nav>
-				<p class="eyebrow">Tag</p>
+				<p class="eyebrow">{ui.posts.tagLabel}</p>
 				<h1 class="intro__title">{term.label}</h1>
 				<p class="intro__lead">
-					{term.description ||
-						`Artikel dengan tag ${term.label}, diurutkan dari yang terbaru.`}
+					{term.description || ui.posts.tagLeadFallback(term.label)}
 				</p>
 				<p class="archive-count">
-					{filteredPosts.length} artikel ditampilkan
+					{ui.posts.articlesShown(filteredPosts.length)}
 				</p>
 			</div>
-			<a href="/posts" class="arrow-link">
-				Lihat semua artikel
+			<a href={localizePath("/posts", locale)} class="arrow-link">
+				{ui.posts.backToPosts}
 				<svg
 					viewBox="0 0 24 24"
 					fill="none"
@@ -122,13 +124,14 @@ const filteredPosts = posts.map((post) => ({
 						<div class="post-grid">
 							{filteredPosts.map(({ post, tags }) => (
 								<PostCard
+									locale={locale}
 									post={post}
 									tags={tags.map((t) => ({ slug: t.slug, label: t.label }))}
 								/>
 							))}
 						</div>
 						<Pagination
-							basePath={`/tag/${term.slug}`}
+							basePath={localizePath(`/tag/${term.slug}`, locale)}
 							cursor={cursor}
 							nextCursor={nextCursor}
 						/>
@@ -136,21 +139,19 @@ const filteredPosts = posts.map((post) => ({
 				) : (
 					<div class="empty-state">
 						<h2 class="empty-state__title">
-							{cursor
-								? "Belum ada artikel di halaman ini"
-								: "Belum ada artikel dengan tag ini"}
+							{cursor ? ui.posts.noArticlesOnPage : ui.posts.noArticlesWithTag}
 						</h2>
 						<p class="empty-state__text">
 							{cursor
-								? "Halaman ini telah melewati daftar artikel terakhir."
-								: `Belum ada artikel yang ditandai dengan tag ${term.label}.`}
+								? ui.posts.passedEndText
+								: ui.posts.noArticlesWithTagText(term.label)}
 						</p>
 						<div class="empty-state__actions">
 							<a
-								href={cursor ? `/tag/${term.slug}` : "/posts"}
+								href={localizePath(cursor ? `/tag/${term.slug}` : "/posts", locale)}
 								class="btn btn--ghost"
 							>
-								{cursor ? "Kembali ke halaman pertama" : "Lihat semua artikel"}
+								{cursor ? ui.pagination.backToFirstPage : ui.posts.backToPosts}
 							</a>
 						</div>
 					</div>

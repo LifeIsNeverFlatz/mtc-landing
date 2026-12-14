@@ -33,10 +33,39 @@ export interface CommonCopy {
 		consultViaWa: string;
 	};
 	testimonials: {
+		ariaLabel: string;
+		deckHint: string;
+		ratingAriaLabel: string;
+		selectStoryLabel: string;
 		prevLabel: string;
 		nextLabel: string;
 		slideAriaLabel: (index: number, name: string) => string;
 		verifiedAlumni: string;
+	};
+	cta: {
+		headingFallback: string;
+		registerOnlineNow: string;
+		registerOnline: string;
+		whatsappConsult: string;
+	};
+	pagination: {
+		navLabel: string;
+		firstPage: string;
+		nextPage: string;
+		backToFirstPage: string;
+	};
+	about: {
+		establishedLabel: string;
+		campusLocationLabel: string;
+	};
+	partners: {
+		typeLabels: Record<string, string>;
+		groupedTitles: Record<string, string>;
+		partnerFallback: string;
+		countLabel: (count: number) => string;
+		empty: string;
+		industryAriaLabel: string;
+		industryStripLabel: string;
 	};
 }
 
@@ -84,6 +113,25 @@ export interface ProgramsCopy {
 	ctaEyebrow: string;
 	ctaHeading: (title: string) => string;
 	ctaLead: string;
+	eyebrowFallback: string;
+	careerProspectsAria: string;
+	listTitleFallback: string;
+	emptyList: string;
+	comparisonKicker: string;
+	comparisonHeading: string;
+	comparisonLead: string;
+	comparisonCaption: string;
+	colProgram: string;
+	colDuration: string;
+	colLearningMode: string;
+	colCertification: string;
+	colDestinations: string;
+	colProspects: string;
+	colSyllabusSr: string;
+	viewDetail: string;
+	comparisonEmpty: string;
+	registerProgramFallback: string;
+	whatsappInquiry: (title: string) => string;
 }
 
 export interface ContactCopy {
@@ -100,22 +148,41 @@ export interface ContactCopy {
 	campusMapKicker: string;
 	campusMapHeading: string;
 	mapsDirectionsBtn: string;
+	mapIframeTitle: string;
 	faqKickerFallback: string;
 	faqHeadingFallback: string;
+	faqQuestionCount: (count: number) => string;
+	faqEmpty: string;
 	faqTopics: Record<string, string>;
 }
 
 export interface GalleryCopy {
 	allFilter: string;
+	allLabel: string;
+	filterAriaLabel: string;
+	headingFallback: string;
 	showingCount: (count: number) => string;
+	showingDocs: (count: number) => string;
+	showingAlbum: (count: number, albumLabel: string) => string;
 	empty: string;
+	emptyAlbumKicker: string;
+	emptyAlbumHeading: (albumLabel: string) => string;
+	emptyAllHeading: string;
+	emptyAlbumBody: string;
+	emptyAllBody: string;
+	showAllBtn: string;
+	lightboxFallbackTitle: string;
 	visitCampusKicker: string;
 	visitCampusHeading: string;
 	visitCampusLead: string;
 	visitCampusCta: string;
+	scheduleVisitBtn: string;
+	mapIframeTitle: (institutionName: string) => string;
 	closeLightbox: string;
 	prevPhoto: string;
 	nextPhoto: string;
+	prevBtn: string;
+	nextBtn: string;
 }
 
 export interface PostsCopy {
@@ -123,10 +190,58 @@ export interface PostsCopy {
 	heading: string;
 	lead: string;
 	allCategories: string;
+	filterCategoryAria: string;
 	readMore: string;
 	backToPosts: string;
 	empty: string;
+	noMoreArticlesTitle: string;
+	noArticlesTitle: string;
+	archiveEndText: string;
 	relatedHeading: string;
+	continueReadingHeading: string;
+	taxonomiesAria: string;
+	publishedLabel: string;
+	readingTimeLabel: string;
+	categoryLabel: string;
+	tagLabel: string;
+	locationLabel: string;
+	partnerCountryLabel: string;
+	tocTitle: string;
+	widgetsSrTitle: string;
+	categoryPageTitle: (label: string) => string;
+	categoryDescriptionFallback: (label: string, siteTitle: string) => string;
+	categoryLeadFallback: (label: string) => string;
+	tagDescriptionFallback: (label: string, siteTitle: string) => string;
+	tagLeadFallback: (label: string) => string;
+	articlesShown: (count: number) => string;
+	noArticlesOnPage: string;
+	passedEndText: string;
+	noArticlesInCategory: string;
+	noArticlesInCategoryText: (label: string) => string;
+	noArticlesWithTag: string;
+	noArticlesWithTagText: (label: string) => string;
+}
+
+export interface EventsCopy {
+	navLabel: string;
+	kicker: string;
+	heading: string;
+	lead: string;
+	viewAll: string;
+	viewDetail: string;
+	registerEvent: string;
+	askSchedule: string;
+	empty: string;
+	backToEvents: string;
+	dateLabel: string;
+	timeLabel: string;
+	locationLabel: string;
+	categoryLabel: string;
+	summaryHeading: string;
+	otherEventsKicker: string;
+	otherEventsHeading: string;
+	typeLabels: Record<string, string>;
+	whatsappInquiry: (title: string, fullDate: string) => string;
 }
 
 export interface NotFoundCopy {
@@ -145,5 +260,6 @@ export interface UiCopy extends CommonCopy {
 	contact: ContactCopy;
 	gallery: GalleryCopy;
 	posts: PostsCopy;
+	events: EventsCopy;
 	notFound: NotFoundCopy;
 }

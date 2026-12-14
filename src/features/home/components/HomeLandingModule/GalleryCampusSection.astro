@@ -6,6 +6,7 @@ import Band from "../../../../components/ui/Band.astro";
 import Button from "../../../../components/ui/Button.astro";
 import ButtonGroup from "../../../../components/ui/ButtonGroup.astro";
 import SectionHeader from "../../../../components/ui/SectionHeader.astro";
+import { getUiCopy, localizePath, normalizeLocale } from "../../../../i18n/index";
 import type { SiteConfigData } from "../../../../utils/site-config";
 import { buildWhatsappHref, isExternalHref } from "../../../../utils/site-config";
 import type { HomeGalleryItem } from "../../types";
@@ -18,6 +19,8 @@ interface Props {
 }
 
 const { block, items, albumTerms, siteConfig } = Astro.props;
+const locale = normalizeLocale(Astro.currentLocale);
+const ui = getUiCopy(locale);
 
 const homeFiltered = block.only_home_selection
 	? items.filter((item) => item.entry.data.show_on_home !== false)
@@ -96,14 +99,14 @@ function resolveBentoSpan(index: number, totalItems: number): string {
 			<div class="gallery-explorer" data-gallery-root>
 				{showFilters && (
 					<div class="gallery-controls" data-reveal>
-						<div class="mtc-filter-bar" role="group" aria-label="Filter album galeri">
+						<div class="mtc-filter-bar" role="group" aria-label={ui.gallery.filterAriaLabel}>
 							<button
 								type="button"
 								class="mtc-filter-btn"
 								data-album-filter="all"
 								aria-pressed="true"
 							>
-								Semua ({visibleItems.length})
+								{ui.gallery.allLabel} ({visibleItems.length})
 							</button>
 							{activeAlbums.map((album) => (
 								<button
@@ -122,7 +125,7 @@ function resolveBentoSpan(index: number, totalItems: number): string {
 							aria-live="polite"
 							data-gallery-status
 						>
-							Menampilkan {visibleItems.length} dokumentasi kampus.
+							{ui.gallery.showingDocs(visibleItems.length)}
 						</p>
 					</div>
 				)}
@@ -216,14 +219,14 @@ function resolveBentoSpan(index: number, totalItems: number): string {
 									<p class="mtc-mono gallery-lightbox__album" data-lightbox-album />
 								</div>
 								<h3 id="gallery-lightbox-title" class="mtc-heading mtc-h3 gallery-lightbox__title" data-lightbox-title>
-									Dokumentasi Kampus
+									{ui.gallery.lightboxFallbackTitle}
 								</h3>
 							</div>
 							<form method="dialog">
 								<button
 									type="submit"
 									class="gallery-lightbox__close"
-									aria-label="Tutup pratinjau foto"
+									aria-label={ui.gallery.closeLightbox}
 									autofocus
 								>
 									<svg
@@ -260,17 +263,17 @@ function resolveBentoSpan(index: number, totalItems: number): string {
 									type="button"
 									class="mtc-btn mtc-btn--outline mtc-btn--sm"
 									data-lightbox-prev
-									aria-label="Foto sebelumnya"
+									aria-label={ui.gallery.prevPhoto}
 								>
-									Sebelumnya
+									{ui.gallery.prevBtn}
 								</button>
 								<button
 									type="button"
 									class="mtc-btn mtc-btn--outline mtc-btn--sm"
 									data-lightbox-next
-									aria-label="Foto berikutnya"
+									aria-label={ui.gallery.nextPhoto}
 								>
-									Berikutnya
+									{ui.gallery.nextBtn}
 								</button>
 							</div>
 						</footer>
@@ -279,7 +282,7 @@ function resolveBentoSpan(index: number, totalItems: number): string {
 			</div>
 		) : (
 			<div class="mtc-card gallery-empty">
-				<p>Dokumentasi kegiatan kampus akan tampil di sini setelah ditambahkan melalui admin EmDash.</p>
+				<p>{ui.gallery.emptyAllBody}</p>
 			</div>
 		)
 	}
@@ -288,26 +291,26 @@ function resolveBentoSpan(index: number, totalItems: number): string {
 		showVisitCampus && (
 			<aside class="visit-campus" aria-labelledby="visit-campus-heading" data-reveal>
 				<div class="visit-campus__info">
-					<p class="mtc-kicker">Visit Our Campus</p>
+					<p class="mtc-kicker">{ui.gallery.visitCampusKicker}</p>
 					<h3 id="visit-campus-heading" class="mtc-heading mtc-h2 visit-campus__title">
 						{siteConfig.institutionName}
 					</h3>
 					<dl class="visit-campus__details">
 						<div class="visit-campus__detail">
-							<dt class="mtc-mono">Alamat Kampus</dt>
+							<dt class="mtc-mono">{ui.contact.addressLabel}</dt>
 							<dd>
 								<address class="visit-campus__address">{siteConfig.address}</address>
 							</dd>
 						</div>
 						{siteConfig.officeHours && (
 							<div class="visit-campus__detail">
-								<dt class="mtc-mono">Jam Operasional</dt>
+								<dt class="mtc-mono">{ui.contact.officeHoursLabel}</dt>
 								<dd>{siteConfig.officeHours}</dd>
 							</div>
 						)}
 						{siteConfig.phoneDisplay && (
 							<div class="visit-campus__detail">
-								<dt class="mtc-mono">Telepon &amp; WhatsApp</dt>
+								<dt class="mtc-mono">{ui.contact.whatsappPhoneLabel}</dt>
 								<dd>
 									<a
 										href={whatsappHref}
@@ -327,11 +330,11 @@ function resolveBentoSpan(index: number, totalItems: number): string {
 								external={isExternalHref(siteConfig.mapsDirectionsUrl)}
 								arrow
 							>
-								Petunjuk Arah Google Maps
+								{ui.contact.mapsDirectionsBtn}
 							</Button>
 						)}
-						<Button href="/contact-us" variant="outline">
-							Jadwalkan Kunjungan
+						<Button href={localizePath("/contact-us", locale)} variant="outline">
+							{ui.gallery.scheduleVisitBtn}
 						</Button>
 					</div>
 				</div>
@@ -340,7 +343,7 @@ function resolveBentoSpan(index: number, totalItems: number): string {
 					{
 						siteConfig.mapsEmbedUrl ? (
 							<iframe
-								title="Peta Lokasi Kampus MTC Internasional Denpasar"
+								title={ui.contact.mapIframeTitle}
 								src={siteConfig.mapsEmbedUrl}
 								loading="lazy"
 								referrerpolicy="no-referrer-when-downgrade"

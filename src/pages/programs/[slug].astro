@@ -1,7 +1,6 @@
 ---
 import {
 	decodeSlug,
-	getEmDashCollection,
 	getEmDashEntry,
 	getEmDashReferences,
 	getSeoMeta,
@@ -12,13 +11,14 @@ import type { Program } from "../../../emdash-env";
 import Base from "../../layouts/Base.astro";
 import ProgramDetailModule from "../../features/programs/components/ProgramDetailModule/index.astro";
 import { normalizeLocale } from "../../i18n/index";
+import { getLocalizedCollection } from "../../utils/localized-content";
 import { resolveSiteConfig } from "../../utils/site-config";
 import { resolveBlogSiteIdentity } from "../../utils/site-identity";
 
 const locale = normalizeLocale(Astro.currentLocale);
 const slug = decodeSlug(Astro.params.slug);
 if (!slug) {
-	return Astro.rewrite("/404");
+	return Astro.rewrite(locale === "en" ? "/en/404" : "/404");
 }
 
 const [
@@ -29,15 +29,15 @@ const [
 	siteSettingsResult,
 ] = await Promise.all([
 	getEmDashEntry("programs", slug, { locale }),
-	getEmDashCollection("programs", { locale, orderBy: { display_order: "asc" } }),
-	getEmDashCollection("testimonials", { locale, orderBy: { display_order: "asc" } }),
+	getLocalizedCollection("programs", { locale, orderBy: { display_order: "asc" } }),
+	getLocalizedCollection("testimonials", { locale, orderBy: { display_order: "asc" } }),
 	getEmDashEntry("site_config", "main", { locale }),
 	getSiteSettingsWithCacheHint(),
 ]);
 
 const program = programResult.entry;
 if (!program) {
-	return Astro.rewrite("/404");
+	return Astro.rewrite(locale === "en" ? "/en/404" : "/404");
 }
 
 const testimonialRefs = await Promise.all(

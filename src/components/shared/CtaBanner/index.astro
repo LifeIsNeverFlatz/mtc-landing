@@ -2,6 +2,7 @@
 import type { PageSectionsCtaBannerBlock } from "../../../../emdash-env";
 import Band from "../../ui/Band.astro";
 import ButtonGroup from "../../ui/ButtonGroup.astro";
+import { getUiCopy, normalizeLocale } from "../../../i18n/index";
 import {
 	DEFAULT_SITE_CONFIG_DATA,
 	type CmsButtonItem,
@@ -39,21 +40,23 @@ const {
 	headingId = "cta-banner-heading",
 } = Astro.props;
 
+const locale = normalizeLocale(Astro.currentLocale);
+const ui = getUiCopy(locale);
+
 const resolvedEyebrow = eyebrow ?? block?.eyebrow ?? "Let's Get Started";
-const resolvedHeading =
-	heading ?? block?.heading ?? "Siap memulai langkah menuju karir global kamu?";
+const resolvedHeading = heading ?? block?.heading ?? ui.cta.headingFallback;
 const resolvedLead = lead ?? block?.lead ?? null;
 
 const resolvedButtons: CmsButtonItem[] = (() => {
 	if (buttons !== undefined && buttons !== null) return buttons;
 	if (block && Array.isArray(block.buttons)) return block.buttons;
 	const fallback: CmsButtonItem[] = [];
-	const label = primaryCtaLabel || "Daftar Online Sekarang";
+	const label = primaryCtaLabel || ui.cta.registerOnlineNow;
 	const to = primaryCtaUrl || "register";
 	fallback.push({ label, to, color: "brand", icon: "arrow" });
 	if (showWhatsappCta !== false) {
 		fallback.push({
-			label: "Konsultasi WhatsApp",
+			label: ui.cta.whatsappConsult,
 			to: "whatsapp",
 			color: "outline-light",
 			icon: "whatsapp",

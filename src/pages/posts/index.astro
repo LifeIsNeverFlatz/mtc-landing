@@ -1,28 +1,29 @@
 ---
-import {
-	getEmDashCollection,
-	getTaxonomyTermsWithCacheHint,
-	getTermsForEntries,
-} from "emdash";
+import { getTermsForEntries } from "emdash";
 import Base from "../../layouts/Base.astro";
 import PostCard from "../../components/PostCard.astro";
 import Pagination from "../../components/Pagination.astro";
-import { normalizeLocale } from "../../i18n/index";
+import { getUiCopy, localizePath, normalizeLocale } from "../../i18n/index";
+import {
+	getLocalizedCollection,
+	getLocalizedTaxonomyTerms,
+} from "../../utils/localized-content";
 
 const locale = normalizeLocale(Astro.currentLocale);
+const ui = getUiCopy(locale);
 
 // Sort in the database rather than in JS — lets the DB use its index on
 // published_at and avoids a full-table scan on the client.
 const cursor = Astro.url.searchParams.get("cursor") || undefined;
 
 const [postsResult, categoriesResult] = await Promise.all([
-	getEmDashCollection("posts", {
+	getLocalizedCollection("posts", {
 		locale,
 		orderBy: { published_at: "desc" },
 		limit: 20,
 		cursor,
 	}),
-	getTaxonomyTermsWithCacheHint("category", { locale, includeCounts: false }),
+	getLocalizedTaxonomyTerms("category", { locale, includeCounts: false }),
 ]);
 
 const { entries: posts, cacheHint, nextCursor } = postsResult;
@@ -49,15 +50,15 @@ const postsWithTags = posts.map((post) => ({
 ---
 
 <Base
-	title="Berita & Artikel"
-	description="Kabar kampus, dokumentasi kunjungan verifikasi mitra global, agenda seleksi P3MI, dan panduan karir MTC Internasional."
+	title={ui.posts.kicker}
+	description={ui.posts.lead}
 >
 	<header class="band intro">
 		<div class="frame">
 			<nav class="archive-breadcrumbs" aria-label="Breadcrumb">
 				<ol class="archive-breadcrumbs__list">
 					<li class="archive-breadcrumbs__item">
-						<a href="/" class="archive-breadcrumbs__link">Home</a>
+						<a href={localizePath("/", locale)} class="archive-breadcrumbs__link">{ui.nav.home}</a>
 					</li>
 					<li class="archive-breadcrumbs__item">
 						<span class="archive-breadcrumbs__sep" aria-hidden="true">/</span>
@@ -67,22 +68,22 @@ const postsWithTags = posts.map((post) => ({
 					</li>
 				</ol>
 			</nav>
-			<p class="eyebrow">Kabar &amp; Publikasi</p>
-			<h1 class="intro__title">Berita &amp; Artikel MTC</h1>
+			<p class="eyebrow">{ui.posts.kicker}</p>
+			<h1 class="intro__title">{ui.posts.heading}</h1>
 			<p class="intro__lead">
-				Dokumentasi kunjungan resmi mitra internasional, agenda seleksi, serta panduan pendidikan dan karir hospitality.
+				{ui.posts.lead}
 			</p>
 			{
 				categories.length > 0 && (
 					<nav
 						class="mtc-filter-bar archive-categories"
-						aria-label="Filter kategori berita"
+						aria-label={ui.posts.filterCategoryAria}
 					>
-						<a href="/posts" class="mtc-filter-btn" aria-current="page">
-							Semua Artikel
+						<a href={localizePath("/posts", locale)} class="mtc-filter-btn" aria-current="page">
+							{ui.posts.allCategories}
 						</a>
 						{categories.map((cat) => (
-							<a href={`/category/${cat.slug}`} class="mtc-filter-btn">
+							<a href={localizePath(`/category/${cat.slug}`, locale)} class="mtc-filter-btn">
 								{cat.label}
 							</a>
 						))}
@@ -98,17 +99,15 @@ const postsWithTags = posts.map((post) => ({
 				posts.length === 0 ? (
 					<div class="empty-state">
 						<h2 class="empty-state__title">
-							{cursor ? "Tidak ada artikel lagi" : "Belum ada artikel"}
+							{cursor ? ui.posts.noMoreArticlesTitle : ui.posts.noArticlesTitle}
 						</h2>
 						<p class="empty-state__text">
-							{cursor
-								? "Anda telah mencapai akhir arsip berita."
-								: "Artikel yang dipublikasikan akan tampil di sini."}
+							{cursor ? ui.posts.archiveEndText : ui.posts.empty}
 						</p>
 						{cursor && (
 							<div class="empty-state__actions">
-								<a href="/posts" class="btn btn--ghost">
-									Kembali ke halaman pertama
+								<a href={localizePath("/posts", locale)} class="btn btn--ghost">
+									{ui.pagination.backToFirstPage}
 								</a>
 							</div>
 						)}
@@ -118,12 +117,12 @@ const postsWithTags = posts.map((post) => ({
 						<ol class="archive__list">
 							{postsWithTags.map(({ post, tags }) => (
 								<li>
-									<PostCard post={post} tags={tags} variant="row" />
+									<PostCard locale={locale} post={post} tags={tags} variant="row" />
 								</li>
 							))}
 						</ol>
 						<Pagination
-							basePath="/posts"
+							basePath={localizePath("/posts", locale)}
 							cursor={cursor}
 							nextCursor={nextCursor}
 						/>

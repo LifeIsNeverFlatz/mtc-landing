@@ -34,9 +34,49 @@ export const commonEn: CommonCopy = {
 		consultViaWa: "Consult Program via WA",
 	},
 	testimonials: {
+		ariaLabel: "MTC Internasional Alumni Testimonials",
+		deckHint: "Click photo or use arrows to switch stories",
+		ratingAriaLabel: "5 out of 5 stars — Verified alumni",
+		selectStoryLabel: "Select alumni story",
 		prevLabel: "Previous testimonial",
 		nextLabel: "Next testimonial",
 		slideAriaLabel: (index, name) => `View testimonial ${index + 1}: ${name}`,
 		verifiedAlumni: "Verified Alumni",
+	},
+	cta: {
+		headingFallback: "Ready to take your first step toward a global career?",
+		registerOnlineNow: "Register Online Now",
+		registerOnline: "Register Online",
+		whatsappConsult: "WhatsApp Consultation",
+	},
+	pagination: {
+		navLabel: "Pagination",
+		firstPage: "First page",
+		nextPage: "Next page",
+		backToFirstPage: "Back to first page",
+	},
+	about: {
+		establishedLabel: "Established",
+		campusLocationLabel: "Campus Location",
+	},
+	partners: {
+		typeLabels: {
+			education: "European Campus",
+			employer: "Industry Partner",
+			p3mi: "Official P3MI",
+			industry: "Industry Network",
+		},
+		groupedTitles: {
+			education: "European Partner Campus",
+			employer: "Employers & Hotel Groups",
+			p3mi: "Official P3MI Legal Partner",
+			industry: "Global Industry Network",
+		},
+		partnerFallback: "Partner",
+		countLabel: (count) => `${count} ${count === 1 ? "Partner" : "Partners"}`,
+		empty:
+			"Official partner entries are not yet available. Add entries to the Partners collection in EmDash Admin.",
+		industryAriaLabel: "Hospitality industry partners",
+		industryStripLabel: "Global Industry & Placement Partner Network",
 	},
 };

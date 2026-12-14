@@ -16,11 +16,14 @@
     "typecheck": "astro check",
     "lint:styles": "node scripts/lint-styles.mjs",
     "verify": "node scripts/lint-styles.mjs && astro check",
-    "db:seed": "emdash seed seed/seed.json --on-conflict=update"
+    "db:seed": "node scripts/seed.mjs",
+    "db:sync-s3": "node scripts/seed.mjs --s3-only"
   },
   "dependencies": {
     "@astrojs/node": "^11.1.5",
     "@astrojs/react": "^7.0.0",
+    "@aws-sdk/client-s3": "^3.1189.0",
+    "@aws-sdk/s3-request-presigner": "^3.1189.0",
     "astro": "^7.3.2",
     "emdash": "^1.5.0",
     "react": "19.2.4",

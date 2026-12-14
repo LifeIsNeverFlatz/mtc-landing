@@ -1,19 +1,26 @@
+import { fileURLToPath } from "node:url";
 import node from "@astrojs/node";
 import react from "@astrojs/react";
 import { defineConfig, fontProviders } from "astro/config";
-import emdash, { local, s3 } from "emdash/astro";
+import emdash, { local } from "emdash/astro";
 import { sqlite } from "emdash/db";
 import { loadDotEnv, resolveStorageMode } from "./scripts/storage-env.mjs";
 
 loadDotEnv();
 const storageMode = resolveStorageMode();
+const datedS3Entrypoint = fileURLToPath(
+	new URL("./scripts/s3-dated-storage.mjs", import.meta.url),
+).replace(/\\/g, "/");
 const storage =
 	storageMode.driver === "local"
 		? local({
 				directory: "./uploads",
 				baseUrl: "/_emdash/api/media/file",
 			})
-		: s3(storageMode.bucket ? { bucket: storageMode.bucket } : {});
+		: {
+				entrypoint: datedS3Entrypoint,
+				config: storageMode.bucket ? { bucket: storageMode.bucket } : {},
+			};
 
 export default defineConfig({
 	output: "server",

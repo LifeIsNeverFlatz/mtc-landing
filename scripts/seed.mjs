@@ -2,6 +2,7 @@ import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
+import { createStorage } from "./s3-dated-storage.mjs";
 import { loadDotEnv, resolveStorageMode } from "./storage-env.mjs";
 
 const ROOT = process.cwd();
@@ -103,11 +104,10 @@ async function syncUploadsToS3() {
 		return;
 	}
 
-	const { createStorage } = await import("emdash/storage/s3");
 	const storage = createStorage({ bucket });
 
 	console.log(
-		`[seed] Syncing ${files.size} media file(s) from ./uploads to S3 bucket "${bucket}" (${endpoint})...`,
+		`[seed] Syncing ${files.size} media file(s) from ./uploads to S3 bucket "${bucket}" (${endpoint}) under assets/YYYY/MM/DD/...`,
 	);
 
 	let uploaded = 0;

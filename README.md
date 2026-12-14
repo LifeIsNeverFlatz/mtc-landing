@@ -73,8 +73,31 @@ Open `http://localhost:4321/_emdash/admin`:
 
 - **Runtime:** Node.js (`@astrojs/node` standalone adapter)
 - **Database:** SQLite (`./data.db`)
-- **Media Storage:** Local filesystem (`./uploads`)
+- **Media Storage:** S3-compatible object storage (`emdash/astro` `s3()` adapter, with optional `STORAGE_DRIVER=local` fallback to `./uploads`)
 - **Framework:** Astro + EmDash CMS + Tailwind CSS 3 (`tw-` prefix, Preflight disabled)
+
+## Environment Variables (S3 Storage)
+
+Copy `.env.example` to `.env` and fill in your S3-compatible storage credentials (never commit `.env`):
+
+```env
+S3_ENDPOINT=
+S3_ACCESS_KEY_ID=your-access-key-id
+S3_SECRET_ACCESS_KEY=your-secret-access-key
+S3_BUCKET=your-bucket-name
+S3_BUCKET_NAME=your-bucket-name
+S3_FORCE_PATH_STYLE=true
+S3_REGION=us-east-1
+# Optional: set STORAGE_DRIVER=local to force ./uploads even when S3_* vars are filled
+```
+
+Storage selection (`scripts/storage-env.mjs`) follows these rules in both `astro.config.mjs` and `scripts/seed.mjs`:
+
+1. `STORAGE_DRIVER=local` → always uses local `./uploads` storage (and skips S3 upload during `bun run db:seed`).
+2. `STORAGE_DRIVER=s3` → always uses the S3 adapter (useful when building in CI/Docker where `S3_*` secrets are injected only at runtime).
+3. `STORAGE_DRIVER` unset → validates the 4 required S3 variables (`S3_ENDPOINT`, `S3_BUCKET` or `S3_BUCKET_NAME`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`). If all 4 are filled, S3 is used automatically; if any are empty, it safely falls back to local `./uploads`.
+
+EmDash reads `S3_*` variables at runtime so secrets are never bundled into `dist/`. When running the production Node server directly, load `.env` (for example `node --env-file=.env ./dist/server/entry.mjs`) or inject the environment variables via your hosting/container runtime.
 
 ## Getting Started
 
@@ -94,7 +117,13 @@ EmDash only applies `seed/seed.json` automatically on first boot when the databa
 bun run db:seed
 ```
 
-This runs `emdash seed seed/seed.json --on-conflict=update` to apply schema and seed updates to `./data.db`. Back up `data.db` beforehand and restart the server after seeding.
+This runs `node scripts/seed.mjs` (`emdash seed seed/seed.json --on-conflict=update`), and automatically uploads any local media files from `./uploads` to the configured S3 bucket unless `STORAGE_DRIVER=local` is set. To sync existing `./uploads` media to S3 without re-running the database seed, run:
+
+```bash
+bun run db:sync-s3
+```
+
+Back up `data.db` beforehand and restart the server after seeding.
 
 ## Scripts & Verification
 

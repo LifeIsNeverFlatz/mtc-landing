@@ -1,5 +1,6 @@
 import { commonEn } from "./locales/en/common";
 import { contactEn } from "./locales/en/contact";
+import { eventsEn } from "./locales/en/events";
 import { galleryEn } from "./locales/en/gallery";
 import { homeEn } from "./locales/en/home";
 import { notFoundEn } from "./locales/en/not-found";
@@ -7,6 +8,7 @@ import { postsEn } from "./locales/en/posts";
 import { programsEn } from "./locales/en/programs";
 import { commonId } from "./locales/id/common";
 import { contactId } from "./locales/id/contact";
+import { eventsId } from "./locales/id/events";
 import { galleryId } from "./locales/id/gallery";
 import { homeId } from "./locales/id/home";
 import { notFoundId } from "./locales/id/not-found";
@@ -85,6 +87,7 @@ const UI_COPY: Record<AppLocale, UiCopy> = {
 		contact: contactId,
 		gallery: galleryId,
 		posts: postsId,
+		events: eventsId,
 		notFound: notFoundId,
 	},
 	en: {
@@ -94,6 +97,7 @@ const UI_COPY: Record<AppLocale, UiCopy> = {
 		contact: contactEn,
 		gallery: galleryEn,
 		posts: postsEn,
+		events: eventsEn,
 		notFound: notFoundEn,
 	},
 };

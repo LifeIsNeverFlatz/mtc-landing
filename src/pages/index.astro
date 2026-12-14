@@ -39,12 +39,25 @@ const [
 	getEmDashCollection("partners", { locale, orderBy: { display_order: "asc" } }),
 	getEmDashCollection("testimonials", { locale, orderBy: { display_order: "asc" } }),
 	getEmDashCollection("posts", { locale, orderBy: { published_at: "desc" }, limit: 3 }),
-	getEmDashCollection("events", { locale, orderBy: { event_date: "asc" }, limit: 3 }),
+	getEmDashCollection("events", { locale, orderBy: { event_date: "desc" }, limit: 3 }),
 	getEmDashCollection("gallery_items", { locale, orderBy: { display_order: "asc" } }),
 	getEmDashCollection("faqs", { locale, orderBy: { display_order: "asc" } }),
 	getTaxonomyTermsWithCacheHint("gallery_album", { locale, includeCounts: false }),
 	getSiteSettingsWithCacheHint(),
 ]);
+
+const fallbackEventsResult =
+	eventsResult.entries.length === 0 && locale !== "id"
+		? await getEmDashCollection("events", {
+				locale: "id",
+				orderBy: { event_date: "desc" },
+				limit: 3,
+			})
+		: null;
+const resolvedEvents =
+	eventsResult.entries.length > 0
+		? eventsResult.entries
+		: (fallbackEventsResult?.entries ?? []);
 
 const galleryIds = galleryResult.entries.map((item) => item.data.id);
 const postIds = postsResult.entries.map((post) => post.data.id);
@@ -159,7 +172,7 @@ const baseTitle =
 		partners={partnersResult.entries}
 		testimonials={testimonialsResult.entries}
 		posts={postsWithTags}
-		events={eventsResult.entries}
+		events={resolvedEvents}
 		galleryItems={galleryItems}
 		galleryAlbumTerms={galleryAlbumsResult.data}
 		faqs={faqsResult.entries}

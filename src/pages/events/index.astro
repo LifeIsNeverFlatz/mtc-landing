@@ -1,0 +1,73 @@
+---
+import {
+	getEmDashCollection,
+	getEmDashEntry,
+	getSiteSettingsWithCacheHint,
+} from "emdash";
+import Base from "../../layouts/Base.astro";
+import EventListModule from "../../features/events/components/EventListModule/index.astro";
+import { getUiCopy, normalizeLocale } from "../../i18n/index";
+import { resolveSiteConfig } from "../../utils/site-config";
+import { resolveBlogSiteIdentity } from "../../utils/site-identity";
+
+const locale = normalizeLocale(Astro.currentLocale);
+const ui = getUiCopy(locale);
+
+const [eventsResult, homePageResult, siteConfigResult, siteSettingsResult] =
+	await Promise.all([
+		getEmDashCollection("events", {
+			locale,
+			orderBy: { event_date: "desc" },
+		}),
+		getEmDashEntry("pages", "home", { locale }),
+		getEmDashEntry("site_config", "main", { locale }),
+		getSiteSettingsWithCacheHint(),
+	]);
+
+const fallbackEventsResult =
+	eventsResult.entries.length === 0 && locale !== "id"
+		? await getEmDashCollection("events", {
+				locale: "id",
+				orderBy: { event_date: "desc" },
+			})
+		: null;
+const resolvedEvents =
+	eventsResult.entries.length > 0
+		? eventsResult.entries
+		: (fallbackEventsResult?.entries ?? []);
+
+if (Astro.cache?.enabled) {
+	const cacheHints = [
+		eventsResult.cacheHint,
+		fallbackEventsResult?.cacheHint,
+		homePageResult.cacheHint,
+		siteConfigResult.cacheHint,
+		siteSettingsResult.cacheHint,
+	];
+	for (const hint of cacheHints) {
+		if (hint) Astro.cache.set(hint);
+	}
+}
+
+const homeHeroSection = (homePageResult.entry?.data.sections ?? []).find(
+	(s) => s._type === "hero_banner",
+);
+const fallbackBannerImage =
+	homeHeroSection && homeHeroSection._type === "hero_banner"
+		? (homeHeroSection.hero_image ?? null)
+		: null;
+
+const siteConfig = resolveSiteConfig(siteConfigResult.entry?.data);
+const { siteTitle } = resolveBlogSiteIdentity(siteSettingsResult.data);
+---
+
+<Base
+	title={`${ui.events.kicker} — ${siteTitle}`}
+	description={ui.events.lead}
+>
+	<EventListModule
+		events={resolvedEvents}
+		siteConfig={siteConfig}
+		fallbackBackgroundImage={fallbackBannerImage}
+	/>
+</Base>

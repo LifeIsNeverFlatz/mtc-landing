@@ -1,0 +1,96 @@
+---
+import {
+	decodeSlug,
+	getEmDashCollection,
+	getEmDashEntry,
+	getSeoMeta,
+	getSiteSettingsWithCacheHint,
+} from "emdash";
+import Base from "../../layouts/Base.astro";
+import EventDetailModule from "../../features/events/components/EventDetailModule/index.astro";
+import { localizePath, normalizeLocale } from "../../i18n/index";
+import { resolveSiteConfig } from "../../utils/site-config";
+import { resolveBlogSiteIdentity } from "../../utils/site-identity";
+
+const locale = normalizeLocale(Astro.currentLocale);
+const slug = decodeSlug(Astro.params.slug);
+if (!slug) {
+	return Astro.rewrite(locale === "en" ? "/en/404" : "/404");
+}
+
+const [
+	eventResult,
+	allEventsResult,
+	homePageResult,
+	siteConfigResult,
+	siteSettingsResult,
+] = await Promise.all([
+	getEmDashEntry("events", slug, { locale }),
+	getEmDashCollection("events", {
+		locale,
+		orderBy: { event_date: "desc" },
+		limit: 6,
+	}),
+	getEmDashEntry("pages", "home", { locale }),
+	getEmDashEntry("site_config", "main", { locale }),
+	getSiteSettingsWithCacheHint(),
+]);
+
+const event = eventResult.entry;
+if (!event) {
+	return Astro.rewrite(locale === "en" ? "/en/404" : "/404");
+}
+
+if (Astro.cache?.enabled) {
+	const cacheHints = [
+		eventResult.cacheHint,
+		allEventsResult.cacheHint,
+		homePageResult.cacheHint,
+		siteConfigResult.cacheHint,
+		siteSettingsResult.cacheHint,
+	];
+	for (const hint of cacheHints) {
+		if (hint) Astro.cache.set(hint);
+	}
+}
+
+const otherEvents = allEventsResult.entries
+	.filter((item) => item.data.id !== event.data.id)
+	.slice(0, 3);
+
+const homeHeroSection = (homePageResult.entry?.data.sections ?? []).find(
+	(s) => s._type === "hero_banner",
+);
+const fallbackBannerImage =
+	homeHeroSection && homeHeroSection._type === "hero_banner"
+		? (homeHeroSection.hero_image ?? null)
+		: null;
+
+const siteConfig = resolveSiteConfig(siteConfigResult.entry?.data);
+const { siteTitle, siteTagline } = resolveBlogSiteIdentity(
+	siteSettingsResult.data,
+);
+
+const seo = getSeoMeta(event, {
+	siteTitle,
+	siteUrl: Astro.url.origin,
+	path: localizePath(`/events/${event.id}`, locale),
+	defaultTitle: event.data.title,
+	defaultDescription: event.data.summary || siteTagline,
+});
+---
+
+<Base
+	title={seo.title || event.data.title}
+	description={seo.description || event.data.summary || siteTagline}
+	canonical={seo.canonical}
+	robots={seo.robots}
+	content={{ collection: "events", id: event.data.id, slug: event.id }}
+>
+	<EventDetailModule
+		event={event}
+		otherEvents={otherEvents}
+		siteConfig={siteConfig}
+		fallbackBackgroundImage={fallbackBannerImage}
+	/>
+</Base>

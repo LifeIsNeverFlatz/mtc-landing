@@ -129,6 +129,27 @@ export interface PostsCopy {
 	relatedHeading: string;
 }
 
+export interface EventsCopy {
+	navLabel: string;
+	kicker: string;
+	heading: string;
+	lead: string;
+	viewAll: string;
+	viewDetail: string;
+	registerEvent: string;
+	askSchedule: string;
+	empty: string;
+	backToEvents: string;
+	dateLabel: string;
+	timeLabel: string;
+	locationLabel: string;
+	categoryLabel: string;
+	summaryHeading: string;
+	otherEventsKicker: string;
+	otherEventsHeading: string;
+	typeLabels: Record<string, string>;
+}
+
 export interface NotFoundCopy {
 	codeFallback: string;
 	headingFallback: string;
@@ -145,5 +166,6 @@ export interface UiCopy extends CommonCopy {
 	contact: ContactCopy;
 	gallery: GalleryCopy;
 	posts: PostsCopy;
+	events: EventsCopy;
 	notFound: NotFoundCopy;
 }

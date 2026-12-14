@@ -24,4 +24,6 @@ export const eventsEn: EventsCopy = {
 		visit: "Partner Visit",
 		campus: "Campus",
 	},
+	whatsappInquiry: (title, fullDate) =>
+		`Hello MTC Internasional, I would like information about the event "${title}" (${fullDate}).`,
 };

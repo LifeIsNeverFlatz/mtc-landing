@@ -1,10 +1,8 @@
 ---
 import {
-	getEmDashCollection,
 	getEmDashEntry,
 	getSeoMeta,
 	getSiteSettingsWithCacheHint,
-	getTaxonomyTermsWithCacheHint,
 	getTermsForEntries,
 } from "emdash";
 import type { TaxonomyTerm } from "emdash";
@@ -15,6 +13,10 @@ import type {
 	HomePostItem,
 } from "../features/home/types";
 import { localizePath, normalizeLocale } from "../i18n/index";
+import {
+	getLocalizedCollection,
+	getLocalizedTaxonomyTerms,
+} from "../utils/localized-content";
 import { resolveSiteConfig } from "../utils/site-config";
 import { resolveBlogSiteIdentity } from "../utils/site-identity";
 
@@ -35,29 +37,18 @@ const [
 ] = await Promise.all([
 	getEmDashEntry("pages", "home", { locale }),
 	getEmDashEntry("site_config", "main", { locale }),
-	getEmDashCollection("programs", { locale, orderBy: { display_order: "asc" } }),
-	getEmDashCollection("partners", { locale, orderBy: { display_order: "asc" } }),
-	getEmDashCollection("testimonials", { locale, orderBy: { display_order: "asc" } }),
-	getEmDashCollection("posts", { locale, orderBy: { published_at: "desc" }, limit: 3 }),
-	getEmDashCollection("events", { locale, orderBy: { event_date: "desc" }, limit: 3 }),
-	getEmDashCollection("gallery_items", { locale, orderBy: { display_order: "asc" } }),
-	getEmDashCollection("faqs", { locale, orderBy: { display_order: "asc" } }),
-	getTaxonomyTermsWithCacheHint("gallery_album", { locale, includeCounts: false }),
+	getLocalizedCollection("programs", { locale, orderBy: { display_order: "asc" } }),
+	getLocalizedCollection("partners", { locale, orderBy: { display_order: "asc" } }),
+	getLocalizedCollection("testimonials", { locale, orderBy: { display_order: "asc" } }),
+	getLocalizedCollection("posts", { locale, orderBy: { published_at: "desc" }, limit: 3 }),
+	getLocalizedCollection("events", { locale, orderBy: { event_date: "desc" }, limit: 3 }),
+	getLocalizedCollection("gallery_items", { locale, orderBy: { display_order: "asc" } }),
+	getLocalizedCollection("faqs", { locale, orderBy: { display_order: "asc" } }),
+	getLocalizedTaxonomyTerms("gallery_album", { locale, includeCounts: false }),
 	getSiteSettingsWithCacheHint(),
 ]);
 
-const fallbackEventsResult =
-	eventsResult.entries.length === 0 && locale !== "id"
-		? await getEmDashCollection("events", {
-				locale: "id",
-				orderBy: { event_date: "desc" },
-				limit: 3,
-			})
-		: null;
-const resolvedEvents =
-	eventsResult.entries.length > 0
-		? eventsResult.entries
-		: (fallbackEventsResult?.entries ?? []);
+const resolvedEvents = eventsResult.entries;
 
 const galleryIds = galleryResult.entries.map((item) => item.data.id);
 const postIds = postsResult.entries.map((post) => post.data.id);

@@ -1,9 +1,10 @@
 ---
-import { decodeSlug, getTaxonomyTermsWithCacheHint } from "emdash";
+import { decodeSlug } from "emdash";
 import Page from "../../tag/[slug].astro";
+import { getLocalizedTaxonomyTerms } from "../../../utils/localized-content";
 
 const slug = decodeSlug(Astro.params.slug);
-const termsResult = await getTaxonomyTermsWithCacheHint("tag", {
+const termsResult = await getLocalizedTaxonomyTerms("tag", {
 	locale: "en",
 	includeCounts: false,
 });

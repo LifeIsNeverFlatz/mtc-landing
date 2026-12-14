@@ -1,4 +1,6 @@
 ---
+import { getUiCopy, normalizeLocale } from "../i18n/index";
+
 interface Props {
 	/** Path of the first page, e.g. "/posts" */
 	basePath: string;
@@ -7,13 +9,14 @@ interface Props {
 }
 
 const { basePath, cursor, nextCursor } = Astro.props;
+const ui = getUiCopy(normalizeLocale(Astro.currentLocale));
 ---
 
 {
 	(cursor || nextCursor) && (
 		<nav
 			class="tw-mt-[var(--spacing-10)] tw-flex tw-flex-wrap tw-gap-[var(--spacing-3)]"
-			aria-label="Paginasi"
+			aria-label={ui.pagination.navLabel}
 		>
 			{cursor && (
 				<a href={basePath} class="btn btn--ghost">
@@ -29,7 +32,7 @@ const { basePath, cursor, nextCursor } = Astro.props;
 						<path d="M19 12H5" />
 						<path d="m12 19-7-7 7-7" />
 					</svg>
-					Halaman pertama
+					{ui.pagination.firstPage}
 				</a>
 			)}
 			{nextCursor && (
@@ -37,7 +40,7 @@ const { basePath, cursor, nextCursor } = Astro.props;
 					href={`${basePath}?cursor=${encodeURIComponent(nextCursor)}`}
 					class="btn btn--ghost tw-ms-auto"
 				>
-					Halaman berikutnya
+					{ui.pagination.nextPage}
 					<svg
 						viewBox="0 0 24 24"
 						fill="none"

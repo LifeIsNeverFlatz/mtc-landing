@@ -177,7 +177,10 @@ export function getInitials(name: string, maxLetters = 2): string {
 		.join("");
 }
 
-export function formatEventDateParts(isoDate: string): {
+export function formatEventDateParts(
+	isoDate: string,
+	locale: "id" | "en" = "id",
+): {
 	day: string;
 	monthYear: string;
 	fullDate: string;
@@ -193,17 +196,18 @@ export function formatEventDateParts(isoDate: string): {
 		};
 	}
 
+	const intlLocale = locale === "en" ? "en-US" : "id-ID";
 	const timeZone = "Asia/Makassar";
-	const day = new Intl.DateTimeFormat("id-ID", {
+	const day = new Intl.DateTimeFormat(intlLocale, {
 		day: "2-digit",
 		timeZone,
 	}).format(parsed);
-	const monthYear = new Intl.DateTimeFormat("id-ID", {
+	const monthYear = new Intl.DateTimeFormat(intlLocale, {
 		month: "short",
 		year: "numeric",
 		timeZone,
 	}).format(parsed);
-	const fullDate = new Intl.DateTimeFormat("id-ID", {
+	const fullDate = new Intl.DateTimeFormat(intlLocale, {
 		day: "numeric",
 		month: "long",
 		year: "numeric",

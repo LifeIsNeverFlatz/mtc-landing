@@ -38,10 +38,7 @@ const locale = normalizeLocale(Astro.currentLocale);
 const ui = getUiCopy(locale);
 
 const registerHref = program.data.registration_url || siteConfig.registrationUrl;
-const whatsappMessage =
-	locale === "en"
-		? `Hello MTC Internasional, I am interested in the ${program.data.title} program. Could you share upcoming intake dates and admission requirements?`
-		: `Halo MTC Internasional, saya tertarik dengan program ${program.data.title}. Mohon informasi jadwal gelombang terdekat dan persyaratannya.`;
+const whatsappMessage = ui.program.whatsappInquiry(program.data.title);
 const whatsappHref = buildWhatsappHref(siteConfig.whatsappNumber, whatsappMessage);
 
 const keyFacts = [
@@ -158,7 +155,7 @@ const careerColsClass =
 						external={isExternalHref(registerHref)}
 						arrow
 					>
-						{siteConfig.registrationCtaLabel || "Daftar Program"}
+						{siteConfig.registrationCtaLabel || ui.program.registerProgramFallback}
 					</Button>
 					<Button
 						href={whatsappHref}
@@ -547,7 +544,7 @@ const careerColsClass =
 	eyebrow={ui.program.ctaEyebrow}
 	heading={ui.program.ctaHeading(program.data.title)}
 	lead={ui.program.ctaLead}
-	primaryCtaLabel={siteConfig.registrationCtaLabel || (locale === "en" ? "Register Online Now" : "Daftar Online Sekarang")}
+	primaryCtaLabel={siteConfig.registrationCtaLabel || ui.cta.registerOnlineNow}
 	primaryCtaUrl={registerHref}
 	showWhatsappCta={true}
 	whatsappNumber={siteConfig.whatsappNumber}

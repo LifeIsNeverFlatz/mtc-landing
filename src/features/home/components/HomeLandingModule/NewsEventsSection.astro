@@ -68,7 +68,7 @@ const visibleEvents = events.slice(0, eventBlock?.limit && eventBlock.limit > 0 
 					</div>
 				) : (
 					<div class="mtc-card news-empty">
-						<p>Belum ada artikel berita yang dipublikasikan.</p>
+						<p>{ui.posts.empty}</p>
 					</div>
 				)}
 			</div>
@@ -109,7 +109,7 @@ const visibleEvents = events.slice(0, eventBlock?.limit && eventBlock.limit > 0 
 				{visibleEvents.length > 0 ? (
 					<ol class="events-list">
 						{visibleEvents.map((event) => {
-							const dateParts = formatEventDateParts(event.data.event_date);
+							const dateParts = formatEventDateParts(event.data.event_date, locale);
 							const typeLabel =
 								ui.events.typeLabels[event.data.event_type] ?? event.data.event_type;
 							const detailHref = localizePath(`/events/${event.id}`, locale);

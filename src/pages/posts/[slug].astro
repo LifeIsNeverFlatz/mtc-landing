@@ -1,7 +1,6 @@
 ---
 import {
 	getEmDashEntry,
-	getEmDashCollection,
 	getTermsForEntries,
 	getSeoMeta,
 	decodeSlug,
@@ -14,23 +13,25 @@ import Byline from "../../components/Byline.astro";
 import PostCard from "../../components/PostCard.astro";
 import Band from "../../components/ui/Band.astro";
 import SectionHeader from "../../components/ui/SectionHeader.astro";
-import { normalizeLocale } from "../../i18n/index";
+import { getUiCopy, localizePath, normalizeLocale } from "../../i18n/index";
 import { formatDate } from "../../utils/locale";
+import { getLocalizedCollection } from "../../utils/localized-content";
 import { formatReadingTime, getReadingTime } from "../../utils/reading-time";
 import { resolveBlogSiteIdentity } from "../../utils/site-identity";
 import "../../styles/prose.css";
 
 const locale = normalizeLocale(Astro.currentLocale);
+const ui = getUiCopy(locale);
 const slug = decodeSlug(Astro.params.slug);
 
 if (!slug) {
-	return Astro.rewrite("/404");
+	return Astro.rewrite(locale === "en" ? "/en/404" : "/404");
 }
 
 const [postResult, siteSettingsResult, recentPostsResult] = await Promise.all([
 	getEmDashEntry("posts", slug, { locale }),
 	getSiteSettingsWithCacheHint(),
-	getEmDashCollection("posts", {
+	getLocalizedCollection("posts", {
 		locale,
 		orderBy: { published_at: "desc" },
 		limit: 4,
@@ -40,7 +41,7 @@ const [postResult, siteSettingsResult, recentPostsResult] = await Promise.all([
 const { entry: post, cacheHint } = postResult;
 
 if (!post) {
-	return Astro.rewrite("/404");
+	return Astro.rewrite(locale === "en" ? "/en/404" : "/404");
 }
 
 if (Astro.cache?.enabled) {
@@ -116,7 +117,7 @@ const otherPostsWithTags = otherPosts.map((p) => ({
 }));
 
 const publishedAt = post.data.publishedAt ?? null;
-const publishDate = publishedAt ? formatDate(publishedAt, "long") : null;
+const publishDate = publishedAt ? formatDate(publishedAt, "long", locale) : null;
 
 // The script below builds the table of contents and has the final say; this
 // guess keeps the sidebar from shifting when the page loads.
@@ -157,7 +158,7 @@ const hasHeadings = (post.data.content ?? []).some(
 
 			<div class="mtc-wrap post-banner__inner">
 				<div class="post-banner__copy">
-					<a href="/posts" class="arrow-link back-link">
+					<a href={localizePath("/posts", locale)} class="arrow-link back-link">
 						<svg
 							viewBox="0 0 24 24"
 							fill="none"
@@ -170,19 +171,19 @@ const hasHeadings = (post.data.content ?? []).some(
 							<path d="M19 12H5"></path>
 							<path d="m12 19-7-7 7-7"></path>
 						</svg>
-						Semua berita
+						{ui.posts.backToPosts}
 					</a>
 
 					{
 						(categories.length > 0 || tags.length > 0) && (
 							<ul
 								class="post-banner__taxonomies"
-								aria-label="Kategori dan tag artikel"
+								aria-label={ui.posts.taxonomiesAria}
 							>
 								{categories.map((cat) => (
 									<li>
 										<a
-											href={`/category/${cat.slug}`}
+											href={localizePath(`/category/${cat.slug}`, locale)}
 											class="post-banner__chip post-banner__chip--category"
 										>
 											{cat.label}
@@ -191,7 +192,7 @@ const hasHeadings = (post.data.content ?? []).some(
 								))}
 								{tags.map((t) => (
 									<li>
-										<a href={`/tag/${t.slug}`} class="post-banner__chip">
+										<a href={localizePath(`/tag/${t.slug}`, locale)} class="post-banner__chip">
 											{t.label}
 										</a>
 									</li>
@@ -222,7 +223,7 @@ const hasHeadings = (post.data.content ?? []).some(
 									</time>
 								)
 							}
-							<span>{formatReadingTime(readingTime)}</span>
+							<span>{formatReadingTime(readingTime, locale)}</span>
 							{locationLabel && <span>{locationLabel}</span>}
 						</p>
 					</div>
@@ -261,7 +262,7 @@ const hasHeadings = (post.data.content ?? []).some(
 						{
 							publishedAt && (
 								<div class="post-fact">
-									<dt class="mtc-mono post-fact__label">Diterbitkan</dt>
+									<dt class="mtc-mono post-fact__label">{ui.posts.publishedLabel}</dt>
 									<dd>
 										<time datetime={publishedAt.toISOString()}>
 											{publishDate}
@@ -271,16 +272,16 @@ const hasHeadings = (post.data.content ?? []).some(
 							)
 						}
 						<div class="post-fact">
-							<dt class="mtc-mono post-fact__label">Waktu baca</dt>
-							<dd>{formatReadingTime(readingTime)}</dd>
+							<dt class="mtc-mono post-fact__label">{ui.posts.readingTimeLabel}</dt>
+							<dd>{formatReadingTime(readingTime, locale)}</dd>
 						</div>
 						{
 							categories.length > 0 && (
 								<div class="post-fact">
-									<dt class="mtc-mono post-fact__label">Kategori</dt>
+									<dt class="mtc-mono post-fact__label">{ui.posts.categoryLabel}</dt>
 									<dd class="post-fact__links">
 										{categories.map((cat) => (
-											<a href={`/category/${cat.slug}`} class="post-fact__link">
+											<a href={localizePath(`/category/${cat.slug}`, locale)} class="post-fact__link">
 												{cat.label}
 											</a>
 										))}
@@ -291,7 +292,7 @@ const hasHeadings = (post.data.content ?? []).some(
 						{
 							eventLocation && (
 								<div class="post-fact">
-									<dt class="mtc-mono post-fact__label">Lokasi</dt>
+									<dt class="mtc-mono post-fact__label">{ui.posts.locationLabel}</dt>
 									<dd {...post.edit.event_location}>{eventLocation}</dd>
 								</div>
 							)
@@ -299,7 +300,7 @@ const hasHeadings = (post.data.content ?? []).some(
 						{
 							partnerCountry && (
 								<div class="post-fact">
-									<dt class="mtc-mono post-fact__label">Negara Mitra</dt>
+									<dt class="mtc-mono post-fact__label">{ui.posts.partnerCountryLabel}</dt>
 									<dd {...post.edit.partner_country}>{partnerCountry}</dd>
 								</div>
 							)
@@ -321,14 +322,14 @@ const hasHeadings = (post.data.content ?? []).some(
 						data-toc
 					>
 						<h2 id="toc-title" class="toc__title">
-							Di halaman ini
+							{ui.posts.tocTitle}
 						</h2>
 						<ol class="toc__list" data-toc-list></ol>
 					</nav>
 
 					<aside class="post-widgets" aria-labelledby="widgets-title">
 						<h2 id="widgets-title" class="sr-only">
-							Informasi &amp; Artikel Terkait
+							{ui.posts.widgetsSrTitle}
 						</h2>
 						<WidgetArea name="sidebar" />
 					</aside>
@@ -345,15 +346,16 @@ const hasHeadings = (post.data.content ?? []).some(
 				labelledBy="continue-reading"
 			>
 				<SectionHeader
-					kicker="Artikel Lainnya"
-					title="Baca Selanjutnya"
-					actionLabel="Semua berita"
-					actionHref="/posts"
+					kicker={ui.posts.relatedHeading}
+					title={ui.posts.continueReadingHeading}
+					actionLabel={ui.posts.backToPosts}
+					actionHref={localizePath("/posts", locale)}
 					titleId="continue-reading"
 				/>
 				<div class="mtc-grid-3 related-grid">
 					{otherPostsWithTags.map(({ post: p, tags: postTags }) => (
 						<PostCard
+							locale={locale}
 							post={p}
 							tags={postTags}
 							variant="card"

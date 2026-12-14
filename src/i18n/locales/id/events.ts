@@ -24,4 +24,6 @@ export const eventsId: EventsCopy = {
 		visit: "Kunjungan",
 		campus: "Kampus",
 	},
+	whatsappInquiry: (title, fullDate) =>
+		`Halo MTC Internasional, saya ingin menanyakan informasi mengenai agenda "${title}" (${fullDate}).`,
 };

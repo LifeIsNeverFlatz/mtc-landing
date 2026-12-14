@@ -30,7 +30,7 @@ const rawEyebrow = program.data.eyebrow?.trim() ?? "";
 const eyebrowLabel =
 	rawEyebrow.replace(/^program\s+\d+\s*[•\-–—|:]\s*/i, "").trim() ||
 	rawEyebrow ||
-	"Program Vokasi";
+	ui.program.eyebrowFallback;
 const prospects = (program.data.career_prospects ?? []).slice(0, 3);
 const imageSizes = featured
 	? "(min-width: 1024px) 580px, (min-width: 680px) 46vw, 100vw"
@@ -79,7 +79,7 @@ const imageSizes = featured
 
 		{
 			prospects.length > 0 && (
-				<ul class="program-card__prospects" aria-label="Prospek karir">
+				<ul class="program-card__prospects" aria-label={ui.program.careerProspectsAria}>
 					{prospects.map((prospect) => (
 						<li class="program-card__chip">{prospect.role}</li>
 					))}

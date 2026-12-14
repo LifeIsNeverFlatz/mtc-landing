@@ -38,4 +38,27 @@ export const programsEn: ProgramsCopy = {
 	ctaHeading: (title) => `Ready to start ${title} training at MTC Bali?`,
 	ctaLead:
 		"Discuss upcoming intake dates, document readiness, and official overseas placement pathways with our consultants.",
+	eyebrowFallback: "Vocational Program",
+	careerProspectsAria: "Career prospects",
+	listTitleFallback: "Vocational Programs",
+	emptyList:
+		"Training programs are not yet available. Add entries to the Programs collection in EmDash Admin.",
+	comparisonKicker: "Program Comparison",
+	comparisonHeading: "Curriculum & Placement Matrix",
+	comparisonLead:
+		"Compare training duration, practical learning methods, certification, target destinations, and career prospects to choose your best track.",
+	comparisonCaption:
+		"Comparison table of MTC Internasional vocational programs including duration, learning mode, certification, target destinations, and career prospects.",
+	colProgram: "Program",
+	colDuration: "Duration",
+	colLearningMode: "Learning Mode",
+	colCertification: "Certification",
+	colDestinations: "Target Destinations",
+	colProspects: "Career Prospects",
+	colSyllabusSr: "Syllabus Detail",
+	viewDetail: "View details",
+	comparisonEmpty: "Comparison data will appear once programs are added.",
+	registerProgramFallback: "Register Program",
+	whatsappInquiry: (title) =>
+		`Hello MTC Internasional, I am interested in the ${title} program. Could you share upcoming intake dates and admission requirements?`,
 };

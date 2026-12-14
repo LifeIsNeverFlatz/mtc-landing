@@ -2,6 +2,7 @@
 import type { ContentEntry, InferCollectionData } from "emdash";
 import { Image } from "emdash/ui";
 import Badge from "../../ui/Badge.astro";
+import { getUiCopy, normalizeLocale } from "../../../i18n/index";
 import { getInitials } from "../../../utils/site-config";
 
 type TestimonialEntry = ContentEntry<InferCollectionData<"testimonials">>;
@@ -12,10 +13,13 @@ interface Props {
 	ariaLabel?: string;
 }
 
+const locale = normalizeLocale(Astro.currentLocale);
+const ui = getUiCopy(locale);
+
 const {
 	testimonials,
 	idPrefix = "editorial-testimonial",
-	ariaLabel = "Testimoni Alumni MTC Internasional",
+	ariaLabel = ui.testimonials.ariaLabel,
 } = Astro.props;
 
 const total = testimonials.length;
@@ -75,7 +79,7 @@ const formatIndex = (n: number) => String(n + 1).padStart(2, "0");
 				</div>
 				{isInteractive && (
 					<p class="mtc-mono at-deck__hint" aria-hidden="true">
-						Klik foto atau gunakan panah untuk mengganti cerita
+						{ui.testimonials.deckHint}
 					</p>
 				)}
 			</div>
@@ -85,7 +89,7 @@ const formatIndex = (n: number) => String(n + 1).padStart(2, "0");
 					<div
 						class="at-rating"
 						role="img"
-						aria-label="Rating 5 dari 5 bintang — Alumni terverifikasi"
+						aria-label={ui.testimonials.ratingAriaLabel}
 					>
 						<div class="at-rating__stars" aria-hidden="true">
 							{Array.from({ length: 5 }).map(() => (
@@ -99,7 +103,7 @@ const formatIndex = (n: number) => String(n + 1).padStart(2, "0");
 								</svg>
 							))}
 						</div>
-						<span class="mtc-mono at-rating__label">5.0 • Alumni MTC</span>
+						<span class="mtc-mono at-rating__label">5.0 • {ui.testimonials.verifiedAlumni}</span>
 					</div>
 
 					<p class="mtc-mono at-counter" aria-live="polite" aria-atomic="true">
@@ -166,7 +170,7 @@ const formatIndex = (n: number) => String(n + 1).padStart(2, "0");
 							<button
 								type="button"
 								class="at-nav-btn"
-								aria-label="Testimoni sebelumnya"
+								aria-label={ui.testimonials.prevLabel}
 								data-at-prev
 							>
 								<svg
@@ -185,7 +189,7 @@ const formatIndex = (n: number) => String(n + 1).padStart(2, "0");
 							<button
 								type="button"
 								class="at-nav-btn"
-								aria-label="Testimoni berikutnya"
+								aria-label={ui.testimonials.nextLabel}
 								data-at-next
 							>
 								<svg
@@ -206,7 +210,7 @@ const formatIndex = (n: number) => String(n + 1).padStart(2, "0");
 						<div
 							class="at-dots"
 							role="tablist"
-							aria-label="Pilih alumni"
+							aria-label={ui.testimonials.selectStoryLabel}
 							data-at-dots
 						>
 							{testimonials.map((testimonial, index) => {
@@ -222,7 +226,7 @@ const formatIndex = (n: number) => String(n + 1).padStart(2, "0");
 										class:list={["at-dot", isActive && "is-active"]}
 										aria-selected={isActive ? "true" : "false"}
 										aria-controls={panelId}
-										aria-label={`Lihat testimoni ${testimonial.data.alumni_name}`}
+										aria-label={ui.testimonials.slideAriaLabel(index, testimonial.data.alumni_name)}
 										tabindex={isActive ? 0 : -1}
 										data-at-dot
 										data-at-index={index}

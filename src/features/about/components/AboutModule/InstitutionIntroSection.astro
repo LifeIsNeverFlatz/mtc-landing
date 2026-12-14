@@ -3,6 +3,7 @@ import { Image, PortableText } from "emdash/ui";
 import type { PageSectionsInstitutionIntroBlock } from "../../../../../emdash-env";
 import ButtonGroup from "../../../../components/ui/ButtonGroup.astro";
 import Band from "../../../../components/ui/Band.astro";
+import { getUiCopy, normalizeLocale } from "../../../../i18n/index";
 import {
 	getInitials,
 	type SiteConfigData,
@@ -15,6 +16,7 @@ interface Props {
 }
 
 const { block, siteConfig } = Astro.props;
+const ui = getUiCopy(normalizeLocale(Astro.currentLocale));
 
 const showCeo = Boolean(block.show_ceo_profile ?? true);
 const highlights = block.highlights ?? [];
@@ -60,11 +62,11 @@ const pillarIcons = ["award", "globe", "shield", "message"] as const;
 						{siteConfig.foundedDate && (
 							<dl class="about-intro__facts">
 								<div class="about-intro__fact">
-									<dt class="mtc-mono">Resmi Berdiri</dt>
+									<dt class="mtc-mono">{ui.about.establishedLabel}</dt>
 									<dd>{siteConfig.foundedDate}</dd>
 								</div>
 								<div class="about-intro__fact">
-									<dt class="mtc-mono">Lokasi Kampus</dt>
+									<dt class="mtc-mono">{ui.about.campusLocationLabel}</dt>
 									<dd>{siteConfig.address}</dd>
 								</div>
 							</dl>

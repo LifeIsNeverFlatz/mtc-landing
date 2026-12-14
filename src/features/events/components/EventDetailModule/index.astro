@@ -32,13 +32,13 @@ const {
 const locale = normalizeLocale(Astro.currentLocale);
 const ui = getUiCopy(locale);
 
-const dateParts = formatEventDateParts(event.data.event_date);
+const dateParts = formatEventDateParts(event.data.event_date, locale);
 const typeLabel =
 	ui.events.typeLabels[event.data.event_type] ?? event.data.event_type;
-const whatsappMessage =
-	locale === "en"
-		? `Hello MTC Internasional, I would like information about the event "${event.data.title}" (${dateParts.fullDate}).`
-		: `Halo MTC Internasional, saya ingin menanyakan informasi mengenai agenda "${event.data.title}" (${dateParts.fullDate}).`;
+const whatsappMessage = ui.events.whatsappInquiry(
+	event.data.title,
+	dateParts.fullDate,
+);
 const whatsappHref = buildWhatsappHref(siteConfig.whatsappNumber, whatsappMessage);
 const rsvpHref = event.data.registration_url || whatsappHref;
 const isRsvpExternal = isExternalHref(rsvpHref);
@@ -184,7 +184,7 @@ const isRsvpExternal = isExternalHref(rsvpHref);
 
 			<div class="mtc-grid-3">
 				{otherEvents.map((other) => {
-					const otherDate = formatEventDateParts(other.data.event_date);
+					const otherDate = formatEventDateParts(other.data.event_date, locale);
 					const otherType =
 						ui.events.typeLabels[other.data.event_type] ?? other.data.event_type;
 					return (

@@ -1,7 +1,6 @@
 ---
 import {
 	decodeSlug,
-	getEmDashCollection,
 	getEmDashEntry,
 	getSeoMeta,
 	getSiteSettingsWithCacheHint,
@@ -9,6 +8,7 @@ import {
 import Base from "../../layouts/Base.astro";
 import EventDetailModule from "../../features/events/components/EventDetailModule/index.astro";
 import { localizePath, normalizeLocale } from "../../i18n/index";
+import { getLocalizedCollection } from "../../utils/localized-content";
 import { resolveSiteConfig } from "../../utils/site-config";
 import { resolveBlogSiteIdentity } from "../../utils/site-identity";
 
@@ -26,7 +26,7 @@ const [
 	siteSettingsResult,
 ] = await Promise.all([
 	getEmDashEntry("events", slug, { locale }),
-	getEmDashCollection("events", {
+	getLocalizedCollection("events", {
 		locale,
 		orderBy: { event_date: "desc" },
 		limit: 6,

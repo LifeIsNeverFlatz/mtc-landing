@@ -16,8 +16,11 @@ export const contactId: ContactCopy = {
 	campusMapKicker: "Lokasi Kampus Denpasar",
 	campusMapHeading: "Kunjungi Kampus MTC Internasional",
 	mapsDirectionsBtn: "Petunjuk Arah Google Maps",
+	mapIframeTitle: "Peta Lokasi Kampus MTC Internasional Denpasar",
 	faqKickerFallback: "Pertanyaan Umum",
 	faqHeadingFallback: "Hal yang Sering Ditanyakan",
+	faqQuestionCount: (count) => `${count} Pertanyaan`,
+	faqEmpty: "Daftar pertanyaan umum belum tersedia saat ini.",
 	faqTopics: {
 		pendaftaran: "Pendaftaran & Persyaratan",
 		program: "Program Pelatihan Vokasi",

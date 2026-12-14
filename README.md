@@ -73,7 +73,7 @@ Open `http://localhost:4321/_emdash/admin`:
 
 - **Runtime:** Node.js (`@astrojs/node` standalone adapter)
 - **Database:** SQLite (`./data.db`)
-- **Media Storage:** S3-compatible object storage (`emdash/astro` `s3()` adapter, with optional `STORAGE_DRIVER=local` fallback to `./uploads`)
+- **Media Storage:** S3-compatible object storage (`scripts/s3-dated-storage.mjs` wrapping `emdash/storage/s3` with `assets/YYYY/MM/DD/<key>` WITA folder prefixes, plus optional `STORAGE_DRIVER=local` fallback to `./uploads`)
 - **Framework:** Astro + EmDash CMS + Tailwind CSS 3 (`tw-` prefix, Preflight disabled)
 
 ## Environment Variables (S3 Storage)
@@ -96,6 +96,8 @@ Storage selection (`scripts/storage-env.mjs`) follows these rules in both `astro
 1. `STORAGE_DRIVER=local` → always uses local `./uploads` storage (and skips S3 upload during `bun run db:seed`).
 2. `STORAGE_DRIVER=s3` → always uses the S3 adapter (useful when building in CI/Docker where `S3_*` secrets are injected only at runtime).
 3. `STORAGE_DRIVER` unset → validates the 4 required S3 variables (`S3_ENDPOINT`, `S3_BUCKET` or `S3_BUCKET_NAME`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`). If all 4 are filled, S3 is used automatically; if any are empty, it safely falls back to local `./uploads`.
+
+When S3 is active, `scripts/s3-dated-storage.mjs` automatically stores EmDash media objects under `assets/YYYY/MM/DD/<storage_key>` (using 2-digit WITA / `Asia/Makassar` dates decoded deterministically from each ULID key), while keeping the database `storage_key` flat and relative (never storing full URLs) and leaving internal EmDash prefixes (`backups/`, `transfers/`) untouched.
 
 EmDash reads `S3_*` variables at runtime so secrets are never bundled into `dist/`. When running the production Node server directly, load `.env` (for example `node --env-file=.env ./dist/server/entry.mjs`) or inject the environment variables via your hosting/container runtime.
 

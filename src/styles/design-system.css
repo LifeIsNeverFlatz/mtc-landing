@@ -309,8 +309,10 @@ main > .intro:first-child {
 	min-width: 0;
 	background: var(--color-surface);
 	border: 1px solid var(--color-border);
+	box-shadow: var(--shadow-card);
 	transition:
 		border-color var(--transition-fast),
+		box-shadow var(--transition-base),
 		translate var(--transition-base);
 }
 
@@ -328,7 +330,8 @@ main > .intro:first-child {
 }
 
 .mtc-card--interactive:hover {
-	border-color: var(--color-border-strong);
+	border-color: var(--surface-mist-border);
+	box-shadow: var(--shadow-card-hover);
 	translate: 0 -3px;
 }
 
@@ -338,7 +341,7 @@ main > .intro:first-child {
 
 .mtc-card--interactive:hover .mtc-media img,
 .mtc-card--interactive:focus-within .mtc-media img {
-	transform: scale(1.04);
+	scale: 1.03;
 }
 
 .mtc-card--accent-top {
@@ -411,7 +414,7 @@ main > .intro:first-child {
 	max-height: none;
 	object-fit: cover;
 	display: block;
-	transition: transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+	transition: scale 500ms var(--ease-out);
 }
 
 /* ============================================================================

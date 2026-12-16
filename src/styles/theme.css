@@ -110,8 +110,8 @@
 	--on-footer-secondary: hsl(214 40% 91%);
 	--on-footer-muted: hsl(214 34% 84%);
 	--on-footer-link-hover: #ffffff;
-	--on-footer-watermark-start: rgb(255 255 255 / 0.11);
-	--on-footer-watermark-end: rgb(255 255 255 / 0.01);
+	--on-footer-watermark-start: rgb(255 255 255 / 0.3);
+	--on-footer-watermark-end: rgb(255 255 255 / 0.08);
 
 	/* Semantic validation & rating tokens */
 	--color-danger: #b42318;

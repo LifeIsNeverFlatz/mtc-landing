@@ -79,11 +79,11 @@ const postsWithTags = posts.map((post) => ({
 						class="mtc-filter-bar archive-categories"
 						aria-label={ui.posts.filterCategoryAria}
 					>
-						<a href={localizePath("/posts", locale)} class="mtc-filter-btn" aria-current="page">
+						<a href={localizePath("/posts", locale)} class="mtc-filter-btn" aria-current="page" data-preserve-scroll>
 							{ui.posts.allCategories}
 						</a>
 						{categories.map((cat) => (
-							<a href={localizePath(`/category/${cat.slug}`, locale)} class="mtc-filter-btn">
+							<a href={localizePath(`/category/${cat.slug}`, locale)} class="mtc-filter-btn" data-preserve-scroll>
 								{cat.label}
 							</a>
 						))}

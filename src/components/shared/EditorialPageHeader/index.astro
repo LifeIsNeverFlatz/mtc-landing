@@ -335,25 +335,28 @@ const hasSlot = Astro.slots.has("default");
 		padding-top: var(--spacing-2);
 	}
 
+	.editorial-header--charcoal :global(.mtc-filter-bar) {
+		border-bottom-color: rgb(255 255 255 / 0.2);
+	}
+
 	.editorial-header--charcoal :global(.mtc-filter-btn) {
-		background: rgb(20 19 24 / 0.62);
-		border-color: rgb(255 255 255 / 0.34);
-		color: var(--on-charcoal);
-		backdrop-filter: blur(6px);
-		-webkit-backdrop-filter: blur(6px);
+		background: transparent;
+		border-color: transparent;
+		color: var(--on-charcoal-muted);
 	}
 
 	.editorial-header--charcoal :global(.mtc-filter-btn:hover) {
-		background: rgb(255 255 255 / 0.16);
-		border-color: rgb(255 255 255 / 0.72);
+		background: transparent;
+		border-bottom-color: rgb(255 255 255 / 0.55);
 		color: var(--on-charcoal);
 	}
 
 	.editorial-header--charcoal :global(.mtc-filter-btn[aria-pressed="true"]),
 	.editorial-header--charcoal :global(.mtc-filter-btn[aria-current="page"]) {
-		background: var(--brand-fixed);
-		border-color: var(--on-charcoal-accent-border);
-		color: var(--on-brand-fixed);
+		background: transparent;
+		border-bottom-color: var(--on-charcoal);
+		color: var(--on-charcoal);
+		font-weight: 600;
 	}
 
 	.editorial-header--charcoal :global(.mtc-filter-btn:focus-visible) {

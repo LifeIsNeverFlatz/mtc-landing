@@ -322,6 +322,7 @@ const fallbackWaHref = buildWhatsappHref(whatsappNumber);
 		return !isInvalid;
 	}
 
+	function initContactForms() {
 	const forms = document.querySelectorAll<HTMLFormElement>("[data-contact-form]");
 
 	forms.forEach((form) => {
@@ -464,6 +465,9 @@ const fallbackWaHref = buildWhatsappHref(whatsappNumber);
 			}
 		});
 	});
+	}
+
+	document.addEventListener("astro:page-load", initContactForms);
 </script>
 
 <style>

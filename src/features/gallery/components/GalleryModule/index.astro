@@ -10,11 +10,8 @@ import EditorialPageHeader from "../../../../components/shared/EditorialPageHead
 import Band from "../../../../components/ui/Band.astro";
 import Button from "../../../../components/ui/Button.astro";
 import { getUiCopy, localizePath, normalizeLocale } from "../../../../i18n/index";
-import {
-	buildWhatsappHref,
-	isExternalHref,
-	type SiteConfigData,
-} from "../../../../utils/site-config";
+import type { SiteConfigData } from "../../../../utils/site-config";
+import CampusVisitSection from "../CampusVisitSection/index.astro";
 
 type GalleryItemEntry = ContentEntry<InferCollectionData<"gallery_items">>;
 
@@ -67,11 +64,6 @@ const visibleAlbumTerms = albumTerms.filter(
 	(term) => (albumCounts[term.slug] ?? 0) > 0 || activeAlbum?.slug === term.slug,
 );
 
-const whatsappHref = buildWhatsappHref(
-	siteConfig.whatsappNumber,
-	siteConfig.whatsappDefaultMessage,
-);
-
 const count = items.length;
 const gridModifier =
 	count === 1
@@ -114,6 +106,7 @@ function resolveBentoSpan(index: number, totalItems: number): string {
 						href={localizePath("/gallery", locale)}
 						class="mtc-filter-btn"
 						aria-current={!activeAlbum ? "page" : undefined}
+						data-preserve-scroll
 					>
 						{ui.gallery.allLabel} ({totalCount})
 					</a>
@@ -122,6 +115,7 @@ function resolveBentoSpan(index: number, totalItems: number): string {
 							href={localizePath(`/gallery?album=${encodeURIComponent(term.slug)}`, locale)}
 							class="mtc-filter-btn"
 							aria-current={activeAlbum?.slug === term.slug ? "page" : undefined}
+							data-preserve-scroll
 						>
 							{term.label} ({albumCounts[term.slug] ?? 0})
 						</a>
@@ -185,9 +179,6 @@ function resolveBentoSpan(index: number, totalItems: number): string {
 									<span class="bento-scrim" aria-hidden="true" />
 
 									<span class="bento-top">
-										{albumLabels && (
-											<span class="mtc-mono bento-pill">{albumLabels}</span>
-										)}
 										<span class="bento-expand" aria-hidden="true">
 											<svg
 												viewBox="0 0 24 24"
@@ -205,6 +196,7 @@ function resolveBentoSpan(index: number, totalItems: number): string {
 									</span>
 
 									<span class="bento-overlay">
+										{albumLabels && <span class="bento-album">{albumLabels}</span>}
 										<span class="mtc-heading bento-title" {...entry.edit.title}>
 											{entry.data.title}
 										</span>
@@ -329,89 +321,24 @@ function resolveBentoSpan(index: number, totalItems: number): string {
 {
 	showVisitBand && (
 		<Band id="kunjungi-kampus" surface="mist" labelledBy="gallery-visit-heading">
-			<div class="visit-campus" data-reveal>
-				<div class="visit-campus__info">
-					<p class="mtc-kicker">{ui.gallery.visitCampusKicker}</p>
-					<h2 id="gallery-visit-heading" class="mtc-heading mtc-h2 visit-campus__title">
-						{siteConfig.institutionName}
-					</h2>
-					<dl class="visit-campus__details">
-						<div class="visit-campus__detail">
-							<dt class="mtc-mono">{ui.contact.addressLabel}</dt>
-							<dd>
-								<address class="visit-campus__address">{siteConfig.address}</address>
-							</dd>
-						</div>
-						{
-							siteConfig.officeHours && (
-								<div class="visit-campus__detail">
-									<dt class="mtc-mono">{ui.contact.officeHoursLabel}</dt>
-									<dd>{siteConfig.officeHours}</dd>
-								</div>
-							)
-						}
-						{
-							siteConfig.phoneDisplay && (
-								<div class="visit-campus__detail">
-									<dt class="mtc-mono">{ui.contact.whatsappPhoneLabel}</dt>
-									<dd>
-										<a
-											href={whatsappHref}
-											target={isExternalHref(whatsappHref) ? "_blank" : undefined}
-											rel={isExternalHref(whatsappHref) ? "noopener noreferrer" : undefined}
-										>
-											{siteConfig.phoneDisplay}
-										</a>
-									</dd>
-								</div>
-							)
-						}
-					</dl>
-					<div class="visit-campus__actions">
-						{
-							siteConfig.mapsDirectionsUrl && (
-								<Button
-									href={siteConfig.mapsDirectionsUrl}
-									external={isExternalHref(siteConfig.mapsDirectionsUrl)}
-									arrow
-								>
-									{ui.contact.mapsDirectionsBtn}
-								</Button>
-							)
-						}
-						<Button href={localizePath("/contact-us", locale)} variant="outline">
-							{ui.gallery.scheduleVisitBtn}
-						</Button>
-					</div>
-				</div>
-
-				<div class="visit-campus__map">
-					{
-						siteConfig.mapsEmbedUrl ? (
-							<iframe
-								title={ui.gallery.mapIframeTitle(siteConfig.institutionName)}
-								src={siteConfig.mapsEmbedUrl}
-								loading="lazy"
-								referrerpolicy="no-referrer-when-downgrade"
-								allowfullscreen
-							/>
-						) : (
-							<div class="visit-campus__map-fallback">
-								<p class="mtc-mono">{siteConfig.institutionName}</p>
-								<p>{siteConfig.address}</p>
-							</div>
-						)
-					}
-				</div>
-			</div>
+			<CampusVisitSection
+				siteConfig={siteConfig}
+				headingId="gallery-visit-heading"
+				headingTag="h2"
+				surfaceVariant="band"
+				mapTitle={ui.gallery.mapIframeTitle(siteConfig.institutionName)}
+			/>
 		</Band>
 	)
 }
 
 <script>
+	function initGalleryPage() {
 	const roots = document.querySelectorAll<HTMLElement>("[data-gallery-page-root]");
 
 	roots.forEach((root) => {
+		if (root.dataset.galleryPageBound === "1") return;
+		root.dataset.galleryPageBound = "1";
 		const triggers = Array.from(
 			root.querySelectorAll<HTMLButtonElement>("[data-gallery-trigger]"),
 		);
@@ -536,6 +463,9 @@ function resolveBentoSpan(index: number, totalItems: number): string {
 			});
 		}
 	});
+	}
+
+	document.addEventListener("astro:page-load", initGalleryPage);
 </script>
 
 <style>
@@ -682,25 +612,17 @@ function resolveBentoSpan(index: number, totalItems: number): string {
 		z-index: 2;
 		display: flex;
 		align-items: center;
-		justify-content: space-between;
+		justify-content: flex-end;
 		gap: var(--spacing-2);
 		pointer-events: none;
 	}
 
-	.bento-pill {
-		padding: 0.32rem 0.72rem;
-		border-radius: var(--radius-full);
-		background: rgb(20 19 24 / 0.68);
-		border: 1px solid rgb(255 255 255 / 0.2);
-		backdrop-filter: blur(8px);
-		-webkit-backdrop-filter: blur(8px);
-		color: var(--on-charcoal);
-		font-size: 0.66rem;
-		letter-spacing: var(--tracking-wider);
-		max-width: calc(100% - 2.75rem);
-		overflow: hidden;
-		text-overflow: ellipsis;
-		white-space: nowrap;
+	.bento-album {
+		font-size: var(--font-size-xs);
+		font-weight: 600;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		color: var(--on-charcoal-secondary);
 	}
 
 	.bento-expand {
@@ -942,84 +864,6 @@ function resolveBentoSpan(index: number, totalItems: number): string {
 		margin-inline-start: auto;
 	}
 
-	/* Visit Campus */
-	.visit-campus {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-		align-items: stretch;
-		gap: clamp(1.5rem, 3vw, 3rem);
-	}
-
-	.visit-campus__info {
-		display: grid;
-		gap: var(--spacing-4);
-		align-content: start;
-	}
-
-	.visit-campus__title {
-		font-size: clamp(1.45rem, 1.15rem + 1vw, 2rem);
-	}
-
-	.visit-campus__details {
-		display: grid;
-		gap: var(--spacing-4);
-		margin: var(--spacing-2) 0 0;
-		padding-top: var(--spacing-4);
-		border-top: 1px solid var(--surface-mist-border);
-	}
-
-	.visit-campus__detail {
-		display: grid;
-		gap: 0.25rem;
-	}
-
-	.visit-campus__detail dt {
-		color: var(--color-brand);
-	}
-
-	.visit-campus__detail dd {
-		margin: 0;
-		font-size: var(--font-size-sm);
-		line-height: var(--leading-relaxed);
-		color: var(--color-text);
-	}
-
-	.visit-campus__address {
-		font-style: normal;
-	}
-
-	.visit-campus__actions {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--spacing-3);
-		padding-top: var(--spacing-2);
-	}
-
-	.visit-campus__map {
-		min-height: 20rem;
-		border: 1px solid var(--surface-mist-border);
-		background: var(--color-surface);
-		overflow: hidden;
-	}
-
-	.visit-campus__map iframe {
-		display: block;
-		width: 100%;
-		height: 100%;
-		min-height: 20rem;
-		border: 0;
-	}
-
-	.visit-campus__map-fallback {
-		display: grid;
-		place-content: center;
-		gap: var(--spacing-2);
-		height: 100%;
-		padding: var(--spacing-6);
-		text-align: center;
-		color: var(--color-text-secondary);
-	}
-
 	@media (max-width: 1024px) {
 		.bento-grid--full {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1033,12 +877,6 @@ function resolveBentoSpan(index: number, totalItems: number): string {
 
 		.bento-card--wide {
 			grid-column: span 2;
-		}
-	}
-
-	@media (max-width: 960px) {
-		.visit-campus {
-			grid-template-columns: minmax(0, 1fr);
 		}
 	}
 

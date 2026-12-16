@@ -91,16 +91,13 @@ const groupedPartners = GROUPED_CATEGORIES.map((category) => ({
 								aria-labelledby={`partner-group-${group.type}`}
 							>
 								<div class="partner-group__head" data-reveal>
-									<span class="mtc-mono partner-group__code">
-										{group.code}
-									</span>
 									<h3
 										id={`partner-group-${group.type}`}
 										class="mtc-heading mtc-h3 partner-group__title"
 									>
 										{group.title}
 									</h3>
-									<span class="mtc-mono partner-group__count">
+									<span class="partner-group__count">
 										{ui.partners.countLabel(group.items.length)}
 									</span>
 								</div>
@@ -164,16 +161,19 @@ const groupedPartners = GROUPED_CATEGORIES.map((category) => ({
 															</span>
 														</div>
 													)}
-													<div class="partner-card__badges">
-														<span class="mtc-mono partner-pill partner-pill--type">
+													<p class="partner-card__meta">
+														<span class="partner-card__type">
 															{PARTNER_TYPE_LABELS[partner.data.partner_type]}
 														</span>
 														{partner.data.country && (
-															<span class="mtc-mono partner-pill partner-pill--country">
-																{partner.data.country}
-															</span>
+															<>
+																<span class="partner-card__meta-sep" aria-hidden="true">·</span>
+																<span class="partner-card__country">
+																	{partner.data.country}
+																</span>
+															</>
 														)}
-													</div>
+													</p>
 												</div>
 
 												<h4
@@ -275,16 +275,19 @@ const groupedPartners = GROUPED_CATEGORIES.map((category) => ({
 															<span class="mtc-mono">{partner.data.name.slice(0, 3)}</span>
 														</div>
 													)}
-													<div class="partner-card__badges">
-														<span class="mtc-mono partner-pill partner-pill--type">
+													<p class="partner-card__meta">
+														<span class="partner-card__type">
 															{typeLabel}
 														</span>
 														{partner.data.country && (
-															<span class="mtc-mono partner-pill partner-pill--country">
-																{partner.data.country}
-															</span>
+															<>
+																<span class="partner-card__meta-sep" aria-hidden="true">·</span>
+																<span class="partner-card__country">
+																	{partner.data.country}
+																</span>
+															</>
 														)}
-													</div>
+													</p>
 												</div>
 
 												<h3
@@ -451,17 +454,8 @@ const groupedPartners = GROUPED_CATEGORIES.map((category) => ({
 	.partner-group__head {
 		display: flex;
 		flex-wrap: wrap;
-		align-items: center;
+		align-items: baseline;
 		gap: var(--spacing-3);
-	}
-
-	.partner-group__code {
-		padding: 0.25rem 0.65rem;
-		border-radius: var(--radius-full);
-		background: var(--surface-mist);
-		border: 1px solid var(--surface-mist-border);
-		color: var(--color-brand);
-		font-weight: 600;
 	}
 
 	.partner-group__title {
@@ -471,11 +465,10 @@ const groupedPartners = GROUPED_CATEGORIES.map((category) => ({
 
 	.partner-group__count {
 		margin-inline-start: auto;
-		padding: 0.25rem 0.7rem;
-		border-radius: var(--radius-full);
-		background: var(--color-surface);
-		border: 1px solid var(--color-border);
-		color: var(--color-text-secondary);
+		font-size: var(--font-size-xs);
+		font-weight: 500;
+		font-variant-numeric: tabular-nums;
+		color: var(--color-muted);
 	}
 
 	.industry-group-grid {
@@ -622,31 +615,33 @@ const groupedPartners = GROUPED_CATEGORIES.map((category) => ({
 		color: var(--color-brand);
 	}
 
-	.partner-card__badges {
+	.partner-card__meta {
+		position: relative;
+		z-index: 1;
 		display: flex;
 		flex-wrap: wrap;
-		gap: var(--spacing-2);
-		justify-content: flex-start;
-	}
-
-	.partner-pill {
-		display: inline-flex;
 		align-items: center;
-		padding: 0.22rem 0.65rem;
-		border-radius: var(--radius-full);
-		font-weight: 600;
+		column-gap: 0.4rem;
+		row-gap: 0.15rem;
+		margin: 0;
+		font-size: var(--font-size-xs);
+		line-height: 1.4;
 	}
 
-	.partner-pill--type {
-		background: var(--surface-mist);
-		border: 1px solid var(--surface-mist-border);
+	.partner-card__type {
 		color: var(--color-brand);
+		font-weight: 600;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
 	}
 
-	.partner-pill--country {
-		background: var(--color-fill);
-		border: 1px solid var(--color-border);
-		color: var(--color-text-secondary);
+	.partner-card__meta-sep {
+		color: var(--color-border-strong);
+	}
+
+	.partner-card__country {
+		color: var(--color-muted);
+		font-weight: 500;
 	}
 
 	.partner-card__name {

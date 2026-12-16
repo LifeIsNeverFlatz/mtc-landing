@@ -46,6 +46,7 @@ export default defineConfig({
 		emdash({
 			database: sqlite({ url: "file:./data.db" }),
 			storage,
+			maxUploadSize: 2 * 1024 * 1024, // 2 MB max upload size
 		}),
 	],
 	fonts: [

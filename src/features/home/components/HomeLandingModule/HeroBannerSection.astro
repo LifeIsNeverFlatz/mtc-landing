@@ -64,7 +64,11 @@ const quickFacts = (block.quick_facts ?? []).slice(0, 4);
 
 		{
 			quickFacts.length > 0 && (
-				<dl class="hero__facts" aria-label="Ringkasan fakta MTC Internasional">
+				<dl
+					class="hero__facts"
+					style={`--facts-count: ${quickFacts.length}`}
+					aria-label="Ringkasan fakta MTC Internasional"
+				>
 					{quickFacts.map((fact) => (
 						<div class="hero__fact">
 							<dt class="hero__fact-label">{fact.label}</dt>
@@ -189,7 +193,7 @@ const quickFacts = (block.quick_facts ?? []).slice(0, 4);
 	/* Quick Facts Strip */
 	.hero__facts {
 		display: grid;
-		grid-template-columns: repeat(4, minmax(0, 1fr));
+		grid-template-columns: repeat(var(--facts-count, 4), minmax(0, 1fr));
 		margin: 0;
 		border-top: 1px solid rgb(255 255 255 / 0.2);
 		background: rgb(20 19 24 / 0.52);

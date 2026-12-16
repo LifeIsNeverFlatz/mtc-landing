@@ -209,6 +209,7 @@ const isRegistrationExternal = /^https?:\/\//i.test(registrationUrl);
 						class:list={["lang-switch__btn", locale === "id" && "is-active"]}
 						aria-current={locale === "id" ? "true" : undefined}
 						hreflang="id"
+						data-preserve-scroll
 					>
 						ID
 					</a>
@@ -217,6 +218,7 @@ const isRegistrationExternal = /^https?:\/\//i.test(registrationUrl);
 						class:list={["lang-switch__btn", locale === "en" && "is-active"]}
 						aria-current={locale === "en" ? "true" : undefined}
 						hreflang="en"
+						data-preserve-scroll
 					>
 						EN
 					</a>
@@ -246,6 +248,7 @@ const isRegistrationExternal = /^https?:\/\//i.test(registrationUrl);
 					class:list={["lang-switch__btn", locale === "id" && "is-active"]}
 					aria-current={locale === "id" ? "true" : undefined}
 					hreflang="id"
+					data-preserve-scroll
 				>
 					ID
 				</a>
@@ -254,6 +257,7 @@ const isRegistrationExternal = /^https?:\/\//i.test(registrationUrl);
 					class:list={["lang-switch__btn", locale === "en" && "is-active"]}
 					aria-current={locale === "en" ? "true" : undefined}
 					hreflang="en"
+					data-preserve-scroll
 				>
 					EN
 				</a>
@@ -318,10 +322,18 @@ const isRegistrationExternal = /^https?:\/\//i.test(registrationUrl);
 </header>
 
 <script is:inline>
-	// Inline, so --header-height is set before first paint
+	// Inline, so --header-height is set before first paint and kept updated across View Transitions
 	(function () {
-		var header = document.querySelector(".site-header");
-		if (header) {
+		if (window.__mtcHeaderHeightBound) return;
+		window.__mtcHeaderHeightBound = true;
+		var ro = null;
+		function bindHeaderHeight() {
+			if (ro) {
+				ro.disconnect();
+				ro = null;
+			}
+			var header = document.querySelector(".site-header");
+			if (!header) return;
 			function setHeight() {
 				document.documentElement.style.setProperty(
 					"--header-height",
@@ -330,22 +342,32 @@ const isRegistrationExternal = /^https?:\/\//i.test(registrationUrl);
 			}
 			setHeight();
 			if (typeof ResizeObserver !== "undefined") {
-				new ResizeObserver(setHeight).observe(header);
+				ro = new ResizeObserver(setHeight);
+				ro.observe(header);
 			}
 		}
+		bindHeaderHeight();
+		document.addEventListener("astro:page-load", bindHeaderHeight);
 	})();
 </script>
 
 <script>
-	const headerEl = document.querySelector<HTMLElement>("[data-site-header]");
-	const navToggle = document.querySelector<HTMLButtonElement>("[data-nav-toggle]");
-	const navPanel = document.querySelector<HTMLElement>("[data-nav-panel]");
-	const dropdowns = Array.from(
-		document.querySelectorAll<HTMLLIElement>("[data-nav-dropdown]"),
-	);
+	let headerAc: AbortController | null = null;
 
-	const desktopMq = window.matchMedia("(min-width: 1121px)");
-	const hoverCapableMq = window.matchMedia("(hover: hover)");
+	function initSiteHeader() {
+		headerAc?.abort();
+		headerAc = new AbortController();
+		const { signal } = headerAc;
+
+		const headerEl = document.querySelector<HTMLElement>("[data-site-header]");
+		const navToggle = document.querySelector<HTMLButtonElement>("[data-nav-toggle]");
+		const navPanel = document.querySelector<HTMLElement>("[data-nav-panel]");
+		const dropdowns = Array.from(
+			document.querySelectorAll<HTMLLIElement>("[data-nav-dropdown]"),
+		);
+
+		const desktopMq = window.matchMedia("(min-width: 1121px)");
+		const hoverCapableMq = window.matchMedia("(hover: hover)");
 
 	interface DropdownController {
 		root: HTMLLIElement;
@@ -500,7 +522,7 @@ const isRegistrationExternal = /^https?:\/\//i.test(registrationUrl);
 			e.preventDefault();
 			setNavDrawerOpen(false, true);
 		}
-	});
+	}, { signal });
 
 	// Outside click closes dropdowns and mobile drawer
 	document.addEventListener("click", (e) => {
@@ -521,19 +543,22 @@ const isRegistrationExternal = /^https?:\/\//i.test(registrationUrl);
 		) {
 			setNavDrawerOpen(false, false);
 		}
-	});
+	}, { signal });
 
 	// Reset drawer and dropdown states when crossing the desktop breakpoint
 	desktopMq.addEventListener("change", () => {
 		setNavDrawerOpen(false, false);
-	});
+	}, { signal });
 
 	// Subtle glass elevation increase on scroll for floating pill header
 	function syncScrolledState() {
 		headerEl?.classList.toggle("is-scrolled", window.scrollY > 16);
 	}
 	syncScrolledState();
-	window.addEventListener("scroll", syncScrolledState, { passive: true });
+	window.addEventListener("scroll", syncScrolledState, { passive: true, signal });
+	}
+
+	document.addEventListener("astro:page-load", initSiteHeader);
 </script>
 
 <style>
@@ -636,9 +661,9 @@ const isRegistrationExternal = /^https?:\/\//i.test(registrationUrl);
 
 	.wordmark__sub {
 		font-family: var(--font-body);
-		font-size: 0.6rem;
+		font-size: var(--font-size-xs);
 		font-weight: 600;
-		letter-spacing: 0.12em;
+		letter-spacing: 0.08em;
 		text-transform: uppercase;
 		color: var(--color-muted);
 		white-space: nowrap;
@@ -1097,12 +1122,12 @@ const isRegistrationExternal = /^https?:\/\//i.test(registrationUrl);
 
 		.header-cta-link {
 			padding: 0.38rem 0.65rem;
-			font-size: 0.75rem;
+			font-size: var(--font-size-xs);
 		}
 
 		.header-cta-primary {
 			padding: 0.42rem 0.9rem;
-			font-size: 0.75rem;
+			font-size: var(--font-size-xs);
 		}
 	}
 
@@ -1263,8 +1288,8 @@ const isRegistrationExternal = /^https?:\/\//i.test(registrationUrl);
 		}
 
 		.wordmark__sub {
-			font-size: 0.5625rem;
-			letter-spacing: 0.08em;
+			font-size: var(--font-size-xs);
+			letter-spacing: 0.06em;
 			overflow: hidden;
 			text-overflow: ellipsis;
 		}
@@ -1318,10 +1343,11 @@ const isRegistrationExternal = /^https?:\/\//i.test(registrationUrl);
 		height: 1.75rem;
 		padding-inline: 0.55rem;
 		border-radius: var(--radius-full);
-		font-family: var(--font-mono);
-		font-size: var(--font-size-label);
+		font-family: var(--font-body);
+		font-size: var(--font-size-xs);
 		font-weight: 600;
-		letter-spacing: 0.06em;
+		font-variant-numeric: tabular-nums;
+		letter-spacing: 0.04em;
 		color: var(--color-text-secondary);
 		text-decoration: none;
 		transition:

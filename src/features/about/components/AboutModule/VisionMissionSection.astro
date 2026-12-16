@@ -16,7 +16,7 @@ const missionItems = block.mission_items ?? [];
 
 		<div class="vm-grid">
 			<article class="vm-vision">
-				<span class="mtc-mono vm-pill">Arah Lembaga</span>
+				<span class="vm-label">Arah Lembaga</span>
 				<h2 id="vision-mission-heading" class="mtc-heading mtc-h2 vm-title">
 					{block.vision_heading}
 				</h2>
@@ -35,7 +35,7 @@ const missionItems = block.mission_items ?? [];
 
 			<div class="vm-mission">
 				<div class="vm-mission__head">
-					<span class="mtc-mono vm-pill">Komitmen Nyata</span>
+					<span class="vm-label">Komitmen Nyata</span>
 					<h2 class="mtc-heading mtc-h2 vm-title">{block.mission_heading}</h2>
 				</div>
 
@@ -44,7 +44,7 @@ const missionItems = block.mission_items ?? [];
 						<ol class="vm-mission__list">
 							{missionItems.map((item, index) => (
 								<li class="vm-mission__item">
-									<span class="mtc-mono vm-mission__num">
+									<span class="vm-mission__num">
 										{String(index + 1).padStart(2, "0")}
 									</span>
 									<p class="vm-mission__text">{item.text}</p>
@@ -95,16 +95,12 @@ const missionItems = block.mission_items ?? [];
 		background: var(--color-brand);
 	}
 
-	.vm-pill {
-		display: inline-flex;
-		align-items: center;
-		width: fit-content;
-		padding: 0.25rem 0.7rem;
-		border-radius: var(--radius-full);
-		background: var(--surface-mist);
-		border: 1px solid var(--surface-mist-border);
-		color: var(--color-brand);
+	.vm-label {
+		font-size: var(--font-size-xs);
 		font-weight: 600;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--color-brand);
 	}
 
 	.vm-title {
@@ -114,10 +110,9 @@ const missionItems = block.mission_items ?? [];
 
 	.vm-vision__quote {
 		margin: 0;
-		padding: var(--spacing-5);
-		border-radius: var(--radius-lg);
-		background: var(--surface-mist);
-		border: 1px solid var(--surface-mist-border);
+		padding: 0;
+		border: 0;
+		background: transparent;
 		font-family: var(--font-heading);
 		font-size: clamp(1.1rem, 0.98rem + 0.5vw, 1.38rem);
 		line-height: 1.55;
@@ -157,8 +152,8 @@ const missionItems = block.mission_items ?? [];
 
 	.vm-mission__item {
 		display: grid;
-		grid-template-columns: 2.5rem minmax(0, 1fr);
-		gap: var(--spacing-4);
+		grid-template-columns: 1.75rem minmax(0, 1fr);
+		gap: var(--spacing-3);
 		padding: var(--spacing-5);
 		border-radius: var(--radius-xl);
 		background: var(--color-surface);
@@ -178,26 +173,11 @@ const missionItems = block.mission_items ?? [];
 	}
 
 	.vm-mission__num {
-		width: 2.5rem;
-		height: 2.5rem;
-		border-radius: var(--radius-full);
-		background: var(--surface-mist);
-		border: 1px solid var(--surface-mist-border);
-		color: var(--color-brand);
+		font-size: var(--font-size-sm);
 		font-weight: 600;
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		transition:
-			background-color 220ms ease,
-			color 220ms ease,
-			border-color 220ms ease;
-	}
-
-	.vm-mission__item:hover .vm-mission__num {
-		background: var(--color-brand);
-		color: var(--color-on-brand);
-		border-color: var(--color-brand);
+		font-variant-numeric: tabular-nums;
+		line-height: var(--leading-relaxed);
+		color: var(--color-brand);
 	}
 
 	.vm-mission__text {
@@ -205,7 +185,6 @@ const missionItems = block.mission_items ?? [];
 		font-size: var(--font-size-base);
 		line-height: var(--leading-relaxed);
 		color: var(--color-text-secondary);
-		padding-top: 0.25rem;
 	}
 
 	@media (max-width: 960px) {

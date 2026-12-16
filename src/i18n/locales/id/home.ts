@@ -11,4 +11,6 @@ export const homeId: HomeCopy = {
 		"Daftar program pelatihan belum tersedia. Tambahkan entri pada koleksi Programs di admin EmDash.",
 	emptyTestimonials:
 		"Testimoni alumni akan tampil di sini setelah ditambahkan melalui admin EmDash.",
+	statsAriaLabel: "Statistik kunci MTC Internasional",
+	highlightsAriaLabel: "Keunggulan utama MTC Internasional",
 };

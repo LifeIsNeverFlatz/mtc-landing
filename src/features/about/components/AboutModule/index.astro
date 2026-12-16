@@ -11,7 +11,7 @@ import ButtonGroup from "../../../../components/ui/ButtonGroup.astro";
 import SectionHeader from "../../../../components/ui/SectionHeader.astro";
 import type { SiteConfigData } from "../../../../utils/site-config";
 import PartnerGrid from "../../../home/components/PartnerGrid/index.astro";
-import InstitutionIntroSection from "./InstitutionIntroSection.astro";
+import StatsLeadershipSection from "../../../home/components/StatsLeadershipSection/index.astro";
 import VisionMissionSection from "./VisionMissionSection.astro";
 import "../../../../styles/prose.css";
 
@@ -78,7 +78,13 @@ function getVisibleTestimonials(
 				);
 
 			case "institution_intro":
-				return <InstitutionIntroSection block={block} siteConfig={siteConfig} />;
+				return (
+					<StatsLeadershipSection
+						introBlock={block}
+						siteConfig={siteConfig}
+						surface="white"
+					/>
+				);
 
 			case "vision_mission":
 				return <VisionMissionSection block={block} />;

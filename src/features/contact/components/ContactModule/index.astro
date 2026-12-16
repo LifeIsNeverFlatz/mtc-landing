@@ -6,6 +6,7 @@ import type {
 	PageSectionsFaqShowcaseBlock,
 	PageSectionsPageHeaderBlock,
 } from "../../../../../emdash-env";
+import CampusMapEmbed from "../../../../components/shared/CampusMapEmbed/index.astro";
 import EditorialPageHeader from "../../../../components/shared/EditorialPageHeader/index.astro";
 import Band from "../../../../components/ui/Band.astro";
 import Button from "../../../../components/ui/Button.astro";
@@ -257,24 +258,15 @@ const groupedFaqs = activeTopics
 		}
 	</SectionHeader>
 
-	<div class="campus-map-frame">
-		{
-			siteConfig.mapsEmbedUrl ? (
-				<iframe
-					title={ui.contact.mapIframeTitle}
-					src={siteConfig.mapsEmbedUrl}
-					loading="lazy"
-					referrerpolicy="no-referrer-when-downgrade"
-					allowfullscreen
-				/>
-			) : (
-				<div class="campus-map-fallback">
-					<p class="mtc-mono">{siteConfig.institutionName}</p>
-					<p>{siteConfig.address}</p>
-				</div>
-			)
-		}
-	</div>
+	<CampusMapEmbed
+		embedUrl={siteConfig.mapsEmbedUrl}
+		directionsUrl={siteConfig.mapsDirectionsUrl}
+		directionsLabel={ui.contact.mapsDirectionsBtn}
+		title={ui.contact.mapIframeTitle}
+		fallbackLabel={siteConfig.institutionName}
+		address={siteConfig.address}
+		variant="framed"
+	/>
 </Band>
 
 <Band id="faq" surface="grey" labelledBy="faq-heading">
@@ -335,7 +327,7 @@ const groupedFaqs = activeTopics
 		}
 	}
 
-	openTargetedFaq();
+	document.addEventListener("astro:page-load", openTargetedFaq);
 	window.addEventListener("hashchange", openTargetedFaq);
 </script>
 
@@ -512,35 +504,6 @@ const groupedFaqs = activeTopics
 	.contact-pill-btn:focus-visible {
 		outline: 2px solid var(--color-brand);
 		outline-offset: 2px;
-	}
-
-	/* Concentric Framed Map */
-	.campus-map-frame {
-		padding: var(--spacing-2);
-		border-radius: var(--radius-xl);
-		border: 1px solid var(--surface-mist-border);
-		background: var(--color-surface);
-		box-shadow: var(--shadow-card);
-		overflow: hidden;
-	}
-
-	.campus-map-frame iframe {
-		display: block;
-		width: 100%;
-		height: 24rem;
-		border: 0;
-		border-radius: var(--radius-lg);
-	}
-
-	.campus-map-fallback {
-		display: grid;
-		place-content: center;
-		gap: var(--spacing-2);
-		min-height: 24rem;
-		padding: var(--spacing-6);
-		border-radius: var(--radius-lg);
-		text-align: center;
-		color: var(--color-text-secondary);
 	}
 
 	/* Grouped FAQ by 5 topics (clean, boxless editorial layout) */

@@ -6,6 +6,7 @@ import type {
 } from "../../../../../emdash-env";
 import Band from "../../../../components/ui/Band.astro";
 import ButtonGroup from "../../../../components/ui/ButtonGroup.astro";
+import { getUiCopy, normalizeLocale } from "../../../../i18n/index";
 import type { SiteConfigData } from "../../../../utils/site-config";
 import { getInitials } from "../../../../utils/site-config";
 
@@ -22,6 +23,9 @@ const {
 	siteConfig,
 	surface = "white",
 } = Astro.props;
+
+const locale = normalizeLocale(Astro.currentLocale);
+const ui = getUiCopy(locale);
 
 const bandId =
 	statsBlock && introBlock
@@ -46,7 +50,20 @@ const highlights = introBlock?.highlights ?? [];
 const ceoInitials = getInitials(siteConfig.ceoName || "PM");
 
 const statIcons = ["users", "globe", "award", "briefcase"] as const;
-const highlightIcons = ["shield", "layers", "globe", "award"] as const;
+const highlightIcons = ["award", "globe", "shield", "layers"] as const;
+
+function splitColonHeading(raw?: string | null): [string, string] | null {
+	if (!raw) return null;
+	const idx = raw.indexOf(":");
+	if (idx === -1) return null;
+	const before = raw.slice(0, idx + 1).trim();
+	const after = raw.slice(idx + 1).trim();
+	if (!before || !after) return null;
+	return [before, after];
+}
+
+const headingLines = splitColonHeading(introBlock?.heading);
+const LeadershipHeadingTag = statsBlock ? "h3" : "h2";
 ---
 
 <Band id={bandId} surface={surface} labelledBy={headingId}>
@@ -61,7 +78,7 @@ const highlightIcons = ["shield", "layers", "globe", "award"] as const;
 				</div>
 
 				{hasStats && (
-					<ul class="stats-grid" aria-label="Statistik kunci MTC Internasional">
+					<ul class="stats-grid" aria-label={ui.home.statsAriaLabel}>
 						{stats.map((item, index) => {
 							const icon = statIcons[index % statIcons.length];
 							return (
@@ -123,7 +140,7 @@ const highlightIcons = ["shield", "layers", "globe", "award"] as const;
 								{siteConfig.ceoPhoto ? (
 									<Image
 										image={siteConfig.ceoPhoto}
-										sizes="(min-width: 960px) 340px, 100vw"
+										sizes="(min-width: 960px) 420px, 100vw"
 									/>
 								) : (
 									<div class="leadership-photo__fallback" aria-hidden="true">
@@ -150,13 +167,20 @@ const highlightIcons = ["shield", "layers", "globe", "award"] as const;
 
 					<div class="leadership-copy" data-reveal>
 						{introBlock.eyebrow && <p class="mtc-kicker">{introBlock.eyebrow}</p>}
-						{statsBlock ? (
-							<h3 class="mtc-heading mtc-h2">{introBlock.heading}</h3>
-						) : (
-							<h2 id={headingId} class="mtc-heading mtc-h2">
-								{introBlock.heading}
-							</h2>
-						)}
+						<LeadershipHeadingTag
+							id={statsBlock ? undefined : headingId}
+							class="mtc-heading mtc-h2"
+						>
+							{headingLines ? (
+								<>
+									{headingLines[0]}
+									<br />
+									{headingLines[1]}
+								</>
+							) : (
+								introBlock.heading
+							)}
+						</LeadershipHeadingTag>
 
 						{introBlock.ceo_quote && (
 							<blockquote class="leadership-quote">
@@ -188,68 +212,74 @@ const highlightIcons = ["shield", "layers", "globe", "award"] as const;
 								/>
 							</div>
 						)}
+
+						{highlights.length > 0 && (
+							<div
+								class:list={[
+									"highlights-grid",
+									highlights.length === 4 && "highlights-grid--4",
+								]}
+								aria-label={ui.home.highlightsAriaLabel}
+							>
+								{highlights.map((item, index) => {
+									const icon = highlightIcons[index % highlightIcons.length];
+									const rawCode = item.code?.trim() ?? "";
+									const cleanCode = rawCode.replace(/^\d+\s*[\/•\-–—|:]\s*/, "").trim();
+									const showCode = Boolean(cleanCode) && !/^\d+$/.test(cleanCode);
+									return (
+										<article class="highlight-card" data-reveal>
+											<div class="highlight-card__top">
+												<span class="highlight-card__icon" aria-hidden="true">
+													{icon === "shield" && (
+														<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+															<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+															<path d="m9 12 2 2 4-4" />
+														</svg>
+													)}
+													{icon === "layers" && (
+														<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+															<path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z" />
+															<path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65" />
+															<path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65" />
+														</svg>
+													)}
+													{icon === "globe" && (
+														<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+															<circle cx="12" cy="12" r="10" />
+															<path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+															<path d="M2 12h20" />
+														</svg>
+													)}
+													{icon === "award" && (
+														<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+															<path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526" />
+															<circle cx="12" cy="8" r="6" />
+														</svg>
+													)}
+												</span>
+												{showCode && (
+													<span class="mtc-mono highlight-card__code">{cleanCode}</span>
+												)}
+											</div>
+											{statsBlock ? (
+												<h4 class="mtc-heading mtc-h3 highlight-card__title">
+													{item.title}
+												</h4>
+											) : (
+												<h3 class="mtc-heading mtc-h3 highlight-card__title">
+													{item.title}
+												</h3>
+											)}
+											{item.description && (
+												<p class="highlight-card__desc">{item.description}</p>
+											)}
+										</article>
+									);
+								})}
+							</div>
+						)}
 					</div>
 				</div>
-
-				{highlights.length > 0 && (
-					<div class="highlights-grid" aria-label="Segitiga Pengaman Karir">
-						{highlights.map((item, index) => {
-							const icon = highlightIcons[index % highlightIcons.length];
-							const rawCode = item.code?.trim() ?? "";
-							const cleanCode = rawCode.replace(/^\d+\s*[\/•\-–—|:]\s*/, "").trim();
-							const showCode = Boolean(cleanCode) && !/^\d+$/.test(cleanCode);
-							return (
-								<article class="highlight-card" data-reveal>
-									<div class="highlight-card__top">
-										<span class="highlight-card__icon" aria-hidden="true">
-											{icon === "shield" && (
-												<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-													<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
-													<path d="m9 12 2 2 4-4" />
-												</svg>
-											)}
-											{icon === "layers" && (
-												<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-													<path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z" />
-													<path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65" />
-													<path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65" />
-												</svg>
-											)}
-											{icon === "globe" && (
-												<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-													<circle cx="12" cy="12" r="10" />
-													<path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
-													<path d="M2 12h20" />
-												</svg>
-											)}
-											{icon === "award" && (
-												<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-													<path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526" />
-													<circle cx="12" cy="8" r="6" />
-												</svg>
-											)}
-										</span>
-										{showCode && (
-											<span class="mtc-mono highlight-card__code">{cleanCode}</span>
-										)}
-									</div>
-									{statsBlock ? (
-										<h4 class="mtc-heading mtc-h3 highlight-card__title">
-											{item.title}
-										</h4>
-									) : (
-										<h3 class="mtc-heading mtc-h3 highlight-card__title">
-											{item.title}
-										</h3>
-									)}
-									{item.description && (
-										<p class="highlight-card__desc">{item.description}</p>
-									)}
-								</article>
-							);
-						})}
-					</div>
-				)}
 			</div>
 		)
 	}
@@ -398,9 +428,9 @@ const highlightIcons = ["shield", "layers", "globe", "award"] as const;
 
 	.leadership-split {
 		display: grid;
-		grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
-		align-items: center;
-		gap: clamp(2rem, 4vw, 4rem);
+		grid-template-columns: minmax(0, 26rem) minmax(0, 1fr);
+		align-items: stretch;
+		gap: clamp(2rem, 3.5vw, 3.25rem);
 	}
 
 	.leadership-split--single {
@@ -408,8 +438,9 @@ const highlightIcons = ["shield", "layers", "globe", "award"] as const;
 	}
 
 	.leadership-figure {
-		display: grid;
-		gap: 0;
+		display: flex;
+		flex-direction: column;
+		height: 100%;
 		margin: 0;
 		padding: var(--spacing-2);
 		border-radius: var(--radius-xl);
@@ -420,12 +451,18 @@ const highlightIcons = ["shield", "layers", "globe", "award"] as const;
 
 	.leadership-photo {
 		position: relative;
+		flex: 1 1 auto;
+		aspect-ratio: auto;
+		min-height: 25rem;
 		border: 0;
 		border-radius: var(--radius-lg);
 		overflow: hidden;
 	}
 
 	.leadership-photo :global(img) {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
 		object-position: center top;
 	}
 
@@ -461,7 +498,8 @@ const highlightIcons = ["shield", "layers", "globe", "award"] as const;
 
 	.leadership-copy {
 		display: grid;
-		gap: var(--spacing-5);
+		align-content: start;
+		gap: var(--spacing-4);
 	}
 
 	.leadership-quote {
@@ -506,21 +544,30 @@ const highlightIcons = ["shield", "layers", "globe", "award"] as const;
 	.leadership-body {
 		display: grid;
 		gap: var(--spacing-3);
-		font-size: var(--font-size-base);
+		font-size: clamp(1rem, 0.95rem + 0.3vw, 1.125rem);
 		line-height: var(--leading-relaxed);
 		color: var(--color-text-secondary);
-		max-width: 60ch;
+		max-width: 62ch;
 	}
 
 	.leadership-actions {
 		padding-top: var(--spacing-1);
 	}
 
-	/* Segitiga Pengaman Karir — 3 Bento Feature Cards */
+	/* Keunggulan Utama — Bento Feature Cards inside right column */
 	.highlights-grid {
 		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--spacing-4);
+		margin-top: var(--spacing-2);
+	}
+
+	.leadership-split--single .highlights-grid {
 		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: var(--spacing-5);
+	}
+
+	.leadership-split--single .highlights-grid--4 {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
 	}
 
 	.highlight-card {
@@ -528,8 +575,8 @@ const highlightIcons = ["shield", "layers", "globe", "award"] as const;
 		overflow: hidden;
 		display: grid;
 		align-content: start;
-		gap: var(--spacing-3);
-		padding: var(--spacing-6);
+		gap: var(--spacing-2);
+		padding: var(--spacing-5);
 		border-radius: var(--radius-xl);
 		background: var(--color-surface);
 		border: 1px solid var(--color-border);
@@ -567,7 +614,6 @@ const highlightIcons = ["shield", "layers", "globe", "award"] as const;
 		align-items: center;
 		justify-content: space-between;
 		gap: var(--spacing-3);
-		margin-bottom: var(--spacing-1);
 	}
 
 	.highlight-card__icon {
@@ -630,7 +676,8 @@ const highlightIcons = ["shield", "layers", "globe", "award"] as const;
 	}
 
 	@media (max-width: 1024px) {
-		.stats-grid {
+		.stats-grid,
+		.leadership-split--single .highlights-grid--4 {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 	}
@@ -641,10 +688,24 @@ const highlightIcons = ["shield", "layers", "globe", "award"] as const;
 		}
 
 		.leadership-figure {
-			max-width: 22rem;
+			max-width: 26rem;
+			height: auto;
 		}
 
-		.highlights-grid {
+		.leadership-photo {
+			flex: none;
+			aspect-ratio: 4 / 5;
+			min-height: 0;
+		}
+
+		.leadership-split--single .highlights-grid:not(.highlights-grid--4) {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+
+	@media (max-width: 600px) {
+		.highlights-grid,
+		.leadership-split--single .highlights-grid--4 {
 			grid-template-columns: minmax(0, 1fr);
 		}
 	}

@@ -77,6 +77,8 @@ export interface HomeCopy {
 	faqViewAll: string;
 	emptyPrograms: string;
 	emptyTestimonials: string;
+	statsAriaLabel: string;
+	highlightsAriaLabel: string;
 }
 
 export interface ProgramsCopy {

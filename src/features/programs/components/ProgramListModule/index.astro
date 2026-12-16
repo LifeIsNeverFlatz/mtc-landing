@@ -134,7 +134,7 @@ const pathwaySteps = pathwayBlock?.steps ?? [];
 									</th>
 									<td class="programs-table__nowrap">
 										{program.data.duration ? (
-											<span class="mtc-mono programs-table__dur-pill">
+											<span class="programs-table__duration">
 												{program.data.duration}
 											</span>
 										) : (
@@ -273,14 +273,13 @@ const pathwaySteps = pathwayBlock?.steps ?? [];
 	}
 
 	.programs-table thead th {
-		padding: var(--spacing-4) var(--spacing-5);
+		padding: var(--spacing-3) var(--spacing-4);
 		border-bottom: 1px solid var(--surface-mist-border);
 		background: var(--surface-mist);
-		font-family: var(--font-mono);
-		font-size: var(--font-size-label);
+		font-family: var(--font-body);
+		font-size: var(--font-size-xs);
 		font-weight: 600;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
+		letter-spacing: 0.01em;
 		color: var(--color-brand);
 		white-space: nowrap;
 	}
@@ -300,7 +299,7 @@ const pathwaySteps = pathwayBlock?.steps ?? [];
 
 	.programs-table tbody th,
 	.programs-table tbody td {
-		padding: var(--spacing-5);
+		padding: var(--spacing-4);
 		vertical-align: middle;
 		line-height: var(--leading-normal);
 		color: var(--color-text-secondary);
@@ -317,7 +316,6 @@ const pathwaySteps = pathwayBlock?.steps ?? [];
 		font-weight: 600;
 		color: var(--color-text);
 		text-decoration: none;
-		white-space: nowrap;
 		transition: color 200ms ease;
 	}
 
@@ -331,15 +329,11 @@ const pathwaySteps = pathwayBlock?.steps ?? [];
 		white-space: nowrap;
 	}
 
-	.programs-table__dur-pill {
-		display: inline-flex;
-		align-items: center;
-		padding: 0.25rem 0.65rem;
-		border-radius: var(--radius-full);
-		background: var(--surface-mist);
-		border: 1px solid var(--surface-mist-border);
-		color: var(--color-brand);
-		font-weight: 600;
+	.programs-table__duration {
+		font-size: var(--font-size-sm);
+		font-weight: 500;
+		font-variant-numeric: tabular-nums;
+		color: var(--color-text);
 	}
 
 	.programs-table__action {

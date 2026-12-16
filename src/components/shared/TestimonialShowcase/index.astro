@@ -242,11 +242,14 @@ const formatIndex = (n: number) => String(n + 1).padStart(2, "0");
 }
 
 <script>
+	function initTestimonials() {
 	const decks = document.querySelectorAll<HTMLElement>(
 		"[data-stacked-testimonials]",
 	);
 
 	decks.forEach((root) => {
+		if (root.dataset.deckBound === "1") return;
+		root.dataset.deckBound = "1";
 		const cards = Array.from(root.querySelectorAll<HTMLElement>("[data-at-card]"));
 		const stories = Array.from(
 			root.querySelectorAll<HTMLElement>("[data-at-story]"),
@@ -400,6 +403,9 @@ const formatIndex = (n: number) => String(n + 1).padStart(2, "0");
 
 		startAuto();
 	});
+	}
+
+	document.addEventListener("astro:page-load", initTestimonials);
 </script>
 
 <style>

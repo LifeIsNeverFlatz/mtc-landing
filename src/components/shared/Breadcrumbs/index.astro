@@ -1,0 +1,167 @@
+---
+/**
+ * Shared single-line responsive breadcrumbs with smart ellipsis on the active
+ * segment so items never stack or collide across narrow, square, or wide
+ * aspect ratios.
+ */
+import { localizePath, normalizeLocale } from "../../../i18n/index";
+
+export interface BreadcrumbItem {
+	label: string;
+	href?: string | null;
+}
+
+interface Props {
+	items: BreadcrumbItem[];
+	tone?: "light" | "charcoal";
+	class?: string;
+}
+
+const { items, tone = "light", class: className } = Astro.props;
+const locale = normalizeLocale(Astro.currentLocale);
+---
+
+{
+	items.length > 0 && (
+		<nav
+			class:list={[
+				"mtc-breadcrumbs",
+				tone === "charcoal" && "mtc-breadcrumbs--charcoal",
+				className,
+			]}
+			aria-label="Breadcrumb"
+		>
+			<ol class="mtc-breadcrumbs__list">
+				{items.map((crumb, index) => {
+					const isCurrent = index === items.length - 1 || !crumb.href;
+					return (
+						<li
+							class:list={[
+								"mtc-breadcrumbs__item",
+								isCurrent && "mtc-breadcrumbs__item--current",
+							]}
+						>
+							{index > 0 && (
+								<span class="mtc-breadcrumbs__sep" aria-hidden="true">
+									/
+								</span>
+							)}
+							{isCurrent ? (
+								<span
+									aria-current="page"
+									class="mtc-breadcrumbs__current"
+									title={crumb.label}
+								>
+									{crumb.label}
+								</span>
+							) : (
+								<a
+									href={localizePath(crumb.href!, locale)}
+									class="mtc-breadcrumbs__link"
+								>
+									{crumb.label}
+								</a>
+							)}
+						</li>
+					);
+				})}
+			</ol>
+		</nav>
+	)
+}
+
+<style>
+	.mtc-breadcrumbs {
+		inline-size: 100%;
+		min-inline-size: 0;
+		max-inline-size: 100%;
+	}
+
+	.mtc-breadcrumbs__list {
+		display: flex;
+		flex-wrap: nowrap;
+		align-items: center;
+		gap: 0.45rem;
+		inline-size: 100%;
+		min-inline-size: 0;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		overflow-x: auto;
+		scrollbar-width: none;
+		font-family: var(--font-mono);
+		font-size: var(--font-size-label);
+		line-height: 1.4;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--color-muted);
+	}
+
+	.mtc-breadcrumbs__list::-webkit-scrollbar {
+		display: none;
+	}
+
+	.mtc-breadcrumbs--charcoal .mtc-breadcrumbs__list {
+		color: var(--on-charcoal-muted);
+	}
+
+	.mtc-breadcrumbs__item {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45rem;
+		min-inline-size: 0;
+		flex-shrink: 0;
+	}
+
+	.mtc-breadcrumbs__item--current {
+		flex: 0 1 auto;
+		min-inline-size: 0;
+		max-inline-size: 100%;
+	}
+
+	.mtc-breadcrumbs__sep {
+		flex-shrink: 0;
+		opacity: 0.55;
+	}
+
+	.mtc-breadcrumbs__link {
+		color: inherit;
+		text-decoration: none;
+		white-space: nowrap;
+		transition: color var(--transition-fast);
+	}
+
+	.mtc-breadcrumbs__link:hover {
+		color: var(--color-brand);
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+
+	.mtc-breadcrumbs--charcoal .mtc-breadcrumbs__link:hover {
+		color: var(--on-charcoal-accent);
+	}
+
+	.mtc-breadcrumbs__link:focus-visible {
+		outline: 2px solid var(--color-brand);
+		outline-offset: 2px;
+		border-radius: var(--radius-sharp);
+	}
+
+	.mtc-breadcrumbs--charcoal .mtc-breadcrumbs__link:focus-visible {
+		outline-color: var(--on-charcoal);
+	}
+
+	.mtc-breadcrumbs__current {
+		display: block;
+		min-inline-size: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+		color: var(--color-text);
+		font-weight: 500;
+	}
+
+	.mtc-breadcrumbs--charcoal .mtc-breadcrumbs__current {
+		color: var(--on-charcoal);
+	}
+</style>

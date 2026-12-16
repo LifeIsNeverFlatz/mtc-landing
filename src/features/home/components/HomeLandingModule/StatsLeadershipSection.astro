@@ -6,6 +6,7 @@ import type {
 } from "../../../../../emdash-env";
 import Band from "../../../../components/ui/Band.astro";
 import ButtonGroup from "../../../../components/ui/ButtonGroup.astro";
+import { getUiCopy, normalizeLocale } from "../../../../i18n/index";
 import type { SiteConfigData } from "../../../../utils/site-config";
 import { getInitials } from "../../../../utils/site-config";
 
@@ -22,6 +23,9 @@ const {
 	siteConfig,
 	surface = "white",
 } = Astro.props;
+
+const locale = normalizeLocale(Astro.currentLocale);
+const ui = getUiCopy(locale);
 
 const bandId =
 	statsBlock && introBlock
@@ -46,7 +50,20 @@ const highlights = introBlock?.highlights ?? [];
 const ceoInitials = getInitials(siteConfig.ceoName || "PM");
 
 const statIcons = ["users", "globe", "award", "briefcase"] as const;
-const highlightIcons = ["shield", "layers", "globe", "award"] as const;
+const highlightIcons = ["award", "globe", "shield", "layers"] as const;
+
+function splitColonHeading(raw?: string | null): [string, string] | null {
+	if (!raw) return null;
+	const idx = raw.indexOf(":");
+	if (idx === -1) return null;
+	const before = raw.slice(0, idx + 1).trim();
+	const after = raw.slice(idx + 1).trim();
+	if (!before || !after) return null;
+	return [before, after];
+}
+
+const headingLines = splitColonHeading(introBlock?.heading);
+const LeadershipHeadingTag = statsBlock ? "h3" : "h2";
 ---
 
 <Band id={bandId} surface={surface} labelledBy={headingId}>
@@ -61,7 +78,7 @@ const highlightIcons = ["shield", "layers", "globe", "award"] as const;
 				</div>
 
 				{hasStats && (
-					<ul class="stats-grid" aria-label="Statistik kunci MTC Internasional">
+					<ul class="stats-grid" aria-label={ui.home.statsAriaLabel}>
 						{stats.map((item, index) => {
 							const icon = statIcons[index % statIcons.length];
 							return (
@@ -150,13 +167,20 @@ const highlightIcons = ["shield", "layers", "globe", "award"] as const;
 
 					<div class="leadership-copy" data-reveal>
 						{introBlock.eyebrow && <p class="mtc-kicker">{introBlock.eyebrow}</p>}
-						{statsBlock ? (
-							<h3 class="mtc-heading mtc-h2">{introBlock.heading}</h3>
-						) : (
-							<h2 id={headingId} class="mtc-heading mtc-h2">
-								{introBlock.heading}
-							</h2>
-						)}
+						<LeadershipHeadingTag
+							id={statsBlock ? undefined : headingId}
+							class="mtc-heading mtc-h2"
+						>
+							{headingLines ? (
+								<>
+									{headingLines[0]}
+									<br />
+									{headingLines[1]}
+								</>
+							) : (
+								introBlock.heading
+							)}
+						</LeadershipHeadingTag>
 
 						{introBlock.ceo_quote && (
 							<blockquote class="leadership-quote">
@@ -192,7 +216,13 @@ const highlightIcons = ["shield", "layers", "globe", "award"] as const;
 				</div>
 
 				{highlights.length > 0 && (
-					<div class="highlights-grid" aria-label="Segitiga Pengaman Karir">
+					<div
+						class:list={[
+							"highlights-grid",
+							highlights.length === 4 && "highlights-grid--4",
+						]}
+						aria-label={ui.home.highlightsAriaLabel}
+					>
 						{highlights.map((item, index) => {
 							const icon = highlightIcons[index % highlightIcons.length];
 							const rawCode = item.code?.trim() ?? "";
@@ -516,11 +546,15 @@ const highlightIcons = ["shield", "layers", "globe", "award"] as const;
 		padding-top: var(--spacing-1);
 	}
 
-	/* Segitiga Pengaman Karir — 3 Bento Feature Cards */
+	/* Keunggulan Utama — Bento Feature Cards */
 	.highlights-grid {
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
 		gap: var(--spacing-5);
+	}
+
+	.highlights-grid--4 {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
 	}
 
 	.highlight-card {
@@ -630,7 +664,8 @@ const highlightIcons = ["shield", "layers", "globe", "award"] as const;
 	}
 
 	@media (max-width: 1024px) {
-		.stats-grid {
+		.stats-grid,
+		.highlights-grid--4 {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 	}
@@ -644,13 +679,14 @@ const highlightIcons = ["shield", "layers", "globe", "award"] as const;
 			max-width: 22rem;
 		}
 
-		.highlights-grid {
+		.highlights-grid:not(.highlights-grid--4) {
 			grid-template-columns: minmax(0, 1fr);
 		}
 	}
 
 	@media (max-width: 560px) {
-		.stats-grid {
+		.stats-grid,
+		.highlights-grid--4 {
 			grid-template-columns: minmax(0, 1fr);
 		}
 	}

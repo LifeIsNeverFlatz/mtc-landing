@@ -11,4 +11,6 @@ export const homeEn: HomeCopy = {
 		"No training programs available yet. Add entries to the Programs collection in EmDash Admin.",
 	emptyTestimonials:
 		"Alumni testimonials will appear here once added in EmDash Admin.",
+	statsAriaLabel: "MTC Internasional key statistics",
+	highlightsAriaLabel: "Key strengths of MTC Internasional",
 };

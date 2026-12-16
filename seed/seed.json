@@ -3809,25 +3809,44 @@
               "_type": "institution_intro",
               "_version": 1,
               "_key": "home-leadership",
-              "eyebrow": "Pesan Pimpinan",
-              "heading": "Segitiga Pengaman Karir Global Kamu",
+              "eyebrow": "Innovates Knowledge and Skills",
+              "heading": "MTC Internasional : Gerbang Karir Global",
               "show_ceo_profile": true,
-              "ceo_quote": "Kami tidak ingin kamu sekadar berangkat—kami ingin kamu berangkat dengan keterampilan berstandar global, kepala tegak, rasa aman, dan kepastian karir melalui jalur yang resmi serta bermartabat.",
+              "ceo_quote": "",
+              "body": [
+                {
+                  "_type": "block",
+                  "_key": "home-intro-b1",
+                  "style": "normal",
+                  "children": [
+                    {
+                      "_type": "span",
+                      "_key": "home-intro-s1",
+                      "text": "Melalui kurikulum berstandar industri dan jaringan kemitraan strategis hingga ke luar negeri (seperti Casa College, Cyprus), kami berkomitmen mewujudkan visi \"Kuliah Singkat, Kerja Cepat\". Kami hadir untuk menjembatani talenta muda Indonesia menuju kesuksesan karir di kancah internasional."
+                    }
+                  ]
+                }
+              ],
               "highlights": [
                 {
-                  "code": "01 / KUALITAS",
-                  "title": "MTC Internasional",
-                  "description": "Kurikulum praktik intensif yang selaras dengan kebutuhan industri global."
+                  "code": "01",
+                  "title": "Top Instructors",
+                  "description": "Instruktur praktisi berpengalaman industri dalam dan luar negeri."
                 },
                 {
-                  "code": "02 / PENGGUNA",
-                  "title": "User Hotel Bintang 5",
-                  "description": "Verifikasi langsung oleh grup hotel bonafide & hiring partner Eropa."
+                  "code": "02",
+                  "title": "Mitra Industri Luas",
+                  "description": "Terhubung ke hotel bintang lima, kapal pesiar, dan kampus Eropa."
                 },
                 {
-                  "code": "03 / PAYUNG HUKUM",
-                  "title": "P3MI Resmi",
-                  "description": "Setiap dokumen, visa, dan kontrak kerja terlindungi undang-undang."
+                  "code": "03",
+                  "title": "Penempatan Kerja",
+                  "description": "Jalur penempatan kerja resmi ke hotel bintang lima dan kapal pesiar internasional."
+                },
+                {
+                  "code": "04",
+                  "title": "Mahir Bahasa Asing",
+                  "description": "Hospitality English dan pembinaan bahasa negara tujuan."
                 }
               ],
               "buttons": []

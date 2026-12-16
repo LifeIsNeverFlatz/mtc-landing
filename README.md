@@ -113,7 +113,7 @@ Open `http://localhost:4321/_emdash/admin` for the admin UI, and `http://localho
 
 ### Updating Database Seed (Staging / Existing DB)
 
-EmDash only applies `seed/seed.json` automatically on first boot when the database is empty. When deploying or merging updates to `seed/seed.json` on an environment that already has an existing `data.db` (e.g., staging), run:
+EmDash uses `seed/seed.json` during initial setup. Sample entries are only imported if an administrator selects them in the setup wizard. To explicitly apply seed changes to an existing test or staging database, run:
 
 ```bash
 bun run db:seed
@@ -126,6 +126,31 @@ bun run db:sync-s3
 ```
 
 Back up `data.db` beforehand and restart the server after seeding.
+
+## Deploy with Podman and deployd
+
+The staging example follows `LifeIsNeverFlatz/mtc-landing:staging`. Run Compose as the same Linux user that runs the `deployd` instance. The shared deploy script requires `podman-compose` 1.5 or newer.
+
+1. On the deploy host, check out the `staging` branch at `/srv/mtc-emdash-staging`. Keep the checkout clean. Use separate checkouts, ports, runtime env files, and volumes for each environment.
+2. Create `/etc/deployd/mtc-emdash-staging.app.env` from `.env.example`, readable only by the deploy user. Set `EMDASH_SITE_URL` to the staging HTTPS URL and provide a stable `EMDASH_ENCRYPTION_KEY` (run `bunx emdash secrets generate` for a new site). For S3, put the credentials in this file and set `MTC_MEDIA_DRIVER=s3` in a copy of `deploy/staging.env.example` before installing the instance. Compose selects the adapter at build time; it does not pass credentials into the build.
+3. From the updated `webhook-deploy` checkout, install the instance with `sudo ./scripts/install.sh --instance mtc-emdash-staging --env-file /srv/mtc-emdash-staging/deploy/staging.env.example` (substitute your copy if you changed the defaults). Set up two hostnames in the tunnel: the site points to `http://127.0.0.1:4322`; the webhook hostname points to the deployd port printed by the installer. In GitHub, use the webhook URL ending in `/webhook`, JSON, and only push events.
+4. For the first release without a push, run the following from the app checkout as the deploy user. Use `MTC_MEDIA_DRIVER=s3` on the same command if this environment uses S3.
+
+   ```sh
+   MTC_RUNTIME_ENV_FILE=/etc/deployd/mtc-emdash-staging.app.env MTC_PORT=4322 \
+     podman compose -p mtc-emdash-staging up -d --build
+   curl -fsS http://127.0.0.1:4322/_emdash/api/health
+   ```
+
+For a new database, complete setup at `/_emdash/admin` over the staging HTTPS hostname and include sample content if you want the entries from `seed/seed.json`. Keep setup access restricted to the operator until the first admin account exists. Then verify a CMS-backed page such as `/programs/food-and-beverage-production` and open a media URL before routing public traffic.
+
+The `cms-data` volume keeps `data.db` and local `uploads/` across container replacements. If this environment already has CMS data, restore a backup of the database and matching media into the new deployment **before** first start, preserving the encryption key and storage mode. See [EmDash backups](https://docs.emdashcms.com/guides/backups/). Do not remove the volume or run `db:seed` on every push. On deploy failure, `deployd` rolls back the Git checkout only; it does not restore the previous image or database.
+
+### Updating Bun for container builds
+
+`BUN_VERSION` at the top of `Containerfile` pins Bun for deploys. To try an exact version from the [Bun releases](https://github.com/oven-sh/bun/releases) without editing the file, run `podman build --target bun --build-arg BUN_VERSION=<version> -f Containerfile .` from the project root, replacing `<version>` with the tag. This checks only the Bun image. To upgrade, change the pinned value and deploy to staging through deployd. Check that the `web` image builds with `bun install --frozen-lockfile` and that `/_emdash/api/health` returns `200` before promoting the change.
+
+The new tag selects a different build image; deployd still reuses its Bun package cache. Leave `bun.lock` unchanged unless dependencies also need updating. `bun upgrade` on the host does not change the container build, and the running app still uses Node.js.
 
 ## Scripts & Verification
 

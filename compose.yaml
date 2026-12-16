@@ -1,0 +1,22 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Containerfile
+      args:
+        STORAGE_DRIVER: ${MTC_MEDIA_DRIVER:-local}
+    env_file: ${MTC_RUNTIME_ENV_FILE:-.env}
+    ports:
+      - "127.0.0.1:${MTC_PORT:-4321}:4321"
+    volumes:
+      - cms-data:/var/lib/emdash
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4321/_emdash/api/health').then(r => process.exit(r.status === 200 ? 0 : 1), () => process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 3
+      start_period: 30s
+
+volumes:
+  cms-data:

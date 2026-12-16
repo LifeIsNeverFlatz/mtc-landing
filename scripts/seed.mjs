@@ -22,12 +22,8 @@ function guessContentType(filename) {
 			return "image/webp";
 		case ".avif":
 			return "image/avif";
-		case ".gif":
-			return "image/gif";
 		case ".svg":
 			return "image/svg+xml";
-		case ".pdf":
-			return "application/pdf";
 		default:
 			return "application/octet-stream";
 	}

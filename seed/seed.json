@@ -4274,7 +4274,7 @@
         "id": "page-not-found-en",
         "slug": "not-found",
         "locale": "en",
-        "translationOf": "$ref:page-not-found",
+        "translationOf": "page-not-found",
         "status": "published",
         "data": {
           "title": "Page Not Found (404)",

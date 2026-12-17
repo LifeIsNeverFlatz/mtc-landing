@@ -107,7 +107,7 @@ const hasContent = Boolean(page.data.content && page.data.content.length > 0);
 	{
 		hasContent && (
 			<Band surface="white">
-				<div class="prose page-prose" {...page.edit.content}>
+				<div class="prose tw-max-w-content" {...page.edit.content}>
 					<PortableText value={page.data.content} />
 				</div>
 			</Band>
@@ -130,7 +130,7 @@ const hasContent = Boolean(page.data.content && page.data.content.length > 0);
 									titleId={`page-rt-${block._key}`}
 								/>
 							)}
-							<div class="prose page-prose">
+							<div class="prose tw-max-w-content">
 								<PortableText value={block.body} />
 							</div>
 						</Band>
@@ -156,7 +156,7 @@ const hasContent = Boolean(page.data.content && page.data.content.length > 0);
 								title={block.heading}
 								titleId={`page-intro-${block._key}`}
 							/>
-							<div class="prose page-prose">
+							<div class="prose tw-max-w-content">
 								<PortableText value={block.body} />
 							</div>
 						</Band>
@@ -170,16 +170,10 @@ const hasContent = Boolean(page.data.content && page.data.content.length > 0);
 	{
 		!hasContent && bodySections.length === 0 && (
 			<Band surface="white">
-				<div class="prose page-prose">
+				<div class="prose tw-max-w-content">
 					<p>Konten halaman ini sedang dalam proses pembaruan.</p>
 				</div>
 			</Band>
 		)
 	}
 </Base>
-
-<style>
-	.page-prose {
-		max-width: var(--content-width);
-	}
-</style>

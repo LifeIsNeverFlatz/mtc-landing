@@ -40,39 +40,54 @@ const Heading = headingTag;
 ---
 
 <Wrapper
-	class:list={["visit-campus", isPanel && "visit-campus--panel"]}
+	class:list={[
+		"tw-grid tw-grid-cols-1 min-[961px]:tw-grid-cols-[minmax(0,0.92fr)_minmax(0,1.18fr)] tw-items-stretch tw-gap-[clamp(1.5rem,3vw,3rem)]",
+		isPanel &&
+			"tw-mt-[clamp(2.5rem,4vw,4rem)] tw-p-[clamp(1.5rem,3vw,2.75rem)] tw-bg-surface-mist tw-border tw-border-solid tw-border-surface-mist-border",
+	]}
 	aria-labelledby={isPanel ? headingId : undefined}
 >
-	<div class="visit-campus__info">
+	<div class="tw-grid tw-gap-4 tw-content-start">
 		<p class="mtc-kicker">{ui.gallery.visitCampusKicker}</p>
-		<Heading id={headingId} class="mtc-heading mtc-h2 visit-campus__title">
+		<Heading
+			id={headingId}
+			class="mtc-heading mtc-h2 tw-text-[clamp(1.45rem,1.15rem+1vw,2rem)]"
+		>
 			{siteConfig.institutionName}
 		</Heading>
-		<dl class="visit-campus__details">
-			<div class="visit-campus__detail">
-				<dt class="visit-campus__label">{ui.contact.addressLabel}</dt>
-				<dd>
-					<address class="visit-campus__address">{siteConfig.address}</address>
+		<dl class="tw-grid tw-gap-4 tw-mt-2 tw-mb-0 tw-pt-4 tw-border-0 tw-border-t tw-border-solid tw-border-surface-mist-border">
+			<div class="tw-grid tw-gap-1">
+				<dt class="tw-font-body tw-text-[length:var(--font-size-xs)] tw-font-semibold tw-leading-[1.3] tw-text-brand">
+					{ui.contact.addressLabel}
+				</dt>
+				<dd class="tw-m-0 tw-text-[length:var(--font-size-sm)] tw-leading-[var(--leading-relaxed)] tw-text-ink">
+					<address class="tw-not-italic">{siteConfig.address}</address>
 				</dd>
 			</div>
 			{
 				siteConfig.officeHours && (
-					<div class="visit-campus__detail">
-						<dt class="visit-campus__label">{ui.contact.officeHoursLabel}</dt>
-						<dd>{siteConfig.officeHours}</dd>
+					<div class="tw-grid tw-gap-1">
+						<dt class="tw-font-body tw-text-[length:var(--font-size-xs)] tw-font-semibold tw-leading-[1.3] tw-text-brand">
+							{ui.contact.officeHoursLabel}
+						</dt>
+						<dd class="tw-m-0 tw-text-[length:var(--font-size-sm)] tw-leading-[var(--leading-relaxed)] tw-text-ink">
+							{siteConfig.officeHours}
+						</dd>
 					</div>
 				)
 			}
 			{
 				siteConfig.phoneDisplay && (
-					<div class="visit-campus__detail">
-						<dt class="visit-campus__label">{ui.contact.whatsappPhoneLabel}</dt>
-						<dd>
+					<div class="tw-grid tw-gap-1">
+						<dt class="tw-font-body tw-text-[length:var(--font-size-xs)] tw-font-semibold tw-leading-[1.3] tw-text-brand">
+							{ui.contact.whatsappPhoneLabel}
+						</dt>
+						<dd class="tw-m-0 tw-text-[length:var(--font-size-sm)] tw-leading-[var(--leading-relaxed)] tw-text-ink">
 							<a
 								href={whatsappHref}
 								target={isExternalHref(whatsappHref) ? "_blank" : undefined}
 								rel={isExternalHref(whatsappHref) ? "noopener noreferrer" : undefined}
-								class="visit-campus__phone-link"
+								class="tw-tabular-nums"
 							>
 								{siteConfig.phoneDisplay}
 							</a>
@@ -81,7 +96,7 @@ const Heading = headingTag;
 				)
 			}
 		</dl>
-		<div class="visit-campus__actions">
+		<div class="tw-flex tw-flex-wrap tw-items-center tw-gap-5 tw-pt-2">
 			{
 				siteConfig.mapsDirectionsUrl && (
 					<Button
@@ -111,7 +126,7 @@ const Heading = headingTag;
 		</div>
 	</div>
 
-	<div class="visit-campus__map-wrap">
+	<div class="tw-min-w-0 tw-min-h-full tw-grid">
 		<CampusMapEmbed
 			embedUrl={siteConfig.mapsEmbedUrl}
 			directionsUrl={siteConfig.mapsDirectionsUrl}
@@ -123,85 +138,3 @@ const Heading = headingTag;
 		/>
 	</div>
 </Wrapper>
-
-<style>
-	.visit-campus {
-		display: grid;
-		grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.18fr);
-		align-items: stretch;
-		gap: clamp(1.5rem, 3vw, 3rem);
-	}
-
-	.visit-campus--panel {
-		margin-top: clamp(2.5rem, 4vw, 4rem);
-		padding: clamp(1.5rem, 3vw, 2.75rem);
-		background: var(--surface-mist);
-		border: 1px solid var(--surface-mist-border);
-	}
-
-	.visit-campus__info {
-		display: grid;
-		gap: var(--spacing-4);
-		align-content: start;
-	}
-
-	.visit-campus__title {
-		font-size: clamp(1.45rem, 1.15rem + 1vw, 2rem);
-	}
-
-	.visit-campus__details {
-		display: grid;
-		gap: var(--spacing-4);
-		margin: var(--spacing-2) 0 0;
-		padding-top: var(--spacing-4);
-		border-top: 1px solid var(--surface-mist-border);
-	}
-
-	.visit-campus__detail {
-		display: grid;
-		gap: 0.25rem;
-	}
-
-	.visit-campus__label {
-		font-family: var(--font-body);
-		font-size: var(--font-size-xs);
-		font-weight: 600;
-		line-height: 1.3;
-		color: var(--color-brand);
-	}
-
-	.visit-campus__detail dd {
-		margin: 0;
-		font-size: var(--font-size-sm);
-		line-height: var(--leading-relaxed);
-		color: var(--color-text);
-	}
-
-	.visit-campus__address {
-		font-style: normal;
-	}
-
-	.visit-campus__phone-link {
-		font-variant-numeric: tabular-nums;
-	}
-
-	.visit-campus__actions {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: var(--spacing-5);
-		padding-top: var(--spacing-2);
-	}
-
-	.visit-campus__map-wrap {
-		min-width: 0;
-		min-height: 100%;
-		display: grid;
-	}
-
-	@media (max-width: 960px) {
-		.visit-campus {
-			grid-template-columns: minmax(0, 1fr);
-		}
-	}
-</style>

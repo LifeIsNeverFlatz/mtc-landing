@@ -61,10 +61,26 @@ const {
 const { lat, lng } = parseCoordinates(embedUrl, directionsUrl);
 ---
 
-<div class:list={["mtc-map-box", variant === "framed" && "mtc-map-box--framed"]}>
-	<div class="mtc-map-box__stage" role="region" aria-label={title}>
+<div
+	class:list={[
+		"tw-grid tw-grid-cols-[minmax(0,1fr)] tw-grid-rows-[minmax(0,1fr)] tw-w-full tw-h-full tw-border tw-border-solid tw-border-surface-mist-border tw-bg-surface tw-shadow-card tw-overflow-clip",
+		variant === "framed"
+			? "tw-p-2 tw-rounded-xl tw-min-h-[20rem] min-[961px]:tw-min-h-[25rem]"
+			: "tw-min-h-[20rem] min-[961px]:tw-min-h-[clamp(20rem,30vw,24rem)]",
+	]}
+>
+	<div
+		class:list={[
+			"tw-relative tw-w-full tw-h-full tw-bg-fill tw-overflow-clip",
+			variant === "framed"
+				? "tw-min-h-[20rem] min-[961px]:tw-min-h-[24rem] tw-rounded-lg"
+				: "tw-min-h-[20rem] min-[961px]:tw-min-h-[clamp(20rem,30vw,24rem)]",
+		]}
+		role="region"
+		aria-label={title}
+	>
 		<div
-			class="mtc-map-box__canvas"
+			class="mtc-map-box__canvas tw-absolute tw-inset-0 tw-w-full tw-h-full tw-z-[1] tw-font-body"
 			data-mtc-map
 			data-lat={String(lat)}
 			data-lng={String(lng)}
@@ -75,9 +91,13 @@ const { lat, lng } = parseCoordinates(embedUrl, directionsUrl);
 			data-directions-label={directionsLabel ?? ""}
 		>
 			<noscript>
-				<div class="mtc-map-box__fallback">
-					<p class="mtc-map-box__fallback-title">{fallbackLabel}</p>
-					<p class="mtc-map-box__fallback-address">{address}</p>
+				<div class="tw-absolute tw-inset-0 tw-grid tw-place-content-center tw-gap-2 tw-p-6 tw-text-center tw-text-ink-secondary tw-bg-surface">
+					<p class="tw-m-0 tw-font-body tw-text-[length:var(--font-size-sm)] tw-font-semibold tw-text-ink">
+						{fallbackLabel}
+					</p>
+					<p class="tw-m-0 tw-text-[length:var(--font-size-sm)] tw-leading-[var(--leading-relaxed)]">
+						{address}
+					</p>
 				</div>
 			</noscript>
 		</div>
@@ -214,48 +234,6 @@ const { lat, lng } = parseCoordinates(embedUrl, directionsUrl);
 </script>
 
 <style>
-	.mtc-map-box {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr);
-		grid-template-rows: minmax(0, 1fr);
-		inline-size: 100%;
-		block-size: 100%;
-		min-block-size: clamp(20rem, 30vw, 24rem);
-		border: 1px solid var(--surface-mist-border);
-		background: var(--color-surface);
-		box-shadow: var(--shadow-card);
-		overflow: clip;
-	}
-
-	.mtc-map-box--framed {
-		padding: var(--spacing-2);
-		border-radius: var(--radius-xl);
-		min-block-size: 25rem;
-	}
-
-	.mtc-map-box__stage {
-		position: relative;
-		inline-size: 100%;
-		block-size: 100%;
-		min-block-size: clamp(20rem, 30vw, 24rem);
-		background: var(--color-fill);
-		overflow: clip;
-	}
-
-	.mtc-map-box--framed .mtc-map-box__stage {
-		min-block-size: 24rem;
-		border-radius: var(--radius-lg);
-	}
-
-	.mtc-map-box__canvas {
-		position: absolute;
-		inset: 0;
-		inline-size: 100%;
-		block-size: 100%;
-		z-index: 1;
-		font-family: var(--font-body);
-	}
-
 	.mtc-map-box__canvas :global(.leaflet-container) {
 		inline-size: 100%;
 		block-size: 100%;
@@ -337,38 +315,5 @@ const { lat, lng } = parseCoordinates(embedUrl, directionsUrl);
 		color: var(--color-brand);
 		text-decoration: underline;
 		text-underline-offset: 0.2em;
-	}
-
-	.mtc-map-box__fallback {
-		position: absolute;
-		inset: 0;
-		display: grid;
-		place-content: center;
-		gap: var(--spacing-2);
-		padding: var(--spacing-6);
-		text-align: center;
-		color: var(--color-text-secondary);
-		background: var(--color-surface);
-	}
-
-	.mtc-map-box__fallback-title {
-		margin: 0;
-		font-family: var(--font-body);
-		font-size: var(--font-size-sm);
-		font-weight: 600;
-		color: var(--color-text);
-	}
-
-	.mtc-map-box__fallback-address {
-		margin: 0;
-		font-size: var(--font-size-sm);
-		line-height: var(--leading-relaxed);
-	}
-
-	@media (max-width: 960px) {
-		.mtc-map-box,
-		.mtc-map-box__stage {
-			min-block-size: 20rem;
-		}
 	}
 </style>

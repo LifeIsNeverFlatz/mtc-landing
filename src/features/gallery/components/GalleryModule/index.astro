@@ -67,12 +67,12 @@ const visibleAlbumTerms = albumTerms.filter(
 const count = items.length;
 const gridModifier =
 	count === 1
-		? "tw-grid-cols-1 tw-auto-rows-[17.5rem] tw-justify-center min-[40.0625rem]:tw-grid-cols-[minmax(0,52rem)] min-[40.0625rem]:tw-auto-rows-[clamp(20rem,34vw,28rem)]"
+		? "tw-grid-cols-1 tw-auto-rows-[17.5rem] tw-justify-center sm:tw-grid-cols-[minmax(0,52rem)] sm:tw-auto-rows-[clamp(20rem,34vw,28rem)]"
 		: count === 2
-			? "tw-grid-cols-1 tw-auto-rows-[17.5rem] min-[40.0625rem]:tw-grid-cols-2 min-[40.0625rem]:tw-auto-rows-[clamp(18rem,26vw,24rem)]"
+			? "tw-grid-cols-1 tw-auto-rows-[17.5rem] sm:tw-grid-cols-2 sm:tw-auto-rows-[clamp(18rem,26vw,24rem)]"
 			: count === 3
-				? "tw-grid-cols-1 tw-auto-rows-[17.5rem] min-[40.0625rem]:tw-grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] min-[40.0625rem]:tw-auto-rows-[clamp(14rem,18vw,17rem)]"
-				: "tw-grid-cols-1 tw-auto-rows-[17.5rem] tw-grid-flow-dense min-[40.0625rem]:tw-grid-cols-2 min-[40.0625rem]:tw-auto-rows-[15rem] min-[64.0625rem]:tw-grid-cols-4 min-[64.0625rem]:tw-auto-rows-[clamp(13.5rem,17vw,16rem)]";
+				? "tw-grid-cols-1 tw-auto-rows-[17.5rem] sm:tw-grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] sm:tw-auto-rows-[clamp(14rem,18vw,17rem)]"
+				: "tw-grid-cols-1 tw-auto-rows-[17.5rem] tw-grid-flow-dense sm:tw-grid-cols-2 sm:tw-auto-rows-[15rem] lg:tw-grid-cols-4 lg:tw-auto-rows-[clamp(13.5rem,17vw,16rem)]";
 
 type BentoSpanType = "hero" | "wide" | "trio-lead" | "none";
 
@@ -90,11 +90,11 @@ function resolveBentoSpanType(index: number, totalItems: number): BentoSpanType 
 function getBentoSpanClasses(spanType: BentoSpanType): string {
 	switch (spanType) {
 		case "hero":
-			return "min-[40.0625rem]:tw-col-span-2 min-[64.0625rem]:tw-row-span-2";
+			return "sm:tw-col-span-2 lg:tw-row-span-2";
 		case "wide":
-			return "min-[40.0625rem]:tw-col-span-2";
+			return "sm:tw-col-span-2";
 		case "trio-lead":
-			return "min-[40.0625rem]:tw-row-span-2";
+			return "sm:tw-row-span-2";
 		default:
 			return "";
 	}
@@ -170,7 +170,7 @@ function getBentoSpanClasses(spanType: BentoSpanType): string {
 						return (
 							<figure
 								class:list={[
-									"tw-relative tw-m-0 tw-min-w-0 tw-h-full tw-rounded-xl tw-overflow-hidden tw-bg-surface-charcoal tw-border tw-border-solid tw-border-ring tw-shadow-card tw-transition-[transform,box-shadow] tw-duration-[360ms] tw-ease-[cubic-bezier(0.22,1,0.36,1)] hover:tw--translate-y-[0.1875rem] hover:tw-shadow-card-hover focus-within:tw--translate-y-[0.1875rem] focus-within:tw-shadow-card-hover motion-reduce:tw-transition-none motion-reduce:hover:tw-translate-y-0 motion-reduce:focus-within:tw-translate-y-0",
+									"tw-relative tw-m-0 tw-min-w-0 tw-h-full tw-rounded-xl tw-overflow-hidden tw-bg-surface-charcoal tw-border tw-border-solid tw-border-ring tw-shadow-card tw-transition-[transform,box-shadow] tw-duration-[360ms] tw-ease-[cubic-bezier(0.22,1,0.36,1)] hover:tw--translate-y-0.5 hover:tw-shadow-card-hover focus-within:tw--translate-y-0.5 focus-within:tw-shadow-card-hover motion-reduce:tw-transition-none motion-reduce:hover:tw-translate-y-0 motion-reduce:focus-within:tw-translate-y-0",
 									spanClass,
 								]}
 								data-reveal

@@ -29,7 +29,7 @@ const {
 const fallbackWaHref = buildWhatsappHref(whatsappNumber);
 ---
 
-<div class="contact-form-card tw-grid tw-gap-[var(--spacing-5)] tw-rounded-xl tw-border tw-border-solid tw-border-border tw-border-t-[0.1875rem] tw-border-t-brand tw-bg-surface-grey tw-p-[clamp(1.5rem,3vw,2.25rem)] tw-shadow-none">
+<div class="contact-form-card tw-grid tw-gap-[var(--spacing-5)] tw-rounded-xl tw-border tw-border-solid tw-border-border tw-border-t-[0.2rem] tw-border-t-brand tw-bg-surface-grey tw-p-[clamp(1.5rem,3vw,2.25rem)] tw-shadow-none">
 	<div class="tw-grid tw-gap-[var(--spacing-2)]">
 		{eyebrow && <p class="mtc-kicker">{eyebrow}</p>}
 		<h2 id={headingId} class="mtc-heading mtc-h2">
@@ -49,7 +49,7 @@ const fallbackWaHref = buildWhatsappHref(whatsappNumber);
 		aria-labelledby={headingId}
 		data-contact-form
 	>
-		<div class="tw-grid tw-grid-cols-1 tw-gap-[var(--spacing-4)] min-[42.5625rem]:tw-grid-cols-2">
+		<div class="tw-grid tw-grid-cols-1 tw-gap-[var(--spacing-4)] min-[42.5rem]:tw-grid-cols-2">
 			<div class="mtc-field tw-grid tw-gap-[var(--spacing-2)]">
 				<label for={`${idPrefix}-first-name`}>
 					Nama Depan <span class="tw-text-brand" aria-hidden="true">*</span>
@@ -90,7 +90,7 @@ const fallbackWaHref = buildWhatsappHref(whatsappNumber);
 			</div>
 		</div>
 
-		<div class="tw-grid tw-grid-cols-1 tw-gap-[var(--spacing-4)] min-[42.5625rem]:tw-grid-cols-2">
+		<div class="tw-grid tw-grid-cols-1 tw-gap-[var(--spacing-4)] min-[42.5rem]:tw-grid-cols-2">
 			<div class="mtc-field tw-grid tw-gap-[var(--spacing-2)]">
 				<label for={`${idPrefix}-whatsapp`}>
 					Nomor WhatsApp <span class="tw-text-brand" aria-hidden="true">*</span>
@@ -225,7 +225,7 @@ const fallbackWaHref = buildWhatsappHref(whatsappNumber);
 		</div>
 
 		<div
-			class="contact-status tw-grid tw-justify-items-start tw-gap-[var(--spacing-3)] tw-rounded-lg tw-border-0 tw-border-s-[0.1875rem] tw-border-solid tw-border-brand tw-bg-surface-mist tw-px-[var(--spacing-4)] tw-py-[var(--spacing-3)] tw-text-[length:var(--font-size-sm)] tw-text-ink [&[hidden]]:tw-hidden"
+			class="contact-status tw-grid tw-justify-items-start tw-gap-[var(--spacing-3)] tw-rounded-lg tw-border-0 tw-border-s-[0.2rem] tw-border-solid tw-border-brand tw-bg-surface-mist tw-px-[var(--spacing-4)] tw-py-[var(--spacing-3)] tw-text-[length:var(--font-size-sm)] tw-text-ink [&[hidden]]:tw-hidden"
 			role="status"
 			aria-live="polite"
 			hidden
@@ -510,7 +510,7 @@ const fallbackWaHref = buildWhatsappHref(whatsappNumber);
 	.contact-form-card :global(.mtc-field) :is(input, select, textarea):focus {
 		outline: 0.125rem solid transparent;
 		border-color: var(--color-brand);
-		box-shadow: 0 0 0 0.1875rem var(--color-brand-ring);
+		box-shadow: 0 0 0 0.2rem var(--color-brand-ring);
 	}
 
 	.contact-form-card :global(.mtc-btn) {

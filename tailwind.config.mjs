@@ -5,6 +5,7 @@ export default {
 	corePlugins: { preflight: false },
 	theme: {
 		screens: {
+			xs: "35rem",
 			sm: "40rem",
 			md: "48rem",
 			lg: "64rem",

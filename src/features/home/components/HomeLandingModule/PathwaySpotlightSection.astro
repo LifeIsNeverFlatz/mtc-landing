@@ -17,7 +17,7 @@ const mediaCaption = block.image?.caption || block.image?.alt || null;
 ---
 
 <Band id="pathway" surface="mist" labelledBy="pathway-heading">
-	<div class="tw-grid tw-grid-cols-1 tw-items-center tw-gap-[clamp(2rem,4vw,4rem)] min-[60.0625rem]:tw-grid-cols-[minmax(0,1.12fr)_minmax(0,0.88fr)]">
+	<div class="tw-grid tw-grid-cols-1 tw-items-center tw-gap-[clamp(2rem,4vw,4rem)] min-[60rem]:tw-grid-cols-[minmax(0,1.12fr)_minmax(0,0.88fr)]">
 		<div class="tw-grid tw-gap-[var(--spacing-6)]">
 			<div class="tw-grid tw-gap-[var(--spacing-3)]" data-reveal>
 				{block.eyebrow && <p class="mtc-kicker">{block.eyebrow}</p>}
@@ -36,11 +36,11 @@ const mediaCaption = block.image?.caption || block.image?.alt || null;
 							const isLast = index === steps.length - 1;
 							return (
 								<li
-									class="tw-group tw-grid tw-grid-cols-[2.35rem_minmax(0,1fr)] tw-items-stretch tw-gap-[var(--spacing-3)] min-[35.0625rem]:tw-grid-cols-[2.65rem_minmax(0,1fr)] min-[35.0625rem]:tw-gap-[var(--spacing-4)]"
+									class="tw-group tw-grid tw-grid-cols-[2.35rem_minmax(0,1fr)] tw-items-stretch tw-gap-[var(--spacing-3)] xs:tw-grid-cols-[2.65rem_minmax(0,1fr)] xs:tw-gap-[var(--spacing-4)]"
 									data-reveal
 								>
 									<div class="tw-flex tw-flex-col tw-items-center" aria-hidden="true">
-										<span class="mtc-mono tw-inline-flex tw-h-[2.35rem] tw-w-[2.35rem] min-[35.0625rem]:tw-h-[2.65rem] min-[35.0625rem]:tw-w-[2.65rem] tw-shrink-0 tw-items-center tw-justify-center tw-rounded-full tw-border tw-border-solid tw-border-surface-mist-border tw-bg-surface tw-font-semibold tw-tabular-nums tw-text-brand tw-shadow-card tw-transition-[background-color,color,border-color,transform] tw-duration-[220ms] tw-ease-out group-hover:tw-scale-[1.06] group-hover:tw-border-brand group-hover:tw-bg-brand group-hover:tw-text-on-brand motion-reduce:tw-transition-none motion-reduce:group-hover:tw-transform-none">
+										<span class="mtc-mono tw-inline-flex tw-h-[2.35rem] tw-w-[2.35rem] xs:tw-h-[2.65rem] xs:tw-w-[2.65rem] tw-shrink-0 tw-items-center tw-justify-center tw-rounded-full tw-border tw-border-solid tw-border-surface-mist-border tw-bg-surface tw-font-semibold tw-tabular-nums tw-text-brand tw-shadow-card tw-transition-[background-color,color,border-color,transform] tw-duration-[220ms] tw-ease-out group-hover:tw-scale-[1.06] group-hover:tw-border-brand group-hover:tw-bg-brand group-hover:tw-text-on-brand motion-reduce:tw-transition-none motion-reduce:group-hover:tw-transform-none">
 											{stepNum}
 										</span>
 										{!isLast && (

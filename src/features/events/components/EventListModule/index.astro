@@ -47,10 +47,10 @@ const ui = getUiCopy(locale);
 					const detailHref = localizePath(`/events/${event.id}`, locale);
 					return (
 						<li
-							class="tw-grid tw-grid-cols-1 tw-items-center tw-gap-[var(--spacing-4)] tw-rounded-xl tw-border tw-border-solid tw-border-border tw-bg-surface tw-p-[var(--spacing-6)] tw-shadow-card tw-transition-[transform,box-shadow,border-color] tw-duration-[220ms] tw-ease-out hover:tw--translate-y-[0.125rem] hover:tw-border-surface-mist-border hover:tw-shadow-card-hover min-[53.8125rem]:tw-grid-cols-[7.5rem_minmax(0,1fr)_auto] min-[53.8125rem]:tw-gap-[var(--spacing-6)] motion-reduce:tw-transition-none motion-reduce:hover:tw-transform-none"
+							class="tw-grid tw-grid-cols-1 tw-items-center tw-gap-[var(--spacing-4)] tw-rounded-xl tw-border tw-border-solid tw-border-border tw-bg-surface tw-p-[var(--spacing-6)] tw-shadow-card tw-transition-[transform,box-shadow,border-color] tw-duration-[220ms] tw-ease-out hover:tw--translate-y-0.5 hover:tw-border-surface-mist-border hover:tw-shadow-card-hover min-[54rem]:tw-grid-cols-[7.5rem_minmax(0,1fr)_auto] min-[54rem]:tw-gap-[var(--spacing-6)] motion-reduce:tw-transition-none motion-reduce:hover:tw-transform-none"
 							data-reveal
 						>
-							<div class="tw-inline-flex tw-w-fit tw-items-center tw-justify-items-center tw-gap-[var(--spacing-3)] tw-rounded-lg tw-border tw-border-solid tw-border-surface-mist-border tw-bg-surface-mist tw-px-[var(--spacing-4)] tw-py-[var(--spacing-2)] tw-text-left min-[53.8125rem]:tw-grid min-[53.8125rem]:tw-w-full min-[53.8125rem]:tw-gap-[var(--spacing-2)] min-[53.8125rem]:tw-px-[var(--spacing-3)] min-[53.8125rem]:tw-py-[var(--spacing-4)] min-[53.8125rem]:tw-text-center">
+							<div class="tw-inline-flex tw-w-fit tw-items-center tw-justify-items-center tw-gap-[var(--spacing-3)] tw-rounded-lg tw-border tw-border-solid tw-border-surface-mist-border tw-bg-surface-mist tw-px-[var(--spacing-4)] tw-py-[var(--spacing-2)] tw-text-left min-[54rem]:tw-grid min-[54rem]:tw-w-full min-[54rem]:tw-gap-[var(--spacing-2)] min-[54rem]:tw-px-[var(--spacing-3)] min-[54rem]:tw-py-[var(--spacing-4)] min-[54rem]:tw-text-center">
 								<time
 									datetime={dateParts.isoAttr}
 									class="tw-grid tw-gap-[0.15rem]"
@@ -107,10 +107,10 @@ const ui = getUiCopy(locale);
 								)}
 							</div>
 
-							<div class="tw-grid tw-items-center tw-justify-items-start tw-gap-[var(--spacing-3)] min-[53.8125rem]:tw-justify-items-end">
+							<div class="tw-grid tw-items-center tw-justify-items-start tw-gap-[var(--spacing-3)] min-[54rem]:tw-justify-items-end">
 								{event.data.image && (
 									<div
-										class="event-card__thumb tw-aspect-[16/10] tw-w-full tw-max-w-[22rem] tw-overflow-hidden tw-rounded-lg tw-border tw-border-solid tw-border-border min-[53.8125rem]:tw-w-[9.5rem]"
+										class="event-card__thumb tw-aspect-[16/10] tw-w-full tw-max-w-[22rem] tw-overflow-hidden tw-rounded-lg tw-border tw-border-solid tw-border-border min-[54rem]:tw-w-[9.5rem]"
 										{...event.edit.image}
 									>
 										<Image

@@ -83,8 +83,8 @@ const curriculumColsClass =
 	curriculum.length === 1
 		? "tw-grid-cols-1"
 		: curriculum.length === 2 || curriculum.length === 4
-			? "tw-grid-cols-1 min-[42.5625rem]:tw-grid-cols-2"
-			: "tw-grid-cols-1 min-[42.5625rem]:tw-grid-cols-2 min-[60.0625rem]:tw-grid-cols-3";
+			? "tw-grid-cols-1 min-[42.5rem]:tw-grid-cols-2"
+			: "tw-grid-cols-1 min-[42.5rem]:tw-grid-cols-2 min-[60rem]:tw-grid-cols-3";
 
 const careerColsClass =
 	careerProspects.length <= 1
@@ -116,7 +116,7 @@ const careerColsClass =
 		)
 	}
 	<div class="mtc-wrap tw-relative tw-z-[1] tw-grid tw-gap-[clamp(2rem,4vw,3.5rem)]">
-		<div class="tw-grid tw-grid-cols-1 tw-items-center tw-gap-[clamp(2rem,4vw,4rem)] min-[60.0625rem]:tw-grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
+		<div class="tw-grid tw-grid-cols-1 tw-items-center tw-gap-[clamp(2rem,4vw,4rem)] min-[60rem]:tw-grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
 			<div class="tw-grid tw-min-w-0 tw-gap-[var(--spacing-4)]">
 				<Breadcrumbs
 					items={[
@@ -210,7 +210,7 @@ const careerColsClass =
 </section>
 
 <Band id="silabus-program" surface="white" labelledBy="program-overview-heading">
-	<div class="tw-grid tw-grid-cols-1 tw-items-start tw-gap-[clamp(2rem,4vw,4rem)] min-[60.0625rem]:tw-grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)]">
+	<div class="tw-grid tw-grid-cols-1 tw-items-start tw-gap-[clamp(2rem,4vw,4rem)] min-[60rem]:tw-grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)]">
 		<div class="tw-grid tw-gap-[var(--spacing-6)]">
 			<div class="tw-grid tw-gap-[var(--spacing-3)]">
 				<p class="mtc-kicker">{ui.program.aboutKicker}</p>
@@ -249,7 +249,7 @@ const careerColsClass =
 		</div>
 
 		<aside
-			class="min-[60.0625rem]:tw-sticky min-[60.0625rem]:tw-top-[calc(var(--header-height,var(--nav-height))+var(--spacing-6))]"
+			class="min-[60rem]:tw-sticky min-[60rem]:tw-top-[calc(var(--header-height,var(--nav-height))+var(--spacing-6))]"
 			aria-labelledby="program-sticky-title"
 		>
 			<div class="mtc-card mtc-card--accent-top tw-gap-[var(--spacing-4)] tw-p-[var(--spacing-6)]">
@@ -631,7 +631,7 @@ const careerColsClass =
 	.program-hero__actions :global(a:focus-visible),
 	.program-hero__actions :global(button:focus-visible) {
 		outline: 0.125rem solid var(--on-charcoal);
-		outline-offset: 0.1875rem;
+		outline-offset: 0.2rem;
 	}
 
 	.program-hero__facts {

@@ -196,7 +196,7 @@ const countLabel = nextCursor
 								role="list"
 							>
 								{rows.map((row) => (
-									<li class="result tw-relative tw-grid tw-grid-cols-[1.5rem_minmax(0,1fr)_auto] min-[35.0625rem]:tw-grid-cols-[2rem_minmax(0,1fr)_auto] tw-items-baseline tw-gap-[var(--spacing-3)] min-[35.0625rem]:tw-gap-[var(--spacing-4)] tw-p-[var(--spacing-4)] min-[35.0625rem]:tw-p-[var(--spacing-5)] tw-transition-colors tw-duration-150">
+									<li class="result tw-relative tw-grid tw-grid-cols-[1.5rem_minmax(0,1fr)_auto] xs:tw-grid-cols-[2rem_minmax(0,1fr)_auto] tw-items-baseline tw-gap-[var(--spacing-3)] xs:tw-gap-[var(--spacing-4)] tw-p-[var(--spacing-4)] xs:tw-p-[var(--spacing-5)] tw-transition-colors tw-duration-150">
 										<div class="tw-grid tw-min-w-0 tw-grid-cols-[minmax(0,1fr)] tw-gap-[var(--spacing-2)]">
 											<div class="tw-flex tw-items-center tw-gap-[var(--spacing-2)]">
 												<span class="mtc-badge mtc-badge--mono">
@@ -281,7 +281,7 @@ const countLabel = nextCursor
 	/* Transparent rather than none so forced-colors mode still draws a ring */
 	.search-field__input:focus {
 		box-shadow:
-			0 0 0 0.1875rem var(--color-brand-ring),
+			0 0 0 0.2rem var(--color-brand-ring),
 			var(--shadow-sm);
 	}
 
@@ -356,7 +356,7 @@ const countLabel = nextCursor
 
 	/* FTS wraps matched terms in <mark> */
 	.results :global(mark) {
-		padding-inline: 0.1875rem;
+		padding-inline: 0.2rem;
 		border-radius: var(--radius-sharp);
 		background: var(--surface-mist);
 		color: var(--color-brand);

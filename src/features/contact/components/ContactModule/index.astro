@@ -118,7 +118,7 @@ const groupedFaqs = activeTopics
 {
 	showDirectContacts && (
 		<Band id="konsultasi" surface="white" labelledBy="contact-info-heading">
-			<div class="tw-grid tw-grid-cols-1 tw-items-start tw-gap-[clamp(2rem,4vw,4rem)] min-[60.0625rem]:tw-grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
+			<div class="tw-grid tw-grid-cols-1 tw-items-start tw-gap-[clamp(2rem,4vw,4rem)] min-[60rem]:tw-grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
 				<div class="tw-grid tw-gap-[var(--spacing-6)]">
 					<div class="tw-grid tw-gap-[var(--spacing-3)]">
 						<p class="mtc-kicker">{ui.contact.officialContactKicker}</p>
@@ -317,10 +317,10 @@ const groupedFaqs = activeTopics
 				{groupedFaqs.map((group, groupIndex) => (
 					<section
 						id={`faq-topic-${group.topic}`}
-						class="tw-grid tw-grid-cols-1 tw-items-start tw-gap-x-[clamp(2rem,4vw,4.5rem)] tw-gap-y-[var(--spacing-6)] tw-border-0 tw-border-t tw-border-solid tw-border-border tw-pt-[var(--spacing-10)] first:tw-border-t-0 first:tw-pt-0 min-[60.0625rem]:tw-grid-cols-[minmax(0,0.55fr)_minmax(0,1.45fr)]"
+						class="tw-grid tw-grid-cols-1 tw-items-start tw-gap-x-[clamp(2rem,4vw,4.5rem)] tw-gap-y-[var(--spacing-6)] tw-border-0 tw-border-t tw-border-solid tw-border-border tw-pt-[var(--spacing-10)] first:tw-border-t-0 first:tw-pt-0 min-[60rem]:tw-grid-cols-[minmax(0,0.55fr)_minmax(0,1.45fr)]"
 						aria-labelledby={`faq-topic-heading-${group.topic}`}
 					>
-						<div class="tw-grid tw-gap-[var(--spacing-2)] tw-pt-[var(--spacing-1)] min-[60.0625rem]:tw-sticky min-[60.0625rem]:tw-top-[calc(var(--header-height,var(--nav-height))+var(--spacing-6))]">
+						<div class="tw-grid tw-gap-[var(--spacing-2)] tw-pt-[var(--spacing-1)] min-[60rem]:tw-sticky min-[60rem]:tw-top-[calc(var(--header-height,var(--nav-height))+var(--spacing-6))]">
 							<p class="mtc-mono tw-m-0 tw-inline-flex tw-items-center tw-gap-[var(--spacing-2)] tw-text-muted">
 								<span class="tw-font-semibold tw-text-brand">{group.code}</span>
 								<span class="tw-text-border-strong" aria-hidden="true">/</span>

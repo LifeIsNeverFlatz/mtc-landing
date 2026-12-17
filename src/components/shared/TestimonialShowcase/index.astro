@@ -30,16 +30,16 @@ const formatIndex = (n: number) => String(n + 1).padStart(2, "0");
 {
 	total > 0 && (
 		<div
-			class="tw-grid tw-grid-cols-1 tw-items-center tw-gap-[var(--spacing-10)] tw-py-[var(--spacing-4)] min-[56.3125rem]:tw-grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] min-[56.3125rem]:tw-gap-[clamp(2.5rem,5vw,5.5rem)]"
+			class="tw-grid tw-grid-cols-1 tw-items-center tw-gap-[var(--spacing-10)] tw-py-[var(--spacing-4)] min-[56.25rem]:tw-grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] min-[56.25rem]:tw-gap-[clamp(2.5rem,5vw,5.5rem)]"
 			data-stacked-testimonials
 			data-reveal
 			role={isInteractive ? "region" : undefined}
 			aria-roledescription={isInteractive ? "carousel" : undefined}
 			aria-label={isInteractive ? ariaLabel : undefined}
 		>
-			<div class="tw-grid tw-justify-items-center tw-gap-[var(--spacing-6)] tw-px-[var(--spacing-6)] min-[56.3125rem]:tw-px-[var(--spacing-4)]">
+			<div class="tw-grid tw-justify-items-center tw-gap-[var(--spacing-6)] tw-px-[var(--spacing-6)] min-[56.25rem]:tw-px-[var(--spacing-4)]">
 				<div
-					class="at-deck tw-relative tw-aspect-[4/5] tw-w-full tw-max-w-[16.5rem] tw-cursor-pointer [perspective:62.5rem] min-[35.0625rem]:tw-max-w-[19rem] min-[56.3125rem]:tw-max-w-[22.5rem]"
+					class="at-deck tw-relative tw-aspect-[4/5] tw-w-full tw-max-w-[16.5rem] tw-cursor-pointer [perspective:62.5rem] xs:tw-max-w-[19rem] min-[56.25rem]:tw-max-w-[22.5rem]"
 					data-at-deck
 				>
 					{testimonials.map((testimonial, index) => {
@@ -194,7 +194,7 @@ const formatIndex = (n: number) => String(n + 1).padStart(2, "0");
 								</header>
 
 								<blockquote
-									class="tw-m-0 tw-max-w-[44ch] tw-border-0 tw-border-s-2 tw-border-solid tw-border-brand tw-ps-[var(--spacing-4)] tw-font-heading tw-text-[clamp(1.15rem,1rem+0.65vw,1.48rem)] tw-font-normal tw-leading-[1.58] tw-tracking-[-0.01em] tw-text-ink min-[35.0625rem]:tw-ps-[var(--spacing-5)]"
+									class="tw-m-0 tw-max-w-[44ch] tw-border-0 tw-border-s-2 tw-border-solid tw-border-brand tw-ps-[var(--spacing-4)] tw-font-heading tw-text-[clamp(1.15rem,1rem+0.65vw,1.48rem)] tw-font-normal tw-leading-[1.58] tw-tracking-[-0.01em] tw-text-ink xs:tw-ps-[var(--spacing-5)]"
 									{...testimonial.edit.quote}
 								>
 									<p>“{testimonial.data.quote}”</p>
@@ -217,7 +217,7 @@ const formatIndex = (n: number) => String(n + 1).padStart(2, "0");
 								data-at-prev
 							>
 								<svg
-									class="tw-h-[1.0625rem] tw-w-[1.0625rem]"
+									class="tw-h-[1.06rem] tw-w-[1.06rem]"
 									viewBox="0 0 24 24"
 									fill="none"
 									stroke="currentColor"
@@ -237,7 +237,7 @@ const formatIndex = (n: number) => String(n + 1).padStart(2, "0");
 								data-at-next
 							>
 								<svg
-									class="tw-h-[1.0625rem] tw-w-[1.0625rem]"
+									class="tw-h-[1.06rem] tw-w-[1.06rem]"
 									viewBox="0 0 24 24"
 									fill="none"
 									stroke="currentColor"
@@ -269,7 +269,7 @@ const formatIndex = (n: number) => String(n + 1).padStart(2, "0");
 										id={tabId}
 										role="tab"
 										class:list={[
-											"at-dot tw-h-[0.55rem] tw-w-[0.55rem] tw-cursor-pointer tw-rounded-full tw-border-0 tw-bg-border-strong tw-p-0 hover:tw-bg-ink-secondary focus-visible:tw-outline focus-visible:tw-outline-2 focus-visible:tw-outline-offset-[0.1875rem] focus-visible:tw-outline-brand",
+											"at-dot tw-h-[0.55rem] tw-w-[0.55rem] tw-cursor-pointer tw-rounded-full tw-border-0 tw-bg-border-strong tw-p-0 hover:tw-bg-ink-secondary focus-visible:tw-outline focus-visible:tw-outline-2 focus-visible:tw-outline-offset-[0.2rem] focus-visible:tw-outline-brand",
 											isActive && "is-active",
 										]}
 										aria-selected={isActive ? "true" : "false"}

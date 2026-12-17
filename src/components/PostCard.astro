@@ -57,11 +57,11 @@ const sizes = {
 		`post--${variant}`,
 		"tw-relative tw-flex tw-flex-col tw-min-w-0",
 		variant === "card" &&
-			"tw-p-[var(--card-padding)] tw-rounded-xl tw-bg-surface tw-border tw-border-solid tw-border-border tw-shadow-card hover:tw--translate-y-[0.1875rem] hover:tw-border-surface-mist-border hover:tw-shadow-card-hover motion-reduce:hover:tw-translate-y-0",
+			"tw-p-[var(--card-padding)] tw-rounded-xl tw-bg-surface tw-border tw-border-solid tw-border-border tw-shadow-card hover:tw--translate-y-0.5 hover:tw-border-surface-mist-border hover:tw-shadow-card-hover motion-reduce:hover:tw-translate-y-0",
 		variant === "feature" &&
-			"tw-grid tw-grid-cols-1 min-[56.25625rem]:tw-grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] tw-p-[var(--card-padding)] tw-rounded-xl tw-bg-surface tw-border tw-border-solid tw-border-border tw-shadow-card hover:tw--translate-y-[0.1875rem] hover:tw-border-surface-mist-border hover:tw-shadow-card-hover",
+			"tw-grid tw-grid-cols-1 min-[56.25rem]:tw-grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] tw-p-[var(--card-padding)] tw-rounded-xl tw-bg-surface tw-border tw-border-solid tw-border-border tw-shadow-card hover:tw--translate-y-0.5 hover:tw-border-surface-mist-border hover:tw-shadow-card-hover",
 		variant === "row" &&
-			"tw-grid tw-grid-cols-[minmax(0,1fr)_4.5rem] min-[25.0625rem]:tw-grid-cols-[minmax(0,1fr)_6rem] min-[35.0625rem]:tw-grid-cols-[minmax(0,1fr)_clamp(7.5rem,24%,15rem)] tw-items-start tw-gap-[var(--spacing-3)] min-[25.0625rem]:tw-gap-[var(--spacing-4)] min-[35.0625rem]:tw-gap-[var(--spacing-8)] tw-py-[var(--spacing-6)] min-[35.0625rem]:tw-py-[var(--spacing-8)] tw-rounded-lg",
+			"tw-grid tw-grid-cols-[minmax(0,1fr)_4.5rem] min-[25rem]:tw-grid-cols-[minmax(0,1fr)_6rem] xs:tw-grid-cols-[minmax(0,1fr)_clamp(7.5rem,24%,15rem)] tw-items-start tw-gap-[var(--spacing-3)] min-[25rem]:tw-gap-[var(--spacing-4)] xs:tw-gap-[var(--spacing-8)] tw-py-[var(--spacing-6)] xs:tw-py-[var(--spacing-8)] tw-rounded-lg",
 	]}
 	data-reveal={reveal ? "" : undefined}
 >
@@ -70,9 +70,9 @@ const sizes = {
 		class:list={[
 			"post__media tw-relative tw-block tw-overflow-hidden tw-rounded-lg tw-bg-fill",
 			variant === "card" && "tw-aspect-[16/10]",
-			variant === "feature" && "tw-aspect-[16/9] min-[56.25625rem]:tw-aspect-[4/3]",
+			variant === "feature" && "tw-aspect-[16/9] min-[56.25rem]:tw-aspect-[4/3]",
 			variant === "row" &&
-				"tw-col-start-2 tw-row-start-1 tw-aspect-square min-[35.0625rem]:tw-aspect-[16/10]",
+				"tw-col-start-2 tw-row-start-1 tw-aspect-square xs:tw-aspect-[16/10]",
 		]}
 		tabindex="-1"
 		aria-hidden="true"
@@ -95,7 +95,7 @@ const sizes = {
 		class:list={[
 			"tw-flex tw-flex-1 tw-flex-col tw-min-w-0",
 			variant === "feature" &&
-				"tw-justify-center tw-gap-[var(--spacing-8)] tw-p-[var(--spacing-6)_var(--spacing-4)_var(--spacing-4)] min-[56.25625rem]:tw-p-[clamp(1.5rem,1rem+2vw,3rem)]",
+				"tw-justify-center tw-gap-[var(--spacing-8)] tw-p-[var(--spacing-6)_var(--spacing-4)_var(--spacing-4)] min-[56.25rem]:tw-p-[clamp(1.5rem,1rem+2vw,3rem)]",
 			variant === "row" &&
 				"tw-col-start-1 tw-row-start-1 tw-gap-[var(--spacing-4)] tw-max-w-[44rem]",
 		]}
@@ -136,7 +136,7 @@ const sizes = {
 					variant === "feature" &&
 						"tw-text-[clamp(1.75rem,1.2rem+1.6vw,2.5rem)] tw-leading-[var(--leading-tight)] tw-font-[var(--font-weight-display)] tw-tracking-[var(--tracking-tight)]",
 					variant === "row" &&
-						"tw-text-[length:var(--font-size-lg)] min-[35.0625rem]:tw-text-[length:var(--font-size-xl)] tw-leading-[var(--leading-snug)]",
+						"tw-text-[length:var(--font-size-lg)] xs:tw-text-[length:var(--font-size-xl)] tw-leading-[var(--leading-snug)]",
 				]}
 				id={titleId}
 				{...post.edit.title}
@@ -151,7 +151,7 @@ const sizes = {
 							variant === "feature"
 								? "tw-line-clamp-3 tw-text-[length:var(--font-size-lg)] tw-leading-[var(--leading-normal)]"
 								: variant === "row"
-									? "tw-line-clamp-2 tw-text-[length:var(--font-size-sm)] min-[35.0625rem]:tw-text-[length:var(--font-size-base)] tw-leading-[var(--leading-normal)]"
+									? "tw-line-clamp-2 tw-text-[length:var(--font-size-sm)] xs:tw-text-[length:var(--font-size-base)] tw-leading-[var(--leading-normal)]"
 									: "tw-line-clamp-2 tw-text-[length:var(--font-size-sm)] tw-leading-[var(--leading-normal)]",
 						]}
 						{...post.edit.excerpt}
@@ -231,7 +231,7 @@ const sizes = {
 
 	.post--card:has(.post__link:focus-visible),
 	.post--feature:has(.post__link:focus-visible) {
-		outline-offset: 0.1875rem;
+		outline-offset: 0.2rem;
 	}
 
 	@supports selector(:has(*)) {
@@ -269,7 +269,7 @@ const sizes = {
 		background-image: radial-gradient(
 			circle,
 			var(--color-border-strong) 1px,
-			transparent 0.09375rem
+			transparent 0.1rem
 		);
 		background-size: 0.875rem 0.875rem;
 		mask-image: radial-gradient(ellipse at center, #000 20%, transparent 75%);

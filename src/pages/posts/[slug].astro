@@ -160,7 +160,7 @@ const hasHeadings = (post.data.content ?? []).some(
 				<div class="tw-grid tw-max-w-[52rem] tw-gap-[var(--spacing-4)]">
 					<a
 						href={localizePath("/posts", locale)}
-						class="arrow-link back-link tw-justify-self-start tw-text-on-charcoal-muted hover:tw-text-on-charcoal focus-visible:tw-rounded-sharp focus-visible:tw-outline focus-visible:tw-outline-2 focus-visible:tw-outline-offset-[0.1875rem] focus-visible:tw-outline-on-charcoal"
+						class="arrow-link back-link tw-justify-self-start tw-text-on-charcoal-muted hover:tw-text-on-charcoal focus-visible:tw-rounded-sharp focus-visible:tw-outline focus-visible:tw-outline-2 focus-visible:tw-outline-offset-[0.2rem] focus-visible:tw-outline-on-charcoal"
 					>
 						<svg
 							viewBox="0 0 24 24"
@@ -217,7 +217,7 @@ const hasHeadings = (post.data.content ?? []).some(
 					{
 						post.data.excerpt && (
 							<p
-								class="mtc-lead tw-max-w-[62ch] tw-text-[length:var(--font-size-base)] tw-text-on-charcoal-secondary min-[45.0625rem]:tw-text-[length:var(--font-size-lg)]"
+								class="mtc-lead tw-max-w-[62ch] tw-text-[length:var(--font-size-base)] tw-text-on-charcoal-secondary min-[45rem]:tw-text-[length:var(--font-size-lg)]"
 								{...post.edit.excerpt}
 							>
 								{post.data.excerpt}
@@ -602,7 +602,7 @@ const hasHeadings = (post.data.content ?? []).some(
 	.toc :global(.toc__link) {
 		display: block;
 		margin-inline-start: -1px;
-		padding-block: 0.3125rem;
+		padding-block: 0.31rem;
 		padding-inline: var(--spacing-3) 0;
 		border-inline-start: 0.125rem solid transparent;
 		color: var(--color-text-secondary);
@@ -639,7 +639,7 @@ const hasHeadings = (post.data.content ?? []).some(
 		display: none;
 	}
 
-	@media (max-width: 68.74875rem) {
+	@media (max-width: 68.75rem) {
 		:global(.post-rail:not(:has(.widget))) {
 			display: none;
 		}
@@ -723,7 +723,7 @@ const hasHeadings = (post.data.content ?? []).some(
 	.post-widgets :global(.widget-search__input:focus) {
 		outline: 0.125rem solid transparent;
 		border-color: var(--color-brand);
-		box-shadow: 0 0 0 0.1875rem var(--color-brand-ring);
+		box-shadow: 0 0 0 0.2rem var(--color-brand-ring);
 	}
 
 	.post-widgets :global(.widget-search__button) {
@@ -899,7 +899,7 @@ const hasHeadings = (post.data.content ?? []).some(
 
 	.post-widgets :global(.widget-recent-posts__date) {
 		font-family: var(--font-mono);
-		font-size: 0.6875rem;
+		font-size: 0.69rem;
 		color: var(--color-muted);
 		font-variant-numeric: tabular-nums;
 	}

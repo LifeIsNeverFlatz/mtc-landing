@@ -3,18 +3,18 @@ import { Image } from "emdash/ui";
 import type {
 	PageSectionsEventShowcaseBlock,
 	PageSectionsNewsShowcaseBlock,
-} from "../../../../../emdash-env";
-import PostCard from "../../../../components/PostCard.astro";
-import Band from "../../../../components/ui/Band.astro";
-import ButtonGroup from "../../../../components/ui/ButtonGroup.astro";
-import SectionHeader from "../../../../components/ui/SectionHeader.astro";
-import { getUiCopy, localizePath, normalizeLocale } from "../../../../i18n/index";
-import type { EventEntry, HomePostItem } from "../../types";
+} from "@emdash-env";
+import PostCard from "@/components/PostCard.astro";
+import Band from "@/components/ui/Band.astro";
+import ButtonGroup from "@/components/ui/ButtonGroup.astro";
+import SectionHeader from "@/components/ui/SectionHeader.astro";
+import { getUiCopy, localizePath, normalizeLocale } from "@/i18n/index";
+import type { EventEntry, HomePostItem } from "@/features/home/types";
 import {
 	formatEventDateParts,
 	isExternalHref,
 	type SiteConfigData,
-} from "../../../../utils/site-config";
+} from "@/utils/site-config";
 
 interface Props {
 	newsBlock?: PageSectionsNewsShowcaseBlock | null;

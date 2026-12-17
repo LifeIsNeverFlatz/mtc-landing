@@ -3,12 +3,12 @@ import { Image, PortableText } from "emdash/ui";
 import type {
 	PageSectionsInstitutionIntroBlock,
 	PageSectionsStatsCtaBlock,
-} from "../../../../../emdash-env";
-import Band from "../../../../components/ui/Band.astro";
-import ButtonGroup from "../../../../components/ui/ButtonGroup.astro";
-import { getUiCopy, normalizeLocale } from "../../../../i18n/index";
-import type { SiteConfigData } from "../../../../utils/site-config";
-import { getInitials } from "../../../../utils/site-config";
+} from "@emdash-env";
+import Band from "@/components/ui/Band.astro";
+import ButtonGroup from "@/components/ui/ButtonGroup.astro";
+import { getUiCopy, normalizeLocale } from "@/i18n/index";
+import type { SiteConfigData } from "@/utils/site-config";
+import { getInitials } from "@/utils/site-config";
 
 interface Props {
 	statsBlock?: PageSectionsStatsCtaBlock | null;

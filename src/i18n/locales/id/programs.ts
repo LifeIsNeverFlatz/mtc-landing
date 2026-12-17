@@ -1,4 +1,4 @@
-import type { ProgramsCopy } from "../../types";
+import type { ProgramsCopy } from "@/i18n/types";
 
 export const programsId: ProgramsCopy = {
 	cardCta: "Lihat silabus & prospek",

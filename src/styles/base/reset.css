@@ -1,0 +1,79 @@
+@layer base {
+	*:where(:not([class*="emdash"]):not([class*="ec-"])),
+	*:where(:not([class*="emdash"]):not([class*="ec-"]))::before,
+	*:where(:not([class*="emdash"]):not([class*="ec-"]))::after {
+		box-sizing: border-box;
+	}
+
+	body,
+	h1,
+	h2,
+	h3,
+	h4,
+	h5,
+	h6,
+	p,
+	ul,
+	ol,
+	figure,
+	blockquote,
+	dl,
+	dd {
+		margin: 0;
+	}
+
+	ul,
+	ol {
+		padding: 0;
+	}
+
+	html {
+		scroll-behavior: smooth;
+		-webkit-text-size-adjust: 100%;
+	}
+
+	/*
+	 * Fragment targets clear the sticky header. Not a scroll-padding
+	 * on html: that also applies to the search field inside the
+	 * header, and the page scrolls on every keystroke.
+	 * --header-height is measured by a script in SiteHeader.astro.
+	 */
+	:target {
+		scroll-margin-block-start: calc(
+			var(--header-height, var(--nav-height)) + var(--spacing-6)
+		);
+	}
+
+	body {
+		display: flex;
+		flex-direction: column;
+		min-height: 100vh;
+		font-family: var(--font-body);
+		font-size: var(--font-size-base);
+		line-height: var(--leading-normal);
+		color: var(--color-text);
+		background: var(--color-bg);
+		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
+	}
+
+	main {
+		flex: 1;
+	}
+
+	main:focus {
+		outline: none;
+	}
+
+	img {
+		max-width: 100%;
+		height: auto;
+		display: block;
+	}
+
+	@media (max-width: 640px) {
+		:target {
+			scroll-margin-block-start: var(--spacing-6);
+		}
+	}
+}

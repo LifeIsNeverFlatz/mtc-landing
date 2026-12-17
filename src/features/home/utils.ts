@@ -1,4 +1,4 @@
-import type { PageSectionsBlock } from "../../../emdash-env";
+import type { PageSectionsBlock } from "@emdash-env";
 
 /**
  * Empty default — all landing sections are authored and managed directly in EmDash CMS.

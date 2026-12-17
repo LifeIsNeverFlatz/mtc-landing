@@ -5,19 +5,19 @@ import type {
 	PageSectionsContactSectionBlock,
 	PageSectionsFaqShowcaseBlock,
 	PageSectionsPageHeaderBlock,
-} from "../../../../../emdash-env";
-import CampusMapEmbed from "../../../../components/shared/CampusMapEmbed/index.astro";
-import EditorialPageHeader from "../../../../components/shared/EditorialPageHeader/index.astro";
-import Band from "../../../../components/ui/Band.astro";
-import Button from "../../../../components/ui/Button.astro";
-import SectionHeader from "../../../../components/ui/SectionHeader.astro";
-import { getUiCopy, localizePath, normalizeLocale } from "../../../../i18n/index";
+} from "@emdash-env";
+import CampusMapEmbed from "@/components/shared/CampusMapEmbed/index.astro";
+import EditorialPageHeader from "@/components/shared/EditorialPageHeader/index.astro";
+import Band from "@/components/ui/Band.astro";
+import Button from "@/components/ui/Button.astro";
+import SectionHeader from "@/components/ui/SectionHeader.astro";
+import { getUiCopy, localizePath, normalizeLocale } from "@/i18n/index";
 import {
 	buildWhatsappHref,
 	isExternalHref,
 	type SiteConfigData,
-} from "../../../../utils/site-config";
-import FaqAccordion from "../../../home/components/FaqAccordion/index.astro";
+} from "@/utils/site-config";
+import FaqAccordion from "@/features/home/components/FaqAccordion/index.astro";
 
 type ProgramEntry = ContentEntry<InferCollectionData<"programs">>;
 type FaqEntry = ContentEntry<InferCollectionData<"faqs">>;

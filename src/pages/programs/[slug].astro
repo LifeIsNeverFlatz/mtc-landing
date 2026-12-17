@@ -6,14 +6,14 @@ import {
 	getSeoMeta,
 	getSiteSettingsWithCacheHint,
 } from "emdash";
-import type { ImageValue } from "emdash";
-import type { Program } from "../../../emdash-env";
-import Base from "../../layouts/Base.astro";
-import ProgramDetailModule from "../../features/programs/components/ProgramDetailModule/index.astro";
-import { normalizeLocale } from "../../i18n/index";
-import { getLocalizedCollection } from "../../utils/localized-content";
-import { resolveSiteConfig } from "../../utils/site-config";
-import { resolveBlogSiteIdentity } from "../../utils/site-identity";
+import type { Program } from "@emdash-env";
+import Base from "@/layouts/Base.astro";
+import ProgramDetailModule from "@/features/programs/components/ProgramDetailModule/index.astro";
+import { normalizeLocale } from "@/i18n/index";
+import { getLocalizedCollection } from "@/utils/localized-content";
+import { resolveSiteConfig } from "@/utils/site-config";
+import { resolveOgImageUrl } from "@/utils/og-image";
+import { resolveBlogSiteIdentity } from "@/utils/site-identity";
 
 const locale = normalizeLocale(Astro.currentLocale);
 const slug = decodeSlug(Astro.params.slug);
@@ -95,21 +95,7 @@ const otherPrograms = allProgramsResult.entries
 const siteConfig = resolveSiteConfig(siteConfigResult.entry?.data);
 const { siteTitle } = resolveBlogSiteIdentity(siteSettingsResult.data);
 
-function resolveOgImageUrl(img?: ImageValue | null): string | undefined {
-	if (!img || typeof img !== "object") return undefined;
-	if (typeof img.src === "string" && img.src) {
-		return img.src.startsWith("http")
-			? img.src
-			: `${Astro.url.origin}${img.src}`;
-	}
-	const storageKey =
-		typeof img.meta?.storageKey === "string" ? img.meta.storageKey : img.id;
-	return storageKey
-		? `${Astro.url.origin}/_emdash/api/media/file/${storageKey}`
-		: undefined;
-}
-
-const featuredImageUrl = resolveOgImageUrl(program.data.featured_image);
+const featuredImageUrl = resolveOgImageUrl(program.data.featured_image, Astro.url.origin);
 const seo = getSeoMeta(program, {
 	siteTitle,
 	siteUrl: Astro.url.origin,

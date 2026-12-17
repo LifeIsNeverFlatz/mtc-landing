@@ -8,7 +8,7 @@ import {
 	type InferCollectionData,
 	type TaxonomyTerm,
 } from "emdash";
-import { DEFAULT_LOCALE, normalizeLocale, type AppLocale } from "../i18n/index";
+import { DEFAULT_LOCALE, normalizeLocale, type AppLocale } from "@/i18n/index";
 
 function mergeCacheHints(
 	a?: CacheHint | null,

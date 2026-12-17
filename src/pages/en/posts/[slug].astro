@@ -1,6 +1,6 @@
 ---
 import { decodeSlug, getEmDashEntry } from "emdash";
-import Page from "../../posts/[slug].astro";
+import Page from "@/pages/posts/[slug].astro";
 
 const slug = decodeSlug(Astro.params.slug);
 if (!slug) {

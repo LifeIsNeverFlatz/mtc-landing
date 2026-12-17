@@ -1,19 +1,19 @@
 ---
 import type { ContentEntry, ImageValue, InferCollectionData } from "emdash";
 import { PortableText } from "emdash/ui";
-import type { PageSectionsBlock } from "../../../../../emdash-env";
-import CtaBanner from "../../../../components/shared/CtaBanner/index.astro";
-import EditorialPageHeader from "../../../../components/shared/EditorialPageHeader/index.astro";
-import ProgramCard from "../../../../components/shared/ProgramCard/index.astro";
-import TestimonialShowcase from "../../../../components/shared/TestimonialShowcase/index.astro";
-import Band from "../../../../components/ui/Band.astro";
-import ButtonGroup from "../../../../components/ui/ButtonGroup.astro";
-import SectionHeader from "../../../../components/ui/SectionHeader.astro";
-import type { SiteConfigData } from "../../../../utils/site-config";
-import PartnerGrid from "../../../home/components/PartnerGrid/index.astro";
-import StatsLeadershipSection from "../../../home/components/StatsLeadershipSection/index.astro";
+import type { PageSectionsBlock } from "@emdash-env";
+import CtaBanner from "@/components/shared/CtaBanner/index.astro";
+import EditorialPageHeader from "@/components/shared/EditorialPageHeader/index.astro";
+import ProgramCard from "@/components/shared/ProgramCard/index.astro";
+import TestimonialShowcase from "@/components/shared/TestimonialShowcase/index.astro";
+import Band from "@/components/ui/Band.astro";
+import ButtonGroup from "@/components/ui/ButtonGroup.astro";
+import SectionHeader from "@/components/ui/SectionHeader.astro";
+import type { SiteConfigData } from "@/utils/site-config";
+import PartnerGrid from "@/features/home/components/PartnerGrid/index.astro";
+import StatsLeadershipSection from "@/features/home/components/StatsLeadershipSection/index.astro";
 import VisionMissionSection from "./VisionMissionSection.astro";
-import "../../../../styles/prose.css";
+import "@/styles/prose.css";
 
 type ProgramEntry = ContentEntry<InferCollectionData<"programs">>;
 type PartnerEntry = ContentEntry<InferCollectionData<"partners">>;

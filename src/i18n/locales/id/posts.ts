@@ -1,4 +1,4 @@
-import type { PostsCopy } from "../../types";
+import type { PostsCopy } from "@/i18n/types";
 
 export const postsId: PostsCopy = {
 	kicker: "Berita & Artikel",

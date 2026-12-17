@@ -7,22 +7,22 @@ import type {
 	PageSectionsStatsCtaBlock,
 	PageSectionsNewsShowcaseBlock,
 	PageSectionsEventShowcaseBlock,
-} from "../../../../../emdash-env";
-import Band from "../../../../components/ui/Band.astro";
-import ButtonGroup from "../../../../components/ui/ButtonGroup.astro";
-import SectionHeader from "../../../../components/ui/SectionHeader.astro";
-import CtaBanner from "../../../../components/shared/CtaBanner/index.astro";
-import ProgramCard from "../../../../components/shared/ProgramCard/index.astro";
-import TestimonialShowcase from "../../../../components/shared/TestimonialShowcase/index.astro";
-import FaqAccordion from "../FaqAccordion/index.astro";
-import PartnerGrid from "../PartnerGrid/index.astro";
+} from "@emdash-env";
+import Band from "@/components/ui/Band.astro";
+import ButtonGroup from "@/components/ui/ButtonGroup.astro";
+import SectionHeader from "@/components/ui/SectionHeader.astro";
+import CtaBanner from "@/components/shared/CtaBanner/index.astro";
+import ProgramCard from "@/components/shared/ProgramCard/index.astro";
+import TestimonialShowcase from "@/components/shared/TestimonialShowcase/index.astro";
+import FaqAccordion from "@/features/home/components/FaqAccordion/index.astro";
+import PartnerGrid from "@/features/home/components/PartnerGrid/index.astro";
 import ContactFaqSection from "./ContactFaqSection.astro";
 import GalleryCampusSection from "./GalleryCampusSection.astro";
 import HeroBannerSection from "./HeroBannerSection.astro";
 import NewsEventsSection from "./NewsEventsSection.astro";
 import PathwaySpotlightSection from "./PathwaySpotlightSection.astro";
-import StatsLeadershipSection from "../StatsLeadershipSection/index.astro";
-import type { SiteConfigData } from "../../../../utils/site-config";
+import StatsLeadershipSection from "@/features/home/components/StatsLeadershipSection/index.astro";
+import type { SiteConfigData } from "@/utils/site-config";
 import type {
 	EventEntry,
 	FaqEntry,
@@ -31,7 +31,7 @@ import type {
 	PartnerEntry,
 	ProgramEntry,
 	TestimonialEntry,
-} from "../../types";
+} from "@/features/home/types";
 
 interface Props {
 	sections: PageSectionsBlock[];

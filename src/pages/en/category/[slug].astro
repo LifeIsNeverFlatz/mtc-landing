@@ -1,7 +1,7 @@
 ---
 import { decodeSlug } from "emdash";
-import Page from "../../category/[slug].astro";
-import { getLocalizedTaxonomyTerms } from "../../../utils/localized-content";
+import Page from "@/pages/category/[slug].astro";
+import { getLocalizedTaxonomyTerms } from "@/utils/localized-content";
 
 const slug = decodeSlug(Astro.params.slug);
 const termsResult = await getLocalizedTaxonomyTerms("category", {

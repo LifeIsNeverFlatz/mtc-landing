@@ -11,7 +11,7 @@
     "title": "MTC Internasional",
     "tagline": "Kuliah Singkat, Cepat Kerja — Gerbang Karir Global",
     "logo": {
-      "url": "https://mtcinternasional.com/wp-content/uploads/2024/05/Untitled-design-15.png",
+      "url": "/images/branding/mtc-internasional.png",
       "alt": "MTC Internasional"
     },
     "timezone": "Asia/Makassar",
@@ -2409,9 +2409,9 @@
           "ceo_title": "CEO MTC Internasional",
           "ceo_photo": {
             "$media": {
-              "url": "https://mtcinternasional.com/wp-content/uploads/2025/11/Untitled-design-9.png",
+              "file": "media/home/ceo-i-putu-miasta.webp",
               "alt": "I Putu Miasta, CEO MTC Internasional",
-              "filename": "ceo-i-putu-miasta.png"
+              "filename": "ceo-i-putu-miasta.webp"
             }
           },
           "address": "Jl. Pulau Moyo Gg. Taman Suci, Pedungan, Denpasar Selatan, Kota Denpasar, Bali 80222",
@@ -2488,9 +2488,9 @@
           ],
           "featured_image": {
             "$media": {
-              "url": "https://mtcinternasional.com/wp-content/uploads/2025/12/DSC04000-768x432.jpg",
+              "file": "media/programs/program-culinary.webp",
               "alt": "Praktik dapur profesional Culinary di MTC Internasional",
-              "filename": "program-culinary.jpg"
+              "filename": "program-culinary.webp"
             }
           },
           "duration": "3 Bulan Intensif",
@@ -2549,9 +2549,9 @@
             {
               "image": {
                 "$media": {
-                  "url": "https://mtcinternasional.com/wp-content/uploads/2025/12/DSC04078-1024x576.jpg",
+                  "file": "media/programs/cul-gal-1.webp",
                   "alt": "Sesi plating hidangan siswa Culinary MTC",
-                  "filename": "cul-gal-1.jpg"
+                  "filename": "cul-gal-1.webp"
                 }
               },
               "caption": "Plating & Food Presentation"
@@ -2559,9 +2559,9 @@
             {
               "image": {
                 "$media": {
-                  "url": "https://mtcinternasional.com/wp-content/uploads/2025/12/DSC04000.jpg",
+                  "file": "media/programs/cul-gal-2.webp",
                   "alt": "Praktik memasak di dapur MTC Internasional",
-                  "filename": "cul-gal-2.jpg"
+                  "filename": "cul-gal-2.webp"
                 }
               },
               "caption": "Dapur Praktik Profesional"
@@ -2607,9 +2607,9 @@
           ],
           "featured_image": {
             "$media": {
-              "url": "https://mtcinternasional.com/wp-content/uploads/2025/12/DSC04180-768x432.jpg",
+              "file": "media/programs/program-fb-service.webp",
               "alt": "Praktik pelayanan restoran Food and Beverage Service di MTC Internasional",
-              "filename": "program-fb-service.jpg"
+              "filename": "program-fb-service.webp"
             }
           },
           "duration": "3 Bulan Intensif",
@@ -2668,9 +2668,9 @@
             {
               "image": {
                 "$media": {
-                  "url": "https://mtcinternasional.com/wp-content/uploads/2025/12/DSC03689.jpg",
+                  "file": "media/programs/fb-gal-1.webp",
                   "alt": "Simulasi table set-up restoran F&B Service MTC",
-                  "filename": "fb-gal-1.jpg"
+                  "filename": "fb-gal-1.webp"
                 }
               },
               "caption": "Simulasi Table Set-Up Restoran"
@@ -2678,9 +2678,9 @@
             {
               "image": {
                 "$media": {
-                  "url": "https://mtcinternasional.com/wp-content/uploads/2025/12/DSC03775-1024x576.jpg",
+                  "file": "media/programs/fb-gal-2.webp",
                   "alt": "Praktik penyajian hidangan siswa F&B Service",
-                  "filename": "fb-gal-2.jpg"
+                  "filename": "fb-gal-2.webp"
                 }
               },
               "caption": "Sequence of Service Praktis"
@@ -2726,9 +2726,9 @@
           ],
           "featured_image": {
             "$media": {
-              "url": "https://mtcinternasional.com/wp-content/uploads/2025/12/DSC03973-768x432.jpg",
+              "file": "media/programs/program-housekeeping.webp",
               "alt": "Praktik tata graha Housekeeping di MTC Internasional",
-              "filename": "program-housekeeping.jpg"
+              "filename": "program-housekeeping.webp"
             }
           },
           "duration": "3 Bulan Intensif",
@@ -2783,9 +2783,9 @@
             {
               "image": {
                 "$media": {
-                  "url": "https://mtcinternasional.com/wp-content/uploads/2025/12/DSC03636-1-1024x576.jpg",
+                  "file": "media/programs/hk-gal-1.webp",
                   "alt": "Inspeksi detail kebersihan kamar oleh siswa Housekeeping",
-                  "filename": "hk-gal-1.jpg"
+                  "filename": "hk-gal-1.webp"
                 }
               },
               "caption": "Inspeksi Detail Standar Kamar"
@@ -2793,9 +2793,9 @@
             {
               "image": {
                 "$media": {
-                  "url": "https://mtcinternasional.com/wp-content/uploads/2025/12/DSC03955.jpg",
+                  "file": "media/programs/hk-gal-2.webp",
                   "alt": "Praktik making bed standar hotel di MTC Internasional",
-                  "filename": "hk-gal-2.jpg"
+                  "filename": "hk-gal-2.webp"
                 }
               },
               "caption": "Praktik Making Bed & Tata Graha"
@@ -2817,9 +2817,9 @@
           "quote": "MTC is amazing! The housekeeping training provided me with incredible skills, and the facilities were top-notch. I even got the opportunity to work in Turkey, which made my experience with MTC truly unforgettable and a game-changer for my career!",
           "photo": {
             "$media": {
-              "url": "https://mtcinternasional.com/wp-content/uploads/2025/11/biisma.jpg",
+              "file": "media/testimonials/alumni-bisma.webp",
               "alt": "Foto alumni Bisma",
-              "filename": "alumni-bisma.jpg"
+              "filename": "alumni-bisma.webp"
             }
           },
           "placement_country": "Turki",
@@ -2837,9 +2837,9 @@
           "quote": "Lembaga pelatihan yang bagus bukan cuma ngasih sertifikat, tapi juga skill yang langsung bisa kamu pakai di dunia kerja. Tempat di mana kamu belajar dari praktik nyata, bukan cuma teori doang. Dan di MTC Internasional semua itu ada.",
           "photo": {
             "$media": {
-              "url": "https://mtcinternasional.com/wp-content/uploads/2025/11/herkualinus-jahung-1.jpg",
+              "file": "media/testimonials/alumni-herkualianus.webp",
               "alt": "Foto alumni Herkualianus Jahung",
-              "filename": "alumni-herkualianus.jpg"
+              "filename": "alumni-herkualianus.webp"
             }
           },
           "placement_country": "Hospitality",
@@ -2858,9 +2858,9 @@
           "country": "Cyprus (Eropa)",
           "logo": {
             "$media": {
-              "url": "https://mtcinternasional.com/wp-content/uploads/2025/11/1-1.png",
+              "file": "media/partners/partner-1.webp",
               "alt": "Logo Mitra Casa College Cyprus",
-              "filename": "partner-1.png"
+              "filename": "partner-1.webp"
             }
           },
           "summary": "Jalur pendidikan hospitality berbasis European Credit Transfer System (ECTS), Cruise Ship Hospitality Operations, dan Erasmus+.",
@@ -2878,9 +2878,9 @@
           "country": "Turki",
           "logo": {
             "$media": {
-              "url": "https://mtcinternasional.com/wp-content/uploads/2025/11/2.png",
+              "file": "media/partners/partner-2.webp",
               "alt": "Logo Mitra Tayga Group Turki",
-              "filename": "partner-2.png"
+              "filename": "partner-2.webp"
             }
           },
           "summary": "Grup perhotelan bintang lima dari Turki yang melakukan audit dan verifikasi kualitas langsung di kampus MTC Internasional.",
@@ -2897,9 +2897,9 @@
           "country": "Montenegro (Eropa)",
           "logo": {
             "$media": {
-              "url": "https://mtcinternasional.com/wp-content/uploads/2025/11/3-1.png",
+              "file": "media/partners/partner-3.webp",
               "alt": "Logo Mitra Zenz Global Montenegro",
-              "filename": "partner-3.png"
+              "filename": "partner-3.webp"
             }
           },
           "summary": "Mitra rekrutmen Eropa yang melaksanakan Final Interview langsung untuk penempatan hotel bintang lima di Montenegro.",
@@ -2916,9 +2916,9 @@
           "country": "Indonesia",
           "logo": {
             "$media": {
-              "url": "https://mtcinternasional.com/wp-content/uploads/2025/11/4.png",
+              "file": "media/partners/partner-4.webp",
               "alt": "Logo Mitra P3MI PT Dwi Citra Putra Mandiri",
-              "filename": "partner-4.png"
+              "filename": "partner-4.webp"
             }
           },
           "summary": "Mitra eksklusif P3MI resmi yang mengawal legalitas dokumen, visa kerja, dan kontrak penempatan luar negeri.",
@@ -2935,9 +2935,9 @@
           "country": "Internasional",
           "logo": {
             "$media": {
-              "url": "https://mtcinternasional.com/wp-content/uploads/2025/11/5.png",
+              "file": "media/partners/partner-5.webp",
               "alt": "Logo Mitra Industri MTC 5",
-              "filename": "partner-5.png"
+              "filename": "partner-5.webp"
             }
           },
           "display_order": 5,
@@ -2953,9 +2953,9 @@
           "country": "Internasional",
           "logo": {
             "$media": {
-              "url": "https://mtcinternasional.com/wp-content/uploads/2025/11/6.png",
+              "file": "media/partners/partner-6.webp",
               "alt": "Logo Mitra Industri MTC 6",
-              "filename": "partner-6.png"
+              "filename": "partner-6.webp"
             }
           },
           "display_order": 6,
@@ -2971,9 +2971,9 @@
           "country": "Internasional",
           "logo": {
             "$media": {
-              "url": "https://mtcinternasional.com/wp-content/uploads/2025/11/7-1.png",
+              "file": "media/partners/partner-7.webp",
               "alt": "Logo Mitra Industri MTC 7",
-              "filename": "partner-7.png"
+              "filename": "partner-7.webp"
             }
           },
           "display_order": 7,
@@ -2989,9 +2989,9 @@
           "country": "Internasional",
           "logo": {
             "$media": {
-              "url": "https://mtcinternasional.com/wp-content/uploads/2025/11/8.png",
+              "file": "media/partners/partner-8.webp",
               "alt": "Logo Mitra Industri MTC 8",
-              "filename": "partner-8.png"
+              "filename": "partner-8.webp"
             }
           },
           "display_order": 8,
@@ -3009,9 +3009,9 @@
           "excerpt": "Kerja sama MTC International Bali dan Casa College Cyprus menghadirkan jalur pendidikan hospitality berbasis European Credit Transfer System (ECTS), magang industri, dan Cruise Ship Hospitality.",
           "featured_image": {
             "$media": {
-              "url": "https://mtcinternasional.com/wp-content/uploads/2026/05/foto-1.jpg",
+              "file": "media/posts/post-casa-college.webp",
               "alt": "Kerja sama MTC International Bali dan Casa College Cyprus",
-              "filename": "post-casa-college.jpg"
+              "filename": "post-casa-college.webp"
             }
           },
           "event_location": "Denpasar, Bali & Nicosia, Cyprus",
@@ -3189,9 +3189,9 @@
           "excerpt": "Kampus MTC Internasional Denpasar menerima kunjungan kerja User dan Delegasi Walikota Darwin, Australia untuk memverifikasi kurikulum, fasilitas praktik, dan kesiapan talenta hospitality.",
           "featured_image": {
             "$media": {
-              "url": "https://mtcinternasional.com/wp-content/uploads/2025/12/DSC03596-1.jpg",
+              "file": "media/posts/post-darwin.webp",
               "alt": "Kunjungan Delegasi Walikota Darwin Australia di MTC Internasional",
-              "filename": "post-darwin.jpg"
+              "filename": "post-darwin.webp"
             }
           },
           "event_location": "Denpasar, Bali",
@@ -3286,9 +3286,9 @@
           "excerpt": "General Manager Tayga Group Turki duduk satu meja bersama perwakilan P3MI di kampus MTC Internasional untuk memastikan segitiga pengaman kualitas, user hotel bintang 5, dan legalitas penuh.",
           "featured_image": {
             "$media": {
-              "url": "https://mtcinternasional.com/wp-content/uploads/2025/12/3-400x265.png",
+              "file": "media/posts/post-tayga-turki.webp",
               "alt": "Verifikasi resmi GM Tayga Group Turki dan P3MI di MTC Internasional",
-              "filename": "post-tayga-turki.png"
+              "filename": "post-tayga-turki.webp"
             }
           },
           "event_location": "Denpasar, Bali",
@@ -3382,9 +3382,9 @@
           "excerpt": "Momen krusial Final Interview bersama Zenz Global Montenegro didampingi mitra eksklusif P3MI PT Dwi Citra Putra Mandiri Cabang Denpasar langsung di kampus MTC.",
           "featured_image": {
             "$media": {
-              "url": "https://mtcinternasional.com/wp-content/uploads/2025/12/3-1-400x265.png",
+              "file": "media/posts/post-montenegro.webp",
               "alt": "Final Interview Zenz Global Montenegro di MTC Internasional",
-              "filename": "post-montenegro.png"
+              "filename": "post-montenegro.webp"
             }
           },
           "event_location": "Denpasar, Bali",
@@ -3483,9 +3483,9 @@
           "summary": "Sesi praktik percakapan bahasa Turki lanjutan disertai simulasi presentasi dan wawancara kerja hospitality.",
           "image": {
             "$media": {
-              "url": "https://mtcinternasional.com/wp-content/uploads/2025/12/DSC03876-1.jpg",
+              "file": "media/events/event-turkish-program.webp",
               "alt": "Sesi kelas Turkish Program di MTC Internasional",
-              "filename": "event-turkish-program.jpg"
+              "filename": "event-turkish-program.webp"
             }
           },
           "is_featured": true
@@ -3515,9 +3515,9 @@
           "title": "Standar Tata Graha Kamar",
           "image": {
             "$media": {
-              "url": "https://mtcinternasional.com/wp-content/uploads/2025/12/DSC03955.jpg",
+              "file": "media/programs/hk-gal-2.webp",
               "alt": "Praktik making bed standar hotel di MTC Internasional",
-              "filename": "gal-hk-1.jpg"
+              "filename": "gal-hk-1.webp"
             }
           },
           "caption": "Praktik making bed dan penataan kamar standar hotel bintang lima.",
@@ -3538,9 +3538,9 @@
           "title": "Table Set-Up F&B Service",
           "image": {
             "$media": {
-              "url": "https://mtcinternasional.com/wp-content/uploads/2025/12/DSC03689.jpg",
+              "file": "media/programs/fb-gal-1.webp",
               "alt": "Simulasi table set-up restoran F&B Service",
-              "filename": "gal-fb-1.jpg"
+              "filename": "gal-fb-1.webp"
             }
           },
           "caption": "Simulasi penataan meja fine dining dan layanan tamu restoran.",
@@ -3561,9 +3561,9 @@
           "title": "Dapur Praktik F&B Production (Cookery)",
           "image": {
             "$media": {
-              "url": "https://mtcinternasional.com/wp-content/uploads/2025/12/DSC04000.jpg",
+              "file": "media/programs/cul-gal-2.webp",
               "alt": "Praktik dapur profesional Culinary MTC",
-              "filename": "gal-cul-1.jpg"
+              "filename": "gal-cul-1.webp"
             }
           },
           "caption": "Pelatihan teknik memasak dan koordinasi kerja tim di dapur praktik.",
@@ -3584,9 +3584,9 @@
           "title": "Inspeksi Detail Kebersihan",
           "image": {
             "$media": {
-              "url": "https://mtcinternasional.com/wp-content/uploads/2025/12/DSC03636-1-1024x576.jpg",
+              "file": "media/programs/hk-gal-1.webp",
               "alt": "Inspeksi detail kamar oleh siswa Housekeeping",
-              "filename": "gal-hk-2.jpg"
+              "filename": "gal-hk-2.webp"
             }
           },
           "caption": "Evaluasi standar kebersihan dan kerapian kamar oleh instruktur.",
@@ -3607,9 +3607,9 @@
           "title": "Plating & Food Presentation",
           "image": {
             "$media": {
-              "url": "https://mtcinternasional.com/wp-content/uploads/2025/12/DSC04078-1024x576.jpg",
+              "file": "media/programs/cul-gal-1.webp",
               "alt": "Sesi plating hidangan siswa Culinary",
-              "filename": "gal-cul-2.jpg"
+              "filename": "gal-cul-2.webp"
             }
           },
           "caption": "Latihan presentasi hidangan berstandar restoran hotel bintang lima.",
@@ -3765,9 +3765,9 @@
               "description": "MTC Internasional membentuk kamu menjadi tenaga profesional siap kerja melalui pelatihan vokasi praktik intensif, penguasaan bahasa asing, dan penempatan luar negeri yang resmi serta terverifikasi.",
               "hero_image": {
                 "$media": {
-                  "url": "https://mtcinternasional.com/wp-content/uploads/2025/12/DSC03596-1.jpg",
+                  "file": "media/posts/post-darwin.webp",
                   "alt": "Suasana kampus dan delegasi internasional di MTC Internasional Denpasar",
-                  "filename": "home-hero.jpg"
+                  "filename": "home-hero.webp"
                 }
               },
               "quick_facts": [
@@ -3914,9 +3914,9 @@
               ],
               "image": {
                 "$media": {
-                  "url": "https://mtcinternasional.com/wp-content/uploads/2026/05/foto-1.jpg",
+                  "file": "media/posts/post-casa-college.webp",
                   "alt": "Kerja sama jalur pendidikan internasional MTC Bali dan Casa College Cyprus",
-                  "filename": "home-pathway.jpg"
+                  "filename": "home-pathway.webp"
                 }
               },
               "buttons": [

@@ -1,0 +1,2 @@
+# scripts/load-env.mjs selects the environment before Astro or the CLI runs.
+env = false

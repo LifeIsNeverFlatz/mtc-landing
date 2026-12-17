@@ -5,12 +5,12 @@ import {
 	getSeoMeta,
 	getSiteSettingsWithCacheHint,
 } from "emdash";
-import Base from "../../layouts/Base.astro";
-import EventDetailModule from "../../features/events/components/EventDetailModule/index.astro";
-import { localizePath, normalizeLocale } from "../../i18n/index";
-import { getLocalizedCollection } from "../../utils/localized-content";
-import { resolveSiteConfig } from "../../utils/site-config";
-import { resolveBlogSiteIdentity } from "../../utils/site-identity";
+import Base from "@/layouts/Base.astro";
+import EventDetailModule from "@/features/events/components/EventDetailModule/index.astro";
+import { localizePath, normalizeLocale } from "@/i18n/index";
+import { getLocalizedCollection } from "@/utils/localized-content";
+import { resolveSiteConfig } from "@/utils/site-config";
+import { resolveBlogSiteIdentity } from "@/utils/site-identity";
 
 const locale = normalizeLocale(Astro.currentLocale);
 const slug = decodeSlug(Astro.params.slug);

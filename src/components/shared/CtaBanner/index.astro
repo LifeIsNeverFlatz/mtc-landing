@@ -1,12 +1,12 @@
 ---
-import type { PageSectionsCtaBannerBlock } from "../../../../emdash-env";
-import Band from "../../ui/Band.astro";
-import ButtonGroup from "../../ui/ButtonGroup.astro";
-import { getUiCopy, normalizeLocale } from "../../../i18n/index";
+import type { PageSectionsCtaBannerBlock } from "@emdash-env";
+import Band from "@/components/ui/Band.astro";
+import ButtonGroup from "@/components/ui/ButtonGroup.astro";
+import { getUiCopy, normalizeLocale } from "@/i18n/index";
 import {
 	DEFAULT_SITE_CONFIG_DATA,
 	type CmsButtonItem,
-} from "../../../utils/site-config";
+} from "@/utils/site-config";
 
 interface Props {
 	block?: PageSectionsCtaBannerBlock;

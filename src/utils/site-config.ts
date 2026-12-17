@@ -1,5 +1,5 @@
 import type { ImageValue } from "emdash";
-import type { SiteConfig } from "../../emdash-env";
+import type { SiteConfig } from "@emdash-env";
 
 export interface SiteStatItem {
 	value: string;

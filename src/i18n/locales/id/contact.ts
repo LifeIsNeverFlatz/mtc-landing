@@ -1,4 +1,4 @@
-import type { ContactCopy } from "../../types";
+import type { ContactCopy } from "@/i18n/types";
 
 export const contactId: ContactCopy = {
 	eyebrowFallback: "Hubungi Kami",

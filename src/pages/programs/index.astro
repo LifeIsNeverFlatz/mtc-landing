@@ -3,12 +3,12 @@ import {
 	getEmDashEntry,
 	getSiteSettingsWithCacheHint,
 } from "emdash";
-import Base from "../../layouts/Base.astro";
-import ProgramListModule from "../../features/programs/components/ProgramListModule/index.astro";
-import { normalizeLocale } from "../../i18n/index";
-import { getLocalizedCollection } from "../../utils/localized-content";
-import { resolveSiteConfig } from "../../utils/site-config";
-import { resolveBlogSiteIdentity } from "../../utils/site-identity";
+import Base from "@/layouts/Base.astro";
+import ProgramListModule from "@/features/programs/components/ProgramListModule/index.astro";
+import { normalizeLocale } from "@/i18n/index";
+import { getLocalizedCollection } from "@/utils/localized-content";
+import { resolveSiteConfig } from "@/utils/site-config";
+import { resolveBlogSiteIdentity } from "@/utils/site-identity";
 
 const locale = normalizeLocale(Astro.currentLocale);
 

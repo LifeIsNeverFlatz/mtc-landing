@@ -1,14 +1,14 @@
 ---
 import { Image } from "emdash/ui";
 import type { TaxonomyTerm } from "emdash";
-import type { PageSectionsGalleryShowcaseBlock } from "../../../../../emdash-env";
-import Band from "../../../../components/ui/Band.astro";
-import ButtonGroup from "../../../../components/ui/ButtonGroup.astro";
-import SectionHeader from "../../../../components/ui/SectionHeader.astro";
-import { getUiCopy, normalizeLocale } from "../../../../i18n/index";
-import type { SiteConfigData } from "../../../../utils/site-config";
-import CampusVisitSection from "../../../gallery/components/CampusVisitSection/index.astro";
-import type { HomeGalleryItem } from "../../types";
+import type { PageSectionsGalleryShowcaseBlock } from "@emdash-env";
+import Band from "@/components/ui/Band.astro";
+import ButtonGroup from "@/components/ui/ButtonGroup.astro";
+import SectionHeader from "@/components/ui/SectionHeader.astro";
+import { getUiCopy, normalizeLocale } from "@/i18n/index";
+import type { SiteConfigData } from "@/utils/site-config";
+import CampusVisitSection from "@/features/gallery/components/CampusVisitSection/index.astro";
+import type { HomeGalleryItem } from "@/features/home/types";
 
 interface Props {
 	block: PageSectionsGalleryShowcaseBlock;

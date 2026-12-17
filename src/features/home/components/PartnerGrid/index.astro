@@ -1,12 +1,12 @@
 ---
 import { Image } from "emdash/ui";
-import type { PageSectionsPartnerShowcaseBlock } from "../../../../../emdash-env";
-import Band from "../../../../components/ui/Band.astro";
-import ButtonGroup from "../../../../components/ui/ButtonGroup.astro";
-import SectionHeader from "../../../../components/ui/SectionHeader.astro";
-import { getUiCopy, normalizeLocale } from "../../../../i18n/index";
-import type { SiteConfigData } from "../../../../utils/site-config";
-import type { PartnerEntry } from "../../types";
+import type { PageSectionsPartnerShowcaseBlock } from "@emdash-env";
+import Band from "@/components/ui/Band.astro";
+import ButtonGroup from "@/components/ui/ButtonGroup.astro";
+import SectionHeader from "@/components/ui/SectionHeader.astro";
+import { getUiCopy, normalizeLocale } from "@/i18n/index";
+import type { SiteConfigData } from "@/utils/site-config";
+import type { PartnerEntry } from "@/features/home/types";
 
 interface Props {
 	block: PageSectionsPartnerShowcaseBlock;

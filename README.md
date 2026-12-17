@@ -1,6 +1,8 @@
 # MTC Internasional — EmDash CMS Website
 
-Official website for **LPK Mitra Training Center (MTC) Internasional** (Denpasar, Bali), built with [Astro](https://astro.build/) and [EmDash CMS](https://docs.emdashcms.com/) on Node.js with SQLite and local media storage.
+Official website for **LPK Mitra Training Center (MTC) Internasional** (Denpasar, Bali), built with [Astro](https://astro.build/) and [EmDash CMS](https://docs.emdashcms.com/) on Node.js with SQLite and local or S3-compatible media storage.
+
+Working in `src/`? Start with the [frontend folder guide](./docs/FRONTEND-STRUCTURE.md) for file placement, import aliases, and examples from the site.
 
 ## Active Vocational Programs
 
@@ -76,79 +78,59 @@ Open `http://localhost:4321/_emdash/admin`:
 - **Media Storage:** S3-compatible object storage (`scripts/s3-dated-storage.mjs` wrapping `emdash/storage/s3` with `assets/YYYY/MM/DD/<key>` WITA folder prefixes, plus optional `STORAGE_DRIVER=local` fallback to `./uploads`)
 - **Framework:** Astro + EmDash CMS + Tailwind CSS 3 (`tw-` prefix, Preflight disabled)
 
-## Environment Variables (S3 Storage)
+## Environment, storage and seed
 
-Copy `.env.example` to `.env` and fill in your S3-compatible storage credentials (never commit `.env`):
+See [Environment and seed guide](docs/ENVIRONMENT-AND-SEED.md) for staging, production, SILO, and existing databases.
 
-```env
-S3_ENDPOINT=
-S3_ACCESS_KEY_ID=your-access-key-id
-S3_SECRET_ACCESS_KEY=your-secret-access-key
-S3_BUCKET=your-bucket-name
-S3_BUCKET_NAME=your-bucket-name
-S3_FORCE_PATH_STYLE=true
-S3_REGION=us-east-1
-# Optional: set STORAGE_DRIVER=local to force ./uploads even when S3_* vars are filled
-```
-
-Storage selection (`scripts/storage-env.mjs`) follows these rules in both `astro.config.mjs` and `scripts/seed.mjs`:
-
-1. `STORAGE_DRIVER=local` → always uses local `./uploads` storage (and skips S3 upload during `bun run db:seed`).
-2. `STORAGE_DRIVER=s3` → always uses the S3 adapter (useful when building in CI/Docker where `S3_*` secrets are injected only at runtime).
-3. `STORAGE_DRIVER` unset → validates the 4 required S3 variables (`S3_ENDPOINT`, `S3_BUCKET` or `S3_BUCKET_NAME`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`). If all 4 are filled, S3 is used automatically; if any are empty, it safely falls back to local `./uploads`.
-
-When S3 is active, `scripts/s3-dated-storage.mjs` automatically stores EmDash media objects under `assets/YYYY/MM/DD/<storage_key>` (using 2-digit WITA / `Asia/Makassar` dates decoded deterministically from each ULID key), while keeping the database `storage_key` flat and relative (never storing full URLs) and leaving internal EmDash prefixes (`backups/`, `transfers/`) untouched.
-
-EmDash reads `S3_*` variables at runtime so secrets are never bundled into `dist/`. When running the production Node server directly, load `.env` (for example `node --env-file=.env ./dist/server/entry.mjs`) or inject the environment variables via your hosting/container runtime.
-
-## Getting Started
+For a new development checkout, use Node 24 and Bun. Copy the template once and set a stable development encryption key.
 
 ```bash
 bun install
+cp -n .env.example .env.development
+bunx emdash secrets generate --write .env.development
 bun run db:seed
 bun dev
 ```
 
 Open `http://localhost:4321/_emdash/admin` for the admin UI, and `http://localhost:4321` (Indonesian) or `http://localhost:4321/en` (English) for the site.
 
-### Updating Database Seed (Staging / Existing DB)
-
-EmDash uses `seed/seed.json` during initial setup. Sample entries are only imported if an administrator selects them in the setup wizard. To explicitly apply seed changes to an existing test or staging database, run:
-
-```bash
-bun run db:seed
-```
-
-This runs `node scripts/seed.mjs` (`emdash seed seed/seed.json --on-conflict=update`), and automatically uploads any local media files from `./uploads` to the configured S3 bucket unless `STORAGE_DRIVER=local` is set. To sync existing `./uploads` media to S3 without re-running the database seed, run:
-
-```bash
-bun run db:sync-s3
-```
-
-Back up `data.db` beforehand and restart the server after seeding.
+Set `APP_ENV=development`, `APP_ENV=staging`, or `APP_ENV=production` in the project root `.env` once. Shell and CI overrides take priority. The default is `development`. Set `STORAGE_DRIVER=local` for project uploads or `STORAGE_DRIVER=s3` for SILO. Rebuild after switching drivers. `bun run db:seed` imports media directly into the selected storage. S3 imports need no local upload directory or extra command. Seed skips existing collections and entries by default. Switching drivers does not migrate existing media. For a legacy database with a required `posts.excerpt`, follow the [migration steps](docs/ENVIRONMENT-AND-SEED.md#database-lama).
 
 ## Deploy with Podman and deployd
 
-The staging example follows `LifeIsNeverFlatz/mtc-landing:staging`. Run Compose as the same Linux user that runs the `deployd` instance. The shared deploy script requires `podman-compose` 1.5 or newer.
+Use the shared `webhook-deploy/scripts/podman.sh` with Podman, `catatonit` (for `init: true`) and `podman-compose` 1.5 or newer. Both templates build, recreate and health-check only `web`. They disable the default Redis, API, worker and migration steps and leave unrelated dangling images alone.
 
-1. On the deploy host, check out the `staging` branch at `/srv/mtc-emdash-staging`. Keep the checkout clean. Use separate checkouts, ports, runtime env files, and volumes for each environment.
-2. Create `/etc/deployd/mtc-emdash-staging.app.env` from `.env.example`, readable only by the deploy user. Set `EMDASH_SITE_URL` to the staging HTTPS URL and provide a stable `EMDASH_ENCRYPTION_KEY` (run `bunx emdash secrets generate` for a new site). For S3, put the credentials in this file and set `MTC_MEDIA_DRIVER=s3` in a copy of `deploy/staging.env.example` before installing the instance. Compose selects the adapter at build time; it does not pass credentials into the build.
-3. From the updated `webhook-deploy` checkout, install the instance with `sudo ./scripts/install.sh --instance mtc-emdash-staging --env-file /srv/mtc-emdash-staging/deploy/staging.env.example` (substitute your copy if you changed the defaults). Set up two hostnames in the tunnel: the site points to `http://127.0.0.1:4322`; the webhook hostname points to the deployd port printed by the installer. In GitHub, use the webhook URL ending in `/webhook`, JSON, and only push events.
-4. For the first release without a push, run the following from the app checkout as the deploy user. Use `MTC_MEDIA_DRIVER=s3` on the same command if this environment uses S3.
+| Instance / Compose project | Branch | Site on host | Installer input |
+| --- | --- | --- | --- |
+| mtc-emdash-staging | staging | 127.0.0.1:4322 | [staging](deploy/staging.env.example) |
+| mtc-emdash-production | main | 127.0.0.1:4321 | [production](deploy/production.env.example) |
+
+1. Clone the matching branch into `/srv/<instance>` on the host. Use a clean checkout without a root `.env` because the shared script sources it and can override instance settings. For existing installations, preserve the Compose project name and volume.
+2. From the **webhook-deploy** checkout, install the desired instance with its existing Linux deploy user. For example, to prepare staging before accepting pushes, run
 
    ```sh
-   MTC_RUNTIME_ENV_FILE=/etc/deployd/mtc-emdash-staging.app.env MTC_PORT=4322 \
-     podman compose -p mtc-emdash-staging up -d --build
+   sudo ./scripts/install.sh --no-start --instance mtc-emdash-staging \
+     --env-file /srv/mtc-emdash-staging/deploy/staging.env.example
+   ```
+
+3. Create `/etc/deployd/mtc-emdash-staging.app.env` from [.env.example](.env.example) owned by the deploy user with mode 600. Set the HTTPS site URL, stable encryption key, `STORAGE_DRIVER=s3` and [SILO settings](docs/ENVIRONMENT-AND-SEED.md#silo-dan-docker). Keep these separate from the generated `/etc/deployd/mtc-emdash-staging.env` containing the webhook secret. The template uses the app file for both Compose interpolation and runtime. Only the storage driver goes into the image build.
+4. Start the instance with `sudo systemctl enable --now deployd@mtc-emdash-staging`. Route the webhook hostname to the installer’s listen port and configure GitHub to send JSON push events to `/webhook` with the generated secret. Point the site tunnel to the site port in the table. For production substitute `mtc-emdash-production` and `production.env.example` throughout.
+5. For a first release without a push, run these commands from the staging checkout as the deploy user. Use the same provider as deployd.
+
+   ```sh
+   export APP_ENV=staging MTC_PORT=4322
+   export COMPOSE_ENV_FILE=/etc/deployd/mtc-emdash-staging.app.env
+   podman compose --env-file "$COMPOSE_ENV_FILE" -p mtc-emdash-staging up -d --build web
    curl -fsS http://127.0.0.1:4322/_emdash/api/health
    ```
 
-For a new database, complete setup at `/_emdash/admin` over the staging HTTPS hostname and include sample content if you want the entries from `seed/seed.json`. Keep setup access restricted to the operator until the first admin account exists. Then verify a CMS-backed page such as `/programs/food-and-beverage-production` and open a media URL before routing public traffic.
+For a new installation, restrict site access until the first admin account exists. To import the bundled content and media, follow the [one-time seed instructions](docs/ENVIRONMENT-AND-SEED.md#menjalankan-seed-di-volume-docker) with the same project name and app file. Complete setup at `/_emdash/admin` and verify a CMS page and an image before opening public access.
 
 The `cms-data` volume keeps `data.db` and local `uploads/` across container replacements. If this environment already has CMS data, restore a backup of the database and matching media into the new deployment **before** first start, preserving the encryption key and storage mode. See [EmDash backups](https://docs.emdashcms.com/guides/backups/). Do not remove the volume or run `db:seed` on every push. On deploy failure, `deployd` rolls back the Git checkout only; it does not restore the previous image or database.
 
 ### Updating Bun for container builds
 
-`BUN_VERSION` at the top of `Containerfile` pins Bun for deploys. To try an exact version from the [Bun releases](https://github.com/oven-sh/bun/releases) without editing the file, run `podman build --target bun --build-arg BUN_VERSION=<version> -f Containerfile .` from the project root, replacing `<version>` with the tag. This checks only the Bun image. To upgrade, change the pinned value and deploy to staging through deployd. Check that the `web` image builds with `bun install --frozen-lockfile` and that `/_emdash/api/health` returns `200` before promoting the change.
+`BUN_VERSION` at the top of `Dockerfile` pins Bun for deploys. To try an exact version from the [Bun releases](https://github.com/oven-sh/bun/releases) without editing the file, run `podman build --target bun --build-arg BUN_VERSION=<version> -f Dockerfile .` from the project root, replacing `<version>` with the tag. This checks only the Bun image. To upgrade, change the pinned value and deploy to staging through deployd. Check that the `web` image builds with `bun install --frozen-lockfile` and that `/_emdash/api/health` returns `200` before promoting the change.
 
 The new tag selects a different build image; deployd still reuses its Bun package cache. Leave `bun.lock` unchanged unless dependencies also need updating. `bun upgrade` on the host does not change the container build, and the running app still uses Node.js.
 

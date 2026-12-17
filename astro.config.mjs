@@ -4,9 +4,9 @@ import react from "@astrojs/react";
 import { defineConfig, fontProviders } from "astro/config";
 import emdash, { local } from "emdash/astro";
 import { sqlite } from "emdash/db";
-import { loadDotEnv, resolveStorageMode } from "./scripts/storage-env.mjs";
+import "./scripts/load-env.mjs";
+import { resolveStorageMode } from "./scripts/storage-env.mjs";
 
-loadDotEnv();
 const storageMode = resolveStorageMode();
 const datedS3Entrypoint = fileURLToPath(
 	new URL("./scripts/s3-dated-storage.mjs", import.meta.url),
@@ -19,7 +19,7 @@ const storage =
 			})
 		: {
 				entrypoint: datedS3Entrypoint,
-				config: storageMode.bucket ? { bucket: storageMode.bucket } : {},
+				config: {},
 			};
 
 export default defineConfig({
@@ -62,7 +62,7 @@ export default defineConfig({
 			provider: fontProviders.google(),
 			name: "Onest",
 			cssVariable: "--font-body",
-			weights: [400, 500, 600, 700],
+			weights: [400, 500, 600, 700, 900],
 			fallbacks: ["sans-serif"],
 		},
 		{

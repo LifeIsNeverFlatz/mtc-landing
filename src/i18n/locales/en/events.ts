@@ -1,4 +1,4 @@
-import type { EventsCopy } from "../../types";
+import type { EventsCopy } from "@/i18n/types";
 
 export const eventsEn: EventsCopy = {
 	navLabel: "Events",

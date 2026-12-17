@@ -1,20 +1,20 @@
 ---
 import type { ContentEntry, InferCollectionData } from "emdash";
 import { Image, PortableText } from "emdash/ui";
-import Breadcrumbs from "../../../../components/shared/Breadcrumbs/index.astro";
-import CtaBanner from "../../../../components/shared/CtaBanner/index.astro";
-import ProgramCard from "../../../../components/shared/ProgramCard/index.astro";
-import TestimonialShowcase from "../../../../components/shared/TestimonialShowcase/index.astro";
-import Band from "../../../../components/ui/Band.astro";
-import Button from "../../../../components/ui/Button.astro";
-import SectionHeader from "../../../../components/ui/SectionHeader.astro";
-import { getUiCopy, localizePath, normalizeLocale } from "../../../../i18n/index";
+import Breadcrumbs from "@/components/shared/Breadcrumbs/index.astro";
+import CtaBanner from "@/components/shared/CtaBanner/index.astro";
+import ProgramCard from "@/components/shared/ProgramCard/index.astro";
+import TestimonialShowcase from "@/components/shared/TestimonialShowcase/index.astro";
+import Band from "@/components/ui/Band.astro";
+import Button from "@/components/ui/Button.astro";
+import SectionHeader from "@/components/ui/SectionHeader.astro";
+import { getUiCopy, localizePath, normalizeLocale } from "@/i18n/index";
 import {
 	buildWhatsappHref,
 	isExternalHref,
 	type SiteConfigData,
-} from "../../../../utils/site-config";
-import "../../../../styles/prose.css";
+} from "@/utils/site-config";
+import "@/styles/prose.css";
 
 type ProgramEntry = ContentEntry<InferCollectionData<"programs">>;
 type TestimonialEntry = ContentEntry<InferCollectionData<"testimonials">>;

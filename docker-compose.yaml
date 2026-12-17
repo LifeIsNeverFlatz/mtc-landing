@@ -1,11 +1,14 @@
 services:
   web:
+    init: true
     build:
       context: .
-      dockerfile: Containerfile
+      dockerfile: Dockerfile
       args:
-        STORAGE_DRIVER: ${MTC_MEDIA_DRIVER:-local}
-    env_file: ${MTC_RUNTIME_ENV_FILE:-.env}
+        STORAGE_DRIVER: ${STORAGE_DRIVER:-local}
+    env_file: ${COMPOSE_ENV_FILE:-${MTC_RUNTIME_ENV_FILE:-.env}}
+    environment:
+      APP_ENV: ${APP_ENV:-development}
     ports:
       - "127.0.0.1:${MTC_PORT:-4321}:4321"
     volumes:

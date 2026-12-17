@@ -1,4 +1,4 @@
-import type { GalleryCopy } from "../../types";
+import type { GalleryCopy } from "@/i18n/types";
 
 export const galleryEn: GalleryCopy = {
 	allFilter: "All",

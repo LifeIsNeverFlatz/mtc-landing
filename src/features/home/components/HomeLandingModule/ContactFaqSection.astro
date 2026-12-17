@@ -1,11 +1,11 @@
 ---
-import type { PageSectionsContactSectionBlock } from "../../../../../emdash-env";
-import Band from "../../../../components/ui/Band.astro";
-import FaqAccordion from "../FaqAccordion/index.astro";
-import { getUiCopy, localizePath, normalizeLocale } from "../../../../i18n/index";
-import type { SiteConfigData } from "../../../../utils/site-config";
-import { buildWhatsappHref, isExternalHref } from "../../../../utils/site-config";
-import type { FaqEntry, ProgramEntry } from "../../types";
+import type { PageSectionsContactSectionBlock } from "@emdash-env";
+import Band from "@/components/ui/Band.astro";
+import FaqAccordion from "@/features/home/components/FaqAccordion/index.astro";
+import { getUiCopy, localizePath, normalizeLocale } from "@/i18n/index";
+import type { SiteConfigData } from "@/utils/site-config";
+import { buildWhatsappHref, isExternalHref } from "@/utils/site-config";
+import type { FaqEntry, ProgramEntry } from "@/features/home/types";
 
 interface Props {
 	block: PageSectionsContactSectionBlock;

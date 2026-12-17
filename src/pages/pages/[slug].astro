@@ -6,15 +6,15 @@ import {
 	getSiteSettingsWithCacheHint,
 } from "emdash";
 import { PortableText } from "emdash/ui";
-import CtaBanner from "../../components/shared/CtaBanner/index.astro";
-import EditorialPageHeader from "../../components/shared/EditorialPageHeader/index.astro";
-import Band from "../../components/ui/Band.astro";
-import SectionHeader from "../../components/ui/SectionHeader.astro";
-import Base from "../../layouts/Base.astro";
-import { localizePath, normalizeLocale } from "../../i18n/index";
-import { resolveSiteConfig } from "../../utils/site-config";
-import { resolveBlogSiteIdentity } from "../../utils/site-identity";
-import "../../styles/prose.css";
+import CtaBanner from "@/components/shared/CtaBanner/index.astro";
+import EditorialPageHeader from "@/components/shared/EditorialPageHeader/index.astro";
+import Band from "@/components/ui/Band.astro";
+import SectionHeader from "@/components/ui/SectionHeader.astro";
+import Base from "@/layouts/Base.astro";
+import { localizePath, normalizeLocale } from "@/i18n/index";
+import { resolveSiteConfig } from "@/utils/site-config";
+import { resolveBlogSiteIdentity } from "@/utils/site-identity";
+import "@/styles/prose.css";
 
 const CANONICAL_PAGE_REDIRECTS: Record<string, string> = {
 	home: "/",

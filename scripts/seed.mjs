@@ -1,157 +1,130 @@
-import { spawnSync } from "node:child_process";
-import fs from "node:fs";
-import path from "node:path";
-import { DatabaseSync } from "node:sqlite";
-import { createStorage } from "./s3-dated-storage.mjs";
-import { loadDotEnv, resolveStorageMode } from "./storage-env.mjs";
+import "./load-env.mjs";
+import { access, constants, readFile, realpath, stat } from "node:fs/promises";
+import { dirname, isAbsolute, relative, resolve, sep } from "node:path";
+import { parseArgs } from "node:util";
+import { OptionsRepository } from "emdash";
+import { runMigrations } from "emdash/db";
+import { createDialect } from "emdash/db/sqlite";
+import { applySeed, validateSeed } from "emdash/seed";
+import { createStorage as createLocalStorage } from "emdash/storage/local";
+import { Kysely } from "kysely";
+import { createStorage as createS3Storage } from "./s3-dated-storage.mjs";
+import { resolveStorageMode } from "./storage-env.mjs";
 
-const ROOT = process.cwd();
-const UPLOADS_DIR = path.resolve(ROOT, "uploads");
-const DB_PATH = path.resolve(ROOT, "data.db");
-const ENV_PATH = path.resolve(ROOT, ".env");
+const { values: args } = parseArgs({
+	options: {
+		cwd: { type: "string", default: process.cwd() },
+		database: { type: "string", short: "d", default: "data.db" },
+		validate: { type: "boolean" },
+		content: { type: "boolean", default: true },
+		"on-conflict": { type: "string", default: "skip" },
+		"skip-media": { type: "boolean" },
+		"uploads-dir": { type: "string", default: "uploads" },
+		"media-base-url": { type: "string", default: "/_emdash/api/media/file" },
+	},
+	allowNegative: true,
+});
 
-function guessContentType(filename) {
-	const ext = path.extname(filename).toLowerCase();
-	switch (ext) {
-		case ".jpg":
-		case ".jpeg":
-			return "image/jpeg";
-		case ".png":
-			return "image/png";
-		case ".webp":
-			return "image/webp";
-		case ".avif":
-			return "image/avif";
-		case ".svg":
-			return "image/svg+xml";
-		default:
-			return "application/octet-stream";
-	}
-}
-
-/** Collect media files to sync from `data.db` (`media` table) plus any extra files in `./uploads`. */
-function collectLocalMediaFiles() {
-	const filesByKey = new Map();
-
-	if (fs.existsSync(DB_PATH)) {
-		const db = new DatabaseSync(DB_PATH, { readOnly: true });
-		try {
-			const rows = db
-				.prepare(
-					"SELECT storage_key, mime_type FROM media WHERE storage_key IS NOT NULL AND storage_key != ''",
-				)
-				.all();
-			for (const row of rows) {
-				const storageKey = String(row.storage_key);
-				const filePath = path.join(UPLOADS_DIR, storageKey);
-				if (fs.existsSync(filePath) && fs.statSync(filePath).isFile()) {
-					filesByKey.set(storageKey, {
-						filePath,
-						contentType: row.mime_type || guessContentType(storageKey),
-					});
-				}
-			}
-		} finally {
-			db.close();
-		}
-	}
-
-	if (fs.existsSync(UPLOADS_DIR)) {
-		for (const entry of fs.readdirSync(UPLOADS_DIR, { withFileTypes: true })) {
-			if (!entry.isFile()) continue;
-			if (!filesByKey.has(entry.name)) {
-				filesByKey.set(entry.name, {
-					filePath: path.join(UPLOADS_DIR, entry.name),
-					contentType: guessContentType(entry.name),
-				});
-			}
-		}
-	}
-
-	return filesByKey;
-}
-
-async function syncUploadsToS3() {
-	const mode = resolveStorageMode();
-
+function seedStorage(mode) {
 	if (mode.driver === "local") {
-		console.log(
-			`[seed] Using local storage (${mode.reason}) — skipping S3 media upload (media remains in ./uploads).`,
-		);
-		return;
-	}
-
-	if (!mode.hasCompleteS3Config) {
-		console.log(
-			`[seed] S3 credentials incomplete (missing: ${mode.missingS3Keys.join(", ")}) — skipping S3 media upload (media remains in ./uploads).`,
-		);
-		return;
-	}
-
-	if (!process.env.S3_BUCKET && mode.bucket) {
-		process.env.S3_BUCKET = mode.bucket;
-	}
-
-	const { endpoint, bucket } = mode;
-
-	const files = collectLocalMediaFiles();
-	if (files.size === 0) {
-		console.log("[seed] No local media files found in ./uploads to sync to S3.");
-		return;
-	}
-
-	const storage = createStorage({ bucket });
-
-	console.log(
-		`[seed] Syncing ${files.size} media file(s) from ./uploads to S3 bucket "${bucket}" (${endpoint}) under assets/YYYY/MM/DD/...`,
-	);
-
-	let uploaded = 0;
-	let skipped = 0;
-
-	for (const [storageKey, { filePath, contentType }] of files) {
-		const alreadyExists = await storage.exists(storageKey);
-		if (alreadyExists) {
-			skipped += 1;
-			continue;
-		}
-		const body = fs.readFileSync(filePath);
-		await storage.upload({
-			key: storageKey,
-			body,
-			contentType,
-			cacheControl: "public, max-age=31536000, immutable",
+		return createLocalStorage({
+			directory: resolve(args.cwd, args["uploads-dir"]),
+			baseUrl: args["media-base-url"],
 		});
-		uploaded += 1;
 	}
-
-	console.log(
-		`[seed] S3 sync complete: ${uploaded} uploaded, ${skipped} already present in "${bucket}".`,
-	);
+	if (!mode.hasCompleteS3Config) {
+		throw new Error(`Missing S3 configuration: ${mode.missingS3Keys.join(", ")}`);
+	}
+	return createS3Storage({ bucket: mode.bucket });
 }
 
-loadDotEnv(ENV_PATH);
-
-const extraArgs = process.argv.slice(2);
-const s3Only = extraArgs.includes("--s3-only");
-const passthroughArgs = extraArgs.filter((arg) => arg !== "--s3-only");
-
-if (!s3Only) {
-	const emdashBin = path.resolve(ROOT, "node_modules/.bin/emdash");
-	const seedArgs = [
-		emdashBin,
-		"seed",
-		"seed/seed.json",
-		"--on-conflict=update",
-		...passthroughArgs,
-	];
-	const res = spawnSync(process.execPath, seedArgs, {
-		stdio: "inherit",
-		env: process.env,
-	});
-	if (res.status !== 0) {
-		process.exit(res.status ?? 1);
+// EmDash treats unreadable media as optional. Check our local sources before writing.
+async function checkFiles(value, base) {
+	if (!value || typeof value !== "object") return;
+	const file = value.$media?.file;
+	if (file) {
+		const target = await realpath(resolve(base, file));
+		const path = relative(base, target);
+		if (isAbsolute(file) || isAbsolute(path) || path === ".." || path.startsWith(`..${sep}`)) {
+			throw new Error(`Invalid seed media path: ${file}`);
+		}
+		if (!(await stat(target)).isFile()) throw new Error(`Expected a media file: ${file}`);
+		await access(target, constants.R_OK);
 	}
+	for (const child of Object.values(value)) await checkFiles(child, base);
 }
 
-await syncUploadsToS3();
+async function main() {
+	const onConflict = args["on-conflict"];
+	if (!["skip", "update", "error"].includes(onConflict)) {
+		throw new Error("--on-conflict must be skip, update or error");
+	}
+	const seedPath = resolve(import.meta.dirname, "../seed/seed.json");
+	const seed = JSON.parse(await readFile(seedPath, "utf8"));
+	const validation = validateSeed(seed);
+	for (const warning of validation.warnings) console.warn(warning);
+	if (!validation.valid) throw new Error(validation.errors.join("\n"));
+	const mediaBasePath = await realpath(dirname(seedPath));
+	const skipMediaDownload = args["skip-media"] || !args.content;
+	if (!skipMediaDownload) await checkFiles(seed, mediaBasePath);
+	if (args.validate) {
+		console.log("[seed] Validation passed");
+		return;
+	}
+
+	const mode = resolveStorageMode();
+	const storage = skipMediaDownload ? undefined : seedStorage(mode);
+	const url = resolve(args.cwd, args.database);
+	console.log(`[seed] Database: ${url} | Media: ${storage ? mode.driver : "skipped"}`);
+	const db = new Kysely({ dialect: createDialect({ url }) });
+	const uploaded = [];
+	let uploadError;
+	let result;
+	try {
+		await runMigrations(db);
+		result = await db.transaction().execute(async (trx) => {
+			// Match the explicit EmDash CLI seed marker so setup won't auto-seed again.
+			if (seed.collections?.length) await new OptionsRepository(trx).set("emdash:seed_complete", true);
+			const result = await applySeed(trx, seed, {
+				includeContent: args.content,
+				onConflict,
+				mediaBasePath,
+				skipMediaDownload,
+				storage: storage && {
+					// applySeed catches upload errors as warnings. Preserve the first failure.
+					async upload(options) {
+						if (uploadError) throw uploadError;
+						try {
+							const saved = await storage.upload(options);
+							uploaded.push(options.key);
+							return saved;
+						} catch (error) {
+							uploadError = error;
+							throw error;
+						}
+					},
+				},
+			});
+			if (uploadError) throw uploadError;
+			return result;
+		});
+	} catch (error) {
+		for (const key of uploaded) {
+			try {
+				await storage.delete(key);
+			} catch {
+				console.warn(`[seed] Could not clean up new upload: ${key}`);
+			}
+		}
+		throw error;
+	} finally {
+		await db.destroy();
+	}
+	console.log("[seed] Content", result.content, "Media", result.media);
+}
+
+main().catch((error) => {
+	const cause = error.cause;
+	console.error("[seed] Failed:", error.message, cause?.code ?? cause?.name ?? "", cause?.hostname ?? "");
+	process.exitCode = 1;
+});

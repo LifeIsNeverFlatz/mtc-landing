@@ -1,4 +1,4 @@
-import type { CommonCopy } from "../../types";
+import type { CommonCopy } from "@/i18n/types";
 
 export const commonId: CommonCopy = {
 	nav: {

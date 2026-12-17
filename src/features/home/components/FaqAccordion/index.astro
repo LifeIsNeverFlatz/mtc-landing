@@ -1,6 +1,6 @@
 ---
 import { PortableText } from "emdash/ui";
-import type { FaqEntry } from "../../types";
+import type { FaqEntry } from "@/features/home/types";
 
 interface Props {
 	faqs: FaqEntry[];
@@ -58,3 +58,172 @@ function resolveFaqAnchorId(faq: FaqEntry): string | undefined {
 		))
 	}
 </div>
+
+<style>
+	.mtc-accordion {
+		display: block;
+		border-top: 1px solid var(--color-border-strong);
+	}
+
+	.mtc-accordion details {
+		background: transparent;
+		border: 0;
+		border-bottom: 1px solid var(--color-border);
+		border-radius: 0;
+		box-shadow: none;
+		transition: border-color var(--transition-fast);
+	}
+
+	.mtc-accordion details[open] {
+		border-bottom-color: var(--color-border-strong);
+	}
+
+	.mtc-accordion summary {
+		list-style: none;
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr) 1.5rem;
+		align-items: center;
+		gap: var(--spacing-4);
+		padding: var(--spacing-5) 0;
+		font-size: clamp(0.96875rem, 0.92rem + 0.16vw, 1.0625rem);
+		font-weight: 500;
+		line-height: var(--leading-snug);
+		color: var(--color-text);
+		cursor: pointer;
+		transition: color var(--transition-fast);
+	}
+
+	.mtc-accordion summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.mtc-accordion summary:hover {
+		color: var(--color-brand);
+	}
+
+	.mtc-accordion summary:focus-visible {
+		outline: 2px solid var(--color-brand);
+		outline-offset: 2px;
+		border-radius: var(--radius-sharp);
+	}
+
+	.mtc-accordion details[open] > summary {
+		color: var(--color-brand);
+	}
+
+	.mtc-accordion__num {
+		min-width: 1.5rem;
+		color: var(--color-muted);
+		font-weight: 500;
+		transition: color var(--transition-fast);
+	}
+
+	.mtc-accordion summary:hover .mtc-accordion__num,
+	.mtc-accordion details[open] > summary .mtc-accordion__num {
+		color: var(--color-brand);
+	}
+
+	.mtc-accordion__question {
+		min-width: 0;
+		overflow-wrap: break-word;
+	}
+
+	.mtc-accordion__icon {
+		display: grid;
+		place-items: center;
+		width: 1.5rem;
+		height: 1.5rem;
+		border: 0;
+		border-radius: 0;
+		background: transparent;
+		color: var(--color-text-secondary);
+		flex-shrink: 0;
+		transition: color var(--transition-fast);
+	}
+
+	.mtc-accordion__icon svg {
+		width: 15px;
+		height: 15px;
+	}
+
+	.mtc-accordion summary:hover .mtc-accordion__icon,
+	.mtc-accordion details[open] .mtc-accordion__icon {
+		color: var(--color-brand);
+	}
+
+	.mtc-accordion__icon-v {
+		transform-box: fill-box;
+		transform-origin: center;
+	}
+
+	.mtc-accordion details[open] .mtc-accordion__icon-v {
+		opacity: 0;
+		transform: rotate(90deg) scaleY(0);
+	}
+
+	.mtc-accordion details::details-content {
+		interpolate-size: allow-keywords;
+		overflow: clip;
+		contain: layout;
+	}
+
+	.mtc-accordion details:not([open])::details-content {
+		block-size: 0;
+	}
+
+	.mtc-accordion__body {
+		padding: 0 var(--spacing-8) var(--spacing-6) calc(1.5rem + var(--spacing-4));
+		max-width: 66ch;
+		font-size: var(--font-size-sm);
+		line-height: var(--leading-relaxed);
+		color: var(--color-text-secondary);
+	}
+
+	.mtc-accordion__body :global(p + p) {
+		margin-top: var(--spacing-3);
+	}
+
+	.mtc-accordion__body :global(a) {
+		color: var(--color-brand);
+	}
+
+	@media (max-width: 640px) {
+		.mtc-accordion summary {
+			gap: var(--spacing-3);
+			padding: var(--spacing-4) 0;
+		}
+
+		.mtc-accordion__body {
+			padding: 0 0 var(--spacing-5) 0;
+		}
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.mtc-accordion__icon-v {
+			transition:
+				transform 200ms var(--ease-out),
+				opacity 160ms var(--ease-out);
+		}
+
+		.mtc-accordion details::details-content {
+			transition: block-size, content-visibility, display;
+			transition-duration: 250ms;
+			transition-timing-function: var(--ease-out);
+			transition-behavior: allow-discrete;
+		}
+	}
+
+	@media (forced-colors: active) {
+		.mtc-accordion {
+			border-top: 1px solid CanvasText;
+		}
+
+		.mtc-accordion details {
+			border-bottom: 1px solid CanvasText;
+		}
+
+		.mtc-accordion details[open] .mtc-accordion__icon {
+			color: Highlight;
+		}
+	}
+</style>

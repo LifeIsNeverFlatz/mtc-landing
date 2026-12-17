@@ -1,6 +1,6 @@
 ---
 import type { ContentEntry, InferCollectionData } from "emdash";
-import { buildWhatsappHref } from "../../../../utils/site-config";
+import { buildWhatsappHref } from "@/utils/site-config";
 
 type ProgramEntry = ContentEntry<InferCollectionData<"programs">>;
 
@@ -471,6 +471,75 @@ const fallbackWaHref = buildWhatsappHref(whatsappNumber);
 </script>
 
 <style>
+	.mtc-form-box {
+		background: var(--color-surface);
+		border: 1px solid var(--color-border);
+		border-top: 3px solid var(--color-brand);
+		padding: clamp(1.5rem, 3vw, 2.5rem);
+		display: grid;
+		gap: var(--spacing-5);
+	}
+
+	.mtc-form-row {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--spacing-4);
+	}
+
+	.mtc-field {
+		display: grid;
+		gap: var(--spacing-2);
+	}
+
+	.mtc-field label {
+		font-size: var(--font-size-xs);
+		font-weight: 600;
+		color: var(--color-text);
+	}
+
+	.mtc-field input,
+	.mtc-field select,
+	.mtc-field textarea {
+		width: 100%;
+		min-height: 2.75rem;
+		padding: 0.6rem 0.85rem;
+		border: 1px solid var(--color-border-strong);
+		border-radius: var(--radius-sharp);
+		background: var(--color-bg);
+		color: var(--color-text);
+		font-family: var(--font-body);
+		font-size: var(--font-size-sm);
+		transition:
+			border-color var(--transition-fast),
+			box-shadow var(--transition-fast);
+	}
+
+	.mtc-field textarea {
+		min-height: 6.5rem;
+		resize: vertical;
+	}
+
+	.mtc-field input:focus,
+	.mtc-field select:focus,
+	.mtc-field textarea:focus {
+		outline: 2px solid transparent;
+		border-color: var(--color-brand);
+		box-shadow: 0 0 0 3px var(--color-brand-ring);
+	}
+
+	.mtc-form-msg {
+		padding: var(--spacing-3) var(--spacing-4);
+		background: var(--surface-mist);
+		font-size: var(--font-size-sm);
+		color: var(--color-text);
+	}
+
+	@media (max-width: 680px) {
+		.mtc-form-row {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+
 	.contact-form-card {
 		border-radius: var(--radius-xl);
 		border: 1px solid var(--color-border);

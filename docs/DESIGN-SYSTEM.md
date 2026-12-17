@@ -1,12 +1,7 @@
 # Design System — MTC Internasional (*Swiss Editorial Hospitality*)
 
-> **Sumber Kebenaran Desain (Visual & UI Specification)** untuk proyek `mtc-landing` (`mtc-emdash`).
-> Disusun berdasarkan sinkronisasi menyeluruh atas seluruh dokumen proyek:
-> - [AGENTS.md](../AGENTS.md) & [README.md](../README.md) (aturan arsitektur, token, Tailwind `tw-`, dan batasan template EmDash)
-> - [analisa.md](./analisa.md) (identitas pesan, dual audiens calon siswa + orang tua, dan kualitas konten)
-> - [structru-emdashcms.md](./structru-emdashcms.md) (9 collections & 14 `blockTypes` EmDash CMS)
-> - [reason.md](./reason.md) (arah visual *Swiss Editorial Hospitality*)
-> - Implementasi eksisting di [tokens.css](../src/styles/tokens.css), [theme.css](../src/styles/theme.css), [prose.css](../src/styles/prose.css), [Base.astro](../src/layouts/Base.astro), dan [PostCard.astro](../src/components/PostCard.astro).
+> Panduan visual untuk `mtc-emdash`. Lihat [struktur frontend](./FRONTEND-STRUCTURE.md) untuk penempatan komponen dan [aturan proyek](../AGENTS.md) untuk batas tanggung jawabnya.
+> Untuk mengubah CSS, mulai dari [peta file dan urutan import](#2-arsitektur-lapisan-css--styling).
 
 ---
 
@@ -36,16 +31,37 @@
 
 ## 2. Arsitektur Lapisan CSS & Styling
 
-Urutan prioritas styling di proyek ini bekerja tanpa trik spesifisitas:
+[Base.astro](../src/layouts/Base.astro) memuat empat file global dalam urutan berikut.
 
-| Urutan | File | Lapisan / Peran | Aturan Perubahan |
-| --- | --- | --- | --- |
-| 1 | `src/styles/tokens.css` | `@layer base` — seluruh default token warna, tipe, spacing, radius, shadow | **Jangan diedit** untuk kustomisasi tema |
-| 2 | `src/layouts/Base.astro` | `@layer base` — primitif global (`.frame`, `.band`, `.section`, `.intro`, `.eyebrow`, `.btn`, `.chip`, `.post-grid`, `.arrow-link`, `.empty-state`) + shell header/footer | Pertahankan struktur frame & shell; ubah hanya untuk integrasi menu/data MTC |
-| 3 | `src/styles/prose.css` | `@layer base` — tipografi baca `.prose` untuk `<PortableText />` & blok EmDash | Bungkus semua konten rich text dalam `.prose` |
-| 4 | `src/styles/tailwind.css` | `@tailwind base; @tailwind utilities;` (prefix `tw-`, tanpa Preflight) | Gunakan kelas lengkap di template (jangan string dinamis terpotong) |
-| 5 | `src/styles/theme.css` | **Unlayered** — otomatis menang atas `@layer base` | **Satu-satunya tempat retheme token MTC** |
-| 6 | `<style>` di komponen `.astro` | Scoped CSS lokal per komponen | Untuk aturan khusus komponen yang lebih jelas sebagai CSS |
+1. [tokens.css](../src/styles/tokens.css) menetapkan nilai awal token dalam `@layer base`.
+2. [theme.css](../src/styles/theme.css) menimpa token untuk tema MTC di luar layer.
+3. [design-system.css](../src/styles/design-system.css) mengatur urutan `@import` untuk CSS global. Simpan deklarasi di file sesuai tanggung jawabnya.
+4. [tailwind.css](../src/styles/tailwind.css) menjadi satu-satunya file yang diproses Tailwind oleh [PostCSS](../postcss.config.mjs). Pertahankan lokasinya, prefix `tw-`, dan Preflight yang dinonaktifkan.
+
+Route atau modul yang merender rich text mengimpor [prose.css](../src/styles/prose.css) dan membungkus konten dengan `.prose`. File ini memuat tipografi dasar dan penyesuaian khusus blok EmDash.
+
+### Memilih file untuk perubahan CSS
+
+Semua lokasi dalam tabel relatif terhadap `src/styles/`.
+
+| File | Tanggung jawab |
+| --- | --- |
+| [base/reset.css](../src/styles/base/reset.css) | Reset elemen HTML, aturan dasar dokumen, dan jarak target tautan dari header |
+| [base/layout.css](../src/styles/base/layout.css) | Lebar konten, section, permukaan, dan tampilan saat data kosong |
+| [base/typography.css](../src/styles/base/typography.css) | Heading, paragraf, tautan dasar, dan label seperti `.eyebrow` |
+| [components/section-header.css](../src/styles/components/section-header.css) | Intro halaman dan judul section |
+| [components/buttons.css](../src/styles/components/buttons.css) | Tombol, tautan aksi, chip, dan kontrol filter |
+| [components/cards.css](../src/styles/components/cards.css) | Kartu, badge, dan bingkai media |
+| [utilities/grid.css](../src/styles/utilities/grid.css) | Grid responsif, termasuk `.post-grid` dan `.mtc-bento-5` |
+| [utilities/accessibility.css](../src/styles/utilities/accessibility.css) | Fokus keyboard, skip link, teks pembaca layar, dan visibilitas konten saat diedit |
+| [utilities/animation.css](../src/styles/utilities/animation.css) | Animasi saat scroll dan aturan global untuk preferensi pengurangan gerak |
+
+### Menjaga tampilan saat memindahkan aturan
+
+- Pertahankan `@layer base` pada aturan dasar. Pada deklarasi normal, aturan di luar layer lebih kuat daripada aturan dalam layer. File di folder yang sama dapat memuat keduanya.
+- Jika hanya satu komponen yang menghasilkan markup, letakkan CSS di `<style>` komponen itu, termasuk aturan responsif dan state interaktifnya. [FaqAccordion](../src/features/home/components/FaqAccordion/index.astro) tetap memiliki CSS sendiri meskipun tampil di beranda dan kontak. Gunakan `:global()` di bawah selector lokal untuk isi yang dirender komponen anak, seperti paragraf Portable Text.
+- [ContactForm](../src/features/contact/components/ContactModule/ContactForm.astro) memiliki aturan field dan grid formulir sendiri. Jangan mengimpor ulang CSS khusus komponen lewat layout.
+- Setelah memindahkan aturan, jalankan `bun run verify` dan `bun run build`. Bandingkan tampilan sebelum dan sesudah pada desktop dan ponsel. Periksa fokus keyboard, perubahan state, dan breakpoint yang terpengaruh.
 
 ---
 
@@ -205,7 +221,7 @@ $$\text{Radius Kartu} = \text{Radius Media} + \text{Card Padding} \quad (18\text
 ### 6.3. Motion & Interaksi
 - Kurva tunggal: `--ease-out: cubic-bezier(0.2, 0, 0, 1)`.
 - Durasi: `--transition-fast: 150ms` (warna, border, tombol `active: scale(0.96)`, panah `.arrow-link` geser `2px`), `--transition-base: 250ms` (shadow kartu), `500ms` (zoom halus `scale(1.03)` foto di dalam kartu saat hover).
-- **Aksesibilitas Motion:** `@media (prefers-reduced-motion: reduce)` sudah mematikan animasi/transisi secara global di `Base.astro`.
+- **Aksesibilitas Motion:** `@media (prefers-reduced-motion: reduce)` mengurangi gerakan secara global di [animation.css](../src/styles/utilities/animation.css).
 
 ### 6.4. Standar Fotografi & Media EmDash (`<Image />`)
 - Semua foto CMS memakai `<Image image={...} sizes="..." />` dari `"emdash/ui"`, dan wajib dibungkus wadah ber-`overflow: hidden` dengan outline dalam `1px solid var(--color-media-outline)`.
@@ -222,7 +238,7 @@ $$\text{Radius Kartu} = \text{Radius Media} + \text{Card Padding} \quad (18\text
 
 ## 7. Pustaka Primitif & Komponen UI
 
-### 7.1. Primitif Bawaan (`Base.astro` — Reuse Langsung)
+### 7.1. Primitif Global di `src/styles/`
 
 | Komponen / Kelas | Varian | State & Aturan Pakai |
 | --- | --- | --- |
@@ -256,7 +272,7 @@ Penempatan mengikuti aturan kepemilikan `AGENTS.md` (*1–2 fitur → di owning 
 
 ## 8. Pemetaan Visual 14 EmDash `blockTypes` ke Pola `.band`
 
-Setiap block dari [structru-emdashcms.md](./structru-emdashcms.md) memiliki aturan layout dan batas kepadatan teks (*content guardrails*) agar tampilan tetap terjaga saat diedit di `/_emdash/admin`:
+Setiap block dari [schema EmDash](../seed/seed.json) memiliki aturan layout dan batas kepadatan teks (*content guardrails*) agar tampilan tetap terjaga saat diedit di `/_emdash/admin`:
 
 | No | Block Slug | Struktur Grid Desktop (`> 900px`) | Mobile (`<= 900px`) | Content Guardrail (Batas Ideal) |
 | --- | --- | --- | --- | --- |

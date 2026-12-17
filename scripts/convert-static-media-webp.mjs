@@ -4,12 +4,12 @@ import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import sharp from "sharp";
 import { createStorage } from "./s3-dated-storage.mjs";
-import { loadDotEnv, resolveStorageMode } from "./storage-env.mjs";
+import "./load-env.mjs";
+import { resolveStorageMode } from "./storage-env.mjs";
 
 const ROOT = process.cwd();
 const DB_PATH = path.resolve(ROOT, "data.db");
 const UPLOADS_DIR = path.resolve(ROOT, "uploads");
-const ENV_PATH = path.resolve(ROOT, ".env");
 
 const STATIC_ASSET_PATTERNS = [
 	/^ceo-.*\.(png|jpe?g)$/i,
@@ -220,7 +220,6 @@ async function main() {
 	const skipS3 = args.has("--local-only");
 	const deleteOldS3 = args.has("--delete-old-s3");
 
-	loadDotEnv(ENV_PATH);
 	const mode = resolveStorageMode();
 
 	if (!fs.existsSync(DB_PATH)) {

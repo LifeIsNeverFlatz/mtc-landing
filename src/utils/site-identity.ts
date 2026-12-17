@@ -17,14 +17,17 @@ const DEFAULT_SITE_TAGLINE =
 	"Kuliah Singkat, Cepat Kerja — Sekolah Vokasi Perhotelan & Spa Berstandar Internasional di Bali.";
 const DEFAULT_SITE_LOGO: MediaReference = {
 	mediaId: "",
-	url: "https://mtcinternasional.com/wp-content/uploads/2024/05/Untitled-design-15.png",
+	url: "/images/branding/mtc-internasional.png",
 	alt: "MTC Internasional",
 };
 
 export function resolveBlogSiteIdentity(settings?: BlogSiteIdentitySettings) {
+	// Existing installations may still have the original WordPress logo in settings.
+	const logo = settings?.logo;
+	const legacyLogo = /^https?:\/\/(?:www\.)?mtcinternasional\.com\/wp-content\/uploads\/2024\/05\/Untitled-design-15\.png(?:[?#]|$)/i;
 	return {
 		siteTitle: settings?.title ?? DEFAULT_SITE_TITLE,
 		siteTagline: settings?.tagline ?? DEFAULT_SITE_TAGLINE,
-		siteLogo: settings?.logo?.url ? settings.logo : DEFAULT_SITE_LOGO,
+		siteLogo: logo?.url && !legacyLogo.test(logo.url) ? logo : DEFAULT_SITE_LOGO,
 	};
 }

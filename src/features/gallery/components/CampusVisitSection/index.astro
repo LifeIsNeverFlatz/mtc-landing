@@ -3,14 +3,14 @@
  * Unified Visit Campus section owned by the gallery feature and reused as an
  * explicit cross-feature entrypoint by the home landing gallery band.
  */
-import CampusMapEmbed from "../../../../components/shared/CampusMapEmbed/index.astro";
-import Button from "../../../../components/ui/Button.astro";
-import { getUiCopy, localizePath, normalizeLocale } from "../../../../i18n/index";
+import CampusMapEmbed from "@/components/shared/CampusMapEmbed/index.astro";
+import Button from "@/components/ui/Button.astro";
+import { getUiCopy, localizePath, normalizeLocale } from "@/i18n/index";
 import {
 	buildWhatsappHref,
 	isExternalHref,
 	type SiteConfigData,
-} from "../../../../utils/site-config";
+} from "@/utils/site-config";
 
 interface Props {
 	siteConfig: SiteConfigData;

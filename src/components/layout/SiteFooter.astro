@@ -1,8 +1,8 @@
 ---
 import type { MenuItem } from "emdash";
-import { getUiCopy, localizePath, type AppLocale } from "../../i18n/index";
-import { buildWhatsappHref } from "../../utils/site-config";
-import type { MediaReference } from "../../utils/site-identity";
+import { getUiCopy, localizePath, type AppLocale } from "@/i18n/index";
+import { buildWhatsappHref } from "@/utils/site-config";
+import type { MediaReference } from "@/utils/site-identity";
 
 interface Props {
 	locale?: AppLocale;
@@ -479,11 +479,11 @@ const whatsappHref = waDigits
 
 	.site-footer__monument-text {
 		display: block;
-		font-family: var(--font-heading);
+		font-family: var(--font-body);
 		font-size: clamp(2.1rem, 8.6vw, 7.6rem);
-		font-weight: var(--font-weight-display);
+		font-weight: 700;
 		line-height: 0.92;
-		letter-spacing: -0.04em;
+		letter-spacing: -0.06em;
 		white-space: nowrap;
 		background: linear-gradient(
 			180deg,
@@ -513,7 +513,10 @@ const whatsappHref = waDigits
 	}
 
 	.site-footer__meta {
-		font-size: var(--font-size-xs);
+		font-family: var(--font-body);
+		font-size: var(--font-size-sm);
+		font-weight: 400;
+		line-height: var(--leading-normal);
 		color: var(--on-footer-muted);
 	}
 
@@ -529,10 +532,9 @@ const whatsappHref = waDigits
 		align-items: center;
 		gap: 0.35rem;
 		font-family: var(--font-body);
-		font-size: var(--font-size-xs);
-		font-weight: 600;
-		letter-spacing: 0.05em;
-		text-transform: uppercase;
+		font-size: var(--font-size-sm);
+		font-weight: 400;
+		line-height: var(--leading-normal);
 		color: var(--on-footer-muted);
 		text-decoration: none;
 		transition: color var(--transition-fast);

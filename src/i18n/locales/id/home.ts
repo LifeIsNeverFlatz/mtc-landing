@@ -1,4 +1,4 @@
-import type { HomeCopy } from "../../types";
+import type { HomeCopy } from "@/i18n/types";
 
 export const homeId: HomeCopy = {
 	faqKicker: "Pertanyaan Umum",

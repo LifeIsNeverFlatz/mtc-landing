@@ -1,4 +1,4 @@
-import type { NotFoundCopy } from "../../types";
+import type { NotFoundCopy } from "@/i18n/types";
 
 export const notFoundId: NotFoundCopy = {
 	codeFallback: "Kesalahan 404 • Halaman Tidak Ditemukan",

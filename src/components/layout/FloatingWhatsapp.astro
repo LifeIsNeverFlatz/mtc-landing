@@ -1,9 +1,9 @@
 ---
-import { getUiCopy, type AppLocale } from "../../i18n/index";
+import { getUiCopy, type AppLocale } from "@/i18n/index";
 import {
 	buildWhatsappHref,
 	DEFAULT_SITE_CONFIG_DATA,
-} from "../../utils/site-config";
+} from "@/utils/site-config";
 
 interface Props {
 	locale?: AppLocale;
@@ -63,9 +63,9 @@ const whatsappHref = waDigits ? buildWhatsappHref(whatsappNumber, message) : "";
 		align-items: center;
 		justify-content: center;
 		border-radius: var(--radius-full);
-		background: var(--color-brand);
-		color: var(--color-on-brand);
-		border: 1px solid color-mix(in srgb, var(--color-on-brand) 18%, transparent);
+		background: var(--color-whatsapp);
+		color: var(--color-on-whatsapp);
+		border: 1px solid color-mix(in srgb, var(--color-on-whatsapp) 22%, transparent);
 		box-shadow: var(--shadow-card-hover);
 		text-decoration: none;
 		transition:
@@ -75,13 +75,13 @@ const whatsappHref = waDigits ? buildWhatsappHref(whatsappNumber, message) : "";
 	}
 
 	.floating-wa:hover {
-		background: var(--color-brand-hover);
+		background: var(--color-whatsapp-hover);
 		transform: translateY(-2px) scale(1.04);
-		color: var(--color-on-brand);
+		color: var(--color-on-whatsapp);
 	}
 
 	.floating-wa:focus-visible {
-		outline: 2px solid var(--color-brand);
+		outline: 2px solid var(--color-whatsapp-focus);
 		outline-offset: 3px;
 	}
 

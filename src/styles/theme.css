@@ -119,6 +119,12 @@
 	--color-danger-bg: #fef3f2;
 	--color-rating: #b45309;
 
+	/* Floating WhatsApp action tokens */
+	--color-whatsapp: #25d366;
+	--color-whatsapp-hover: #1ebe5d;
+	--color-whatsapp-focus: #128c7e;
+	--color-on-whatsapp: #ffffff;
+
 	/* Humanist editorial serif heading (Lora) — bobot diturunkan per AGENTS.md */
 	--font-weight-heading: 500;
 	--font-weight-display: 500;

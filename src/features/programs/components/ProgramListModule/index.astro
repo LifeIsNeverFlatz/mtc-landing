@@ -5,15 +5,15 @@ import type {
 	PageSectionsPageHeaderBlock,
 	PageSectionsPathwaySpotlightBlock,
 	PageSectionsProgramShowcaseBlock,
-} from "../../../../../emdash-env";
-import CtaBanner from "../../../../components/shared/CtaBanner/index.astro";
-import EditorialPageHeader from "../../../../components/shared/EditorialPageHeader/index.astro";
-import Band from "../../../../components/ui/Band.astro";
-import ButtonGroup from "../../../../components/ui/ButtonGroup.astro";
-import SectionHeader from "../../../../components/ui/SectionHeader.astro";
-import ProgramCard from "../../../../components/shared/ProgramCard/index.astro";
-import { getUiCopy, localizePath, normalizeLocale } from "../../../../i18n/index";
-import type { SiteConfigData } from "../../../../utils/site-config";
+} from "@emdash-env";
+import CtaBanner from "@/components/shared/CtaBanner/index.astro";
+import EditorialPageHeader from "@/components/shared/EditorialPageHeader/index.astro";
+import Band from "@/components/ui/Band.astro";
+import ButtonGroup from "@/components/ui/ButtonGroup.astro";
+import SectionHeader from "@/components/ui/SectionHeader.astro";
+import ProgramCard from "@/components/shared/ProgramCard/index.astro";
+import { getUiCopy, localizePath, normalizeLocale } from "@/i18n/index";
+import type { SiteConfigData } from "@/utils/site-config";
 
 type ProgramEntry = ContentEntry<InferCollectionData<"programs">>;
 

@@ -1,9 +1,9 @@
 ---
 import type { ContentEntry, InferCollectionData } from "emdash";
 import { Image } from "emdash/ui";
-import Badge from "../../ui/Badge.astro";
-import { getUiCopy, normalizeLocale } from "../../../i18n/index";
-import { getInitials } from "../../../utils/site-config";
+import Badge from "@/components/ui/Badge.astro";
+import { getUiCopy, normalizeLocale } from "@/i18n/index";
+import { getInitials } from "@/utils/site-config";
 
 type TestimonialEntry = ContentEntry<InferCollectionData<"testimonials">>;
 

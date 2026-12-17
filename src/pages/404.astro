@@ -8,18 +8,18 @@ import { PortableText } from "emdash/ui";
 import type {
 	PageSectionsCtaBannerBlock,
 	PageSectionsPageHeaderBlock,
-} from "../../emdash-env";
-import Base from "../layouts/Base.astro";
-import Button from "../components/ui/Button.astro";
-import ButtonGroup from "../components/ui/ButtonGroup.astro";
-import { getUiCopy, localizePath, normalizeLocale } from "../i18n/index";
+} from "@emdash-env";
+import Base from "@/layouts/Base.astro";
+import Button from "@/components/ui/Button.astro";
+import ButtonGroup from "@/components/ui/ButtonGroup.astro";
+import { getUiCopy, localizePath, normalizeLocale } from "@/i18n/index";
 import {
 	buildWhatsappHref,
 	isExternalHref,
 	resolveSiteConfig,
 	type CmsButtonItem,
-} from "../utils/site-config";
-import { resolveBlogSiteIdentity } from "../utils/site-identity";
+} from "@/utils/site-config";
+import { resolveBlogSiteIdentity } from "@/utils/site-identity";
 
 Astro.response.status = 404;
 

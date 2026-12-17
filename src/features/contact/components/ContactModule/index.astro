@@ -118,9 +118,9 @@ const groupedFaqs = activeTopics
 {
 	showDirectContacts && (
 		<Band id="konsultasi" surface="white" labelledBy="contact-info-heading">
-			<div class="contact-split">
-				<div class="contact-info__intro">
-					<div class="contact-info__head">
+			<div class="tw-grid tw-grid-cols-1 tw-items-start tw-gap-[clamp(2rem,4vw,4rem)] min-[60.0625rem]:tw-grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
+				<div class="tw-grid tw-gap-[var(--spacing-6)]">
+					<div class="tw-grid tw-gap-[var(--spacing-3)]">
 						<p class="mtc-kicker">{ui.contact.officialContactKicker}</p>
 						<h2 id="contact-info-heading" class="mtc-heading mtc-h2">
 							{siteConfig.institutionName}
@@ -130,12 +130,12 @@ const groupedFaqs = activeTopics
 						</p>
 					</div>
 
-					<div class="contact-info__actions">
+					<div class="tw-flex tw-flex-wrap tw-items-center tw-gap-[var(--spacing-3)] tw-pt-[var(--spacing-1)]">
 						<a
 							href={siteConfig.registrationUrl}
 							target={isExternalHref(siteConfig.registrationUrl) ? "_blank" : undefined}
 							rel={isExternalHref(siteConfig.registrationUrl) ? "noopener noreferrer" : undefined}
-							class="contact-pill-btn contact-pill-btn--primary"
+							class="tw-group tw-inline-flex tw-min-h-[2.65rem] tw-items-center tw-justify-center tw-gap-[var(--spacing-2)] tw-whitespace-nowrap tw-rounded-full tw-border tw-border-solid tw-border-brand tw-bg-brand tw-px-[1.35rem] tw-py-[0.55rem] tw-text-[length:var(--font-size-sm)] tw-font-semibold tw-text-on-brand tw-no-underline tw-transition-[background-color,border-color,color] tw-duration-200 tw-ease-out hover:tw-border-brand-hover hover:tw-bg-brand-hover hover:tw-text-on-brand hover:tw-no-underline focus-visible:tw-outline focus-visible:tw-outline-2 focus-visible:tw-outline-offset-[0.125rem] focus-visible:tw-outline-brand motion-reduce:tw-transition-none"
 						>
 							<span>{siteConfig.registrationCtaLabel || ui.cta.registerOnline}</span>
 							<svg
@@ -146,6 +146,7 @@ const groupedFaqs = activeTopics
 								stroke-linecap="round"
 								stroke-linejoin="round"
 								aria-hidden="true"
+								class="tw-h-[0.95rem] tw-w-[0.95rem] tw-shrink-0 tw-transition-transform tw-duration-200 tw-ease-out group-hover:tw-translate-x-[0.125rem] motion-reduce:tw-transition-none motion-reduce:group-hover:tw-transform-none"
 							>
 								<path d="M5 12h14" />
 								<path d="m12 5 7 7-7 7" />
@@ -155,61 +156,87 @@ const groupedFaqs = activeTopics
 							href={whatsappHref}
 							target={isExternalHref(whatsappHref) ? "_blank" : undefined}
 							rel={isExternalHref(whatsappHref) ? "noopener noreferrer" : undefined}
-							class="contact-pill-btn contact-pill-btn--outline"
+							class="tw-inline-flex tw-min-h-[2.65rem] tw-items-center tw-justify-center tw-gap-[var(--spacing-2)] tw-whitespace-nowrap tw-rounded-full tw-border tw-border-solid tw-border-border-strong tw-bg-surface tw-px-[1.35rem] tw-py-[0.55rem] tw-text-[length:var(--font-size-sm)] tw-font-semibold tw-text-ink tw-no-underline tw-transition-[background-color,border-color,color] tw-duration-200 tw-ease-out hover:tw-border-brand hover:tw-text-brand hover:tw-no-underline focus-visible:tw-outline focus-visible:tw-outline-2 focus-visible:tw-outline-offset-[0.125rem] focus-visible:tw-outline-brand motion-reduce:tw-transition-none"
 						>
 							{ui.whatsapp.chatWhatsapp}
 						</a>
 					</div>
 				</div>
 
-				<ul class="contact-info__list" aria-label={ui.contact.officialContactKicker}>
-					<li class="contact-info__card">
-						<span class="contact-info__icon" aria-hidden="true">
-							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+				<ul
+					class="tw-m-0 tw-grid tw-list-none tw-gap-0 tw-border-0 tw-border-t tw-border-solid tw-border-border tw-p-0"
+					aria-label={ui.contact.officialContactKicker}
+				>
+					<li class="tw-grid tw-grid-cols-[1.75rem_minmax(0,1fr)] tw-items-start tw-gap-[var(--spacing-3)] tw-border-0 tw-border-b tw-border-solid tw-border-border tw-py-[var(--spacing-4)]">
+						<span
+							class="tw-inline-flex tw-h-[1.75rem] tw-w-[1.75rem] tw-items-center tw-justify-start tw-pt-[0.1rem] tw-text-brand"
+							aria-hidden="true"
+						>
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="tw-h-[1.1rem] tw-w-[1.1rem]">
 								<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
 								<circle cx="12" cy="10" r="3" />
 							</svg>
 						</span>
-						<div class="contact-info__item">
-							<span class="mtc-mono contact-info__label">{ui.contact.addressLabel}</span>
-							<address class="contact-info__address">{siteConfig.address}</address>
+						<div class="tw-grid tw-min-w-0 tw-gap-[0.25rem]">
+							<span class="mtc-mono tw-font-semibold tw-text-muted">
+								{ui.contact.addressLabel}
+							</span>
+							<address class="tw-m-0 tw-text-[length:var(--font-size-sm)] tw-not-italic tw-leading-[var(--leading-relaxed)] tw-text-ink">
+								{siteConfig.address}
+							</address>
 						</div>
 					</li>
 
-					<li class="contact-info__card">
-						<span class="contact-info__icon" aria-hidden="true">
-							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+					<li class="tw-grid tw-grid-cols-[1.75rem_minmax(0,1fr)] tw-items-start tw-gap-[var(--spacing-3)] tw-border-0 tw-border-b tw-border-solid tw-border-border tw-py-[var(--spacing-4)]">
+						<span
+							class="tw-inline-flex tw-h-[1.75rem] tw-w-[1.75rem] tw-items-center tw-justify-start tw-pt-[0.1rem] tw-text-brand"
+							aria-hidden="true"
+						>
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="tw-h-[1.1rem] tw-w-[1.1rem]">
 								<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
 							</svg>
 						</span>
-						<div class="contact-info__item">
-							<span class="mtc-mono contact-info__label">{ui.contact.whatsappPhoneLabel}</span>
-							<div class="contact-info__links">
+						<div class="tw-grid tw-min-w-0 tw-gap-[0.25rem]">
+							<span class="mtc-mono tw-font-semibold tw-text-muted">
+								{ui.contact.whatsappPhoneLabel}
+							</span>
+							<div class="tw-grid tw-justify-items-start tw-gap-[0.2rem]">
 								<a
 									href={whatsappHref}
 									target={isExternalHref(whatsappHref) ? "_blank" : undefined}
 									rel={isExternalHref(whatsappHref) ? "noopener noreferrer" : undefined}
-									class="contact-info__link"
+									class="tw-w-fit tw-text-[length:var(--font-size-sm)] tw-font-semibold tw-text-ink tw-no-underline tw-transition-colors tw-duration-200 hover:tw-text-brand hover:tw-underline hover:tw-underline-offset-[0.2em]"
 								>
 									WhatsApp: {siteConfig.phoneDisplay}
 								</a>
-								<a href={`tel:${siteConfig.phoneTel}`} class="contact-info__tel">
+								<a
+									href={`tel:${siteConfig.phoneTel}`}
+									class="tw-w-fit tw-text-[length:var(--font-size-xs)] tw-text-ink-secondary tw-no-underline hover:tw-text-brand hover:tw-underline"
+								>
 									{ui.contact.directCall(siteConfig.phoneDisplay)}
 								</a>
 							</div>
 						</div>
 					</li>
 
-					<li class="contact-info__card">
-						<span class="contact-info__icon" aria-hidden="true">
-							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+					<li class="tw-grid tw-grid-cols-[1.75rem_minmax(0,1fr)] tw-items-start tw-gap-[var(--spacing-3)] tw-border-0 tw-border-b tw-border-solid tw-border-border tw-py-[var(--spacing-4)]">
+						<span
+							class="tw-inline-flex tw-h-[1.75rem] tw-w-[1.75rem] tw-items-center tw-justify-start tw-pt-[0.1rem] tw-text-brand"
+							aria-hidden="true"
+						>
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="tw-h-[1.1rem] tw-w-[1.1rem]">
 								<rect width="20" height="16" x="2" y="4" rx="2" />
 								<path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
 							</svg>
 						</span>
-						<div class="contact-info__item">
-							<span class="mtc-mono contact-info__label">{ui.contact.emailLabel}</span>
-							<a href={`mailto:${siteConfig.email}`} class="contact-info__link">
+						<div class="tw-grid tw-min-w-0 tw-gap-[0.25rem]">
+							<span class="mtc-mono tw-font-semibold tw-text-muted">
+								{ui.contact.emailLabel}
+							</span>
+							<a
+								href={`mailto:${siteConfig.email}`}
+								class="tw-w-fit tw-text-[length:var(--font-size-sm)] tw-font-semibold tw-text-ink tw-no-underline tw-transition-colors tw-duration-200 hover:tw-text-brand hover:tw-underline hover:tw-underline-offset-[0.2em]"
+							>
 								{siteConfig.email}
 							</a>
 						</div>
@@ -217,16 +244,23 @@ const groupedFaqs = activeTopics
 
 					{
 						siteConfig.officeHours && (
-							<li class="contact-info__card">
-								<span class="contact-info__icon" aria-hidden="true">
-									<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+							<li class="tw-grid tw-grid-cols-[1.75rem_minmax(0,1fr)] tw-items-start tw-gap-[var(--spacing-3)] tw-border-0 tw-border-b tw-border-solid tw-border-border tw-py-[var(--spacing-4)]">
+								<span
+									class="tw-inline-flex tw-h-[1.75rem] tw-w-[1.75rem] tw-items-center tw-justify-start tw-pt-[0.1rem] tw-text-brand"
+									aria-hidden="true"
+								>
+									<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="tw-h-[1.1rem] tw-w-[1.1rem]">
 										<circle cx="12" cy="12" r="10" />
 										<polyline points="12 6 12 12 16 14" />
 									</svg>
 								</span>
-								<div class="contact-info__item">
-									<span class="mtc-mono contact-info__label">{ui.contact.officeHoursLabel}</span>
-									<p class="contact-info__value">{siteConfig.officeHours}</p>
+								<div class="tw-grid tw-min-w-0 tw-gap-[0.25rem]">
+									<span class="mtc-mono tw-font-semibold tw-text-muted">
+										{ui.contact.officeHoursLabel}
+									</span>
+									<p class="tw-m-0 tw-text-[length:var(--font-size-sm)] tw-leading-[var(--leading-relaxed)] tw-text-ink">
+										{siteConfig.officeHours}
+									</p>
 								</div>
 							</li>
 						)
@@ -279,24 +313,24 @@ const groupedFaqs = activeTopics
 
 	{
 		groupedFaqs.length > 0 ? (
-			<div class="faq-topics" data-faq-topics>
+			<div class="tw-grid tw-gap-[var(--spacing-12)]" data-faq-topics>
 				{groupedFaqs.map((group, groupIndex) => (
 					<section
 						id={`faq-topic-${group.topic}`}
-						class="faq-topic"
+						class="tw-grid tw-grid-cols-1 tw-items-start tw-gap-x-[clamp(2rem,4vw,4.5rem)] tw-gap-y-[var(--spacing-6)] tw-border-0 tw-border-t tw-border-solid tw-border-border tw-pt-[var(--spacing-10)] first:tw-border-t-0 first:tw-pt-0 min-[60.0625rem]:tw-grid-cols-[minmax(0,0.55fr)_minmax(0,1.45fr)]"
 						aria-labelledby={`faq-topic-heading-${group.topic}`}
 					>
-						<div class="faq-topic__aside">
-							<p class="mtc-mono faq-topic__meta">
-								<span class="faq-topic__code">{group.code}</span>
-								<span class="faq-topic__sep" aria-hidden="true">/</span>
-								<span class="faq-topic__count">
+						<div class="tw-grid tw-gap-[var(--spacing-2)] tw-pt-[var(--spacing-1)] min-[60.0625rem]:tw-sticky min-[60.0625rem]:tw-top-[calc(var(--header-height,var(--nav-height))+var(--spacing-6))]">
+							<p class="mtc-mono tw-m-0 tw-inline-flex tw-items-center tw-gap-[var(--spacing-2)] tw-text-muted">
+								<span class="tw-font-semibold tw-text-brand">{group.code}</span>
+								<span class="tw-text-border-strong" aria-hidden="true">/</span>
+								<span class="tw-text-muted">
 									{ui.contact.faqQuestionCount(group.items.length)}
 								</span>
 							</p>
 							<h3
 								id={`faq-topic-heading-${group.topic}`}
-								class="mtc-heading mtc-h3 faq-topic__title"
+								class="mtc-heading mtc-h3 tw-max-w-[24ch] tw-text-ink"
 							>
 								{group.label}
 							</h3>
@@ -311,7 +345,9 @@ const groupedFaqs = activeTopics
 				))}
 			</div>
 		) : (
-			<p class="faq-empty">{ui.contact.faqEmpty}</p>
+			<p class="tw-border-0 tw-border-t tw-border-solid tw-border-border tw-py-[var(--spacing-6)] tw-text-ink-secondary">
+				{ui.contact.faqEmpty}
+			</p>
 		)
 	}
 </Band>
@@ -330,266 +366,3 @@ const groupedFaqs = activeTopics
 	document.addEventListener("astro:page-load", openTargetedFaq);
 	window.addEventListener("hashchange", openTargetedFaq);
 </script>
-
-<style>
-	.contact-split {
-		display: grid;
-		grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-		align-items: start;
-		gap: clamp(2rem, 4vw, 4rem);
-	}
-
-	.contact-split--single {
-		grid-template-columns: minmax(0, 44rem);
-	}
-
-	.contact-info__intro {
-		display: grid;
-		gap: var(--spacing-6);
-	}
-
-	.contact-info__head {
-		display: grid;
-		gap: var(--spacing-3);
-	}
-
-	.contact-info__list {
-		list-style: none;
-		display: grid;
-		gap: 0;
-		margin: 0;
-		padding: 0;
-		border-top: 1px solid var(--color-border);
-	}
-
-	.contact-info__card {
-		display: grid;
-		grid-template-columns: 1.75rem minmax(0, 1fr);
-		align-items: start;
-		gap: var(--spacing-3);
-		padding-block: var(--spacing-4);
-		border-bottom: 1px solid var(--color-border);
-	}
-
-	.contact-info__icon {
-		width: 1.75rem;
-		height: 1.75rem;
-		color: var(--color-brand);
-		display: inline-flex;
-		align-items: center;
-		justify-content: flex-start;
-		padding-top: 0.1rem;
-	}
-
-	.contact-info__icon svg {
-		width: 1.1rem;
-		height: 1.1rem;
-	}
-
-	.contact-info__item {
-		display: grid;
-		gap: 0.25rem;
-		min-width: 0;
-	}
-
-	.contact-info__label {
-		color: var(--color-muted);
-		font-weight: 600;
-	}
-
-	.contact-info__address,
-	.contact-info__value {
-		margin: 0;
-		font-style: normal;
-		font-size: var(--font-size-sm);
-		line-height: var(--leading-relaxed);
-		color: var(--color-text);
-	}
-
-	.contact-info__links {
-		display: grid;
-		justify-items: start;
-		gap: 0.2rem;
-	}
-
-	.contact-info__link {
-		width: fit-content;
-		font-size: var(--font-size-sm);
-		font-weight: 600;
-		color: var(--color-text);
-		text-decoration: none;
-		transition: color 200ms ease;
-	}
-
-	.contact-info__link:hover {
-		color: var(--color-brand);
-		text-decoration: underline;
-		text-underline-offset: 0.2em;
-	}
-
-	.contact-info__tel {
-		width: fit-content;
-		font-size: var(--font-size-xs);
-		color: var(--color-text-secondary);
-		text-decoration: none;
-	}
-
-	.contact-info__tel:hover {
-		color: var(--color-brand);
-		text-decoration: underline;
-	}
-
-	.contact-info__actions {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: var(--spacing-3);
-		padding-top: var(--spacing-1);
-	}
-
-	.contact-pill-btn {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		gap: var(--spacing-2);
-		min-height: 2.65rem;
-		padding: 0.55rem 1.35rem;
-		border-radius: var(--radius-full);
-		font-size: var(--font-size-sm);
-		font-weight: 600;
-		text-decoration: none;
-		white-space: nowrap;
-		transition:
-			background-color 200ms ease,
-			border-color 200ms ease,
-			color 200ms ease;
-	}
-
-	.contact-pill-btn svg {
-		width: 0.95rem;
-		height: 0.95rem;
-		flex-shrink: 0;
-		transition: transform 200ms ease;
-	}
-
-	.contact-pill-btn:hover svg {
-		transform: translateX(2px);
-	}
-
-	.contact-pill-btn--primary {
-		background: var(--color-brand);
-		color: var(--color-on-brand);
-		border: 1px solid var(--color-brand);
-	}
-
-	.contact-pill-btn--primary:hover {
-		background: var(--color-brand-hover);
-		border-color: var(--color-brand-hover);
-		color: var(--color-on-brand);
-		text-decoration: none;
-	}
-
-	.contact-pill-btn--outline {
-		background: var(--color-surface);
-		color: var(--color-text);
-		border: 1px solid var(--color-border-strong);
-	}
-
-	.contact-pill-btn--outline:hover {
-		border-color: var(--color-brand);
-		color: var(--color-brand);
-		text-decoration: none;
-	}
-
-	.contact-pill-btn:focus-visible {
-		outline: 2px solid var(--color-brand);
-		outline-offset: 2px;
-	}
-
-	/* Grouped FAQ by 5 topics (clean, boxless editorial layout) */
-	.faq-topics {
-		display: grid;
-		gap: var(--spacing-12);
-	}
-
-	.faq-topic {
-		display: grid;
-		grid-template-columns: minmax(0, 0.55fr) minmax(0, 1.45fr);
-		align-items: start;
-		gap: var(--spacing-6) clamp(2rem, 4vw, 4.5rem);
-		padding-top: var(--spacing-10);
-		border-top: 1px solid var(--color-border);
-	}
-
-	.faq-topic:first-child {
-		padding-top: 0;
-		border-top: 0;
-	}
-
-	.faq-topic__aside {
-		display: grid;
-		gap: var(--spacing-2);
-		padding-top: var(--spacing-1);
-	}
-
-	@media (min-width: 961px) {
-		.faq-topic__aside {
-			position: sticky;
-			top: calc(var(--header-height, var(--nav-height)) + var(--spacing-6));
-		}
-	}
-
-	.faq-topic__meta {
-		display: inline-flex;
-		align-items: center;
-		gap: var(--spacing-2);
-		margin: 0;
-		color: var(--color-muted);
-	}
-
-	.faq-topic__code {
-		color: var(--color-brand);
-		font-weight: 600;
-	}
-
-	.faq-topic__sep {
-		color: var(--color-border-strong);
-	}
-
-	.faq-topic__count {
-		color: var(--color-muted);
-	}
-
-	.faq-topic__title {
-		color: var(--color-text);
-		max-width: 24ch;
-	}
-
-	.faq-empty {
-		padding-block: var(--spacing-6);
-		border-top: 1px solid var(--color-border);
-		color: var(--color-text-secondary);
-	}
-
-	@media (max-width: 960px) {
-		.contact-split,
-		.faq-topic {
-			grid-template-columns: minmax(0, 1fr);
-		}
-
-		.faq-topic__aside {
-			position: static;
-		}
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.contact-pill-btn,
-		.contact-pill-btn svg {
-			transition: none;
-		}
-
-		.contact-pill-btn:hover svg {
-			transform: none;
-		}
-	}
-</style>

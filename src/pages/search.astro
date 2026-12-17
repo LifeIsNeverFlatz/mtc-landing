@@ -154,7 +154,7 @@ const countLabel = nextCursor
 				<div class="frame">
 					{searchUnavailable ? (
 						<div class="empty-state">
-							<h2 class="empty-state__title tw-overflow-anywhere">
+							<h2 class="empty-state__title [overflow-wrap:anywhere]">
 								Layanan pencarian sedang tidak tersedia
 							</h2>
 							<p class="empty-state__text">
@@ -172,7 +172,7 @@ const countLabel = nextCursor
 					) : rows.length > 0 ? (
 						<>
 							<div class="section-head">
-								<p class="tw-min-w-0 tw-text-[length:var(--font-size-sm)] tw-text-muted tw-overflow-anywhere [&>strong]:tw-font-semibold [&>strong]:tw-text-ink">
+								<p class="tw-min-w-0 tw-text-[length:var(--font-size-sm)] tw-text-muted [overflow-wrap:anywhere] [&>strong]:tw-font-semibold [&>strong]:tw-text-ink">
 									<strong>{countLabel}</strong> untuk “{query}”
 								</p>
 								<a href="/programs" class="arrow-link">
@@ -249,7 +249,7 @@ const countLabel = nextCursor
 						</>
 					) : (
 						<div class="empty-state">
-							<h2 class="empty-state__title tw-overflow-anywhere">
+							<h2 class="empty-state__title [overflow-wrap:anywhere]">
 								Tidak ada hasil untuk “{query}”
 							</h2>
 							<p class="empty-state__text">

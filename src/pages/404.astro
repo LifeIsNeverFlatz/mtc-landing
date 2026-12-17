@@ -97,20 +97,33 @@ const extraContent = notFoundPage?.data.content ?? [];
 		? { collection: "pages", id: notFoundPage.data.id, slug: "not-found" }
 		: undefined}
 >
-	<section class="band not-found">
-		<div class="not-found__backdrop" aria-hidden="true"></div>
-		<div class="frame not-found__inner">
-			<p class="not-found__numeral" aria-hidden="true">404</p>
-			<p class="eyebrow not-found__code">{eyebrow}</p>
+	<section class="band tw-py-[calc(var(--header-height,5rem)+clamp(3rem,2rem+4vw,5.5rem))_clamp(4rem,2.5rem+6vw,7.5rem)]">
+		<div class="not-found__backdrop tw-pointer-events-none tw-absolute tw-inset-0" aria-hidden="true"></div>
+		<div class="frame tw-relative tw-flex tw-flex-col tw-items-center tw-text-center">
+			<p
+				class="tw-m-0 tw-mb-[var(--spacing-3)] tw-font-heading tw-text-[clamp(4.5rem,3rem+6vw,8rem)] tw-font-medium tw-leading-[0.95] tw-tracking-[-0.04em] tw-tabular-nums tw-text-brand"
+				aria-hidden="true"
+			>
+				404
+			</p>
+			<p class="eyebrow not-found__code tw-mb-[var(--spacing-4)] tw-inline-flex tw-min-h-[1.75rem] tw-items-center tw-gap-[var(--spacing-2)] tw-rounded-sharp tw-border tw-border-solid tw-border-border tw-bg-surface tw-px-[0.75rem] tw-py-[0.125rem] tw-text-ink-secondary">
+				{eyebrow}
+			</p>
 			<h1 class="intro__title" {...notFoundPage?.edit.title}>
 				{heading}
 			</h1>
-			<p class="intro__lead" {...notFoundPage?.edit.subtitle}>
+			<p
+				class="intro__lead tw-max-w-[44ch] [text-wrap:balance]"
+				{...notFoundPage?.edit.subtitle}
+			>
 				{lead}
 			</p>
 			{
 				extraContent.length > 0 && (
-					<div class="not-found__body" {...notFoundPage?.edit.content}>
+					<div
+						class="tw-mt-[var(--spacing-3)] tw-max-w-[48ch] tw-text-[length:var(--font-size-sm)] tw-leading-[var(--leading-relaxed)] tw-text-ink-secondary"
+						{...notFoundPage?.edit.content}
+					>
 						<PortableText value={extraContent} />
 					</div>
 				)
@@ -122,10 +135,10 @@ const extraContent = notFoundPage?.data.content ?? [];
 						registrationUrl={siteConfig.registrationUrl}
 						whatsappNumber={siteConfig.whatsappNumber}
 						whatsappMessage={whatsappMessage}
-						class="not-found__actions"
+						class="tw-mt-[var(--spacing-8)] tw-flex tw-flex-wrap tw-justify-center tw-gap-[var(--spacing-3)]"
 					/>
 				) : (
-					<div class="not-found__actions">
+					<div class="tw-mt-[var(--spacing-8)] tw-flex tw-flex-wrap tw-justify-center tw-gap-[var(--spacing-3)]">
 						<Button href={localizePath("/", locale)} arrow>{ui.notFound.backHome}</Button>
 						<Button href={localizePath("/programs", locale)} variant="outline">
 							{ui.program.explorePrograms}
@@ -145,13 +158,13 @@ const extraContent = notFoundPage?.data.content ?? [];
 				action={localizePath("/search", locale)}
 				role="search"
 				aria-label={ui.notFound.searchLabel}
-				class="not-found__search"
+				class="tw-relative tw-mt-[var(--spacing-6)] tw-w-[min(100%,23.75rem)]"
 			>
 				<label for="not-found-query" class="sr-only">
 					{ui.notFound.searchLabel}
 				</label>
 				<svg
-					class="not-found__search-icon"
+					class="tw-pointer-events-none tw-absolute tw-start-[1rem] tw-top-1/2 tw-h-[1rem] tw-w-[1rem] -tw-translate-y-1/2 tw-text-muted"
 					viewBox="0 0 24 24"
 					fill="none"
 					stroke="currentColor"
@@ -165,14 +178,14 @@ const extraContent = notFoundPage?.data.content ?? [];
 				</svg>
 				<input
 					id="not-found-query"
-					class="not-found__search-input"
+					class="not-found__search-input tw-block tw-h-[2.875rem] tw-w-full tw-appearance-none tw-rounded-sharp tw-border tw-border-solid tw-border-border-strong tw-bg-surface tw-py-0 tw-ps-[2.625rem] tw-pe-[3.25rem] [font:inherit] tw-text-[length:var(--font-size-base)] tw-text-ink tw-transition-[border-color,box-shadow] tw-duration-150 placeholder:tw-text-muted hover:tw-border-ink-secondary focus:tw-border-brand focus:tw-outline focus:tw-outline-2 focus:tw-outline-transparent"
 					type="search"
 					name="q"
 					placeholder={ui.notFound.searchPlaceholder}
 				/>
 				<button
 					type="submit"
-					class="mtc-btn not-found__search-submit"
+					class="mtc-btn not-found__search-submit tw-absolute tw-end-[0.375rem] tw-top-[0.375rem] tw-h-[2.125rem] tw-min-h-0 tw-w-[2.125rem] tw-p-0"
 					aria-label={ui.notFound.searchSubmit}
 				>
 					<svg
@@ -194,129 +207,27 @@ const extraContent = notFoundPage?.data.content ?? [];
 </Base>
 
 <style>
-	.not-found {
-		padding-block: calc(var(--header-height, 5rem) + clamp(3rem, 2rem + 4vw, 5.5rem))
-			clamp(4rem, 2.5rem + 6vw, 7.5rem);
-	}
-
 	.not-found__backdrop {
-		position: absolute;
-		inset: 0;
 		background-image: radial-gradient(
 			circle,
 			var(--color-border-strong) 1px,
-			transparent 1.5px
+			transparent 0.09375rem
 		);
 		background-position: center;
-		background-size: 16px 16px;
+		background-size: 1rem 1rem;
 		mask-image: radial-gradient(
 			ellipse closest-side at 50% 50%,
 			#000 15%,
 			transparent 100%
 		);
-		pointer-events: none;
-	}
-
-	.not-found__inner {
-		position: relative;
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		text-align: center;
-	}
-
-	.not-found__numeral {
-		margin: 0 0 var(--spacing-3);
-		font-family: var(--font-heading);
-		font-size: clamp(4.5rem, 3rem + 6vw, 8rem);
-		font-weight: 500;
-		line-height: 0.95;
-		letter-spacing: -0.04em;
-		color: var(--color-brand);
-		font-variant-numeric: tabular-nums;
-	}
-
-	.not-found__code {
-		display: inline-flex;
-		align-items: center;
-		gap: var(--spacing-2);
-		min-height: 28px;
-		padding: 2px 12px;
-		border: 1px solid var(--color-border);
-		border-radius: var(--radius-sharp);
-		background: var(--color-surface);
-		color: var(--color-text-secondary);
-		margin-bottom: var(--spacing-4);
 	}
 
 	.not-found__code::before {
 		content: "";
-		width: 6px;
-		height: 6px;
+		width: 0.375rem;
+		height: 0.375rem;
 		border-radius: var(--radius-full);
 		background: var(--color-brand);
-	}
-
-	.not-found__inner .intro__lead {
-		max-width: 44ch;
-		text-wrap: balance;
-	}
-
-	.not-found__body {
-		max-width: 48ch;
-		margin-top: var(--spacing-3);
-		color: var(--color-text-secondary);
-		font-size: var(--font-size-sm);
-		line-height: var(--leading-relaxed);
-	}
-
-	.not-found__actions,
-	:global(.not-found__actions) {
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: center;
-		gap: var(--spacing-3);
-		margin-top: var(--spacing-8);
-	}
-
-	.not-found__search {
-		position: relative;
-		width: min(100%, 380px);
-		margin-top: var(--spacing-6);
-	}
-
-	.not-found__search-icon {
-		position: absolute;
-		inset-inline-start: 16px;
-		top: 50%;
-		width: 16px;
-		height: 16px;
-		translate: 0 -50%;
-		color: var(--color-muted);
-		pointer-events: none;
-	}
-
-	.not-found__search-input {
-		display: block;
-		width: 100%;
-		height: 46px;
-		padding-block: 0;
-		padding-inline: 42px 52px;
-		border: 1px solid var(--color-border-strong);
-		border-radius: var(--radius-sharp);
-		background: var(--color-surface);
-		color: var(--color-text);
-		font: inherit;
-		font-size: var(--font-size-base);
-		-webkit-appearance: none;
-		appearance: none;
-		transition:
-			border-color var(--transition-fast),
-			box-shadow var(--transition-fast);
-	}
-
-	.not-found__search-input::placeholder {
-		color: var(--color-muted);
 	}
 
 	.not-found__search-input::-webkit-search-cancel-button {
@@ -324,25 +235,9 @@ const extraContent = notFoundPage?.data.content ?? [];
 		cursor: pointer;
 	}
 
-	.not-found__search-input:hover {
-		border-color: var(--color-text-secondary);
-	}
-
 	/* Transparent rather than none so forced-colors mode still draws a ring */
 	.not-found__search-input:focus {
-		outline: 2px solid transparent;
-		border-color: var(--color-brand);
-		box-shadow: 0 0 0 3px var(--color-brand-ring);
-	}
-
-	.not-found__search-submit {
-		position: absolute;
-		top: 6px;
-		inset-inline-end: 6px;
-		width: 34px;
-		height: 34px;
-		min-height: 0;
-		padding: 0;
+		box-shadow: 0 0 0 0.1875rem var(--color-brand-ring);
 	}
 
 	.not-found__search-submit svg:dir(rtl) {

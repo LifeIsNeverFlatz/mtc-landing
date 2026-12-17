@@ -68,7 +68,7 @@ const resolvedButtons: CmsButtonItem[] = (() => {
 ---
 
 <Band id={id} surface="charcoal" labelledBy={headingId}>
-	<div class="tw-flex tw-flex-wrap tw-items-center tw-justify-between tw-gap-[var(--spacing-8)]">
+	<div class="tw-flex tw-flex-col tw-items-stretch tw-gap-[var(--spacing-6)] md:tw-flex-row md:tw-items-center md:tw-justify-between md:tw-gap-[var(--spacing-8)]">
 		<div class="tw-grid tw-max-w-[40rem] tw-gap-[var(--spacing-3)]" data-reveal>
 			{resolvedEyebrow && <p class="mtc-kicker">{resolvedEyebrow}</p>}
 			<h2 id={headingId} class="mtc-heading mtc-h2">
@@ -80,7 +80,7 @@ const resolvedButtons: CmsButtonItem[] = (() => {
 		{
 			resolvedButtons.length > 0 && (
 				<div
-					class="cta-banner__actions tw-flex tw-flex-wrap tw-items-center tw-gap-[var(--spacing-3)]"
+					class="cta-banner__actions tw-flex tw-w-full tw-items-center md:tw-w-auto"
 					data-reveal
 				>
 					<ButtonGroup
@@ -89,6 +89,7 @@ const resolvedButtons: CmsButtonItem[] = (() => {
 						whatsappNumber={whatsappNumber}
 						whatsappMessage={whatsappMessage}
 						defaultColor="brand"
+						stackOnMobile
 					/>
 				</div>
 			)

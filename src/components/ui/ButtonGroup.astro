@@ -16,6 +16,7 @@ interface Props {
 	whatsappMessage?: string;
 	defaultColor?: CmsButtonColor;
 	defaultIcon?: CmsButtonIcon;
+	stackOnMobile?: boolean;
 	class?: string;
 }
 
@@ -27,6 +28,7 @@ const {
 	whatsappMessage,
 	defaultColor = "brand",
 	defaultIcon = "arrow",
+	stackOnMobile = false,
 	class: className,
 } = Astro.props;
 
@@ -35,7 +37,15 @@ const items = (buttons ?? []).filter((btn) => btn?.label?.trim() && btn?.to?.tri
 
 {
 	items.length > 0 && (
-		<div class:list={["tw-flex tw-flex-wrap tw-items-center tw-gap-[var(--spacing-3)]", className]}>
+		<div
+			class:list={[
+				"tw-flex tw-gap-[var(--spacing-3)]",
+				stackOnMobile
+					? "tw-w-full tw-flex-col tw-items-stretch sm:tw-w-auto sm:tw-flex-row sm:tw-flex-wrap sm:tw-items-center"
+					: "tw-flex-wrap tw-items-center",
+				className,
+			]}
+		>
 			{items.map((btn) => {
 				const rawHref = resolveCmsButtonHref(btn.to, {
 					registrationUrl,
@@ -66,6 +76,7 @@ const items = (buttons ?? []).filter((btn) => btn?.label?.trim() && btn?.to?.tri
 						class:list={[
 							"tw-group tw-inline-flex tw-items-center tw-justify-center tw-gap-[var(--spacing-2)] tw-font-body tw-text-[length:var(--font-size-sm)] tw-font-semibold tw-leading-none tw-no-underline tw-whitespace-nowrap tw-transition-[background-color,border-color,color,transform] tw-duration-200 tw-ease-out focus-visible:tw-outline focus-visible:tw-outline-2 focus-visible:tw-outline-offset-[0.125rem] focus-visible:tw-outline-brand motion-reduce:tw-transition-none",
 							color !== "link" && "tw-min-h-[2.75rem] tw-px-[1.4rem] tw-py-[0.6rem] tw-rounded-full",
+							stackOnMobile && color !== "link" && "tw-w-full sm:tw-w-auto",
 							colorClasses,
 						]}
 					>

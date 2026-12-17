@@ -96,7 +96,7 @@ const pathwaySteps = pathwayBlock?.steps ?? [];
 	{
 		programs.length > 0 ? (
 			<div
-				class="tw-overflow-x-auto tw-rounded-xl tw-border tw-border-solid tw-border-border tw-bg-surface tw-shadow-card focus-visible:tw-outline focus-visible:tw-outline-2 focus-visible:tw-outline-offset-2 focus-visible:tw-outline-brand"
+				class="tw-w-full tw-max-w-full tw-overflow-x-auto tw-rounded-xl tw-border tw-border-solid tw-border-border tw-bg-surface tw-shadow-card focus-visible:tw-outline focus-visible:tw-outline-2 focus-visible:tw-outline-offset-2 focus-visible:tw-outline-brand"
 				role="region"
 				aria-labelledby="programs-comparison-heading"
 				tabindex="0"
@@ -203,7 +203,7 @@ const pathwaySteps = pathwayBlock?.steps ?? [];
 	pathwayBlock && (
 		<Band id="jalur-eropa" surface="mist" labelledBy="programs-pathway-heading">
 			<div class="tw-grid tw-grid-cols-1 tw-items-center tw-gap-[clamp(2rem,4vw,4rem)] min-[60.0625rem]:tw-grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
-				<div class="tw-grid tw-gap-[var(--spacing-4)]">
+				<div class="tw-grid tw-min-w-0 tw-gap-[var(--spacing-4)]">
 					{pathwayBlock.eyebrow && <p class="mtc-kicker">{pathwayBlock.eyebrow}</p>}
 					<h2 id="programs-pathway-heading" class="mtc-heading mtc-h2">
 						{pathwayBlock.heading}

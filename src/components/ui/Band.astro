@@ -29,13 +29,13 @@ const surfaceClass =
 	id={id}
 	aria-labelledby={labelledBy}
 	class:list={[
-		"mtc-section",
+		"mtc-section tw-overflow-x-clip",
 		surfaceClass,
 		compact && "mtc-section--compact",
 		className,
 	]}
 >
-	<div class="mtc-wrap">
+	<div class="mtc-wrap tw-min-w-0">
 		<slot />
 	</div>
 </section>

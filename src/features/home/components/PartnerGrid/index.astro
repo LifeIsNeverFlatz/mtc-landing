@@ -58,12 +58,18 @@ const groupedPartners = GROUPED_CATEGORIES.map((category) => ({
 	...category,
 	items: partners.filter((p) => p.data.partner_type === category.type),
 })).filter((group) => group.items.length > 0);
+const isGroupedMode = mode === "grouped";
+const sectionSurfaceClass =
+	surface === "grey"
+		? "mtc-section--grey"
+		: surface === "mist"
+			? "mtc-section--mist"
+			: "";
 ---
 
-<Band id="kemitraan" surface={surface} labelledBy="partners-heading" class="partners-band">
-	{
-		mode === "grouped" ? (
-			<>
+{
+	isGroupedMode ? (
+		<Band id="kemitraan" surface={surface} labelledBy="partners-heading" class="tw-overflow-x-clip">
 				<SectionHeader
 					kicker={block.eyebrow}
 					title={block.heading}
@@ -238,9 +244,14 @@ const groupedPartners = GROUPED_CATEGORIES.map((category) => ({
 						</p>
 					</div>
 				)}
-			</>
-		) : (
-			<>
+		</Band>
+	) : (
+		<section
+			id="kemitraan"
+			aria-labelledby="partners-heading"
+			class:list={["mtc-section", sectionSurfaceClass, "tw-overflow-x-clip"]}
+		>
+			<div class="mtc-wrap">
 				<div class="tw-grid tw-grid-cols-1 tw-items-start tw-gap-[clamp(2rem,4vw,4rem)] min-[60.0625rem]:tw-grid-cols-[minmax(0,0.9fr)_minmax(0,1.35fr)]">
 					<div class="tw-grid tw-gap-[var(--spacing-4)]" data-reveal>
 						{block.eyebrow && <p class="mtc-kicker">{block.eyebrow}</p>}
@@ -361,85 +372,88 @@ const groupedPartners = GROUPED_CATEGORIES.map((category) => ({
 
 				{
 					industryPartners.length > 0 && (
-						<div
-							class="tw-mt-[clamp(2.5rem,4vw,3.5rem)] tw-grid tw-min-w-0 tw-gap-[var(--spacing-5)] tw-border-0 tw-border-t tw-border-solid tw-border-border tw-pt-[var(--spacing-8)]"
-							aria-label={ui.partners.industryAriaLabel}
-							data-reveal
-							style={`--marquee-duration: ${marqueeDurationSeconds}s;`}
-						>
-							<p class="mtc-mono">
+						<div class="tw-mt-[clamp(2.5rem,4vw,3.5rem)] tw-border-0 tw-border-t tw-border-solid tw-border-border tw-pt-[var(--spacing-8)]">
+							<p class="mtc-mono tw-m-0">
 								{ui.partners.industryStripLabel}
 							</p>
-							<div class="industry-strip__viewport">
-								<div class="industry-strip__track">
-									<ul class="industry-strip__list">
-										{marqueeTrackItems.map(({ partner, cycleIdx }) => (
-											<li
-												class:list={[
-													"tw-flex tw-min-h-[4.75rem] tw-flex-[0_0_clamp(10rem,15vw,12.5rem)] tw-items-center tw-justify-center tw-rounded-xl tw-border tw-border-solid tw-border-border tw-bg-logo-plate tw-px-[var(--spacing-4)] tw-py-[var(--spacing-3)] tw-shadow-card tw-transition-[border-color,box-shadow,transform] tw-duration-[220ms] tw-ease-out hover:tw--translate-y-[0.125rem] hover:tw-border-surface-mist-border hover:tw-shadow-card-hover motion-reduce:tw-transition-none motion-reduce:hover:tw-transform-none",
-													cycleIdx > 0 && "industry-strip__item--repeat",
-												]}
-												aria-hidden={cycleIdx > 0 ? "true" : undefined}
-												{...(cycleIdx === 0 ? partner.edit.name : {})}
-											>
-												{partner.data.logo ? (
-													<div class="industry-strip__logo tw-flex tw-h-[2.75rem] tw-w-full tw-items-center tw-justify-center">
-														<Image
-															image={partner.data.logo}
-															alt={
-																cycleIdx === 0
-																	? partner.data.logo.alt || partner.data.name
-																	: ""
-															}
-															sizes="160px"
-														/>
-													</div>
-												) : (
-													<span class="tw-text-center tw-text-[length:var(--font-size-xs)] tw-font-semibold tw-text-on-logo-plate">
-														{partner.data.name}
-													</span>
-												)}
-											</li>
-										))}
-									</ul>
-									<ul
-										class="industry-strip__list industry-strip__list--clone"
-										aria-hidden="true"
-									>
-										{marqueeTrackItems.map(({ partner }) => (
-											<li class="tw-flex tw-min-h-[4.75rem] tw-flex-[0_0_clamp(10rem,15vw,12.5rem)] tw-items-center tw-justify-center tw-rounded-xl tw-border tw-border-solid tw-border-border tw-bg-logo-plate tw-px-[var(--spacing-4)] tw-py-[var(--spacing-3)] tw-shadow-card tw-transition-[border-color,box-shadow,transform] tw-duration-[220ms] tw-ease-out hover:tw--translate-y-[0.125rem] hover:tw-border-surface-mist-border hover:tw-shadow-card-hover motion-reduce:tw-transition-none motion-reduce:hover:tw-transform-none">
-												{partner.data.logo ? (
-													<div class="industry-strip__logo tw-flex tw-h-[2.75rem] tw-w-full tw-items-center tw-justify-center">
-														<Image
-															image={partner.data.logo}
-															alt=""
-															sizes="160px"
-														/>
-													</div>
-												) : (
-													<span class="tw-text-center tw-text-[length:var(--font-size-xs)] tw-font-semibold tw-text-on-logo-plate">
-														{partner.data.name}
-													</span>
-												)}
-											</li>
-										))}
-									</ul>
-								</div>
-							</div>
 						</div>
 					)
 				}
-			</>
-		)
-	}
-</Band>
+			</div>
+
+			{
+				industryPartners.length > 0 && (
+					<div
+						class="tw-mt-[var(--spacing-5)] tw-w-full"
+						aria-label={ui.partners.industryAriaLabel}
+						data-reveal
+						style={`--marquee-duration: ${marqueeDurationSeconds}s;`}
+					>
+						<div class="industry-strip__viewport">
+							<div class="industry-strip__track">
+								<ul class="industry-strip__list">
+									{marqueeTrackItems.map(({ partner, cycleIdx }) => (
+										<li
+											class:list={[
+												"tw-flex tw-min-h-[4.75rem] tw-flex-[0_0_clamp(10rem,15vw,12.5rem)] tw-items-center tw-justify-center tw-rounded-xl tw-border tw-border-solid tw-border-border tw-bg-logo-plate tw-px-[var(--spacing-4)] tw-py-[var(--spacing-3)] tw-shadow-card tw-transition-[border-color,box-shadow,transform] tw-duration-[220ms] tw-ease-out hover:tw--translate-y-[0.125rem] hover:tw-border-surface-mist-border hover:tw-shadow-card-hover motion-reduce:tw-transition-none motion-reduce:hover:tw-transform-none",
+												cycleIdx > 0 && "industry-strip__item--repeat",
+											]}
+											aria-hidden={cycleIdx > 0 ? "true" : undefined}
+											{...(cycleIdx === 0 ? partner.edit.name : {})}
+										>
+											{partner.data.logo ? (
+												<div class="industry-strip__logo tw-flex tw-h-[2.75rem] tw-w-full tw-items-center tw-justify-center">
+													<Image
+														image={partner.data.logo}
+														alt={
+															cycleIdx === 0
+																? partner.data.logo.alt || partner.data.name
+																: ""
+														}
+														sizes="160px"
+													/>
+												</div>
+											) : (
+												<span class="tw-text-center tw-text-[length:var(--font-size-xs)] tw-font-semibold tw-text-on-logo-plate">
+													{partner.data.name}
+												</span>
+											)}
+										</li>
+									))}
+								</ul>
+								<ul
+									class="industry-strip__list industry-strip__list--clone"
+									aria-hidden="true"
+								>
+									{marqueeTrackItems.map(({ partner }) => (
+										<li class="tw-flex tw-min-h-[4.75rem] tw-flex-[0_0_clamp(10rem,15vw,12.5rem)] tw-items-center tw-justify-center tw-rounded-xl tw-border tw-border-solid tw-border-border tw-bg-logo-plate tw-px-[var(--spacing-4)] tw-py-[var(--spacing-3)] tw-shadow-card tw-transition-[border-color,box-shadow,transform] tw-duration-[220ms] tw-ease-out hover:tw--translate-y-[0.125rem] hover:tw-border-surface-mist-border hover:tw-shadow-card-hover motion-reduce:tw-transition-none motion-reduce:hover:tw-transform-none">
+											{partner.data.logo ? (
+												<div class="industry-strip__logo tw-flex tw-h-[2.75rem] tw-w-full tw-items-center tw-justify-center">
+													<Image
+														image={partner.data.logo}
+														alt=""
+														sizes="160px"
+													/>
+												</div>
+											) : (
+												<span class="tw-text-center tw-text-[length:var(--font-size-xs)] tw-font-semibold tw-text-on-logo-plate">
+													{partner.data.name}
+												</span>
+											)}
+										</li>
+									))}
+								</ul>
+							</div>
+						</div>
+					</div>
+				)
+			}
+		</section>
+	)
+}
 
 <style>
-	/* Custom overflow-clip, ::before gradient wash, EmDash <Image /> contain sizing & infinite logo marquee */
-	:global(.partners-band) {
-		overflow-x: clip;
-	}
-
+	/* ::before gradient wash, EmDash <Image /> contain sizing & infinite logo marquee */
 	.industry-group-card__logo :global(img) {
 		width: auto;
 		height: 100%;
@@ -472,22 +486,22 @@ const groupedPartners = GROUPED_CATEGORIES.map((category) => ({
 
 	.industry-strip__viewport {
 		position: relative;
-		width: 100vw;
-		margin-inline: calc(50% - 50vw);
+		width: 100%;
+		max-width: 100%;
 		padding-block: var(--spacing-2);
 		overflow: hidden;
 		mask-image: linear-gradient(
 			to right,
 			transparent 0%,
-			#000 3%,
-			#000 97%,
+			#000 5%,
+			#000 95%,
 			transparent 100%
 		);
 		-webkit-mask-image: linear-gradient(
 			to right,
 			transparent 0%,
-			#000 3%,
-			#000 97%,
+			#000 5%,
+			#000 95%,
 			transparent 100%
 		);
 	}

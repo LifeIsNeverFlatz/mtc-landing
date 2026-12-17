@@ -23,22 +23,35 @@ function resolveFaqAnchorId(faq: FaqEntry): string | undefined {
 }
 ---
 
-<div class:list={["mtc-accordion", className]}>
+<div
+	class:list={[
+		"mtc-accordion tw-block tw-border-0 tw-border-t tw-border-solid tw-border-border-strong",
+		className,
+	]}
+>
 	{
 		faqs.map((faq, index) => (
 			<details
 				id={resolveFaqAnchorId(faq)}
 				open={openFirst && index === 0 ? true : undefined}
+				class="tw-group tw-rounded-none tw-border-0 tw-border-b tw-border-solid tw-border-border tw-bg-transparent tw-shadow-none tw-transition-colors tw-duration-150 open:tw-border-border-strong"
 			>
-				<summary>
-					<span class="mtc-mono mtc-accordion__num" aria-hidden="true">
+				<summary class="tw-group/summary tw-grid tw-cursor-pointer tw-list-none tw-grid-cols-[auto_minmax(0,1fr)_1.5rem] tw-items-center tw-gap-[var(--spacing-4)] tw-py-[var(--spacing-5)] tw-text-[clamp(0.96875rem,0.92rem+0.16vw,1.0625rem)] tw-font-medium tw-leading-[var(--leading-snug)] tw-text-ink tw-transition-colors tw-duration-150 hover:tw-text-brand focus-visible:tw-rounded-sharp focus-visible:tw-outline focus-visible:tw-outline-2 focus-visible:tw-outline-offset-2 focus-visible:tw-outline-brand group-open:tw-text-brand max-sm:tw-gap-[var(--spacing-3)] max-sm:tw-py-[var(--spacing-4)]">
+					<span
+						class="mtc-mono tw-min-w-[1.5rem] tw-font-medium tw-text-muted tw-transition-colors tw-duration-150 group-hover/summary:tw-text-brand group-open:tw-text-brand"
+						aria-hidden="true"
+					>
 						{String(index + 1).padStart(2, "0")}
 					</span>
-					<span class="mtc-accordion__question" {...faq.edit.question}>
+					<span class="tw-min-w-0 tw-break-words" {...faq.edit.question}>
 						{faq.data.question}
 					</span>
-					<span class="mtc-accordion__icon" aria-hidden="true">
+					<span
+						class="mtc-accordion__icon tw-grid tw-h-[1.5rem] tw-w-[1.5rem] tw-shrink-0 tw-place-items-center tw-rounded-none tw-border-0 tw-bg-transparent tw-text-ink-secondary tw-transition-colors tw-duration-150 group-hover/summary:tw-text-brand group-open:tw-text-brand"
+						aria-hidden="true"
+					>
 						<svg
+							class="tw-h-[15px] tw-w-[15px]"
 							viewBox="0 0 16 16"
 							fill="none"
 							stroke="currentColor"
@@ -51,7 +64,10 @@ function resolveFaqAnchorId(faq: FaqEntry): string | undefined {
 						</svg>
 					</span>
 				</summary>
-				<div class="mtc-accordion__body" {...faq.edit.answer}>
+				<div
+					class="mtc-accordion__body tw-max-w-[66ch] tw-pb-[var(--spacing-6)] tw-pe-[var(--spacing-8)] tw-ps-[calc(1.5rem+var(--spacing-4))] tw-pt-0 tw-text-[length:var(--font-size-sm)] tw-leading-[var(--leading-relaxed)] tw-text-ink-secondary max-sm:tw-px-0 max-sm:tw-pb-[var(--spacing-5)]"
+					{...faq.edit.answer}
+				>
 					<PortableText value={faq.data.answer} />
 				</div>
 			</details>
@@ -60,95 +76,9 @@ function resolveFaqAnchorId(faq: FaqEntry): string | undefined {
 </div>
 
 <style>
-	.mtc-accordion {
-		display: block;
-		border-top: 1px solid var(--color-border-strong);
-	}
-
-	.mtc-accordion details {
-		background: transparent;
-		border: 0;
-		border-bottom: 1px solid var(--color-border);
-		border-radius: 0;
-		box-shadow: none;
-		transition: border-color var(--transition-fast);
-	}
-
-	.mtc-accordion details[open] {
-		border-bottom-color: var(--color-border-strong);
-	}
-
-	.mtc-accordion summary {
-		list-style: none;
-		display: grid;
-		grid-template-columns: auto minmax(0, 1fr) 1.5rem;
-		align-items: center;
-		gap: var(--spacing-4);
-		padding: var(--spacing-5) 0;
-		font-size: clamp(0.96875rem, 0.92rem + 0.16vw, 1.0625rem);
-		font-weight: 500;
-		line-height: var(--leading-snug);
-		color: var(--color-text);
-		cursor: pointer;
-		transition: color var(--transition-fast);
-	}
-
+	/* Custom native <details> marker reset, ::details-content intrinsic animation, SVG path pivot, <PortableText> children & forced-colors */
 	.mtc-accordion summary::-webkit-details-marker {
 		display: none;
-	}
-
-	.mtc-accordion summary:hover {
-		color: var(--color-brand);
-	}
-
-	.mtc-accordion summary:focus-visible {
-		outline: 2px solid var(--color-brand);
-		outline-offset: 2px;
-		border-radius: var(--radius-sharp);
-	}
-
-	.mtc-accordion details[open] > summary {
-		color: var(--color-brand);
-	}
-
-	.mtc-accordion__num {
-		min-width: 1.5rem;
-		color: var(--color-muted);
-		font-weight: 500;
-		transition: color var(--transition-fast);
-	}
-
-	.mtc-accordion summary:hover .mtc-accordion__num,
-	.mtc-accordion details[open] > summary .mtc-accordion__num {
-		color: var(--color-brand);
-	}
-
-	.mtc-accordion__question {
-		min-width: 0;
-		overflow-wrap: break-word;
-	}
-
-	.mtc-accordion__icon {
-		display: grid;
-		place-items: center;
-		width: 1.5rem;
-		height: 1.5rem;
-		border: 0;
-		border-radius: 0;
-		background: transparent;
-		color: var(--color-text-secondary);
-		flex-shrink: 0;
-		transition: color var(--transition-fast);
-	}
-
-	.mtc-accordion__icon svg {
-		width: 15px;
-		height: 15px;
-	}
-
-	.mtc-accordion summary:hover .mtc-accordion__icon,
-	.mtc-accordion details[open] .mtc-accordion__icon {
-		color: var(--color-brand);
 	}
 
 	.mtc-accordion__icon-v {
@@ -171,31 +101,12 @@ function resolveFaqAnchorId(faq: FaqEntry): string | undefined {
 		block-size: 0;
 	}
 
-	.mtc-accordion__body {
-		padding: 0 var(--spacing-8) var(--spacing-6) calc(1.5rem + var(--spacing-4));
-		max-width: 66ch;
-		font-size: var(--font-size-sm);
-		line-height: var(--leading-relaxed);
-		color: var(--color-text-secondary);
-	}
-
 	.mtc-accordion__body :global(p + p) {
 		margin-top: var(--spacing-3);
 	}
 
 	.mtc-accordion__body :global(a) {
 		color: var(--color-brand);
-	}
-
-	@media (max-width: 640px) {
-		.mtc-accordion summary {
-			gap: var(--spacing-3);
-			padding: var(--spacing-4) 0;
-		}
-
-		.mtc-accordion__body {
-			padding: 0 0 var(--spacing-5) 0;
-		}
 	}
 
 	@media (prefers-reduced-motion: no-preference) {

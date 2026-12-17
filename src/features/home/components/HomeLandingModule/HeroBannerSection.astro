@@ -15,8 +15,11 @@ const buttons = block.buttons ?? [];
 const quickFacts = (block.quick_facts ?? []).slice(0, 4);
 ---
 
-<section class="hero" aria-labelledby="home-hero-title">
-	<div class="hero__backdrop">
+<section
+	class="tw-relative tw-overflow-hidden tw-bg-surface-charcoal-deep tw-text-on-charcoal"
+	aria-labelledby="home-hero-title"
+>
+	<div class="hero__backdrop tw-absolute tw-inset-0 tw-z-0">
 		{
 			block.hero_image ? (
 				<Image
@@ -26,31 +29,48 @@ const quickFacts = (block.quick_facts ?? []).slice(0, 4);
 					class="hero__img"
 				/>
 			) : (
-				<div class="hero__fallback-bg" aria-hidden="true" />
+				<div class="hero__fallback-bg tw-h-full tw-w-full" aria-hidden="true" />
 			)
 		}
-		<div class="hero__scrim" aria-hidden="true" />
+		<div class="hero__scrim tw-absolute tw-inset-0" aria-hidden="true" />
 	</div>
 
-	<div class="mtc-wrap hero__inner">
-		<div class="hero__content">
-			{block.eyebrow && <p class="mtc-kicker hero__kicker">{block.eyebrow}</p>}
-			<h1 id="home-hero-title" class="mtc-heading mtc-h1 hero__title">
-				<span class="hero__title-line">{block.heading}</span>
+	<div class="mtc-wrap tw-relative tw-z-[1] tw-grid tw-gap-[clamp(2.5rem,4vw,4rem)] tw-pt-[calc(var(--header-height,5rem)+clamp(2.5rem,4.5vw,4.75rem))] tw-pb-[clamp(2rem,3vw,3rem)]">
+		<div class="tw-grid tw-max-w-[44rem] tw-gap-[var(--spacing-5)]">
+			{
+				block.eyebrow && (
+					<p class="mtc-kicker hero__kicker tw-text-on-charcoal-accent">
+						{block.eyebrow}
+					</p>
+				)
+			}
+			<h1
+				id="home-hero-title"
+				class="mtc-heading mtc-h1 hero__title tw-text-on-charcoal"
+			>
+				<span class="tw-block">{block.heading}</span>
 				{
 					block.heading_accent && (
 						<>
 							{" "}
-							<em class="hero__title-accent">{block.heading_accent}</em>
+							<em class="tw-block tw-font-normal tw-italic tw-text-on-charcoal-accent-soft">
+								{block.heading_accent}
+							</em>
 						</>
 					)
 				}
 			</h1>
-			{block.description && <p class="mtc-lead hero__desc">{block.description}</p>}
+			{
+				block.description && (
+					<p class="mtc-lead hero__desc tw-max-w-[56ch] tw-text-on-charcoal-secondary">
+						{block.description}
+					</p>
+				)
+			}
 
 			{
 				buttons.length > 0 && (
-					<div class="hero__actions">
+					<div class="hero__actions tw-flex tw-flex-wrap tw-items-center tw-gap-[var(--spacing-3)] tw-pt-[var(--spacing-2)]">
 						<ButtonGroup
 							buttons={buttons}
 							registrationUrl={registrationUrl}
@@ -65,14 +85,18 @@ const quickFacts = (block.quick_facts ?? []).slice(0, 4);
 		{
 			quickFacts.length > 0 && (
 				<dl
-					class="hero__facts"
+					class="hero__facts tw-m-0 tw-grid tw-border-0 tw-border-t tw-border-solid tw-border-white/20 tw-bg-[rgb(20_19_24/0.52)] tw-backdrop-blur-[8px]"
 					style={`--facts-count: ${quickFacts.length}`}
 					aria-label="Ringkasan fakta MTC Internasional"
 				>
 					{quickFacts.map((fact) => (
-						<div class="hero__fact">
-							<dt class="hero__fact-label">{fact.label}</dt>
-							<dd class="hero__fact-value">{fact.value}</dd>
+						<div class="hero__fact tw-flex tw-flex-col-reverse tw-justify-between tw-gap-[var(--spacing-2)] tw-p-[var(--spacing-5)] max-[560px]:tw-p-[var(--spacing-4)]">
+							<dt class="tw-text-[length:var(--font-size-xs)] tw-leading-[1.45] tw-text-on-charcoal-muted">
+								{fact.label}
+							</dt>
+							<dd class="tw-m-0 tw-font-heading tw-text-[clamp(1.35rem,1.1rem+0.8vw,1.85rem)] tw-font-medium tw-leading-[1.1] tw-tabular-nums tw-text-on-charcoal">
+								{fact.value}
+							</dd>
 						</div>
 					))}
 				</dl>
@@ -82,19 +106,7 @@ const quickFacts = (block.quick_facts ?? []).slice(0, 4);
 </section>
 
 <style>
-	.hero {
-		position: relative;
-		overflow: hidden;
-		background: var(--surface-charcoal-deep);
-		color: var(--on-charcoal);
-	}
-
-	.hero__backdrop {
-		position: absolute;
-		inset: 0;
-		z-index: 0;
-	}
-
+	/* Custom EmDash <Image /> cover sizing, layered scrims, dynamic --facts-count grid & entrance keyframes */
 	.hero__backdrop :global(.hero__img),
 	.hero__backdrop :global(picture),
 	.hero__backdrop :global(img) {
@@ -108,8 +120,6 @@ const quickFacts = (block.quick_facts ?? []).slice(0, 4);
 	}
 
 	.hero__fallback-bg {
-		width: 100%;
-		height: 100%;
 		background:
 			radial-gradient(
 				ellipse 70% 60% at 75% 25%,
@@ -120,8 +130,6 @@ const quickFacts = (block.quick_facts ?? []).slice(0, 4);
 	}
 
 	.hero__scrim {
-		position: absolute;
-		inset: 0;
 		background:
 			linear-gradient(
 				100deg,
@@ -137,97 +145,22 @@ const quickFacts = (block.quick_facts ?? []).slice(0, 4);
 			);
 	}
 
-	.hero__inner {
-		position: relative;
-		z-index: 1;
-		display: grid;
-		gap: clamp(2.5rem, 4vw, 4rem);
-		padding-block: calc(var(--header-height, 5rem) + clamp(2.5rem, 4.5vw, 4.75rem))
-			clamp(2rem, 3vw, 3rem);
-	}
-
-	.hero__content {
-		display: grid;
-		gap: var(--spacing-5);
-		max-width: 44rem;
-	}
-
-	.hero__kicker {
-		color: var(--on-charcoal-accent);
-	}
-
-	.hero__title {
-		color: var(--on-charcoal);
-	}
-
-	.hero__title-line {
-		display: block;
-	}
-
-	.hero__title-accent {
-		display: block;
-		font-style: italic;
-		font-weight: 400;
-		color: var(--on-charcoal-accent-soft);
-	}
-
-	.hero__desc {
-		color: var(--on-charcoal-secondary);
-		max-width: 56ch;
-	}
-
-	.hero__actions {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: var(--spacing-3);
-		padding-top: var(--spacing-2);
-	}
-
 	.hero__actions :global(a:focus-visible),
 	.hero__actions :global(button:focus-visible) {
 		outline: 2px solid var(--on-charcoal);
 		outline-offset: 3px;
 	}
 
-	/* Quick Facts Strip */
 	.hero__facts {
-		display: grid;
 		grid-template-columns: repeat(var(--facts-count, 4), minmax(0, 1fr));
-		margin: 0;
-		border-top: 1px solid rgb(255 255 255 / 0.2);
-		background: rgb(20 19 24 / 0.52);
-		backdrop-filter: blur(8px);
-		-webkit-backdrop-filter: blur(8px);
 	}
 
 	.hero__fact {
-		display: flex;
-		flex-direction: column-reverse;
-		justify-content: space-between;
-		gap: var(--spacing-2);
-		padding: var(--spacing-5);
 		border-inline-end: 1px solid rgb(255 255 255 / 0.14);
 	}
 
 	.hero__fact:last-child {
 		border-inline-end: 0;
-	}
-
-	.hero__fact-value {
-		margin: 0;
-		font-family: var(--font-heading);
-		font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.85rem);
-		font-weight: 500;
-		line-height: 1.1;
-		color: var(--on-charcoal);
-		font-variant-numeric: tabular-nums;
-	}
-
-	.hero__fact-label {
-		font-size: var(--font-size-xs);
-		line-height: 1.45;
-		color: var(--on-charcoal-muted);
 	}
 
 	@media (max-width: 960px) {
@@ -252,7 +185,6 @@ const quickFacts = (block.quick_facts ?? []).slice(0, 4);
 		.hero__fact {
 			border-inline-end: 0;
 			border-bottom: 1px solid rgb(255 255 255 / 0.14);
-			padding: var(--spacing-4);
 		}
 
 		.hero__fact:last-child {

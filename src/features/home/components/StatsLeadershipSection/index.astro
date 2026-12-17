@@ -69,8 +69,8 @@ const LeadershipHeadingTag = statsBlock ? "h3" : "h2";
 <Band id={bandId} surface={surface} labelledBy={headingId}>
 	{
 		statsBlock && (
-			<div class="stats-block">
-				<div class="stats-block__head" data-reveal>
+			<div class="tw-grid tw-gap-[var(--spacing-8)]">
+				<div class="tw-grid tw-max-w-[44rem] tw-gap-[var(--spacing-3)]" data-reveal>
 					{statsBlock.eyebrow && <p class="mtc-kicker">{statsBlock.eyebrow}</p>}
 					<h2 id={headingId} class="mtc-heading mtc-h2">
 						{statsBlock.heading}
@@ -78,15 +78,24 @@ const LeadershipHeadingTag = statsBlock ? "h3" : "h2";
 				</div>
 
 				{hasStats && (
-					<ul class="stats-grid" aria-label={ui.home.statsAriaLabel}>
+					<ul
+						class="tw-m-0 tw-grid tw-list-none tw-grid-cols-1 tw-gap-[var(--spacing-5)] tw-p-0 min-[561px]:tw-grid-cols-2 min-[1025px]:tw-grid-cols-4"
+						aria-label={ui.home.statsAriaLabel}
+					>
 						{stats.map((item, index) => {
 							const icon = statIcons[index % statIcons.length];
 							return (
-								<li class="stats-item" data-reveal>
-									<div class="stats-item__top" aria-hidden="true">
-										<span class="stats-item__icon">
+								<li
+									class="stats-item tw-group tw-relative tw-flex tw-flex-col tw-justify-start tw-gap-[var(--spacing-5)] tw-overflow-hidden tw-rounded-xl tw-border tw-border-solid tw-border-border tw-bg-surface tw-p-[var(--spacing-6)] tw-shadow-card tw-transition-[transform,box-shadow,border-color] tw-duration-[240ms] tw-ease-out hover:tw--translate-y-[3px] hover:tw-border-surface-mist-border hover:tw-shadow-card-hover motion-reduce:tw-transition-none motion-reduce:hover:tw-transform-none"
+									data-reveal
+								>
+									<div
+										class="tw-relative tw-z-[1] tw-flex tw-items-center tw-justify-between tw-gap-[var(--spacing-3)]"
+										aria-hidden="true"
+									>
+										<span class="tw-inline-flex tw-h-[2.35rem] tw-w-[2.35rem] tw-items-center tw-justify-center tw-rounded-lg tw-border tw-border-solid tw-border-surface-mist-border tw-bg-surface-mist tw-text-brand tw-transition-[background-color,color,border-color] tw-duration-[220ms] tw-ease-out group-hover:tw-border-brand group-hover:tw-bg-brand group-hover:tw-text-on-brand motion-reduce:tw-transition-none">
 											{icon === "users" && (
-												<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+												<svg class="tw-h-[1.15rem] tw-w-[1.15rem]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
 													<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
 													<circle cx="9" cy="7" r="4" />
 													<path d="M22 21v-2a4 4 0 0 0-3-3.87" />
@@ -94,31 +103,37 @@ const LeadershipHeadingTag = statsBlock ? "h3" : "h2";
 												</svg>
 											)}
 											{icon === "globe" && (
-												<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+												<svg class="tw-h-[1.15rem] tw-w-[1.15rem]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
 													<circle cx="12" cy="12" r="10" />
 													<path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
 													<path d="M2 12h20" />
 												</svg>
 											)}
 											{icon === "award" && (
-												<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+												<svg class="tw-h-[1.15rem] tw-w-[1.15rem]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
 													<path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526" />
 													<circle cx="12" cy="8" r="6" />
 												</svg>
 											)}
 											{icon === "briefcase" && (
-												<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+												<svg class="tw-h-[1.15rem] tw-w-[1.15rem]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
 													<path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
 													<rect width="20" height="14" x="2" y="6" rx="2" />
 												</svg>
 											)}
 										</span>
 									</div>
-									<div class="stats-item__body">
-										<p class="stats-item__value">{item.value}</p>
-										<p class="stats-item__label">{item.label}</p>
+									<div class="tw-relative tw-z-[1] tw-grid tw-gap-[var(--spacing-2)]">
+										<p class="tw-m-0 tw-font-heading tw-text-[clamp(2.15rem,1.55rem+2vw,3.25rem)] tw-font-[var(--font-weight-display)] tw-leading-none tw-tracking-[-0.03em] tw-tabular-nums tw-text-brand">
+											{item.value}
+										</p>
+										<p class="tw-m-0 tw-mt-[var(--spacing-1)] tw-text-[length:var(--font-size-base)] tw-font-semibold tw-leading-[1.35] tw-text-ink">
+											{item.label}
+										</p>
 										{item.footnote && (
-											<p class="stats-item__footnote">{item.footnote}</p>
+											<p class="tw-m-0 tw-text-[length:var(--font-size-xs)] tw-leading-[var(--leading-normal)] tw-text-ink-secondary">
+												{item.footnote}
+											</p>
 										)}
 									</div>
 								</li>
@@ -132,31 +147,48 @@ const LeadershipHeadingTag = statsBlock ? "h3" : "h2";
 
 	{
 		introBlock && (
-			<div class:list={["leadership-block", statsBlock && "leadership-block--divided"]}>
-				<div class:list={["leadership-split", !showCeo && "leadership-split--single"]}>
+			<div
+				class:list={[
+					"tw-grid tw-gap-[clamp(2.25rem,4vw,3.5rem)]",
+					statsBlock &&
+						"tw-mt-[clamp(2.5rem,4vw,4rem)] tw-border-0 tw-border-t tw-border-solid tw-border-border tw-pt-[clamp(2.5rem,4vw,4rem)]",
+				]}
+			>
+				<div
+					class:list={[
+						"tw-grid tw-grid-cols-1 tw-items-stretch tw-gap-[clamp(2rem,3.5vw,3.25rem)]",
+						showCeo && "min-[961px]:tw-grid-cols-[minmax(0,26rem)_minmax(0,1fr)]",
+					]}
+				>
 					{showCeo && (
-						<figure class="leadership-figure" data-reveal>
-							<div class="mtc-media mtc-media--4x5 leadership-photo">
+						<figure
+							class="tw-m-0 tw-flex tw-h-auto tw-max-w-[26rem] tw-flex-col tw-rounded-xl tw-border tw-border-solid tw-border-border tw-bg-surface tw-p-[var(--spacing-2)] tw-shadow-card min-[961px]:tw-h-full min-[961px]:tw-max-w-none"
+							data-reveal
+						>
+							<div class="mtc-media mtc-media--4x5 leadership-photo tw-relative tw-aspect-[4/5] tw-min-h-0 tw-flex-none tw-overflow-hidden tw-rounded-lg tw-border-0 min-[961px]:tw-aspect-auto min-[961px]:tw-min-h-[25rem] min-[961px]:tw-flex-auto">
 								{siteConfig.ceoPhoto ? (
 									<Image
 										image={siteConfig.ceoPhoto}
 										sizes="(min-width: 960px) 420px, 100vw"
 									/>
 								) : (
-									<div class="leadership-photo__fallback" aria-hidden="true">
+									<div
+										class="tw-absolute tw-inset-0 tw-grid tw-place-items-center tw-bg-surface-mist tw-font-heading tw-text-[3rem] tw-font-semibold tw-text-brand"
+										aria-hidden="true"
+									>
 										<span>{ceoInitials}</span>
 									</div>
 								)}
 							</div>
 							{(siteConfig.ceoName || siteConfig.ceoTitle) && (
-								<figcaption class="leadership-figcaption">
+								<figcaption class="tw-grid tw-gap-[0.25rem] tw-px-[var(--spacing-3)] tw-pt-[var(--spacing-4)] tw-pb-[var(--spacing-2)]">
 									{siteConfig.ceoName && (
-										<span class="leadership-figcaption__name">
+										<span class="tw-font-heading tw-text-[length:var(--font-size-lg)] tw-font-semibold tw-leading-[1.25] tw-text-ink">
 											{siteConfig.ceoName}
 										</span>
 									)}
 									{siteConfig.ceoTitle && (
-										<span class="mtc-mono leadership-figcaption__role">
+										<span class="mtc-mono tw-text-muted">
 											{siteConfig.ceoTitle}
 										</span>
 									)}
@@ -165,7 +197,7 @@ const LeadershipHeadingTag = statsBlock ? "h3" : "h2";
 						</figure>
 					)}
 
-					<div class="leadership-copy" data-reveal>
+					<div class="tw-grid tw-content-start tw-gap-[var(--spacing-4)]" data-reveal>
 						{introBlock.eyebrow && <p class="mtc-kicker">{introBlock.eyebrow}</p>}
 						<LeadershipHeadingTag
 							id={statsBlock ? undefined : headingId}
@@ -183,27 +215,27 @@ const LeadershipHeadingTag = statsBlock ? "h3" : "h2";
 						</LeadershipHeadingTag>
 
 						{introBlock.ceo_quote && (
-							<blockquote class="leadership-quote">
+							<blockquote class="leadership-quote tw-relative tw-m-0 tw-rounded-xl tw-border tw-border-solid tw-border-surface-mist-border tw-bg-surface-mist tw-px-[var(--spacing-6)] tw-py-[var(--spacing-5)] tw-font-heading tw-text-[clamp(1.15rem,1rem+0.55vw,1.45rem)] tw-font-normal tw-leading-[1.55] tw-text-ink">
 								<svg
-									class="leadership-quote__mark"
+									class="tw-mb-[var(--spacing-2)] tw-block tw-h-[1.35rem] tw-w-[1.35rem] tw-text-brand tw-opacity-35"
 									viewBox="0 0 24 24"
 									fill="currentColor"
 									aria-hidden="true"
 								>
 									<path d="M9.983 3v7.391c0 5.704-3.731 9.57-8.983 10.609l-.995-2.151c2.432-.917 3.995-3.638 3.995-5.849h-4v-10h9.983zm14.017 0v7.391c0 5.704-3.748 9.571-9 10.609l-.996-2.151c2.433-.917 3.996-3.638 3.996-5.849h-3.983v-10h9.983z" />
 								</svg>
-								<p>“{introBlock.ceo_quote}”</p>
+								<p class="tw-m-0">“{introBlock.ceo_quote}”</p>
 							</blockquote>
 						)}
 
 						{introBlock.body && introBlock.body.length > 0 && (
-							<div class="leadership-body">
+							<div class="tw-grid tw-max-w-[62ch] tw-gap-[var(--spacing-3)] tw-text-[clamp(1rem,0.95rem+0.3vw,1.125rem)] tw-leading-[var(--leading-relaxed)] tw-text-ink-secondary">
 								<PortableText value={introBlock.body} />
 							</div>
 						)}
 
 						{introBlock.buttons && introBlock.buttons.length > 0 && (
-							<div class="leadership-actions">
+							<div class="tw-pt-[var(--spacing-1)]">
 								<ButtonGroup
 									buttons={introBlock.buttons}
 									registrationUrl={siteConfig.registrationUrl}
@@ -216,8 +248,12 @@ const LeadershipHeadingTag = statsBlock ? "h3" : "h2";
 						{highlights.length > 0 && (
 							<div
 								class:list={[
-									"highlights-grid",
-									highlights.length === 4 && "highlights-grid--4",
+									"tw-mt-[var(--spacing-2)] tw-grid tw-grid-cols-1 tw-gap-[var(--spacing-4)]",
+									showCeo
+										? "min-[601px]:tw-grid-cols-2"
+										: highlights.length === 4
+											? "min-[601px]:tw-grid-cols-2 min-[1025px]:tw-grid-cols-4"
+											: "min-[961px]:tw-grid-cols-3",
 								]}
 								aria-label={ui.home.highlightsAriaLabel}
 							>
@@ -227,51 +263,61 @@ const LeadershipHeadingTag = statsBlock ? "h3" : "h2";
 									const cleanCode = rawCode.replace(/^\d+\s*[\/•\-–—|:]\s*/, "").trim();
 									const showCode = Boolean(cleanCode) && !/^\d+$/.test(cleanCode);
 									return (
-										<article class="highlight-card" data-reveal>
-											<div class="highlight-card__top">
-												<span class="highlight-card__icon" aria-hidden="true">
+										<article
+											class="highlight-card tw-group tw-relative tw-grid tw-content-start tw-gap-[var(--spacing-2)] tw-overflow-hidden tw-rounded-xl tw-border tw-border-solid tw-border-border tw-bg-surface tw-p-[var(--spacing-5)] tw-shadow-card tw-transition-[transform,box-shadow,border-color] tw-duration-[240ms] tw-ease-out hover:tw--translate-y-[3px] hover:tw-border-surface-mist-border hover:tw-shadow-card-hover motion-reduce:tw-transition-none motion-reduce:hover:tw-transform-none"
+											data-reveal
+										>
+											<div class="tw-relative tw-z-[1] tw-flex tw-items-center tw-justify-between tw-gap-[var(--spacing-3)]">
+												<span
+													class="tw-inline-flex tw-h-[2.5rem] tw-w-[2.5rem] tw-items-center tw-justify-center tw-rounded-lg tw-border tw-border-solid tw-border-surface-mist-border tw-bg-surface-mist tw-text-brand tw-transition-[background-color,color,border-color,transform] tw-duration-[220ms] tw-ease-out group-hover:tw--translate-y-[1px] group-hover:tw-border-brand group-hover:tw-bg-brand group-hover:tw-text-on-brand motion-reduce:tw-transition-none motion-reduce:group-hover:tw-transform-none"
+													aria-hidden="true"
+												>
 													{icon === "shield" && (
-														<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+														<svg class="tw-h-[1.2rem] tw-w-[1.2rem]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
 															<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
 															<path d="m9 12 2 2 4-4" />
 														</svg>
 													)}
 													{icon === "layers" && (
-														<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+														<svg class="tw-h-[1.2rem] tw-w-[1.2rem]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
 															<path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z" />
 															<path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65" />
 															<path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65" />
 														</svg>
 													)}
 													{icon === "globe" && (
-														<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+														<svg class="tw-h-[1.2rem] tw-w-[1.2rem]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
 															<circle cx="12" cy="12" r="10" />
 															<path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
 															<path d="M2 12h20" />
 														</svg>
 													)}
 													{icon === "award" && (
-														<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+														<svg class="tw-h-[1.2rem] tw-w-[1.2rem]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
 															<path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526" />
 															<circle cx="12" cy="8" r="6" />
 														</svg>
 													)}
 												</span>
 												{showCode && (
-													<span class="mtc-mono highlight-card__code">{cleanCode}</span>
+													<span class="mtc-mono tw-rounded-full tw-bg-surface-mist tw-px-[0.65rem] tw-py-[0.25rem] tw-font-semibold tw-text-brand">
+														{cleanCode}
+													</span>
 												)}
 											</div>
 											{statsBlock ? (
-												<h4 class="mtc-heading mtc-h3 highlight-card__title">
+												<h4 class="mtc-heading mtc-h3 tw-relative tw-z-[1] tw-m-0 tw-text-[length:var(--font-size-lg)] tw-text-ink tw-transition-colors tw-duration-[220ms] tw-ease-out group-hover:tw-text-brand motion-reduce:tw-transition-none">
 													{item.title}
 												</h4>
 											) : (
-												<h3 class="mtc-heading mtc-h3 highlight-card__title">
+												<h3 class="mtc-heading mtc-h3 tw-relative tw-z-[1] tw-m-0 tw-text-[length:var(--font-size-lg)] tw-text-ink tw-transition-colors tw-duration-[220ms] tw-ease-out group-hover:tw-text-brand motion-reduce:tw-transition-none">
 													{item.title}
 												</h3>
 											)}
 											{item.description && (
-												<p class="highlight-card__desc">{item.description}</p>
+												<p class="tw-relative tw-z-[1] tw-m-0 tw-text-[length:var(--font-size-sm)] tw-leading-[var(--leading-relaxed)] tw-text-ink-secondary">
+													{item.description}
+												</p>
 											)}
 										</article>
 									);
@@ -286,45 +332,7 @@ const LeadershipHeadingTag = statsBlock ? "h3" : "h2";
 </Band>
 
 <style>
-	/* Stats Section — 21st.dev Stats Bento Tiles */
-	.stats-block {
-		display: grid;
-		gap: var(--spacing-8);
-	}
-
-	.stats-block__head {
-		display: grid;
-		gap: var(--spacing-3);
-		max-width: 44rem;
-	}
-
-	.stats-grid {
-		list-style: none;
-		display: grid;
-		grid-template-columns: repeat(4, minmax(0, 1fr));
-		gap: var(--spacing-5);
-		margin: 0;
-		padding: 0;
-	}
-
-	.stats-item {
-		position: relative;
-		overflow: hidden;
-		display: flex;
-		flex-direction: column;
-		justify-content: flex-start;
-		gap: var(--spacing-5);
-		padding: var(--spacing-6);
-		border-radius: var(--radius-xl);
-		background: var(--color-surface);
-		border: 1px solid var(--color-border);
-		box-shadow: var(--shadow-card);
-		transition:
-			transform 240ms ease,
-			box-shadow 240ms ease,
-			border-color 240ms ease;
-	}
-
+	/* Custom ::before gradient washes, quote vertical pill bar & EmDash <Image /> object-position */
 	.stats-item::before {
 		content: "";
 		position: absolute;
@@ -335,128 +343,8 @@ const LeadershipHeadingTag = statsBlock ? "h3" : "h2";
 		transition: opacity 240ms ease;
 	}
 
-	.stats-item:hover {
-		transform: translateY(-3px);
-		box-shadow: var(--shadow-card-hover);
-		border-color: var(--surface-mist-border);
-	}
-
 	.stats-item:hover::before {
 		opacity: 1;
-	}
-
-	.stats-item__top {
-		position: relative;
-		z-index: 1;
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: var(--spacing-3);
-	}
-
-	.stats-item__icon {
-		width: 2.35rem;
-		height: 2.35rem;
-		border-radius: var(--radius-lg);
-		background: var(--surface-mist);
-		border: 1px solid var(--surface-mist-border);
-		color: var(--color-brand);
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		transition:
-			background-color 220ms ease,
-			color 220ms ease,
-			border-color 220ms ease;
-	}
-
-	.stats-item__icon svg {
-		width: 1.15rem;
-		height: 1.15rem;
-	}
-
-	.stats-item:hover .stats-item__icon {
-		background: var(--color-brand);
-		color: var(--color-on-brand);
-		border-color: var(--color-brand);
-	}
-
-	.stats-item__body {
-		position: relative;
-		z-index: 1;
-		display: grid;
-		gap: var(--spacing-2);
-	}
-
-	.stats-item__value {
-		margin: 0;
-		font-family: var(--font-heading);
-		font-size: clamp(2.15rem, 1.55rem + 2vw, 3.25rem);
-		font-weight: var(--font-weight-display);
-		line-height: 1;
-		letter-spacing: -0.03em;
-		color: var(--color-brand);
-		font-variant-numeric: tabular-nums;
-	}
-
-	.stats-item__label {
-		margin: var(--spacing-1) 0 0;
-		font-size: var(--font-size-base);
-		font-weight: 600;
-		line-height: 1.35;
-		color: var(--color-text);
-	}
-
-	.stats-item__footnote {
-		margin: 0;
-		font-size: var(--font-size-xs);
-		line-height: var(--leading-normal);
-		color: var(--color-text-secondary);
-	}
-
-	/* Leadership & Segitiga Pengaman — Editorial Bento Layout */
-	.leadership-block {
-		display: grid;
-		gap: clamp(2.25rem, 4vw, 3.5rem);
-	}
-
-	.leadership-block--divided {
-		margin-top: clamp(2.5rem, 4vw, 4rem);
-		padding-top: clamp(2.5rem, 4vw, 4rem);
-		border-top: 1px solid var(--color-border);
-	}
-
-	.leadership-split {
-		display: grid;
-		grid-template-columns: minmax(0, 26rem) minmax(0, 1fr);
-		align-items: stretch;
-		gap: clamp(2rem, 3.5vw, 3.25rem);
-	}
-
-	.leadership-split--single {
-		grid-template-columns: minmax(0, 1fr);
-	}
-
-	.leadership-figure {
-		display: flex;
-		flex-direction: column;
-		height: 100%;
-		margin: 0;
-		padding: var(--spacing-2);
-		border-radius: var(--radius-xl);
-		background: var(--color-surface);
-		border: 1px solid var(--color-border);
-		box-shadow: var(--shadow-card);
-	}
-
-	.leadership-photo {
-		position: relative;
-		flex: 1 1 auto;
-		aspect-ratio: auto;
-		min-height: 25rem;
-		border: 0;
-		border-radius: var(--radius-lg);
-		overflow: hidden;
 	}
 
 	.leadership-photo :global(img) {
@@ -464,56 +352,6 @@ const LeadershipHeadingTag = statsBlock ? "h3" : "h2";
 		height: 100%;
 		object-fit: cover;
 		object-position: center top;
-	}
-
-	.leadership-photo__fallback {
-		position: absolute;
-		inset: 0;
-		display: grid;
-		place-items: center;
-		background: var(--surface-mist);
-		font-family: var(--font-heading);
-		font-size: 3rem;
-		font-weight: 600;
-		color: var(--color-brand);
-	}
-
-	.leadership-figcaption {
-		display: grid;
-		gap: 0.25rem;
-		padding: var(--spacing-4) var(--spacing-3) var(--spacing-2);
-	}
-
-	.leadership-figcaption__name {
-		font-family: var(--font-heading);
-		font-size: var(--font-size-lg);
-		font-weight: 600;
-		line-height: 1.25;
-		color: var(--color-text);
-	}
-
-	.leadership-figcaption__role {
-		color: var(--color-muted);
-	}
-
-	.leadership-copy {
-		display: grid;
-		align-content: start;
-		gap: var(--spacing-4);
-	}
-
-	.leadership-quote {
-		position: relative;
-		margin: 0;
-		padding: var(--spacing-5) var(--spacing-6);
-		border-radius: var(--radius-xl);
-		background: var(--surface-mist);
-		border: 1px solid var(--surface-mist-border);
-		font-family: var(--font-heading);
-		font-size: clamp(1.15rem, 1rem + 0.55vw, 1.45rem);
-		font-weight: 400;
-		line-height: 1.55;
-		color: var(--color-text);
 	}
 
 	.leadership-quote::before {
@@ -528,65 +366,6 @@ const LeadershipHeadingTag = statsBlock ? "h3" : "h2";
 		background: var(--color-brand);
 	}
 
-	.leadership-quote__mark {
-		width: 1.35rem;
-		height: 1.35rem;
-		color: var(--color-brand);
-		opacity: 0.35;
-		margin-bottom: var(--spacing-2);
-		display: block;
-	}
-
-	.leadership-quote p {
-		margin: 0;
-	}
-
-	.leadership-body {
-		display: grid;
-		gap: var(--spacing-3);
-		font-size: clamp(1rem, 0.95rem + 0.3vw, 1.125rem);
-		line-height: var(--leading-relaxed);
-		color: var(--color-text-secondary);
-		max-width: 62ch;
-	}
-
-	.leadership-actions {
-		padding-top: var(--spacing-1);
-	}
-
-	/* Keunggulan Utama — Bento Feature Cards inside right column */
-	.highlights-grid {
-		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: var(--spacing-4);
-		margin-top: var(--spacing-2);
-	}
-
-	.leadership-split--single .highlights-grid {
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-	}
-
-	.leadership-split--single .highlights-grid--4 {
-		grid-template-columns: repeat(4, minmax(0, 1fr));
-	}
-
-	.highlight-card {
-		position: relative;
-		overflow: hidden;
-		display: grid;
-		align-content: start;
-		gap: var(--spacing-2);
-		padding: var(--spacing-5);
-		border-radius: var(--radius-xl);
-		background: var(--color-surface);
-		border: 1px solid var(--color-border);
-		box-shadow: var(--shadow-card);
-		transition:
-			transform 240ms ease,
-			box-shadow 240ms ease,
-			border-color 240ms ease;
-	}
-
 	.highlight-card::before {
 		content: "";
 		position: absolute;
@@ -597,140 +376,14 @@ const LeadershipHeadingTag = statsBlock ? "h3" : "h2";
 		transition: opacity 240ms ease;
 	}
 
-	.highlight-card:hover {
-		transform: translateY(-3px);
-		box-shadow: var(--shadow-card-hover);
-		border-color: var(--surface-mist-border);
-	}
-
 	.highlight-card:hover::before {
 		opacity: 1;
 	}
 
-	.highlight-card__top {
-		position: relative;
-		z-index: 1;
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: var(--spacing-3);
-	}
-
-	.highlight-card__icon {
-		width: 2.5rem;
-		height: 2.5rem;
-		border-radius: var(--radius-lg);
-		background: var(--surface-mist);
-		border: 1px solid var(--surface-mist-border);
-		color: var(--color-brand);
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		transition:
-			background-color 220ms ease,
-			color 220ms ease,
-			border-color 220ms ease,
-			transform 220ms ease;
-	}
-
-	.highlight-card__icon svg {
-		width: 1.2rem;
-		height: 1.2rem;
-	}
-
-	.highlight-card:hover .highlight-card__icon {
-		background: var(--color-brand);
-		color: var(--color-on-brand);
-		border-color: var(--color-brand);
-		transform: translateY(-1px);
-	}
-
-	.highlight-card__code {
-		padding: 0.25rem 0.65rem;
-		border-radius: var(--radius-full);
-		background: var(--surface-mist);
-		color: var(--color-brand);
-		font-weight: 600;
-	}
-
-	.highlight-card__title {
-		position: relative;
-		z-index: 1;
-		margin: 0;
-		font-size: var(--font-size-lg);
-		color: var(--color-text);
-		transition: color 220ms ease;
-	}
-
-	.highlight-card:hover .highlight-card__title {
-		color: var(--color-brand);
-	}
-
-	.highlight-card__desc {
-		position: relative;
-		z-index: 1;
-		margin: 0;
-		font-size: var(--font-size-sm);
-		line-height: var(--leading-relaxed);
-		color: var(--color-text-secondary);
-	}
-
-	@media (max-width: 1024px) {
-		.stats-grid,
-		.leadership-split--single .highlights-grid--4 {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
-	}
-
-	@media (max-width: 960px) {
-		.leadership-split {
-			grid-template-columns: minmax(0, 1fr);
-		}
-
-		.leadership-figure {
-			max-width: 26rem;
-			height: auto;
-		}
-
-		.leadership-photo {
-			flex: none;
-			aspect-ratio: 4 / 5;
-			min-height: 0;
-		}
-
-		.leadership-split--single .highlights-grid:not(.highlights-grid--4) {
-			grid-template-columns: minmax(0, 1fr);
-		}
-	}
-
-	@media (max-width: 600px) {
-		.highlights-grid,
-		.leadership-split--single .highlights-grid--4 {
-			grid-template-columns: minmax(0, 1fr);
-		}
-	}
-
-	@media (max-width: 560px) {
-		.stats-grid {
-			grid-template-columns: minmax(0, 1fr);
-		}
-	}
-
 	@media (prefers-reduced-motion: reduce) {
-		.stats-item,
 		.stats-item::before,
-		.stats-item__icon,
-		.highlight-card,
-		.highlight-card::before,
-		.highlight-card__icon,
-		.highlight-card__title {
+		.highlight-card::before {
 			transition: none;
-		}
-
-		.stats-item:hover,
-		.highlight-card:hover,
-		.highlight-card:hover .highlight-card__icon {
-			transform: none;
 		}
 	}
 </style>

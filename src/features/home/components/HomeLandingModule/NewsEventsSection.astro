@@ -35,7 +35,7 @@ const visibleEvents = events.slice(0, eventBlock?.limit && eventBlock.limit > 0 
 <Band id="berita-agenda" surface="white" labelledBy="news-events-heading">
 	{
 		newsBlock && (
-			<div class="news-block">
+			<div class="tw-grid">
 				<SectionHeader
 					kicker={newsBlock.eyebrow || "Latest News"}
 					title={newsBlock.heading}
@@ -55,7 +55,7 @@ const visibleEvents = events.slice(0, eventBlock?.limit && eventBlock.limit > 0 
 				</SectionHeader>
 
 				{visiblePosts.length > 0 ? (
-					<div class="mtc-grid-3 news-grid">
+					<div class="mtc-grid-3">
 						{visiblePosts.map(({ post, tags }) => (
 							<PostCard
 								post={post}
@@ -67,7 +67,7 @@ const visibleEvents = events.slice(0, eventBlock?.limit && eventBlock.limit > 0 
 						))}
 					</div>
 				) : (
-					<div class="mtc-card news-empty">
+					<div class="mtc-card tw-rounded-xl tw-p-[var(--spacing-6)] tw-text-ink-secondary">
 						<p>{ui.posts.empty}</p>
 					</div>
 				)}
@@ -77,9 +77,18 @@ const visibleEvents = events.slice(0, eventBlock?.limit && eventBlock.limit > 0 
 
 	{
 		eventBlock && (
-			<div class:list={["events-block", newsBlock && "events-block--divided"]}>
-				<div class="events-head-bar" data-reveal>
-					<div class="events-head">
+			<div
+				class:list={[
+					"tw-grid tw-gap-[var(--spacing-8)]",
+					newsBlock &&
+						"tw-mt-[clamp(2.5rem,4vw,4rem)] tw-border-0 tw-border-t tw-border-solid tw-border-border tw-pt-[clamp(2.5rem,4vw,4rem)]",
+				]}
+			>
+				<div
+					class="tw-flex tw-flex-wrap tw-items-end tw-justify-between tw-gap-[var(--spacing-4)]"
+					data-reveal
+				>
+					<div class="tw-grid tw-gap-[var(--spacing-3)]">
 						{eventBlock.eyebrow && <p class="mtc-kicker">{eventBlock.eyebrow}</p>}
 						{newsBlock ? (
 							<h3 class="mtc-heading mtc-h2">{eventBlock.heading}</h3>
@@ -107,7 +116,7 @@ const visibleEvents = events.slice(0, eventBlock?.limit && eventBlock.limit > 0 
 				</div>
 
 				{visibleEvents.length > 0 ? (
-					<ol class="events-list">
+					<ol class="tw-m-0 tw-list-none tw-border-0 tw-border-t tw-border-solid tw-border-border tw-p-0">
 						{visibleEvents.map((event) => {
 							const dateParts = formatEventDateParts(event.data.event_date, locale);
 							const typeLabel =
@@ -119,17 +128,29 @@ const visibleEvents = events.slice(0, eventBlock?.limit && eventBlock.limit > 0 
 								: ui.events.viewDetail;
 							const isActionExternal = isExternalHref(actionHref);
 							return (
-								<li class="event-row" data-reveal>
-									<div class="event-row__date">
-										<time datetime={dateParts.isoAttr} class="event-row__date-box">
-											<span class="event-row__day">{dateParts.day}</span>
-											<span class="mtc-mono event-row__month">
+								<li
+									class="event-row tw-group tw-grid tw-grid-cols-1 tw-items-center tw-gap-[var(--spacing-4)] tw-rounded-lg tw-border-0 tw-border-b tw-border-solid tw-border-border tw-px-0 tw-py-[var(--spacing-6)] tw-transition-colors tw-duration-200 tw-ease-out min-[861px]:tw-grid-cols-[minmax(10.5rem,12.5rem)_minmax(0,1fr)_auto] min-[861px]:tw-gap-[var(--spacing-6)] min-[861px]:tw-px-[var(--spacing-4)] motion-reduce:tw-transition-none"
+									data-reveal
+								>
+									<div class="tw-grid tw-gap-[0.35rem] tw-tabular-nums">
+										<time
+											datetime={dateParts.isoAttr}
+											class="tw-flex tw-items-baseline tw-gap-[var(--spacing-2)]"
+										>
+											<span class="tw-font-heading tw-text-[clamp(1.75rem,1.35rem+0.9vw,2.25rem)] tw-font-medium tw-leading-none tw-tracking-[-0.02em] tw-text-brand">
+												{dateParts.day}
+											</span>
+											<span class="mtc-mono tw-whitespace-nowrap tw-font-semibold tw-text-ink">
 												{dateParts.monthYear}
 											</span>
 										</time>
 										{event.data.time_label && (
-											<span class="mtc-mono event-row__time" {...event.edit.time_label}>
+											<span
+												class="mtc-mono tw-inline-flex tw-items-center tw-gap-[0.35rem] tw-whitespace-nowrap tw-text-muted"
+												{...event.edit.time_label}
+											>
 												<svg
+													class="tw-h-[0.8rem] tw-w-[0.8rem] tw-shrink-0 tw-text-muted"
 													viewBox="0 0 24 24"
 													fill="none"
 													stroke="currentColor"
@@ -146,13 +167,18 @@ const visibleEvents = events.slice(0, eventBlock?.limit && eventBlock.limit > 0 
 										)}
 									</div>
 
-									<div class="event-row__body">
-										<div class="event-row__meta">
-											<span class="mtc-mono event-row__type">{typeLabel}</span>
+									<div class="tw-grid tw-min-w-0 tw-gap-[0.35rem]">
+										<div class="tw-flex tw-flex-wrap tw-items-center tw-gap-[0.45rem]">
+											<span class="mtc-mono tw-font-semibold tw-text-brand">
+												{typeLabel}
+											</span>
 											{event.data.location && (
 												<>
-													<span class="event-row__sep" aria-hidden="true">·</span>
-													<span class="event-row__location" {...event.edit.location}>
+													<span class="tw-text-border-strong" aria-hidden="true">·</span>
+													<span
+														class="tw-text-[length:var(--font-size-xs)] tw-text-muted"
+														{...event.edit.location}
+													>
 														{event.data.location}
 													</span>
 												</>
@@ -160,44 +186,59 @@ const visibleEvents = events.slice(0, eventBlock?.limit && eventBlock.limit > 0 
 										</div>
 
 										{newsBlock ? (
-											<h4 class="mtc-heading mtc-h3 event-row__title">
-												<a href={detailHref} class="event-row__title-link" {...event.edit.title}>
+											<h4 class="mtc-heading mtc-h3 tw-m-0 tw-text-[length:var(--font-size-lg)] tw-text-ink tw-transition-colors tw-duration-200 tw-ease-out group-hover:tw-text-brand motion-reduce:tw-transition-none">
+												<a
+													href={detailHref}
+													class="tw-text-inherit tw-no-underline tw-transition-colors tw-duration-[180ms] tw-ease-out hover:tw-text-brand motion-reduce:tw-transition-none"
+													{...event.edit.title}
+												>
 													{event.data.title}
 												</a>
 											</h4>
 										) : (
-											<h3 class="mtc-heading mtc-h3 event-row__title">
-												<a href={detailHref} class="event-row__title-link" {...event.edit.title}>
+											<h3 class="mtc-heading mtc-h3 tw-m-0 tw-text-[length:var(--font-size-lg)] tw-text-ink tw-transition-colors tw-duration-200 tw-ease-out group-hover:tw-text-brand motion-reduce:tw-transition-none">
+												<a
+													href={detailHref}
+													class="tw-text-inherit tw-no-underline tw-transition-colors tw-duration-[180ms] tw-ease-out hover:tw-text-brand motion-reduce:tw-transition-none"
+													{...event.edit.title}
+												>
 													{event.data.title}
 												</a>
 											</h3>
 										)}
 
 										{event.data.summary && (
-											<p class="event-row__summary" {...event.edit.summary}>
+											<p
+												class="tw-m-0 tw-max-w-[60ch] tw-text-[length:var(--font-size-sm)] tw-leading-[var(--leading-relaxed)] tw-text-ink-secondary"
+												{...event.edit.summary}
+											>
 												{event.data.summary}
 											</p>
 										)}
 									</div>
 
-									<div class="event-row__aside">
+									<div class="tw-flex tw-flex-wrap tw-items-center tw-gap-[var(--spacing-4)] tw-justify-self-start min-[861px]:tw-flex-nowrap min-[861px]:tw-justify-self-end">
 										{event.data.image && (
-											<div class="event-row__thumb" {...event.edit.image}>
+											<div
+												class="event-row__thumb tw-aspect-[4/3] tw-w-[5.25rem] tw-shrink-0 tw-overflow-hidden tw-rounded-lg tw-border tw-border-solid tw-border-border tw-bg-surface-grey"
+												{...event.edit.image}
+											>
 												<Image
 													image={event.data.image}
 													sizes="(min-width: 860px) 128px, 100vw"
 												/>
 											</div>
 										)}
-										<div class="event-row__action">
+										<div class="tw-justify-self-start min-[861px]:tw-justify-self-end">
 											<a
 												href={actionHref}
 												target={isActionExternal ? "_blank" : undefined}
 												rel={isActionExternal ? "noopener noreferrer" : undefined}
-												class="event-row__btn"
+												class="tw-group/btn tw-inline-flex tw-min-h-[2.35rem] tw-items-center tw-justify-center tw-gap-[var(--spacing-2)] tw-whitespace-nowrap tw-rounded-full tw-border tw-border-solid tw-border-border-strong tw-bg-transparent tw-px-[1.05rem] tw-py-[0.45rem] tw-text-[length:var(--font-size-sm)] tw-font-semibold tw-text-ink tw-no-underline tw-transition-[background-color,border-color,color] tw-duration-200 tw-ease-out hover:tw-border-brand hover:tw-bg-brand hover:tw-text-on-brand hover:tw-no-underline focus-visible:tw-outline focus-visible:tw-outline-2 focus-visible:tw-outline-offset-2 focus-visible:tw-outline-brand motion-reduce:tw-transition-none"
 											>
 												<span>{actionLabel}</span>
 												<svg
+													class="tw-h-[0.9rem] tw-w-[0.9rem] tw-shrink-0 tw-transition-transform tw-duration-200 tw-ease-out group-hover/btn:tw-translate-x-[2px] motion-reduce:tw-transition-none motion-reduce:group-hover/btn:tw-transform-none"
 													viewBox="0 0 24 24"
 													fill="none"
 													stroke="currentColor"
@@ -217,7 +258,7 @@ const visibleEvents = events.slice(0, eventBlock?.limit && eventBlock.limit > 0 
 						})}
 					</ol>
 				) : (
-					<div class="mtc-card news-empty">
+					<div class="mtc-card tw-rounded-xl tw-p-[var(--spacing-6)] tw-text-ink-secondary">
 						<p>Belum ada agenda kampus atau seleksi terjadwal saat ini.</p>
 					</div>
 				)}
@@ -227,176 +268,9 @@ const visibleEvents = events.slice(0, eventBlock?.limit && eventBlock.limit > 0 
 </Band>
 
 <style>
-	.news-block {
-		display: grid;
-	}
-
-	.news-empty {
-		padding: var(--spacing-6);
-		border-radius: var(--radius-xl);
-		color: var(--color-text-secondary);
-	}
-
-	/* Upcoming Events — Clean Minimalist Hairline Schedule */
-	.events-block {
-		display: grid;
-		gap: var(--spacing-8);
-	}
-
-	.events-block--divided {
-		margin-top: clamp(2.5rem, 4vw, 4rem);
-		padding-top: clamp(2.5rem, 4vw, 4rem);
-		border-top: 1px solid var(--color-border);
-	}
-
-	.events-head-bar {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: flex-end;
-		justify-content: space-between;
-		gap: var(--spacing-4);
-	}
-
-	.event-row__title-link {
-		color: inherit;
-		text-decoration: none;
-		transition: color 180ms ease;
-	}
-
-	.event-row__title-link:hover {
-		color: var(--color-brand);
-	}
-
-	.events-head {
-		display: grid;
-		gap: var(--spacing-3);
-	}
-
-	.events-list {
-		list-style: none;
-		margin: 0;
-		padding: 0;
-		border-top: 1px solid var(--color-border);
-	}
-
-	.event-row {
-		display: grid;
-		grid-template-columns: minmax(10.5rem, 12.5rem) minmax(0, 1fr) auto;
-		align-items: center;
-		gap: var(--spacing-6);
-		padding: var(--spacing-6) var(--spacing-4);
-		border-bottom: 1px solid var(--color-border);
-		border-radius: var(--radius-lg);
-		transition: background-color 200ms ease;
-	}
-
+	/* Custom color-mix() hover wash & EmDash <Image /> cover sizing */
 	.event-row:hover {
 		background: color-mix(in srgb, var(--surface-mist) 55%, transparent);
-	}
-
-	.event-row__date {
-		display: grid;
-		gap: 0.35rem;
-		font-variant-numeric: tabular-nums;
-	}
-
-	.event-row__date-box {
-		display: flex;
-		align-items: baseline;
-		gap: var(--spacing-2);
-	}
-
-	.event-row__day {
-		font-family: var(--font-heading);
-		font-size: clamp(1.75rem, 1.35rem + 0.9vw, 2.25rem);
-		font-weight: 500;
-		line-height: 1;
-		letter-spacing: -0.02em;
-		color: var(--color-brand);
-	}
-
-	.event-row__month {
-		color: var(--color-text);
-		font-weight: 600;
-		white-space: nowrap;
-	}
-
-	.event-row__time {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.35rem;
-		color: var(--color-muted);
-		white-space: nowrap;
-	}
-
-	.event-row__time svg {
-		width: 0.8rem;
-		height: 0.8rem;
-		color: var(--color-muted);
-		flex-shrink: 0;
-	}
-
-	.event-row__body {
-		display: grid;
-		gap: 0.35rem;
-		min-width: 0;
-	}
-
-	.event-row__meta {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: 0.45rem;
-	}
-
-	.event-row__type {
-		color: var(--color-brand);
-		font-weight: 600;
-	}
-
-	.event-row__sep {
-		color: var(--color-border-strong);
-	}
-
-	.event-row__location {
-		font-size: var(--font-size-xs);
-		color: var(--color-muted);
-	}
-
-	.event-row__title {
-		margin: 0;
-		font-size: var(--font-size-lg);
-		color: var(--color-text);
-		transition: color 200ms ease;
-	}
-
-	.event-row:hover .event-row__title {
-		color: var(--color-brand);
-	}
-
-	.event-row__summary {
-		margin: 0;
-		font-size: var(--font-size-sm);
-		line-height: var(--leading-relaxed);
-		color: var(--color-text-secondary);
-		max-width: 60ch;
-	}
-
-	.event-row__aside {
-		display: flex;
-		align-items: center;
-		gap: var(--spacing-4);
-		justify-self: end;
-	}
-
-	.event-row__thumb {
-		width: 5.25rem;
-		aspect-ratio: 4 / 3;
-		border-radius: var(--radius-lg);
-		overflow: hidden;
-		border: 1px solid var(--color-border);
-		background: var(--surface-grey);
-		flex-shrink: 0;
 	}
 
 	.event-row__thumb :global(picture),
@@ -407,83 +281,5 @@ const visibleEvents = events.slice(0, eventBlock?.limit && eventBlock.limit > 0 
 		max-height: none;
 		object-fit: cover;
 		display: block;
-	}
-
-	.event-row__action {
-		justify-self: end;
-	}
-
-	.event-row__btn {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		gap: var(--spacing-2);
-		min-height: 2.35rem;
-		padding: 0.45rem 1.05rem;
-		border-radius: var(--radius-full);
-		background: transparent;
-		border: 1px solid var(--color-border-strong);
-		color: var(--color-text);
-		font-size: var(--font-size-sm);
-		font-weight: 600;
-		text-decoration: none;
-		white-space: nowrap;
-		transition:
-			background-color 200ms ease,
-			border-color 200ms ease,
-			color 200ms ease;
-	}
-
-	.event-row__btn svg {
-		width: 0.9rem;
-		height: 0.9rem;
-		flex-shrink: 0;
-		transition: transform 200ms ease;
-	}
-
-	.event-row__btn:hover {
-		background: var(--color-brand);
-		border-color: var(--color-brand);
-		color: var(--color-on-brand);
-		text-decoration: none;
-	}
-
-	.event-row__btn:hover svg {
-		transform: translateX(2px);
-	}
-
-	.event-row__btn:focus-visible {
-		outline: 2px solid var(--color-brand);
-		outline-offset: 2px;
-	}
-
-	@media (max-width: 860px) {
-		.event-row {
-			grid-template-columns: minmax(0, 1fr);
-			gap: var(--spacing-4);
-			padding-inline: 0;
-		}
-
-		.event-row__aside {
-			justify-self: start;
-			flex-wrap: wrap;
-		}
-
-		.event-row__action {
-			justify-self: start;
-		}
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.event-row,
-		.event-row__title,
-		.event-row__btn,
-		.event-row__btn svg {
-			transition: none;
-		}
-
-		.event-row__btn:hover svg {
-			transform: none;
-		}
 	}
 </style>

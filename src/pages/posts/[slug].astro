@@ -156,9 +156,12 @@ const hasHeadings = (post.data.content ?? []).some(
 				)
 			}
 
-			<div class="mtc-wrap post-banner__inner">
-				<div class="post-banner__copy">
-					<a href={localizePath("/posts", locale)} class="arrow-link back-link">
+			<div class="mtc-wrap tw-relative tw-z-[1] tw-grid tw-gap-[clamp(2rem,3.5vw,3rem)]">
+				<div class="tw-grid tw-max-w-[52rem] tw-gap-[var(--spacing-4)]">
+					<a
+						href={localizePath("/posts", locale)}
+						class="arrow-link back-link tw-justify-self-start tw-text-on-charcoal-muted hover:tw-text-on-charcoal focus-visible:tw-rounded-sharp focus-visible:tw-outline focus-visible:tw-outline-2 focus-visible:tw-outline-offset-[0.1875rem] focus-visible:tw-outline-on-charcoal"
+					>
 						<svg
 							viewBox="0 0 24 24"
 							fill="none"
@@ -177,14 +180,14 @@ const hasHeadings = (post.data.content ?? []).some(
 					{
 						(categories.length > 0 || tags.length > 0) && (
 							<ul
-								class="post-banner__taxonomies"
+								class="tw-m-0 tw-flex tw-w-fit tw-max-w-full tw-list-none tw-flex-wrap tw-items-center tw-gap-[var(--spacing-4)] tw-border-0 tw-border-b tw-border-solid tw-border-white/20 tw-p-0"
 								aria-label={ui.posts.taxonomiesAria}
 							>
 								{categories.map((cat) => (
 									<li>
 										<a
 											href={localizePath(`/category/${cat.slug}`, locale)}
-											class="post-banner__chip post-banner__chip--category"
+											class="-tw-mb-px tw-inline-flex tw-items-center tw-rounded-none tw-border-0 tw-border-b-2 tw-border-solid tw-border-on-charcoal tw-bg-transparent tw-pb-[var(--spacing-2)] tw-pt-[var(--spacing-1)] tw-font-body tw-text-[length:var(--font-size-xs)] tw-font-semibold tw-text-on-charcoal tw-no-underline tw-transition-[color,border-color] tw-duration-150 hover:tw-border-white/55 hover:tw-bg-transparent hover:tw-text-on-charcoal focus-visible:tw-outline focus-visible:tw-outline-2 focus-visible:tw-outline-offset-[0.125rem] focus-visible:tw-outline-on-charcoal"
 										>
 											{cat.label}
 										</a>
@@ -192,7 +195,10 @@ const hasHeadings = (post.data.content ?? []).some(
 								))}
 								{tags.map((t) => (
 									<li>
-										<a href={localizePath(`/tag/${t.slug}`, locale)} class="post-banner__chip">
+										<a
+											href={localizePath(`/tag/${t.slug}`, locale)}
+											class="-tw-mb-px tw-inline-flex tw-items-center tw-rounded-none tw-border-0 tw-border-b-2 tw-border-solid tw-border-transparent tw-bg-transparent tw-pb-[var(--spacing-2)] tw-pt-[var(--spacing-1)] tw-font-body tw-text-[length:var(--font-size-xs)] tw-font-medium tw-text-on-charcoal-muted tw-no-underline tw-transition-[color,border-color] tw-duration-150 hover:tw-border-white/55 hover:tw-bg-transparent hover:tw-text-on-charcoal focus-visible:tw-outline focus-visible:tw-outline-2 focus-visible:tw-outline-offset-[0.125rem] focus-visible:tw-outline-on-charcoal"
+										>
 											{t.label}
 										</a>
 									</li>
@@ -201,21 +207,27 @@ const hasHeadings = (post.data.content ?? []).some(
 						)
 					}
 
-					<h1 class="mtc-heading mtc-h1 post-banner__title" {...post.edit.title}>
+					<h1
+						class="mtc-heading mtc-h1 tw-max-w-[24ch] tw-text-on-charcoal"
+						{...post.edit.title}
+					>
 						{post.data.title}
 					</h1>
 
 					{
 						post.data.excerpt && (
-							<p class="mtc-lead post-banner__lead" {...post.edit.excerpt}>
+							<p
+								class="mtc-lead tw-max-w-[62ch] tw-text-[length:var(--font-size-base)] tw-text-on-charcoal-secondary min-[45.0625rem]:tw-text-[length:var(--font-size-lg)]"
+								{...post.edit.excerpt}
+							>
 								{post.data.excerpt}
 							</p>
 						)
 					}
 
-					<div class="post-banner__meta">
+					<div class="post-banner__meta tw-flex tw-flex-wrap tw-items-center tw-gap-x-[var(--spacing-5)] tw-gap-y-[var(--spacing-3)] tw-pt-[var(--spacing-2)] tw-text-on-charcoal min-[68.75rem]:tw-hidden">
 						<Byline bylines={bylines} layout="inline" max={2} size="md" />
-						<p class="post-banner__dateline">
+						<p class="post-banner__dateline tw-flex tw-flex-wrap tw-gap-x-[var(--spacing-2)] tw-font-mono tw-text-[length:var(--font-size-xs)] tw-tabular-nums tw-text-on-charcoal-muted">
 							{
 								publishedAt && (
 									<time datetime={publishedAt.toISOString()}>
@@ -231,7 +243,10 @@ const hasHeadings = (post.data.content ?? []).some(
 
 				{
 					post.data.featured_image && (
-						<div class="post-banner__media" {...post.edit.featured_image}>
+						<div
+							class="post-banner__media tw-relative tw-aspect-[16/9] tw-overflow-hidden tw-rounded-sharp tw-border tw-border-solid tw-border-white/15 tw-bg-surface-charcoal"
+							{...post.edit.featured_image}
+						>
 							<Image
 								image={post.data.featured_image}
 								sizes="(min-width: 1260px) 1260px, 92vw"
@@ -243,17 +258,20 @@ const hasHeadings = (post.data.content ?? []).some(
 			</div>
 		</header>
 
-		<div class="mtc-section post-reading">
-			<div class="mtc-wrap post-layout">
-				<aside class="post-meta" aria-label="Metadata artikel">
-					<dl class="post-facts">
+		<div class="mtc-section tw-border-0 tw-border-t tw-border-solid tw-border-border">
+			<div class="mtc-wrap tw-grid tw-grid-cols-1 tw-gap-y-[var(--spacing-12)] min-[68.75rem]:tw-grid-cols-[minmax(10.625rem,11.25rem)_minmax(0,var(--content-width))_minmax(15.5rem,17.5rem)] min-[68.75rem]:tw-items-start min-[68.75rem]:tw-justify-between min-[68.75rem]:tw-gap-x-[clamp(1.5rem,2.2vw,2.5rem)] min-[68.75rem]:tw-gap-y-[var(--spacing-10)]">
+				<aside
+					class="tw-hidden tw-rounded-none tw-border-0 tw-border-t-2 tw-border-solid tw-border-brand tw-bg-transparent tw-pt-[var(--spacing-4)] min-[68.75rem]:tw-sticky min-[68.75rem]:tw-top-[calc(var(--header-height,var(--nav-height))+var(--spacing-6))] min-[68.75rem]:tw-block"
+					aria-label="Metadata artikel"
+				>
+					<dl class="tw-grid tw-gap-[var(--spacing-4)]">
 						{
 							bylines.length > 0 && (
-								<div class="post-fact">
-									<dt class="mtc-mono post-fact__label">
+								<div class="tw-border-0 tw-border-t tw-border-solid tw-border-border-subtle tw-pt-[var(--spacing-3)] first:tw-border-t-0 first:tw-pt-0">
+									<dt class="mtc-mono tw-mb-[var(--spacing-2)] tw-font-semibold tw-text-brand">
 										{bylines.length === 1 ? "Penulis" : "Tim Penulis"}
 									</dt>
-									<dd>
+									<dd class="tw-m-0 tw-text-[length:var(--font-size-xs)] tw-leading-[var(--leading-normal)] tw-tabular-nums tw-text-ink">
 										<Byline bylines={bylines} layout="list" />
 									</dd>
 								</div>
@@ -261,9 +279,11 @@ const hasHeadings = (post.data.content ?? []).some(
 						}
 						{
 							publishedAt && (
-								<div class="post-fact">
-									<dt class="mtc-mono post-fact__label">{ui.posts.publishedLabel}</dt>
-									<dd>
+								<div class="tw-border-0 tw-border-t tw-border-solid tw-border-border-subtle tw-pt-[var(--spacing-3)] first:tw-border-t-0 first:tw-pt-0">
+									<dt class="mtc-mono tw-mb-[var(--spacing-2)] tw-font-semibold tw-text-brand">
+										{ui.posts.publishedLabel}
+									</dt>
+									<dd class="tw-m-0 tw-text-[length:var(--font-size-xs)] tw-leading-[var(--leading-normal)] tw-tabular-nums tw-text-ink">
 										<time datetime={publishedAt.toISOString()}>
 											{publishDate}
 										</time>
@@ -271,17 +291,26 @@ const hasHeadings = (post.data.content ?? []).some(
 								</div>
 							)
 						}
-						<div class="post-fact">
-							<dt class="mtc-mono post-fact__label">{ui.posts.readingTimeLabel}</dt>
-							<dd>{formatReadingTime(readingTime, locale)}</dd>
+						<div class="tw-border-0 tw-border-t tw-border-solid tw-border-border-subtle tw-pt-[var(--spacing-3)] first:tw-border-t-0 first:tw-pt-0">
+							<dt class="mtc-mono tw-mb-[var(--spacing-2)] tw-font-semibold tw-text-brand">
+								{ui.posts.readingTimeLabel}
+							</dt>
+							<dd class="tw-m-0 tw-text-[length:var(--font-size-xs)] tw-leading-[var(--leading-normal)] tw-tabular-nums tw-text-ink">
+								{formatReadingTime(readingTime, locale)}
+							</dd>
 						</div>
 						{
 							categories.length > 0 && (
-								<div class="post-fact">
-									<dt class="mtc-mono post-fact__label">{ui.posts.categoryLabel}</dt>
-									<dd class="post-fact__links">
+								<div class="tw-border-0 tw-border-t tw-border-solid tw-border-border-subtle tw-pt-[var(--spacing-3)] first:tw-border-t-0 first:tw-pt-0">
+									<dt class="mtc-mono tw-mb-[var(--spacing-2)] tw-font-semibold tw-text-brand">
+										{ui.posts.categoryLabel}
+									</dt>
+									<dd class="tw-m-0 tw-flex tw-flex-wrap tw-gap-[0.35rem] tw-text-[length:var(--font-size-xs)] tw-leading-[var(--leading-normal)] tw-tabular-nums tw-text-ink">
 										{categories.map((cat) => (
-											<a href={localizePath(`/category/${cat.slug}`, locale)} class="post-fact__link">
+											<a
+												href={localizePath(`/category/${cat.slug}`, locale)}
+												class="tw-inline-flex tw-items-center tw-rounded-none tw-border-0 tw-bg-transparent tw-p-0 tw-text-[length:var(--font-size-xs)] tw-font-semibold tw-text-brand tw-no-underline tw-transition-colors tw-duration-150 hover:tw-bg-transparent hover:tw-text-brand-hover hover:tw-underline hover:tw-underline-offset-[0.2em]"
+											>
 												{cat.label}
 											</a>
 										))}
@@ -291,43 +320,66 @@ const hasHeadings = (post.data.content ?? []).some(
 						}
 						{
 							eventLocation && (
-								<div class="post-fact">
-									<dt class="mtc-mono post-fact__label">{ui.posts.locationLabel}</dt>
-									<dd {...post.edit.event_location}>{eventLocation}</dd>
+								<div class="tw-border-0 tw-border-t tw-border-solid tw-border-border-subtle tw-pt-[var(--spacing-3)] first:tw-border-t-0 first:tw-pt-0">
+									<dt class="mtc-mono tw-mb-[var(--spacing-2)] tw-font-semibold tw-text-brand">
+										{ui.posts.locationLabel}
+									</dt>
+									<dd
+										class="tw-m-0 tw-text-[length:var(--font-size-xs)] tw-leading-[var(--leading-normal)] tw-tabular-nums tw-text-ink"
+										{...post.edit.event_location}
+									>
+										{eventLocation}
+									</dd>
 								</div>
 							)
 						}
 						{
 							partnerCountry && (
-								<div class="post-fact">
-									<dt class="mtc-mono post-fact__label">{ui.posts.partnerCountryLabel}</dt>
-									<dd {...post.edit.partner_country}>{partnerCountry}</dd>
+								<div class="tw-border-0 tw-border-t tw-border-solid tw-border-border-subtle tw-pt-[var(--spacing-3)] first:tw-border-t-0 first:tw-pt-0">
+									<dt class="mtc-mono tw-mb-[var(--spacing-2)] tw-font-semibold tw-text-brand">
+										{ui.posts.partnerCountryLabel}
+									</dt>
+									<dd
+										class="tw-m-0 tw-text-[length:var(--font-size-xs)] tw-leading-[var(--leading-normal)] tw-tabular-nums tw-text-ink"
+										{...post.edit.partner_country}
+									>
+										{partnerCountry}
+									</dd>
 								</div>
 							)
 						}
 					</dl>
 				</aside>
 
-				<div class="post-main">
+				<div class="tw-mx-auto tw-w-full tw-max-w-content min-[68.75rem]:tw-max-w-none">
 					<div class="prose" data-post-content>
 						<PortableText value={post.data.content} />
 					</div>
 				</div>
 
-				<div class="post-rail">
+				<div class="post-rail tw-mx-auto tw-grid tw-w-full tw-max-w-content tw-grid-cols-[minmax(0,1fr)] tw-items-start tw-gap-[var(--spacing-5)] tw-overflow-anywhere min-[68.75rem]:tw-max-w-none">
 					<nav
-						class="toc"
+						class="toc tw-hidden tw-rounded-none tw-border-0 tw-border-t tw-border-solid tw-border-border tw-bg-transparent tw-pt-[var(--spacing-4)] min-[68.75rem]:tw-block"
 						aria-labelledby="toc-title"
 						hidden={!hasHeadings}
 						data-toc
 					>
-						<h2 id="toc-title" class="toc__title">
+						<h2
+							id="toc-title"
+							class="tw-mb-[var(--spacing-3)] tw-border-b-0 tw-pb-0 tw-font-body tw-text-[length:var(--font-size-xs)] tw-font-semibold tw-uppercase tw-leading-[var(--leading-snug)] tw-tracking-[0.05em] tw-text-brand"
+						>
 							{ui.posts.tocTitle}
 						</h2>
-						<ol class="toc__list" data-toc-list></ol>
+						<ol
+							class="tw-list-none tw-border-0 tw-border-s tw-border-solid tw-border-border"
+							data-toc-list
+						></ol>
 					</nav>
 
-					<aside class="post-widgets" aria-labelledby="widgets-title">
+					<aside
+						class="post-widgets tw-border-0 tw-border-t tw-border-solid tw-border-border tw-pt-[var(--spacing-8)] min-[68.75rem]:tw-border-t-0 min-[68.75rem]:tw-pt-0"
+						aria-labelledby="widgets-title"
+					>
 						<h2 id="widgets-title" class="sr-only">
 							{ui.posts.widgetsSrTitle}
 						</h2>
@@ -486,111 +538,16 @@ const hasHeadings = (post.data.content ?? []).some(
 			);
 	}
 
-	.post-banner__inner {
-		position: relative;
-		z-index: 1;
-		display: grid;
-		gap: clamp(2rem, 3.5vw, 3rem);
-	}
-
-	.post-banner__copy {
-		display: grid;
-		gap: var(--spacing-4);
-		max-width: 52rem;
-	}
-
-	.back-link {
-		justify-self: start;
-		color: var(--on-charcoal-muted);
-	}
-
-	.back-link:hover {
-		color: var(--on-charcoal);
-	}
-
-	.back-link:focus-visible {
-		outline: 2px solid var(--on-charcoal);
-		outline-offset: 3px;
-		border-radius: var(--radius-sharp);
-	}
-
 	.back-link:hover svg {
-		translate: -2px 0;
+		translate: -0.125rem 0;
 	}
 
 	.back-link:hover svg:dir(rtl) {
-		translate: 2px 0;
-	}
-
-	.post-banner__taxonomies {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: var(--spacing-4);
-		width: fit-content;
-		max-width: 100%;
-		list-style: none;
-		margin: 0;
-		padding: 0;
-		border-bottom: 1px solid rgb(255 255 255 / 0.2);
-	}
-
-	.post-banner__chip {
-		display: inline-flex;
-		align-items: center;
-		padding: var(--spacing-1) 0 var(--spacing-2);
-		margin-bottom: -1px;
-		border: 0;
-		border-bottom: 2px solid transparent;
-		border-radius: 0;
-		background: transparent;
-		font-family: var(--font-body);
-		font-size: var(--font-size-xs);
-		font-weight: 500;
-		color: var(--on-charcoal-muted);
-		text-decoration: none;
-		transition:
-			color var(--transition-fast),
-			border-color var(--transition-fast);
-	}
-
-	.post-banner__chip--category {
-		background: transparent;
-		border-bottom-color: var(--on-charcoal);
-		color: var(--on-charcoal);
-		font-weight: 600;
-	}
-
-	.post-banner__chip:hover {
-		background: transparent;
-		border-bottom-color: rgb(255 255 255 / 0.55);
-		color: var(--on-charcoal);
-		text-decoration: none;
-	}
-
-	.post-banner__chip:focus-visible {
-		outline: 2px solid var(--on-charcoal);
-		outline-offset: 2px;
-	}
-
-	.post-banner__title {
-		color: var(--on-charcoal);
-		max-width: 24ch;
-	}
-
-	.post-banner__lead {
-		color: var(--on-charcoal-secondary);
-		max-width: 62ch;
+		translate: 0.125rem 0;
 	}
 
 	.post-banner__meta {
 		--avatar-ring: var(--surface-charcoal-deep);
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: var(--spacing-3) var(--spacing-5);
-		padding-top: var(--spacing-2);
-		color: var(--on-charcoal);
 	}
 
 	.post-banner__meta :global(.byline),
@@ -598,35 +555,16 @@ const hasHeadings = (post.data.content ?? []).some(
 		color: var(--on-charcoal);
 	}
 
-	/* The meta rail is hidden below 1100px, so names wrap instead of truncating */
+	/* The meta rail is hidden below 68.75rem, so names wrap instead of truncating */
 	.post-banner__meta :global(.byline__names) {
 		overflow: visible;
 		white-space: normal;
-	}
-
-	.post-banner__dateline {
-		display: flex;
-		flex-wrap: wrap;
-		column-gap: var(--spacing-2);
-		font-family: var(--font-mono);
-		font-size: var(--font-size-xs);
-		color: var(--on-charcoal-muted);
-		font-variant-numeric: tabular-nums;
 	}
 
 	.post-banner__dateline > * + *::before {
 		content: "·";
 		content: "·" / "";
 		margin-inline-end: var(--spacing-2);
-	}
-
-	.post-banner__media {
-		position: relative;
-		overflow: hidden;
-		aspect-ratio: 16 / 9;
-		border-radius: var(--radius-sharp);
-		border: 1px solid rgb(255 255 255 / 0.16);
-		background: var(--surface-charcoal);
 	}
 
 	.post-banner__media :global(picture),
@@ -639,99 +577,7 @@ const hasHeadings = (post.data.content ?? []).some(
 		display: block;
 	}
 
-	/* 3-Column Reading Surface */
-	.post-reading {
-		border-top: 1px solid var(--color-border);
-	}
-
-	.post-layout {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr);
-		row-gap: var(--spacing-12);
-	}
-
-	.post-meta,
-	.toc {
-		display: none;
-	}
-
-	.post-main,
-	.post-rail {
-		width: 100%;
-		max-width: var(--content-width);
-		margin-inline: auto;
-	}
-
-	.post-rail {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr);
-		gap: var(--spacing-5);
-		align-items: start;
-		overflow-wrap: anywhere;
-	}
-
-	/* Left Meta Rail — Open Editorial Hairlines */
-	.post-meta {
-		background: transparent;
-		border: 0;
-		border-top: 2px solid var(--color-brand);
-		border-radius: 0;
-		padding: var(--spacing-4) 0 0;
-	}
-
-	.post-facts {
-		display: grid;
-		gap: var(--spacing-4);
-	}
-
-	.post-fact + .post-fact {
-		padding-top: var(--spacing-3);
-		border-top: 1px solid var(--color-border-subtle);
-	}
-
-	.post-fact__label {
-		margin-block-end: var(--spacing-2);
-		color: var(--color-brand);
-		font-weight: 600;
-	}
-
-	.post-fact dd {
-		margin: 0;
-		font-size: var(--font-size-xs);
-		line-height: var(--leading-normal);
-		color: var(--color-text);
-		font-variant-numeric: tabular-nums;
-	}
-
-	.post-fact__links {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.35rem;
-	}
-
-	.post-fact__link {
-		display: inline-flex;
-		align-items: center;
-		padding: 0;
-		border: 0;
-		border-radius: 0;
-		background: transparent;
-		font-size: var(--font-size-xs);
-		font-weight: 600;
-		color: var(--color-brand);
-		text-decoration: none;
-		transition: color var(--transition-fast);
-	}
-
-	.post-fact__link:hover {
-		background: transparent;
-		color: var(--color-brand-hover);
-		text-decoration: underline;
-		text-underline-offset: 0.2em;
-	}
-
 	/* Right Rail Sections: TOC + Widgets (1px hairline dividers, no heavy boxes) */
-	.toc,
 	.post-widgets :global(.widget) {
 		background: transparent;
 		border: 0;
@@ -740,7 +586,6 @@ const hasHeadings = (post.data.content ?? []).some(
 		padding: var(--spacing-4) 0 0;
 	}
 
-	.toc__title,
 	.post-widgets :global(.widget__title) {
 		margin-block-end: var(--spacing-3);
 		padding-bottom: 0;
@@ -754,17 +599,12 @@ const hasHeadings = (post.data.content ?? []).some(
 		color: var(--color-brand);
 	}
 
-	.toc__list {
-		list-style: none;
-		border-inline-start: 1px solid var(--color-border);
-	}
-
 	.toc :global(.toc__link) {
 		display: block;
 		margin-inline-start: -1px;
-		padding-block: 5px;
+		padding-block: 0.3125rem;
 		padding-inline: var(--spacing-3) 0;
-		border-inline-start: 2px solid transparent;
+		border-inline-start: 0.125rem solid transparent;
 		color: var(--color-text-secondary);
 		font-size: var(--font-size-xs);
 		line-height: var(--leading-snug);
@@ -788,40 +628,7 @@ const hasHeadings = (post.data.content ?? []).some(
 		font-weight: 600;
 	}
 
-	@media (min-width: 1100px) {
-		.post-banner__meta {
-			display: none;
-		}
-
-		.post-layout {
-			grid-template-columns:
-				minmax(170px, 180px)
-				minmax(0, var(--content-width))
-				minmax(15.5rem, 280px);
-			align-items: start;
-			justify-content: space-between;
-			gap: var(--spacing-10) clamp(1.5rem, 2.2vw, 2.5rem);
-		}
-
-		.post-meta {
-			display: block;
-			position: sticky;
-			top: calc(var(--header-height, var(--nav-height)) + var(--spacing-6));
-		}
-
-		.post-main {
-			max-width: none;
-		}
-
-		.post-rail {
-			max-width: none;
-			align-items: start;
-		}
-
-		.toc {
-			display: block;
-		}
-
+	@media (min-width: 68.75rem) {
 		.toc[hidden] {
 			display: none;
 		}
@@ -832,15 +639,10 @@ const hasHeadings = (post.data.content ?? []).some(
 		display: none;
 	}
 
-	@media (max-width: 1099.98px) {
+	@media (max-width: 68.74875rem) {
 		:global(.post-rail:not(:has(.widget))) {
 			display: none;
 		}
-	}
-
-	.post-widgets {
-		padding-block-start: var(--spacing-8);
-		border-block-start: 1px solid var(--color-border);
 	}
 
 	.post-widgets :global(.widget-area) {
@@ -919,9 +721,9 @@ const hasHeadings = (post.data.content ?? []).some(
 	}
 
 	.post-widgets :global(.widget-search__input:focus) {
-		outline: 2px solid transparent;
+		outline: 0.125rem solid transparent;
 		border-color: var(--color-brand);
-		box-shadow: 0 0 0 3px var(--color-brand-ring);
+		box-shadow: 0 0 0 0.1875rem var(--color-brand-ring);
 	}
 
 	.post-widgets :global(.widget-search__button) {
@@ -1046,7 +848,7 @@ const hasHeadings = (post.data.content ?? []).some(
 
 	.post-widgets :global(.widget-recent-posts li) {
 		display: grid;
-		gap: 4px;
+		gap: 0.25rem;
 	}
 
 	.post-widgets :global(.widget-recent-posts li + li) {
@@ -1056,15 +858,15 @@ const hasHeadings = (post.data.content ?? []).some(
 
 	.post-widgets
 		:global(.widget-recent-posts li:has(> .widget-recent-posts__thumbnail)) {
-		grid-template-columns: 40px minmax(0, 1fr);
+		grid-template-columns: 2.5rem minmax(0, 1fr);
 		align-items: center;
 		column-gap: var(--spacing-3);
 	}
 
 	.post-widgets :global(.widget-recent-posts__thumbnail) {
 		grid-row: span 2;
-		width: 40px;
-		height: 40px;
+		width: 2.5rem;
+		height: 2.5rem;
 		border-radius: var(--radius-sharp);
 		object-fit: cover;
 		outline: 1px solid var(--color-media-outline);
@@ -1122,22 +924,13 @@ const hasHeadings = (post.data.content ?? []).some(
 		border-radius: var(--radius-sharp);
 	}
 
-	@media (min-width: 1100px) {
-		.post-widgets {
-			padding-block-start: 0;
-			border-block-start: 0;
-		}
-
+	@media (min-width: 68.75rem) {
 		.post-widgets :global(.widget-area) {
 			grid-template-columns: minmax(0, 1fr);
 		}
 	}
 
-	@media (max-width: 720px) {
-		.post-banner__lead {
-			font-size: var(--font-size-base);
-		}
-
+	@media (max-width: 45rem) {
 		.post-widgets :global(.widget-search__input) {
 			font-size: var(--font-size-base);
 		}

@@ -1,12 +1,15 @@
 ---
 import type { PageSectionsVisionMissionBlock } from "@emdash-env";
 import Band from "@/components/ui/Band.astro";
+import { normalizeLocale } from "@/i18n/index";
 
 interface Props {
 	block: PageSectionsVisionMissionBlock;
 }
 
 const { block } = Astro.props;
+const locale = normalizeLocale(Astro.currentLocale);
+const isEn = locale === "en";
 const missionItems = block.mission_items ?? [];
 ---
 
@@ -14,34 +17,44 @@ const missionItems = block.mission_items ?? [];
 	<div class="tw-grid tw-gap-[var(--spacing-6)]">
 		{block.eyebrow && <p class="mtc-kicker">{block.eyebrow}</p>}
 
-		<div class="tw-grid tw-grid-cols-1 tw-items-start tw-gap-[clamp(2rem,4vw,4rem)] min-[60.0625rem]:tw-grid-cols-[minmax(0,0.95fr)_minmax(0,1.25fr)]">
-			<article class="vm-vision tw-relative tw-grid tw-gap-[var(--spacing-4)] tw-overflow-hidden tw-rounded-xl tw-border tw-border-solid tw-border-border tw-bg-surface tw-p-[clamp(1.75rem,3vw,2.5rem)] tw-shadow-card">
-				<span class="tw-text-[length:var(--font-size-xs)] tw-font-semibold tw-uppercase tw-tracking-[0.06em] tw-text-brand">
-					Arah Lembaga
-				</span>
-				<h2
-					id="vision-mission-heading"
-					class="mtc-heading mtc-h2 tw-m-0 tw-text-ink"
-				>
-					{block.vision_heading}
-				</h2>
-				<blockquote class="tw-m-0 tw-border-0 tw-bg-transparent tw-p-0 tw-font-heading tw-text-[clamp(1.1rem,0.98rem+0.5vw,1.38rem)] tw-leading-[1.55] tw-text-ink">
-					<svg
-						class="tw-mb-[var(--spacing-2)] tw-block tw-h-[1.3rem] tw-w-[1.3rem] tw-text-brand tw-opacity-35"
-						viewBox="0 0 24 24"
-						fill="currentColor"
-						aria-hidden="true"
-					>
-						<path d="M9.983 3v7.391c0 5.704-3.731 9.57-8.983 10.609l-.995-2.151c2.432-.917 3.995-3.638 3.995-5.849h-4v-10h9.983zm14.017 0v7.391c0 5.704-3.748 9.571-9 10.609l-.996-2.151c2.433-.917 3.996-3.638 3.996-5.849h-3.983v-10h9.983z" />
-					</svg>
-					<p class="tw-m-0">{block.vision_text}</p>
-				</blockquote>
+		<div class="tw-grid tw-grid-cols-1 tw-items-stretch tw-gap-[clamp(2rem,4vw,3.5rem)] min-[60.0625rem]:tw-grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)]">
+			<article class="vm-vision tw-relative tw-flex tw-h-full tw-flex-col tw-justify-between tw-gap-[var(--spacing-6)] tw-overflow-hidden tw-rounded-xl tw-border tw-border-solid tw-border-border tw-bg-surface tw-p-[clamp(1.75rem,3vw,2.5rem)] tw-shadow-card">
+				<div class="tw-grid tw-gap-[var(--spacing-4)]">
+					<div class="tw-grid tw-gap-[var(--spacing-2)]">
+						<span class="tw-text-[length:var(--font-size-xs)] tw-font-semibold tw-uppercase tw-tracking-[0.06em] tw-text-brand">
+							{isEn ? "Institutional Direction" : "Arah Lembaga"}
+						</span>
+						<h2
+							id="vision-mission-heading"
+							class="mtc-heading mtc-h2 tw-m-0 tw-text-ink"
+						>
+							{block.vision_heading}
+						</h2>
+					</div>
+					<blockquote class="tw-m-0 tw-border-0 tw-bg-transparent tw-p-0 tw-font-heading tw-text-[clamp(1.1rem,0.98rem+0.5vw,1.38rem)] tw-leading-[1.58] tw-text-ink">
+						<svg
+							class="tw-mb-[var(--spacing-3)] tw-block tw-h-[1.35rem] tw-w-[1.35rem] tw-text-brand tw-opacity-35"
+							viewBox="0 0 24 24"
+							fill="currentColor"
+							aria-hidden="true"
+						>
+							<path d="M9.983 3v7.391c0 5.704-3.731 9.57-8.983 10.609l-.995-2.151c2.432-.917 3.995-3.638 3.995-5.849h-4v-10h9.983zm14.017 0v7.391c0 5.704-3.748 9.571-9 10.609l-.996-2.151c2.433-.917 3.996-3.638 3.996-5.849h-3.983v-10h9.983z" />
+						</svg>
+						<p class="tw-m-0">{block.vision_text}</p>
+					</blockquote>
+				</div>
+
+				<p class="mtc-mono tw-m-0 tw-border-0 tw-border-t tw-border-solid tw-border-border-subtle tw-pt-[var(--spacing-4)] tw-text-muted">
+					{isEn
+						? "National & International Hospitality Standards"
+						: "Standar Nasional & Internasional"}
+				</p>
 			</article>
 
-			<div class="tw-grid tw-gap-[var(--spacing-5)]">
-				<div class="tw-grid tw-gap-[var(--spacing-3)]">
+			<div class="tw-flex tw-h-full tw-flex-col tw-gap-[var(--spacing-4)]">
+				<div class="tw-grid tw-gap-[var(--spacing-2)]">
 					<span class="tw-text-[length:var(--font-size-xs)] tw-font-semibold tw-uppercase tw-tracking-[0.06em] tw-text-brand">
-						Komitmen Nyata
+						{isEn ? "Core Commitments" : "Komitmen Nyata"}
 					</span>
 					<h2 class="mtc-heading mtc-h2 tw-m-0 tw-text-ink">
 						{block.mission_heading}
@@ -50,10 +63,10 @@ const missionItems = block.mission_items ?? [];
 
 				{
 					missionItems.length > 0 && (
-						<ol class="tw-m-0 tw-grid tw-list-none tw-gap-[var(--spacing-3)] tw-p-0">
+						<ol class="tw-m-0 tw-flex-1 tw-list-none tw-overflow-hidden tw-rounded-xl tw-border tw-border-solid tw-border-border tw-bg-surface tw-p-0 tw-shadow-card [&>li+li]:tw-border-0 [&>li+li]:tw-border-t [&>li+li]:tw-border-solid [&>li+li]:tw-border-border">
 							{missionItems.map((item, index) => (
-								<li class="tw-grid tw-grid-cols-[1.75rem_minmax(0,1fr)] tw-items-start tw-gap-[var(--spacing-3)] tw-rounded-xl tw-border tw-border-solid tw-border-border tw-bg-surface tw-p-[var(--spacing-5)] tw-shadow-card tw-transition-[transform,box-shadow,border-color] tw-duration-[220ms] tw-ease-out hover:tw--translate-y-[0.125rem] hover:tw-border-surface-mist-border hover:tw-shadow-card-hover motion-reduce:tw-transition-none motion-reduce:hover:tw-transform-none">
-									<span class="tw-text-[length:var(--font-size-sm)] tw-font-semibold tw-leading-[var(--leading-relaxed)] tw-tabular-nums tw-text-brand">
+								<li class="tw-grid tw-grid-cols-[2rem_minmax(0,1fr)] tw-items-start tw-gap-[var(--spacing-4)] tw-p-[clamp(1.15rem,2vw,1.5rem)] tw-transition-colors tw-duration-200 hover:tw-bg-surface-mist/40 motion-reduce:tw-transition-none">
+									<span class="mtc-mono tw-inline-flex tw-h-8 tw-w-8 tw-items-center tw-justify-center tw-rounded-lg tw-border tw-border-solid tw-border-surface-mist-border tw-bg-surface-mist tw-font-semibold tw-tabular-nums tw-text-brand">
 										{String(index + 1).padStart(2, "0")}
 									</span>
 									<p class="tw-m-0 tw-text-[length:var(--font-size-base)] tw-leading-[var(--leading-relaxed)] tw-text-ink-secondary">

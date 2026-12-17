@@ -129,7 +129,7 @@ const visibleEvents = events.slice(0, eventBlock?.limit && eventBlock.limit > 0 
 							const isActionExternal = isExternalHref(actionHref);
 							return (
 								<li
-									class="event-row tw-group tw-grid tw-grid-cols-1 tw-items-center tw-gap-[var(--spacing-4)] tw-rounded-lg tw-border-0 tw-border-b tw-border-solid tw-border-border tw-px-0 tw-py-[var(--spacing-6)] tw-transition-colors tw-duration-200 tw-ease-out min-[861px]:tw-grid-cols-[minmax(10.5rem,12.5rem)_minmax(0,1fr)_auto] min-[861px]:tw-gap-[var(--spacing-6)] min-[861px]:tw-px-[var(--spacing-4)] motion-reduce:tw-transition-none"
+									class="event-row tw-group tw-grid tw-grid-cols-1 tw-items-center tw-gap-[var(--spacing-4)] tw-rounded-lg tw-border-0 tw-border-b tw-border-solid tw-border-border tw-px-0 tw-py-[var(--spacing-6)] tw-transition-colors tw-duration-200 tw-ease-out min-[53.8125rem]:tw-grid-cols-[minmax(10.5rem,12.5rem)_minmax(0,1fr)_auto] min-[53.8125rem]:tw-gap-[var(--spacing-6)] min-[53.8125rem]:tw-px-[var(--spacing-4)] motion-reduce:tw-transition-none"
 									data-reveal
 								>
 									<div class="tw-grid tw-gap-[0.35rem] tw-tabular-nums">
@@ -217,7 +217,7 @@ const visibleEvents = events.slice(0, eventBlock?.limit && eventBlock.limit > 0 
 										)}
 									</div>
 
-									<div class="tw-flex tw-flex-wrap tw-items-center tw-gap-[var(--spacing-4)] tw-justify-self-start min-[861px]:tw-flex-nowrap min-[861px]:tw-justify-self-end">
+									<div class="tw-flex tw-flex-wrap tw-items-center tw-gap-[var(--spacing-4)] tw-justify-self-start min-[53.8125rem]:tw-flex-nowrap min-[53.8125rem]:tw-justify-self-end">
 										{event.data.image && (
 											<div
 												class="event-row__thumb tw-aspect-[4/3] tw-w-[5.25rem] tw-shrink-0 tw-overflow-hidden tw-rounded-lg tw-border tw-border-solid tw-border-border tw-bg-surface-grey"
@@ -229,7 +229,7 @@ const visibleEvents = events.slice(0, eventBlock?.limit && eventBlock.limit > 0 
 												/>
 											</div>
 										)}
-										<div class="tw-justify-self-start min-[861px]:tw-justify-self-end">
+										<div class="tw-justify-self-start min-[53.8125rem]:tw-justify-self-end">
 											<a
 												href={actionHref}
 												target={isActionExternal ? "_blank" : undefined}
@@ -238,7 +238,7 @@ const visibleEvents = events.slice(0, eventBlock?.limit && eventBlock.limit > 0 
 											>
 												<span>{actionLabel}</span>
 												<svg
-													class="tw-h-[0.9rem] tw-w-[0.9rem] tw-shrink-0 tw-transition-transform tw-duration-200 tw-ease-out group-hover/btn:tw-translate-x-[2px] motion-reduce:tw-transition-none motion-reduce:group-hover/btn:tw-transform-none"
+													class="tw-h-[0.9rem] tw-w-[0.9rem] tw-shrink-0 tw-transition-transform tw-duration-200 tw-ease-out group-hover/btn:tw-translate-x-[0.125rem] motion-reduce:tw-transition-none motion-reduce:group-hover/btn:tw-transform-none"
 													viewBox="0 0 24 24"
 													fill="none"
 													stroke="currentColor"

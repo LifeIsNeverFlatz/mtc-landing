@@ -83,8 +83,8 @@ const curriculumColsClass =
 	curriculum.length === 1
 		? "tw-grid-cols-1"
 		: curriculum.length === 2 || curriculum.length === 4
-			? "tw-grid-cols-1 min-[681px]:tw-grid-cols-2"
-			: "tw-grid-cols-1 min-[681px]:tw-grid-cols-2 min-[961px]:tw-grid-cols-3";
+			? "tw-grid-cols-1 min-[42.5625rem]:tw-grid-cols-2"
+			: "tw-grid-cols-1 min-[42.5625rem]:tw-grid-cols-2 min-[60.0625rem]:tw-grid-cols-3";
 
 const careerColsClass =
 	careerProspects.length <= 1
@@ -116,7 +116,7 @@ const careerColsClass =
 		)
 	}
 	<div class="mtc-wrap tw-relative tw-z-[1] tw-grid tw-gap-[clamp(2rem,4vw,3.5rem)]">
-		<div class="tw-grid tw-grid-cols-1 tw-items-center tw-gap-[clamp(2rem,4vw,4rem)] min-[961px]:tw-grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
+		<div class="tw-grid tw-grid-cols-1 tw-items-center tw-gap-[clamp(2rem,4vw,4rem)] min-[60.0625rem]:tw-grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
 			<div class="tw-grid tw-min-w-0 tw-gap-[var(--spacing-4)]">
 				<Breadcrumbs
 					items={[
@@ -191,7 +191,7 @@ const careerColsClass =
 					aria-label={`Fakta kunci ${program.data.title}`}
 				>
 					{keyFacts.map((fact) => (
-						<div class="program-hero__fact tw-grid tw-gap-[var(--spacing-2)] tw-p-[var(--spacing-5)] max-[560px]:tw-p-[var(--spacing-4)]">
+						<div class="program-hero__fact tw-grid tw-gap-[var(--spacing-2)] tw-p-[var(--spacing-5)] max-[35rem]:tw-p-[var(--spacing-4)]">
 							<dt class="tw-font-mono tw-text-[length:var(--font-size-label)] tw-uppercase tw-tracking-[0.08em] tw-text-on-charcoal-accent">
 								{fact.label}
 							</dt>
@@ -210,7 +210,7 @@ const careerColsClass =
 </section>
 
 <Band id="silabus-program" surface="white" labelledBy="program-overview-heading">
-	<div class="tw-grid tw-grid-cols-1 tw-items-start tw-gap-[clamp(2rem,4vw,4rem)] min-[961px]:tw-grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)]">
+	<div class="tw-grid tw-grid-cols-1 tw-items-start tw-gap-[clamp(2rem,4vw,4rem)] min-[60.0625rem]:tw-grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)]">
 		<div class="tw-grid tw-gap-[var(--spacing-6)]">
 			<div class="tw-grid tw-gap-[var(--spacing-3)]">
 				<p class="mtc-kicker">{ui.program.aboutKicker}</p>
@@ -249,7 +249,7 @@ const careerColsClass =
 		</div>
 
 		<aside
-			class="min-[961px]:tw-sticky min-[961px]:tw-top-[calc(var(--header-height,var(--nav-height))+var(--spacing-6))]"
+			class="min-[60.0625rem]:tw-sticky min-[60.0625rem]:tw-top-[calc(var(--header-height,var(--nav-height))+var(--spacing-6))]"
 			aria-labelledby="program-sticky-title"
 		>
 			<div class="mtc-card mtc-card--accent-top tw-gap-[var(--spacing-4)] tw-p-[var(--spacing-6)]">
@@ -466,7 +466,7 @@ const careerColsClass =
 
 								<article
 									class:list={[
-										"tw-grid tw-content-start tw-gap-[var(--spacing-3)] tw-rounded-xl tw-border tw-border-solid tw-border-surface-mist-border tw-bg-surface tw-shadow-card tw-transition-[transform,box-shadow,border-color] tw-duration-[240ms] tw-ease-out group-hover:tw--translate-y-[4px] group-hover:tw-border-brand group-hover:tw-shadow-card-hover motion-reduce:tw-transition-none motion-reduce:group-hover:tw-transform-none",
+										"tw-grid tw-content-start tw-gap-[var(--spacing-3)] tw-rounded-xl tw-border tw-border-solid tw-border-surface-mist-border tw-bg-surface tw-shadow-card tw-transition-[transform,box-shadow,border-color] tw-duration-[240ms] tw-ease-out group-hover:tw--translate-y-[0.25rem] group-hover:tw-border-brand group-hover:tw-shadow-card-hover motion-reduce:tw-transition-none motion-reduce:group-hover:tw-transform-none",
 										careerProspects.length >= 4
 											? "tw-p-[var(--spacing-5)]"
 											: "tw-p-[var(--spacing-6)]",
@@ -630,8 +630,8 @@ const careerColsClass =
 
 	.program-hero__actions :global(a:focus-visible),
 	.program-hero__actions :global(button:focus-visible) {
-		outline: 2px solid var(--on-charcoal);
-		outline-offset: 3px;
+		outline: 0.125rem solid var(--on-charcoal);
+		outline-offset: 0.1875rem;
 	}
 
 	.program-hero__facts {
@@ -741,7 +741,7 @@ const careerColsClass =
 		);
 	}
 
-	@media (max-width: 1024px) {
+	@media (max-width: 64rem) {
 		.career-timeline--cols-4 {
 			grid-template-columns: minmax(0, 1fr);
 			gap: var(--spacing-4);
@@ -786,7 +786,7 @@ const careerColsClass =
 		}
 	}
 
-	@media (max-width: 960px) {
+	@media (max-width: 60rem) {
 		.program-hero__facts {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
@@ -800,7 +800,7 @@ const careerColsClass =
 		}
 	}
 
-	@media (max-width: 860px) {
+	@media (max-width: 53.75rem) {
 		.career-timeline {
 			grid-template-columns: minmax(0, 1fr);
 			gap: var(--spacing-4);
@@ -845,7 +845,7 @@ const careerColsClass =
 		}
 	}
 
-	@media (max-width: 560px) {
+	@media (max-width: 35rem) {
 		.program-hero__facts {
 			grid-template-columns: minmax(0, 1fr);
 		}

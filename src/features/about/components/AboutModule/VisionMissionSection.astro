@@ -14,7 +14,7 @@ const missionItems = block.mission_items ?? [];
 	<div class="tw-grid tw-gap-[var(--spacing-6)]">
 		{block.eyebrow && <p class="mtc-kicker">{block.eyebrow}</p>}
 
-		<div class="tw-grid tw-grid-cols-1 tw-items-start tw-gap-[clamp(2rem,4vw,4rem)] min-[961px]:tw-grid-cols-[minmax(0,0.95fr)_minmax(0,1.25fr)]">
+		<div class="tw-grid tw-grid-cols-1 tw-items-start tw-gap-[clamp(2rem,4vw,4rem)] min-[60.0625rem]:tw-grid-cols-[minmax(0,0.95fr)_minmax(0,1.25fr)]">
 			<article class="vm-vision tw-relative tw-grid tw-gap-[var(--spacing-4)] tw-overflow-hidden tw-rounded-xl tw-border tw-border-solid tw-border-border tw-bg-surface tw-p-[clamp(1.75rem,3vw,2.5rem)] tw-shadow-card">
 				<span class="tw-text-[length:var(--font-size-xs)] tw-font-semibold tw-uppercase tw-tracking-[0.06em] tw-text-brand">
 					Arah Lembaga
@@ -52,7 +52,7 @@ const missionItems = block.mission_items ?? [];
 					missionItems.length > 0 && (
 						<ol class="tw-m-0 tw-grid tw-list-none tw-gap-[var(--spacing-3)] tw-p-0">
 							{missionItems.map((item, index) => (
-								<li class="tw-grid tw-grid-cols-[1.75rem_minmax(0,1fr)] tw-items-start tw-gap-[var(--spacing-3)] tw-rounded-xl tw-border tw-border-solid tw-border-border tw-bg-surface tw-p-[var(--spacing-5)] tw-shadow-card tw-transition-[transform,box-shadow,border-color] tw-duration-[220ms] tw-ease-out hover:tw--translate-y-[2px] hover:tw-border-surface-mist-border hover:tw-shadow-card-hover motion-reduce:tw-transition-none motion-reduce:hover:tw-transform-none">
+								<li class="tw-grid tw-grid-cols-[1.75rem_minmax(0,1fr)] tw-items-start tw-gap-[var(--spacing-3)] tw-rounded-xl tw-border tw-border-solid tw-border-border tw-bg-surface tw-p-[var(--spacing-5)] tw-shadow-card tw-transition-[transform,box-shadow,border-color] tw-duration-[220ms] tw-ease-out hover:tw--translate-y-[0.125rem] hover:tw-border-surface-mist-border hover:tw-shadow-card-hover motion-reduce:tw-transition-none motion-reduce:hover:tw-transform-none">
 									<span class="tw-text-[length:var(--font-size-sm)] tw-font-semibold tw-leading-[var(--leading-relaxed)] tw-tabular-nums tw-text-brand">
 										{String(index + 1).padStart(2, "0")}
 									</span>

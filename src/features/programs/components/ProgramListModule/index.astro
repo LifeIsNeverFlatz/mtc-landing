@@ -202,7 +202,7 @@ const pathwaySteps = pathwayBlock?.steps ?? [];
 {
 	pathwayBlock && (
 		<Band id="jalur-eropa" surface="mist" labelledBy="programs-pathway-heading">
-			<div class="tw-grid tw-grid-cols-1 tw-items-center tw-gap-[clamp(2rem,4vw,4rem)] min-[961px]:tw-grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
+			<div class="tw-grid tw-grid-cols-1 tw-items-center tw-gap-[clamp(2rem,4vw,4rem)] min-[60.0625rem]:tw-grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
 				<div class="tw-grid tw-gap-[var(--spacing-4)]">
 					{pathwayBlock.eyebrow && <p class="mtc-kicker">{pathwayBlock.eyebrow}</p>}
 					<h2 id="programs-pathway-heading" class="mtc-heading mtc-h2">
@@ -229,16 +229,16 @@ const pathwaySteps = pathwayBlock?.steps ?? [];
 								step.step_number || String(index + 1).padStart(2, "0");
 							const isLast = index === pathwaySteps.length - 1;
 							return (
-								<li class="tw-group tw-grid tw-grid-cols-[2.35rem_minmax(0,1fr)] tw-items-stretch tw-gap-[var(--spacing-3)] min-[561px]:tw-grid-cols-[2.65rem_minmax(0,1fr)] min-[561px]:tw-gap-[var(--spacing-4)]">
+								<li class="tw-group tw-grid tw-grid-cols-[2.35rem_minmax(0,1fr)] tw-items-stretch tw-gap-[var(--spacing-3)] min-[35.0625rem]:tw-grid-cols-[2.65rem_minmax(0,1fr)] min-[35.0625rem]:tw-gap-[var(--spacing-4)]">
 									<div class="tw-flex tw-flex-col tw-items-center" aria-hidden="true">
-										<span class="mtc-mono tw-inline-flex tw-h-[2.35rem] tw-w-[2.35rem] min-[561px]:tw-h-[2.65rem] min-[561px]:tw-w-[2.65rem] tw-shrink-0 tw-items-center tw-justify-center tw-rounded-full tw-border tw-border-solid tw-border-surface-mist-border tw-bg-surface tw-font-semibold tw-text-brand tw-shadow-card tw-transition-[background-color,color,border-color,transform] tw-duration-[220ms] tw-ease-out group-hover:tw-scale-[1.06] group-hover:tw-border-brand group-hover:tw-bg-brand group-hover:tw-text-on-brand motion-reduce:tw-transition-none motion-reduce:group-hover:tw-transform-none">
+										<span class="mtc-mono tw-inline-flex tw-h-[2.35rem] tw-w-[2.35rem] min-[35.0625rem]:tw-h-[2.65rem] min-[35.0625rem]:tw-w-[2.65rem] tw-shrink-0 tw-items-center tw-justify-center tw-rounded-full tw-border tw-border-solid tw-border-surface-mist-border tw-bg-surface tw-font-semibold tw-text-brand tw-shadow-card tw-transition-[background-color,color,border-color,transform] tw-duration-[220ms] tw-ease-out group-hover:tw-scale-[1.06] group-hover:tw-border-brand group-hover:tw-bg-brand group-hover:tw-text-on-brand motion-reduce:tw-transition-none motion-reduce:group-hover:tw-transform-none">
 											{stepNum}
 										</span>
 										{!isLast && (
 											<span class="pathway-track-step__line tw-mt-[var(--spacing-2)] tw-w-px tw-flex-1" />
 										)}
 									</div>
-									<article class="tw-grid tw-content-start tw-gap-[var(--spacing-3)] tw-rounded-xl tw-border tw-border-solid tw-border-surface-mist-border tw-bg-surface tw-p-[var(--spacing-6)] tw-shadow-card tw-transition-[transform,box-shadow,border-color] tw-duration-[240ms] tw-ease-out group-hover:tw--translate-y-[3px] group-hover:tw-border-brand group-hover:tw-shadow-card-hover motion-reduce:tw-transition-none motion-reduce:group-hover:tw-transform-none">
+									<article class="tw-grid tw-content-start tw-gap-[var(--spacing-3)] tw-rounded-xl tw-border tw-border-solid tw-border-surface-mist-border tw-bg-surface tw-p-[var(--spacing-6)] tw-shadow-card tw-transition-[transform,box-shadow,border-color] tw-duration-[240ms] tw-ease-out group-hover:tw--translate-y-[0.1875rem] group-hover:tw-border-brand group-hover:tw-shadow-card-hover motion-reduce:tw-transition-none motion-reduce:group-hover:tw-transform-none">
 										<h3 class="mtc-heading mtc-h3 tw-m-0 tw-text-ink tw-transition-colors tw-duration-[220ms] tw-ease-out group-hover:tw-text-brand motion-reduce:tw-transition-none">
 											{step.title}
 										</h3>

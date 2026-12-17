@@ -109,7 +109,7 @@ const groupedPartners = GROUPED_CATEGORIES.map((category) => ({
 									<ul class="mtc-grid-4 tw-m-0 tw-list-none tw-p-0">
 										{group.items.map((partner) => (
 											<li
-												class="tw-grid tw-content-between tw-gap-[var(--spacing-3)] tw-rounded-xl tw-border tw-border-solid tw-border-border tw-bg-surface tw-p-[var(--spacing-4)] tw-shadow-card tw-transition-[transform,box-shadow,border-color] tw-duration-[220ms] tw-ease-out hover:tw--translate-y-[2px] hover:tw-border-surface-mist-border hover:tw-shadow-card-hover motion-reduce:tw-transition-none motion-reduce:hover:tw-transform-none"
+												class="tw-grid tw-content-between tw-gap-[var(--spacing-3)] tw-rounded-xl tw-border tw-border-solid tw-border-border tw-bg-surface tw-p-[var(--spacing-4)] tw-shadow-card tw-transition-[transform,box-shadow,border-color] tw-duration-[220ms] tw-ease-out hover:tw--translate-y-[0.125rem] hover:tw-border-surface-mist-border hover:tw-shadow-card-hover motion-reduce:tw-transition-none motion-reduce:hover:tw-transform-none"
 												data-reveal
 											>
 												{partner.data.logo ? (
@@ -149,7 +149,7 @@ const groupedPartners = GROUPED_CATEGORIES.map((category) => ({
 									<div class="mtc-grid-2">
 										{group.items.map((partner) => (
 											<article
-												class="partner-card tw-group tw-relative tw-grid tw-content-start tw-gap-[var(--spacing-3)] tw-overflow-hidden tw-rounded-xl tw-border tw-border-solid tw-border-border tw-bg-surface tw-p-[var(--spacing-6)] tw-shadow-card tw-transition-[transform,box-shadow,border-color] tw-duration-[240ms] tw-ease-out hover:tw--translate-y-[3px] hover:tw-border-surface-mist-border hover:tw-shadow-card-hover motion-reduce:tw-transition-none motion-reduce:hover:tw-transform-none"
+												class="partner-card tw-group tw-relative tw-grid tw-content-start tw-gap-[var(--spacing-3)] tw-overflow-hidden tw-rounded-xl tw-border tw-border-solid tw-border-border tw-bg-surface tw-p-[var(--spacing-6)] tw-shadow-card tw-transition-[transform,box-shadow,border-color] tw-duration-[240ms] tw-ease-out hover:tw--translate-y-[0.1875rem] hover:tw-border-surface-mist-border hover:tw-shadow-card-hover motion-reduce:tw-transition-none motion-reduce:hover:tw-transform-none"
 												data-reveal
 											>
 												<div class="tw-relative tw-z-[1] tw-grid tw-justify-items-start tw-gap-[var(--spacing-3)]">
@@ -198,7 +198,7 @@ const groupedPartners = GROUPED_CATEGORIES.map((category) => ({
 														>
 															<span>{partner.data.name}</span>
 															<svg
-																class="tw-h-[0.95rem] tw-w-[0.95rem] tw-shrink-0 tw-text-muted tw-transition-[transform,color] tw-duration-200 tw-ease-out group-hover:tw-translate-x-[2px] group-hover:tw--translate-y-[2px] group-hover:tw-text-brand motion-reduce:tw-transition-none motion-reduce:group-hover:tw-transform-none"
+																class="tw-h-[0.95rem] tw-w-[0.95rem] tw-shrink-0 tw-text-muted tw-transition-[transform,color] tw-duration-200 tw-ease-out group-hover:tw-translate-x-[0.125rem] group-hover:tw--translate-y-[0.125rem] group-hover:tw-text-brand motion-reduce:tw-transition-none motion-reduce:group-hover:tw-transform-none"
 																viewBox="0 0 24 24"
 																fill="none"
 																stroke="currentColor"
@@ -241,7 +241,7 @@ const groupedPartners = GROUPED_CATEGORIES.map((category) => ({
 			</>
 		) : (
 			<>
-				<div class="tw-grid tw-grid-cols-1 tw-items-start tw-gap-[clamp(2rem,4vw,4rem)] min-[961px]:tw-grid-cols-[minmax(0,0.9fr)_minmax(0,1.35fr)]">
+				<div class="tw-grid tw-grid-cols-1 tw-items-start tw-gap-[clamp(2rem,4vw,4rem)] min-[60.0625rem]:tw-grid-cols-[minmax(0,0.9fr)_minmax(0,1.35fr)]">
 					<div class="tw-grid tw-gap-[var(--spacing-4)]" data-reveal>
 						{block.eyebrow && <p class="mtc-kicker">{block.eyebrow}</p>}
 						<h2 id="partners-heading" class="mtc-heading mtc-h2">
@@ -271,7 +271,7 @@ const groupedPartners = GROUPED_CATEGORIES.map((category) => ({
 											PARTNER_TYPE_LABELS[partner.data.partner_type] ?? ui.partners.partnerFallback;
 										return (
 											<article
-												class="partner-card tw-group tw-relative tw-grid tw-content-start tw-gap-[var(--spacing-3)] tw-overflow-hidden tw-rounded-xl tw-border tw-border-solid tw-border-border tw-bg-surface tw-p-[var(--spacing-6)] tw-shadow-card tw-transition-[transform,box-shadow,border-color] tw-duration-[240ms] tw-ease-out hover:tw--translate-y-[3px] hover:tw-border-surface-mist-border hover:tw-shadow-card-hover motion-reduce:tw-transition-none motion-reduce:hover:tw-transform-none"
+												class="partner-card tw-group tw-relative tw-grid tw-content-start tw-gap-[var(--spacing-3)] tw-overflow-hidden tw-rounded-xl tw-border tw-border-solid tw-border-border tw-bg-surface tw-p-[var(--spacing-6)] tw-shadow-card tw-transition-[transform,box-shadow,border-color] tw-duration-[240ms] tw-ease-out hover:tw--translate-y-[0.1875rem] hover:tw-border-surface-mist-border hover:tw-shadow-card-hover motion-reduce:tw-transition-none motion-reduce:hover:tw-transform-none"
 												data-reveal
 											>
 												<div class="tw-relative tw-z-[1] tw-grid tw-justify-items-start tw-gap-[var(--spacing-3)]">
@@ -318,7 +318,7 @@ const groupedPartners = GROUPED_CATEGORIES.map((category) => ({
 														>
 															<span>{partner.data.name}</span>
 															<svg
-																class="tw-h-[0.95rem] tw-w-[0.95rem] tw-shrink-0 tw-text-muted tw-transition-[transform,color] tw-duration-200 tw-ease-out group-hover:tw-translate-x-[2px] group-hover:tw--translate-y-[2px] group-hover:tw-text-brand motion-reduce:tw-transition-none motion-reduce:group-hover:tw-transform-none"
+																class="tw-h-[0.95rem] tw-w-[0.95rem] tw-shrink-0 tw-text-muted tw-transition-[transform,color] tw-duration-200 tw-ease-out group-hover:tw-translate-x-[0.125rem] group-hover:tw--translate-y-[0.125rem] group-hover:tw-text-brand motion-reduce:tw-transition-none motion-reduce:group-hover:tw-transform-none"
 																viewBox="0 0 24 24"
 																fill="none"
 																stroke="currentColor"
@@ -376,7 +376,7 @@ const groupedPartners = GROUPED_CATEGORIES.map((category) => ({
 										{marqueeTrackItems.map(({ partner, cycleIdx }) => (
 											<li
 												class:list={[
-													"tw-flex tw-min-h-[4.75rem] tw-flex-[0_0_clamp(10rem,15vw,12.5rem)] tw-items-center tw-justify-center tw-rounded-xl tw-border tw-border-solid tw-border-border tw-bg-logo-plate tw-px-[var(--spacing-4)] tw-py-[var(--spacing-3)] tw-shadow-card tw-transition-[border-color,box-shadow,transform] tw-duration-[220ms] tw-ease-out hover:tw--translate-y-[2px] hover:tw-border-surface-mist-border hover:tw-shadow-card-hover motion-reduce:tw-transition-none motion-reduce:hover:tw-transform-none",
+													"tw-flex tw-min-h-[4.75rem] tw-flex-[0_0_clamp(10rem,15vw,12.5rem)] tw-items-center tw-justify-center tw-rounded-xl tw-border tw-border-solid tw-border-border tw-bg-logo-plate tw-px-[var(--spacing-4)] tw-py-[var(--spacing-3)] tw-shadow-card tw-transition-[border-color,box-shadow,transform] tw-duration-[220ms] tw-ease-out hover:tw--translate-y-[0.125rem] hover:tw-border-surface-mist-border hover:tw-shadow-card-hover motion-reduce:tw-transition-none motion-reduce:hover:tw-transform-none",
 													cycleIdx > 0 && "industry-strip__item--repeat",
 												]}
 												aria-hidden={cycleIdx > 0 ? "true" : undefined}
@@ -407,7 +407,7 @@ const groupedPartners = GROUPED_CATEGORIES.map((category) => ({
 										aria-hidden="true"
 									>
 										{marqueeTrackItems.map(({ partner }) => (
-											<li class="tw-flex tw-min-h-[4.75rem] tw-flex-[0_0_clamp(10rem,15vw,12.5rem)] tw-items-center tw-justify-center tw-rounded-xl tw-border tw-border-solid tw-border-border tw-bg-logo-plate tw-px-[var(--spacing-4)] tw-py-[var(--spacing-3)] tw-shadow-card tw-transition-[border-color,box-shadow,transform] tw-duration-[220ms] tw-ease-out hover:tw--translate-y-[2px] hover:tw-border-surface-mist-border hover:tw-shadow-card-hover motion-reduce:tw-transition-none motion-reduce:hover:tw-transform-none">
+											<li class="tw-flex tw-min-h-[4.75rem] tw-flex-[0_0_clamp(10rem,15vw,12.5rem)] tw-items-center tw-justify-center tw-rounded-xl tw-border tw-border-solid tw-border-border tw-bg-logo-plate tw-px-[var(--spacing-4)] tw-py-[var(--spacing-3)] tw-shadow-card tw-transition-[border-color,box-shadow,transform] tw-duration-[220ms] tw-ease-out hover:tw--translate-y-[0.125rem] hover:tw-border-surface-mist-border hover:tw-shadow-card-hover motion-reduce:tw-transition-none motion-reduce:hover:tw-transform-none">
 												{partner.data.logo ? (
 													<div class="industry-strip__logo tw-flex tw-h-[2.75rem] tw-w-full tw-items-center tw-justify-center">
 														<Image

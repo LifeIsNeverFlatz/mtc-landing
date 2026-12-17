@@ -75,7 +75,7 @@ const hasSlot = Astro.slots.has("default");
 	<div class="mtc-wrap tw-relative tw-z-[1] tw-grid tw-gap-[var(--spacing-5)]">
 		{
 			(breadcrumbs.length > 0 || watermark) && (
-				<div class="tw-grid tw-grid-cols-1 tw-items-center tw-gap-x-[var(--spacing-6)] tw-gap-y-[var(--spacing-3)] min-[961px]:tw-grid-cols-[minmax(0,1fr)_auto]">
+				<div class="tw-grid tw-grid-cols-1 tw-items-center tw-gap-x-[var(--spacing-6)] tw-gap-y-[var(--spacing-3)] min-[60.0625rem]:tw-grid-cols-[minmax(0,1fr)_auto]">
 					{breadcrumbs.length > 0 && (
 						<Breadcrumbs
 							items={breadcrumbs}
@@ -85,7 +85,7 @@ const hasSlot = Astro.slots.has("default");
 					)}
 					{watermark && (
 						<p
-							class="editorial-header__watermark tw-pointer-events-none tw-m-0 tw-ms-0 tw-select-none tw-font-heading tw-text-[clamp(1.45rem,1.05rem+1.6vw,2.25rem)] tw-font-normal tw-italic tw-leading-[1.05] tw-tracking-[-0.02em] min-[961px]:tw-ms-auto"
+							class="editorial-header__watermark tw-pointer-events-none tw-m-0 tw-ms-0 tw-select-none tw-font-heading tw-text-[clamp(1.45rem,1.05rem+1.6vw,2.25rem)] tw-font-normal tw-italic tw-leading-[1.05] tw-tracking-[-0.02em] min-[60.0625rem]:tw-ms-auto"
 							aria-hidden="true"
 						>
 							{watermark}
@@ -204,8 +204,8 @@ const hasSlot = Astro.slots.has("default");
 	}
 
 	.editorial-header--charcoal :global(.mtc-filter-btn:focus-visible) {
-		outline: 2px solid var(--on-charcoal);
-		outline-offset: 2px;
+		outline: 0.125rem solid var(--on-charcoal);
+		outline-offset: 0.125rem;
 	}
 
 	.editorial-header--charcoal :global(.gallery-filter-status) {
@@ -221,7 +221,7 @@ const hasSlot = Astro.slots.has("default");
 
 		.editorial-header--charcoal :global(.mtc-filter-btn[aria-pressed="true"]),
 		.editorial-header--charcoal :global(.mtc-filter-btn[aria-current="page"]) {
-			border: 2px solid Highlight;
+			border: 0.125rem solid Highlight;
 			background: Highlight;
 			color: HighlightText;
 		}
@@ -230,7 +230,7 @@ const hasSlot = Astro.slots.has("default");
 	@keyframes editorial-enter {
 		from {
 			opacity: 0;
-			transform: translate3d(0, 14px, 0);
+			transform: translate3d(0, 0.875rem, 0);
 		}
 		to {
 			opacity: 1;

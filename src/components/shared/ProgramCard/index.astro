@@ -33,13 +33,13 @@ const eyebrowLabel =
 	ui.program.eyebrowFallback;
 const prospects = (program.data.career_prospects ?? []).slice(0, 3);
 const imageSizes = featured
-	? "(min-width: 1024px) 580px, (min-width: 680px) 46vw, 100vw"
-	: "(min-width: 1024px) 380px, (min-width: 680px) 46vw, 100vw";
+	? "(min-width: 64rem) 36.25rem, (min-width: 42.5rem) 46vw, 100vw"
+	: "(min-width: 64rem) 23.75rem, (min-width: 42.5rem) 46vw, 100vw";
 ---
 
 <article
 	class:list={[
-		"program-card tw-group tw-relative tw-flex tw-h-full tw-min-w-0 tw-flex-col tw-rounded-xl tw-border tw-border-solid tw-border-border tw-bg-surface tw-p-[var(--spacing-3)] tw-shadow-card tw-transition-[transform,border-color,box-shadow] tw-duration-[360ms] tw-ease-[cubic-bezier(0.22,1,0.36,1)] hover:tw--translate-y-[3px] hover:tw-border-surface-mist-border hover:tw-shadow-card-hover motion-reduce:tw-transition-none motion-reduce:hover:tw-transform-none",
+		"program-card tw-group tw-relative tw-flex tw-h-full tw-min-w-0 tw-flex-col tw-rounded-xl tw-border tw-border-solid tw-border-border tw-bg-surface tw-p-[var(--spacing-3)] tw-shadow-card tw-transition-[transform,border-color,box-shadow] tw-duration-[360ms] tw-ease-[cubic-bezier(0.22,1,0.36,1)] hover:tw--translate-y-[0.1875rem] hover:tw-border-surface-mist-border hover:tw-shadow-card-hover motion-reduce:tw-transition-none motion-reduce:hover:tw-transform-none",
 		featured && "program-card--featured",
 	]}
 	data-reveal
@@ -129,7 +129,7 @@ const imageSizes = featured
 			</span>
 			<span class="tw-inline-grid tw-h-[2rem] tw-w-[2rem] tw-shrink-0 tw-place-items-center tw-rounded-full tw-border tw-border-solid tw-border-border tw-bg-fill tw-text-ink tw-transition-[background-color,border-color,color,transform] tw-duration-150 group-hover:tw-border-brand group-hover:tw-bg-brand group-hover:tw-text-on-brand motion-reduce:tw-transition-none">
 				<svg
-					class="tw-h-[14px] tw-w-[14px] tw-transition-transform tw-duration-150 group-hover:tw-translate-x-[2px] motion-reduce:tw-transition-none motion-reduce:group-hover:tw-transform-none"
+					class="tw-h-[0.875rem] tw-w-[0.875rem] tw-transition-transform tw-duration-150 group-hover:tw-translate-x-[0.125rem] motion-reduce:tw-transition-none motion-reduce:group-hover:tw-transform-none"
 					viewBox="0 0 24 24"
 					fill="none"
 					stroke="currentColor"
@@ -148,8 +148,8 @@ const imageSizes = featured
 <style>
 	/* Custom :has() card focus ring, EmDash <Image /> cover/zoom, stretched link overlay & separator pseudo-element */
 	.program-card:has(.program-card__link:focus-visible) {
-		outline: 2px solid var(--color-brand);
-		outline-offset: 2px;
+		outline: 0.125rem solid var(--color-brand);
+		outline-offset: 0.125rem;
 	}
 
 	@supports selector(:has(*)) {

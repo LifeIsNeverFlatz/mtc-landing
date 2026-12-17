@@ -79,14 +79,14 @@ const LeadershipHeadingTag = statsBlock ? "h3" : "h2";
 
 				{hasStats && (
 					<ul
-						class="tw-m-0 tw-grid tw-list-none tw-grid-cols-1 tw-gap-[var(--spacing-5)] tw-p-0 min-[561px]:tw-grid-cols-2 min-[1025px]:tw-grid-cols-4"
+						class="tw-m-0 tw-grid tw-list-none tw-grid-cols-1 tw-gap-[var(--spacing-5)] tw-p-0 min-[35.0625rem]:tw-grid-cols-2 min-[64.0625rem]:tw-grid-cols-4"
 						aria-label={ui.home.statsAriaLabel}
 					>
 						{stats.map((item, index) => {
 							const icon = statIcons[index % statIcons.length];
 							return (
 								<li
-									class="stats-item tw-group tw-relative tw-flex tw-flex-col tw-justify-start tw-gap-[var(--spacing-5)] tw-overflow-hidden tw-rounded-xl tw-border tw-border-solid tw-border-border tw-bg-surface tw-p-[var(--spacing-6)] tw-shadow-card tw-transition-[transform,box-shadow,border-color] tw-duration-[240ms] tw-ease-out hover:tw--translate-y-[3px] hover:tw-border-surface-mist-border hover:tw-shadow-card-hover motion-reduce:tw-transition-none motion-reduce:hover:tw-transform-none"
+									class="stats-item tw-group tw-relative tw-flex tw-flex-col tw-justify-start tw-gap-[var(--spacing-5)] tw-overflow-hidden tw-rounded-xl tw-border tw-border-solid tw-border-border tw-bg-surface tw-p-[var(--spacing-6)] tw-shadow-card tw-transition-[transform,box-shadow,border-color] tw-duration-[240ms] tw-ease-out hover:tw--translate-y-[0.1875rem] hover:tw-border-surface-mist-border hover:tw-shadow-card-hover motion-reduce:tw-transition-none motion-reduce:hover:tw-transform-none"
 									data-reveal
 								>
 									<div
@@ -157,15 +157,15 @@ const LeadershipHeadingTag = statsBlock ? "h3" : "h2";
 				<div
 					class:list={[
 						"tw-grid tw-grid-cols-1 tw-items-stretch tw-gap-[clamp(2rem,3.5vw,3.25rem)]",
-						showCeo && "min-[961px]:tw-grid-cols-[minmax(0,26rem)_minmax(0,1fr)]",
+						showCeo && "min-[60.0625rem]:tw-grid-cols-[minmax(0,26rem)_minmax(0,1fr)]",
 					]}
 				>
 					{showCeo && (
 						<figure
-							class="tw-m-0 tw-flex tw-h-auto tw-max-w-[26rem] tw-flex-col tw-rounded-xl tw-border tw-border-solid tw-border-border tw-bg-surface tw-p-[var(--spacing-2)] tw-shadow-card min-[961px]:tw-h-full min-[961px]:tw-max-w-none"
+							class="tw-m-0 tw-flex tw-h-auto tw-max-w-[26rem] tw-flex-col tw-rounded-xl tw-border tw-border-solid tw-border-border tw-bg-surface tw-p-[var(--spacing-2)] tw-shadow-card min-[60.0625rem]:tw-h-full min-[60.0625rem]:tw-max-w-none"
 							data-reveal
 						>
-							<div class="mtc-media mtc-media--4x5 leadership-photo tw-relative tw-aspect-[4/5] tw-min-h-0 tw-flex-none tw-overflow-hidden tw-rounded-lg tw-border-0 min-[961px]:tw-aspect-auto min-[961px]:tw-min-h-[25rem] min-[961px]:tw-flex-auto">
+							<div class="mtc-media mtc-media--4x5 leadership-photo tw-relative tw-aspect-[4/5] tw-min-h-0 tw-flex-none tw-overflow-hidden tw-rounded-lg tw-border-0 min-[60.0625rem]:tw-aspect-auto min-[60.0625rem]:tw-min-h-[25rem] min-[60.0625rem]:tw-flex-auto">
 								{siteConfig.ceoPhoto ? (
 									<Image
 										image={siteConfig.ceoPhoto}
@@ -250,10 +250,10 @@ const LeadershipHeadingTag = statsBlock ? "h3" : "h2";
 								class:list={[
 									"tw-mt-[var(--spacing-2)] tw-grid tw-grid-cols-1 tw-gap-[var(--spacing-4)]",
 									showCeo
-										? "min-[601px]:tw-grid-cols-2"
+										? "min-[37.5625rem]:tw-grid-cols-2"
 										: highlights.length === 4
-											? "min-[601px]:tw-grid-cols-2 min-[1025px]:tw-grid-cols-4"
-											: "min-[961px]:tw-grid-cols-3",
+											? "min-[37.5625rem]:tw-grid-cols-2 min-[64.0625rem]:tw-grid-cols-4"
+											: "min-[60.0625rem]:tw-grid-cols-3",
 								]}
 								aria-label={ui.home.highlightsAriaLabel}
 							>
@@ -264,7 +264,7 @@ const LeadershipHeadingTag = statsBlock ? "h3" : "h2";
 									const showCode = Boolean(cleanCode) && !/^\d+$/.test(cleanCode);
 									return (
 										<article
-											class="highlight-card tw-group tw-relative tw-grid tw-content-start tw-gap-[var(--spacing-2)] tw-overflow-hidden tw-rounded-xl tw-border tw-border-solid tw-border-border tw-bg-surface tw-p-[var(--spacing-5)] tw-shadow-card tw-transition-[transform,box-shadow,border-color] tw-duration-[240ms] tw-ease-out hover:tw--translate-y-[3px] hover:tw-border-surface-mist-border hover:tw-shadow-card-hover motion-reduce:tw-transition-none motion-reduce:hover:tw-transform-none"
+											class="highlight-card tw-group tw-relative tw-grid tw-content-start tw-gap-[var(--spacing-2)] tw-overflow-hidden tw-rounded-xl tw-border tw-border-solid tw-border-border tw-bg-surface tw-p-[var(--spacing-5)] tw-shadow-card tw-transition-[transform,box-shadow,border-color] tw-duration-[240ms] tw-ease-out hover:tw--translate-y-[0.1875rem] hover:tw-border-surface-mist-border hover:tw-shadow-card-hover motion-reduce:tw-transition-none motion-reduce:hover:tw-transform-none"
 											data-reveal
 										>
 											<div class="tw-relative tw-z-[1] tw-flex tw-items-center tw-justify-between tw-gap-[var(--spacing-3)]">

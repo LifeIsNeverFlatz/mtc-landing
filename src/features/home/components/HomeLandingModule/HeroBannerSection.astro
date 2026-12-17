@@ -90,7 +90,7 @@ const quickFacts = (block.quick_facts ?? []).slice(0, 4);
 					aria-label="Ringkasan fakta MTC Internasional"
 				>
 					{quickFacts.map((fact) => (
-						<div class="hero__fact tw-flex tw-flex-col-reverse tw-justify-between tw-gap-[var(--spacing-2)] tw-p-[var(--spacing-5)] max-[560px]:tw-p-[var(--spacing-4)]">
+						<div class="hero__fact tw-flex tw-flex-col-reverse tw-justify-between tw-gap-[var(--spacing-2)] tw-p-[var(--spacing-5)] max-[35rem]:tw-p-[var(--spacing-4)]">
 							<dt class="tw-text-[length:var(--font-size-xs)] tw-leading-[1.45] tw-text-on-charcoal-muted">
 								{fact.label}
 							</dt>
@@ -147,8 +147,8 @@ const quickFacts = (block.quick_facts ?? []).slice(0, 4);
 
 	.hero__actions :global(a:focus-visible),
 	.hero__actions :global(button:focus-visible) {
-		outline: 2px solid var(--on-charcoal);
-		outline-offset: 3px;
+		outline: 0.125rem solid var(--on-charcoal);
+		outline-offset: 0.1875rem;
 	}
 
 	.hero__facts {
@@ -163,7 +163,7 @@ const quickFacts = (block.quick_facts ?? []).slice(0, 4);
 		border-inline-end: 0;
 	}
 
-	@media (max-width: 960px) {
+	@media (max-width: 60rem) {
 		.hero__facts {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
@@ -177,7 +177,7 @@ const quickFacts = (block.quick_facts ?? []).slice(0, 4);
 		}
 	}
 
-	@media (max-width: 560px) {
+	@media (max-width: 35rem) {
 		.hero__facts {
 			grid-template-columns: minmax(0, 1fr);
 		}
@@ -195,7 +195,7 @@ const quickFacts = (block.quick_facts ?? []).slice(0, 4);
 	@keyframes hero-enter {
 		from {
 			opacity: 0;
-			transform: translate3d(0, 16px, 0);
+			transform: translate3d(0, 1rem, 0);
 		}
 		to {
 			opacity: 1;

@@ -33,6 +33,7 @@ export default {
 				"border-subtle": "var(--color-border-subtle)",
 				"border-strong": "var(--color-border-strong)",
 				ring: "var(--color-ring)",
+				rating: "var(--color-rating)",
 			},
 			fontFamily: {
 				heading: ["var(--font-heading)", "Georgia", "serif"],

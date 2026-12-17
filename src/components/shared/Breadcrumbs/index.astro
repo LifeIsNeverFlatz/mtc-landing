@@ -19,37 +19,45 @@ interface Props {
 
 const { items, tone = "light", class: className } = Astro.props;
 const locale = normalizeLocale(Astro.currentLocale);
+const isCharcoal = tone === "charcoal";
 ---
 
 {
 	items.length > 0 && (
 		<nav
 			class:list={[
-				"mtc-breadcrumbs",
-				tone === "charcoal" && "mtc-breadcrumbs--charcoal",
+				"tw-w-full tw-min-w-0 tw-max-w-full",
 				className,
 			]}
 			aria-label="Breadcrumb"
 		>
-			<ol class="mtc-breadcrumbs__list">
+			<ol
+				class:list={[
+					"mtc-breadcrumbs__list tw-m-0 tw-flex tw-w-full tw-min-w-0 tw-list-none tw-flex-nowrap tw-items-center tw-gap-[0.45rem] tw-overflow-x-auto tw-p-0 tw-font-mono tw-text-[length:var(--font-size-label)] tw-leading-[1.4] tw-uppercase tw-tracking-[0.08em] [scrollbar-width:none]",
+					isCharcoal ? "tw-text-on-charcoal-muted" : "tw-text-muted",
+				]}
+			>
 				{items.map((crumb, index) => {
 					const isCurrent = index === items.length - 1 || !crumb.href;
 					return (
 						<li
 							class:list={[
-								"mtc-breadcrumbs__item",
-								isCurrent && "mtc-breadcrumbs__item--current",
+								"tw-inline-flex tw-min-w-0 tw-items-center tw-gap-[0.45rem]",
+								isCurrent ? "tw-flex-[0_1_auto] tw-max-w-full" : "tw-shrink-0",
 							]}
 						>
 							{index > 0 && (
-								<span class="mtc-breadcrumbs__sep" aria-hidden="true">
+								<span class="tw-shrink-0 tw-opacity-55" aria-hidden="true">
 									/
 								</span>
 							)}
 							{isCurrent ? (
 								<span
 									aria-current="page"
-									class="mtc-breadcrumbs__current"
+									class:list={[
+										"tw-block tw-min-w-0 tw-truncate tw-font-medium",
+										isCharcoal ? "tw-text-on-charcoal" : "tw-text-ink",
+									]}
 									title={crumb.label}
 								>
 									{crumb.label}
@@ -57,7 +65,12 @@ const locale = normalizeLocale(Astro.currentLocale);
 							) : (
 								<a
 									href={localizePath(crumb.href!, locale)}
-									class="mtc-breadcrumbs__link"
+									class:list={[
+										"tw-whitespace-nowrap tw-text-inherit tw-no-underline tw-transition-colors tw-duration-150 hover:tw-underline hover:tw-underline-offset-[0.2em] focus-visible:tw-rounded-sharp focus-visible:tw-outline focus-visible:tw-outline-2 focus-visible:tw-outline-offset-2",
+										isCharcoal
+											? "hover:tw-text-on-charcoal-accent focus-visible:tw-outline-on-charcoal"
+											: "hover:tw-text-brand focus-visible:tw-outline-brand",
+									]}
 								>
 									{crumb.label}
 								</a>
@@ -71,97 +84,8 @@ const locale = normalizeLocale(Astro.currentLocale);
 }
 
 <style>
-	.mtc-breadcrumbs {
-		inline-size: 100%;
-		min-inline-size: 0;
-		max-inline-size: 100%;
-	}
-
-	.mtc-breadcrumbs__list {
-		display: flex;
-		flex-wrap: nowrap;
-		align-items: center;
-		gap: 0.45rem;
-		inline-size: 100%;
-		min-inline-size: 0;
-		margin: 0;
-		padding: 0;
-		list-style: none;
-		overflow-x: auto;
-		scrollbar-width: none;
-		font-family: var(--font-mono);
-		font-size: var(--font-size-label);
-		line-height: 1.4;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
-		color: var(--color-muted);
-	}
-
+	/* Hide horizontal scrollbar in WebKit */
 	.mtc-breadcrumbs__list::-webkit-scrollbar {
 		display: none;
-	}
-
-	.mtc-breadcrumbs--charcoal .mtc-breadcrumbs__list {
-		color: var(--on-charcoal-muted);
-	}
-
-	.mtc-breadcrumbs__item {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.45rem;
-		min-inline-size: 0;
-		flex-shrink: 0;
-	}
-
-	.mtc-breadcrumbs__item--current {
-		flex: 0 1 auto;
-		min-inline-size: 0;
-		max-inline-size: 100%;
-	}
-
-	.mtc-breadcrumbs__sep {
-		flex-shrink: 0;
-		opacity: 0.55;
-	}
-
-	.mtc-breadcrumbs__link {
-		color: inherit;
-		text-decoration: none;
-		white-space: nowrap;
-		transition: color var(--transition-fast);
-	}
-
-	.mtc-breadcrumbs__link:hover {
-		color: var(--color-brand);
-		text-decoration: underline;
-		text-underline-offset: 0.2em;
-	}
-
-	.mtc-breadcrumbs--charcoal .mtc-breadcrumbs__link:hover {
-		color: var(--on-charcoal-accent);
-	}
-
-	.mtc-breadcrumbs__link:focus-visible {
-		outline: 2px solid var(--color-brand);
-		outline-offset: 2px;
-		border-radius: var(--radius-sharp);
-	}
-
-	.mtc-breadcrumbs--charcoal .mtc-breadcrumbs__link:focus-visible {
-		outline-color: var(--on-charcoal);
-	}
-
-	.mtc-breadcrumbs__current {
-		display: block;
-		min-inline-size: 0;
-		overflow: hidden;
-		text-overflow: ellipsis;
-		white-space: nowrap;
-		color: var(--color-text);
-		font-weight: 500;
-	}
-
-	.mtc-breadcrumbs--charcoal .mtc-breadcrumbs__current {
-		color: var(--on-charcoal);
 	}
 </style>

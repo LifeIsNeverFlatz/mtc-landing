@@ -68,18 +68,21 @@ const resolvedButtons: CmsButtonItem[] = (() => {
 ---
 
 <Band id={id} surface="charcoal" labelledBy={headingId}>
-	<div class="cta-banner">
-		<div class="cta-banner__copy" data-reveal>
+	<div class="tw-flex tw-flex-wrap tw-items-center tw-justify-between tw-gap-[var(--spacing-8)]">
+		<div class="tw-grid tw-max-w-[40rem] tw-gap-[var(--spacing-3)]" data-reveal>
 			{resolvedEyebrow && <p class="mtc-kicker">{resolvedEyebrow}</p>}
-			<h2 id={headingId} class="mtc-heading mtc-h2 cta-banner__title">
+			<h2 id={headingId} class="mtc-heading mtc-h2">
 				{resolvedHeading}
 			</h2>
-			{resolvedLead && <p class="mtc-lead cta-banner__lead">{resolvedLead}</p>}
+			{resolvedLead && <p class="mtc-lead">{resolvedLead}</p>}
 		</div>
 
 		{
 			resolvedButtons.length > 0 && (
-				<div class="cta-banner__actions" data-reveal>
+				<div
+					class="cta-banner__actions tw-flex tw-flex-wrap tw-items-center tw-gap-[var(--spacing-3)]"
+					data-reveal
+				>
 					<ButtonGroup
 						buttons={resolvedButtons}
 						registrationUrl={registrationUrl}
@@ -94,27 +97,7 @@ const resolvedButtons: CmsButtonItem[] = (() => {
 </Band>
 
 <style>
-	.cta-banner {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		justify-content: space-between;
-		gap: var(--spacing-8);
-	}
-
-	.cta-banner__copy {
-		display: grid;
-		gap: var(--spacing-3);
-		max-width: 40rem;
-	}
-
-	.cta-banner__actions {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: var(--spacing-3);
-	}
-
+	/* High-contrast focus ring on charcoal surface for child ButtonGroup controls */
 	.cta-banner__actions :global(a:focus-visible),
 	.cta-banner__actions :global(button:focus-visible) {
 		outline: 2px solid var(--on-charcoal);

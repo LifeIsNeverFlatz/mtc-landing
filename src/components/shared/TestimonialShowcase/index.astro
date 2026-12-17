@@ -30,15 +30,18 @@ const formatIndex = (n: number) => String(n + 1).padStart(2, "0");
 {
 	total > 0 && (
 		<div
-			class="at-showcase"
+			class="tw-grid tw-grid-cols-1 tw-items-center tw-gap-[var(--spacing-10)] tw-py-[var(--spacing-4)] min-[901px]:tw-grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] min-[901px]:tw-gap-[clamp(2.5rem,5vw,5.5rem)]"
 			data-stacked-testimonials
 			data-reveal
 			role={isInteractive ? "region" : undefined}
 			aria-roledescription={isInteractive ? "carousel" : undefined}
 			aria-label={isInteractive ? ariaLabel : undefined}
 		>
-			<div class="at-deck-col">
-				<div class="at-deck" data-at-deck>
+			<div class="tw-grid tw-justify-items-center tw-gap-[var(--spacing-6)] tw-px-[var(--spacing-6)] min-[901px]:tw-px-[var(--spacing-4)]">
+				<div
+					class="at-deck tw-relative tw-aspect-[4/5] tw-w-full tw-max-w-[16.5rem] tw-cursor-pointer [perspective:1000px] min-[561px]:tw-max-w-[19rem] min-[901px]:tw-max-w-[22.5rem]"
+					data-at-deck
+				>
 					{testimonials.map((testimonial, index) => {
 						const initials = getInitials(testimonial.data.alumni_name || "MT");
 						const badgeText = [
@@ -50,13 +53,19 @@ const formatIndex = (n: number) => String(n + 1).padStart(2, "0");
 
 						return (
 							<div
-								class:list={["at-card", index === 0 && "is-active"]}
+								class:list={[
+									"at-card tw-absolute tw-inset-0 tw-origin-bottom tw-overflow-hidden tw-rounded-xl tw-border tw-border-solid tw-border-ring tw-bg-surface-mist tw-shadow-lg",
+									index === 0 && "is-active",
+								]}
 								data-at-card
 								data-at-index={index}
 								data-deck-offset={Math.min(index, 4)}
 								aria-hidden={index === 0 ? "false" : "true"}
 							>
-								<div class="at-card__media" {...testimonial.edit.photo}>
+								<div
+									class="at-card__media tw-relative tw-h-full tw-w-full"
+									{...testimonial.edit.photo}
+								>
 									{testimonial.data.photo ? (
 										<Image
 											image={testimonial.data.photo}
@@ -65,35 +74,47 @@ const formatIndex = (n: number) => String(n + 1).padStart(2, "0");
 											sizes="(min-width: 960px) 384px, 300px"
 										/>
 									) : (
-										<div class="at-card__fallback" aria-hidden="true">
+										<div
+											class="tw-absolute tw-inset-0 tw-grid tw-place-items-center tw-font-heading tw-text-[3.5rem] tw-font-medium tw-text-brand"
+											aria-hidden="true"
+										>
 											<span>{initials}</span>
 										</div>
 									)}
 								</div>
 								{badgeText && (
-									<span class="mtc-mono at-card__pill">{badgeText}</span>
+									<span class="mtc-mono at-card__pill tw-absolute tw-bottom-[var(--spacing-4)] tw-start-[var(--spacing-4)] tw-z-[2] tw-rounded-full tw-border tw-border-solid tw-border-white/20 tw-bg-[rgb(20_19_24/0.72)] tw-px-[0.75rem] tw-py-[0.35rem] tw-text-[0.68rem] tw-tracking-[var(--tracking-wider)] tw-text-on-charcoal tw-backdrop-blur-[8px]">
+										{badgeText}
+									</span>
 								)}
 							</div>
 						);
 					})}
 				</div>
 				{isInteractive && (
-					<p class="mtc-mono at-deck__hint" aria-hidden="true">
+					<p
+						class="mtc-mono tw-m-0 tw-text-center tw-text-[0.68rem] tw-text-muted"
+						aria-hidden="true"
+					>
 						{ui.testimonials.deckHint}
 					</p>
 				)}
 			</div>
 
-			<div class="at-content-col">
-				<div class="at-meta-bar">
+			<div class="tw-grid tw-min-w-0 tw-content-center tw-gap-[var(--spacing-6)]">
+				<div class="tw-flex tw-flex-wrap tw-items-center tw-justify-between tw-gap-[var(--spacing-4)] tw-border-0 tw-border-b tw-border-solid tw-border-border tw-pb-[var(--spacing-4)]">
 					<div
-						class="at-rating"
+						class="tw-inline-flex tw-items-center tw-gap-[var(--spacing-2)]"
 						role="img"
 						aria-label={ui.testimonials.ratingAriaLabel}
 					>
-						<div class="at-rating__stars" aria-hidden="true">
+						<div
+							class="tw-inline-flex tw-items-center tw-gap-[0.18rem] tw-text-rating"
+							aria-hidden="true"
+						>
 							{Array.from({ length: 5 }).map(() => (
 								<svg
+									class="tw-block tw-shrink-0"
 									viewBox="0 0 24 24"
 									fill="currentColor"
 									width="16"
@@ -103,19 +124,26 @@ const formatIndex = (n: number) => String(n + 1).padStart(2, "0");
 								</svg>
 							))}
 						</div>
-						<span class="mtc-mono at-rating__label">5.0 • {ui.testimonials.verifiedAlumni}</span>
+						<span class="mtc-mono tw-text-muted">5.0 • {ui.testimonials.verifiedAlumni}</span>
 					</div>
 
-					<p class="mtc-mono at-counter" aria-live="polite" aria-atomic="true">
-						<span class="at-counter__current" data-at-current>
+					<p
+						class="mtc-mono tw-m-0 tw-inline-flex tw-items-baseline tw-gap-[0.3rem] tw-tabular-nums"
+						aria-live="polite"
+						aria-atomic="true"
+					>
+						<span
+							class="tw-text-[length:var(--font-size-base)] tw-font-semibold tw-text-brand"
+							data-at-current
+						>
 							{formatIndex(0)}
 						</span>
-						<span class="at-counter__sep" aria-hidden="true">/</span>
-						<span class="at-counter__total">{formatIndex(total - 1)}</span>
+						<span class="tw-text-muted" aria-hidden="true">/</span>
+						<span class="tw-text-muted">{formatIndex(total - 1)}</span>
 					</p>
 				</div>
 
-				<div class="at-stories">
+				<div class="tw-grid">
 					{testimonials.map((testimonial, index) => {
 						const isActive = index === 0;
 						const panelId = `${idPrefix}-panel-${index}`;
@@ -124,20 +152,29 @@ const formatIndex = (n: number) => String(n + 1).padStart(2, "0");
 						return (
 							<article
 								id={panelId}
-								class:list={["at-story", isActive && "is-active"]}
+								class:list={[
+									"at-story tw-col-start-1 tw-row-start-1 tw-grid tw-content-start tw-gap-[var(--spacing-5)]",
+									isActive && "is-active",
+								]}
 								role={isInteractive ? "tabpanel" : undefined}
 								aria-labelledby={isInteractive ? tabId : undefined}
 								aria-hidden={isActive ? "false" : "true"}
 								data-at-story
 								data-at-index={index}
 							>
-								<header class="at-story__head">
-									<h3 class="mtc-heading at-story__name" {...testimonial.edit.alumni_name}>
+								<header class="tw-grid tw-gap-[var(--spacing-2)]">
+									<h3
+										class="mtc-heading tw-text-[clamp(1.65rem,1.35rem+1vw,2.25rem)] tw-leading-[1.15] tw-text-ink"
+										{...testimonial.edit.alumni_name}
+									>
 										{testimonial.data.alumni_name}
 									</h3>
-									<div class="at-story__sub">
+									<div class="tw-flex tw-flex-wrap tw-items-center tw-gap-[var(--spacing-2)]">
 										{testimonial.data.role_label && (
-											<span class="at-story__role" {...testimonial.edit.role_label}>
+											<span
+												class="tw-me-[var(--spacing-1)] tw-text-[length:var(--font-size-sm)] tw-font-medium tw-text-ink-secondary"
+												{...testimonial.edit.role_label}
+											>
 												{testimonial.data.role_label}
 											</span>
 										)}
@@ -156,7 +193,10 @@ const formatIndex = (n: number) => String(n + 1).padStart(2, "0");
 									</div>
 								</header>
 
-								<blockquote class="at-story__quote" {...testimonial.edit.quote}>
+								<blockquote
+									class="tw-m-0 tw-max-w-[44ch] tw-border-0 tw-border-s-2 tw-border-solid tw-border-brand tw-ps-[var(--spacing-4)] tw-font-heading tw-text-[clamp(1.15rem,1rem+0.65vw,1.48rem)] tw-font-normal tw-leading-[1.58] tw-tracking-[-0.01em] tw-text-ink min-[561px]:tw-ps-[var(--spacing-5)]"
+									{...testimonial.edit.quote}
+								>
 									<p>“{testimonial.data.quote}”</p>
 								</blockquote>
 							</article>
@@ -165,15 +205,19 @@ const formatIndex = (n: number) => String(n + 1).padStart(2, "0");
 				</div>
 
 				{isInteractive && (
-					<div class="at-controls-row">
-						<div class="at-nav-group" aria-label="Navigasi testimoni">
+					<div class="tw-flex tw-flex-wrap tw-items-center tw-justify-between tw-gap-[var(--spacing-4)] tw-pt-[var(--spacing-3)]">
+						<div
+							class="tw-inline-flex tw-items-center tw-gap-[var(--spacing-3)]"
+							aria-label="Navigasi testimoni"
+						>
 							<button
 								type="button"
-								class="at-nav-btn"
+								class="tw-inline-grid tw-h-[2.75rem] tw-w-[2.75rem] tw-cursor-pointer tw-place-items-center tw-rounded-full tw-border tw-border-solid tw-border-border-strong tw-bg-surface tw-p-0 tw-text-ink tw-transition-[background-color,border-color,color,transform] tw-duration-150 hover:tw-border-brand hover:tw-bg-brand hover:tw-text-on-brand active:tw-scale-[0.94] motion-reduce:tw-transition-none motion-reduce:active:tw-transform-none"
 								aria-label={ui.testimonials.prevLabel}
 								data-at-prev
 							>
 								<svg
+									class="tw-h-[17px] tw-w-[17px]"
 									viewBox="0 0 24 24"
 									fill="none"
 									stroke="currentColor"
@@ -188,11 +232,12 @@ const formatIndex = (n: number) => String(n + 1).padStart(2, "0");
 							</button>
 							<button
 								type="button"
-								class="at-nav-btn"
+								class="tw-inline-grid tw-h-[2.75rem] tw-w-[2.75rem] tw-cursor-pointer tw-place-items-center tw-rounded-full tw-border tw-border-solid tw-border-border-strong tw-bg-surface tw-p-0 tw-text-ink tw-transition-[background-color,border-color,color,transform] tw-duration-150 hover:tw-border-brand hover:tw-bg-brand hover:tw-text-on-brand active:tw-scale-[0.94] motion-reduce:tw-transition-none motion-reduce:active:tw-transform-none"
 								aria-label={ui.testimonials.nextLabel}
 								data-at-next
 							>
 								<svg
+									class="tw-h-[17px] tw-w-[17px]"
 									viewBox="0 0 24 24"
 									fill="none"
 									stroke="currentColor"
@@ -208,7 +253,7 @@ const formatIndex = (n: number) => String(n + 1).padStart(2, "0");
 						</div>
 
 						<div
-							class="at-dots"
+							class="tw-inline-flex tw-items-center tw-gap-[0.45rem]"
 							role="tablist"
 							aria-label={ui.testimonials.selectStoryLabel}
 							data-at-dots
@@ -223,7 +268,10 @@ const formatIndex = (n: number) => String(n + 1).padStart(2, "0");
 										type="button"
 										id={tabId}
 										role="tab"
-										class:list={["at-dot", isActive && "is-active"]}
+										class:list={[
+											"at-dot tw-h-[0.55rem] tw-w-[0.55rem] tw-cursor-pointer tw-rounded-full tw-border-0 tw-bg-border-strong tw-p-0 hover:tw-bg-ink-secondary focus-visible:tw-outline focus-visible:tw-outline-2 focus-visible:tw-outline-offset-[3px] focus-visible:tw-outline-brand",
+											isActive && "is-active",
+										]}
 										aria-selected={isActive ? "true" : "false"}
 										aria-controls={panelId}
 										aria-label={ui.testimonials.slideAriaLabel(index, testimonial.data.alumni_name)}
@@ -409,41 +457,8 @@ const formatIndex = (n: number) => String(n + 1).padStart(2, "0");
 </script>
 
 <style>
-	/* Open-Canvas 3D Stacked Photo Deck (Animated Testimonials) */
-	.at-showcase {
-		display: grid;
-		grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
-		align-items: center;
-		gap: clamp(2.5rem, 5vw, 5.5rem);
-		padding-block: var(--spacing-4);
-	}
-
-	/* Left Column: 3D Stacked Photo Deck */
-	.at-deck-col {
-		display: grid;
-		justify-items: center;
-		gap: var(--spacing-6);
-		padding-inline: var(--spacing-4);
-	}
-
-	.at-deck {
-		position: relative;
-		width: 100%;
-		max-width: 22.5rem;
-		aspect-ratio: 4 / 5;
-		perspective: 1000px;
-		cursor: pointer;
-	}
-
+	/* Custom 3D stacked card deck ([data-deck-offset]), EmDash <Image /> cover, JS-toggled .is-active crossfades & dot expansion, reduced-motion & forced-colors */
 	.at-card {
-		position: absolute;
-		inset: 0;
-		border-radius: var(--radius-xl);
-		overflow: hidden;
-		background: var(--surface-mist);
-		border: 1px solid var(--color-ring);
-		box-shadow: var(--shadow-lg);
-		transform-origin: center bottom;
 		will-change: transform, opacity;
 		transition:
 			transform 520ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -490,12 +505,6 @@ const formatIndex = (n: number) => String(n + 1).padStart(2, "0");
 		transform: translate3d(-10px, 26px, -130px) scale(0.8) rotate(-3.5deg);
 	}
 
-	.at-card__media {
-		position: relative;
-		width: 100%;
-		height: 100%;
-	}
-
 	.at-card__media::after {
 		content: "";
 		position: absolute;
@@ -519,31 +528,7 @@ const formatIndex = (n: number) => String(n + 1).padStart(2, "0");
 		display: block;
 	}
 
-	.at-card__fallback {
-		position: absolute;
-		inset: 0;
-		display: grid;
-		place-items: center;
-		font-family: var(--font-heading);
-		font-size: 3.5rem;
-		font-weight: 500;
-		color: var(--color-brand);
-	}
-
 	.at-card__pill {
-		position: absolute;
-		inset-block-end: var(--spacing-4);
-		inset-inline-start: var(--spacing-4);
-		z-index: 2;
-		padding: 0.35rem 0.75rem;
-		border-radius: var(--radius-full);
-		background: rgb(20 19 24 / 0.72);
-		border: 1px solid rgb(255 255 255 / 0.2);
-		backdrop-filter: blur(8px);
-		-webkit-backdrop-filter: blur(8px);
-		color: var(--on-charcoal);
-		font-size: 0.68rem;
-		letter-spacing: var(--tracking-wider);
 		opacity: 0;
 		transform: translate3d(0, 6px, 0);
 		transition:
@@ -556,82 +541,7 @@ const formatIndex = (n: number) => String(n + 1).padStart(2, "0");
 		transform: translate3d(0, 0, 0);
 	}
 
-	.at-deck__hint {
-		margin: 0;
-		font-size: 0.68rem;
-		color: var(--color-muted);
-		text-align: center;
-	}
-
-	/* Right Column: Open Editorial Story & Minimalist Controls */
-	.at-content-col {
-		display: grid;
-		gap: var(--spacing-6);
-		align-content: center;
-		min-width: 0;
-	}
-
-	.at-meta-bar {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		justify-content: space-between;
-		gap: var(--spacing-4);
-		padding-bottom: var(--spacing-4);
-		border-bottom: 1px solid var(--color-border);
-	}
-
-	.at-rating {
-		display: inline-flex;
-		align-items: center;
-		gap: var(--spacing-2);
-	}
-
-	.at-rating__stars {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.18rem;
-		color: var(--color-rating);
-	}
-
-	.at-rating__stars svg {
-		display: block;
-		flex-shrink: 0;
-	}
-
-	.at-rating__label {
-		color: var(--color-muted);
-	}
-
-	.at-counter {
-		display: inline-flex;
-		align-items: baseline;
-		gap: 0.3rem;
-		margin: 0;
-		font-variant-numeric: tabular-nums;
-	}
-
-	.at-counter__current {
-		font-size: var(--font-size-base);
-		font-weight: 600;
-		color: var(--color-brand);
-	}
-
-	.at-counter__sep,
-	.at-counter__total {
-		color: var(--color-muted);
-	}
-
-	/* Zero-CLS Stacked Story Text */
-	.at-stories {
-		display: grid;
-	}
-
 	.at-story {
-		grid-area: 1 / 1;
-		display: grid;
-		gap: var(--spacing-5);
-		align-content: start;
 		opacity: 0;
 		visibility: hidden;
 		pointer-events: none;
@@ -653,115 +563,10 @@ const formatIndex = (n: number) => String(n + 1).padStart(2, "0");
 			visibility 0s linear 0s;
 	}
 
-	.at-story__head {
-		display: grid;
-		gap: var(--spacing-2);
-	}
-
-	.at-story__name {
-		font-size: clamp(1.65rem, 1.35rem + 1vw, 2.25rem);
-		line-height: 1.15;
-		color: var(--color-text);
-	}
-
-	.at-story__sub {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: var(--spacing-2);
-	}
-
-	.at-story__role {
-		font-size: var(--font-size-sm);
-		font-weight: 500;
-		color: var(--color-text-secondary);
-		margin-inline-end: var(--spacing-1);
-	}
-
-	.at-story__quote {
-		margin: 0;
-		padding-inline-start: var(--spacing-5);
-		border-inline-start: 2px solid var(--color-brand);
-		font-family: var(--font-heading);
-		font-size: clamp(1.15rem, 1rem + 0.65vw, 1.48rem);
-		font-weight: 400;
-		line-height: 1.58;
-		letter-spacing: -0.01em;
-		color: var(--color-text);
-		max-width: 44ch;
-	}
-
-	/* Bottom Controls Row */
-	.at-controls-row {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		justify-content: space-between;
-		gap: var(--spacing-4);
-		padding-top: var(--spacing-3);
-	}
-
-	.at-nav-group {
-		display: inline-flex;
-		align-items: center;
-		gap: var(--spacing-3);
-	}
-
-	.at-nav-btn {
-		display: inline-grid;
-		place-items: center;
-		width: 2.75rem;
-		height: 2.75rem;
-		padding: 0;
-		border: 1px solid var(--color-border-strong);
-		border-radius: var(--radius-full);
-		background: var(--color-surface);
-		color: var(--color-text);
-		cursor: pointer;
-		transition:
-			background-color var(--transition-fast),
-			border-color var(--transition-fast),
-			color var(--transition-fast),
-			transform var(--transition-fast);
-	}
-
-	.at-nav-btn:hover {
-		background: var(--color-brand);
-		border-color: var(--color-brand);
-		color: var(--color-on-brand);
-	}
-
-	.at-nav-btn:active {
-		transform: scale(0.94);
-	}
-
-	.at-nav-btn svg {
-		width: 17px;
-		height: 17px;
-	}
-
-	/* Interactive Pill Dots */
-	.at-dots {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.45rem;
-	}
-
 	.at-dot {
-		width: 0.55rem;
-		height: 0.55rem;
-		padding: 0;
-		border: 0;
-		border-radius: var(--radius-full);
-		background: var(--color-border-strong);
-		cursor: pointer;
 		transition:
 			width 300ms cubic-bezier(0.22, 1, 0.36, 1),
 			background-color var(--transition-fast);
-	}
-
-	.at-dot:hover {
-		background: var(--color-text-secondary);
 	}
 
 	.at-dot.is-active {
@@ -769,43 +574,12 @@ const formatIndex = (n: number) => String(n + 1).padStart(2, "0");
 		background: var(--color-brand);
 	}
 
-	.at-dot:focus-visible {
-		outline: 2px solid var(--color-brand);
-		outline-offset: 3px;
-	}
-
-	@media (max-width: 900px) {
-		.at-showcase {
-			grid-template-columns: minmax(0, 1fr);
-			gap: var(--spacing-10);
-		}
-
-		.at-deck-col {
-			padding-inline: var(--spacing-6);
-		}
-
-		.at-deck {
-			max-width: 19rem;
-		}
-	}
-
-	@media (max-width: 560px) {
-		.at-deck {
-			max-width: 16.5rem;
-		}
-
-		.at-story__quote {
-			padding-inline-start: var(--spacing-4);
-		}
-	}
-
 	@media (prefers-reduced-motion: reduce) {
 		.at-card,
 		.at-card__pill,
 		.at-story,
 		.at-story.is-active,
-		.at-dot,
-		.at-nav-btn {
+		.at-dot {
 			transition: none !important;
 		}
 

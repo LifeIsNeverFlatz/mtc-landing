@@ -144,7 +144,7 @@ function getVisibleTestimonials(
 								))}
 							</div>
 						) : (
-							<div class="mtc-card about-empty-card">
+							<div class="mtc-card tw-p-[var(--spacing-6)] tw-text-ink-secondary">
 								<p>Daftar program pelatihan belum tersedia.</p>
 							</div>
 						)}
@@ -175,7 +175,7 @@ function getVisibleTestimonials(
 								idPrefix="about-testimonial"
 							/>
 						) : (
-							<div class="mtc-card about-empty-card">
+							<div class="mtc-card tw-p-[var(--spacing-6)] tw-text-ink-secondary">
 								<p>Testimoni alumni akan tampil di sini.</p>
 							</div>
 						)}
@@ -217,10 +217,3 @@ function getVisibleTestimonials(
 		}
 	})
 }
-
-<style>
-	.about-empty-card {
-		padding: var(--spacing-6);
-		color: var(--color-text-secondary);
-	}
-</style>

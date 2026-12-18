@@ -1,4 +1,5 @@
 ---
+import { buttonVariants } from "@/components/ui/buttonVariants";
 import type { ContentEntry, InferCollectionData } from "emdash";
 import { buildWhatsappHref } from "@/utils/site-config";
 
@@ -27,34 +28,36 @@ const {
 } = Astro.props;
 
 const fallbackWaHref = buildWhatsappHref(whatsappNumber);
+
+const fieldClass = "w-full min-h-11 rounded-lg border border-solid border-border bg-surface px-[0.85rem] py-[0.6rem] font-body text-sm text-ink transition-[border-color,box-shadow] duration-200 focus:border-brand focus:outline focus:outline-2 focus:outline-transparent focus:shadow-[0_0_0_0.2rem_var(--color-brand-ring)] aria-[invalid=true]:border-[color:var(--color-danger-border)] aria-[invalid=true]:bg-[color:var(--color-danger-bg)]";
 ---
 
-<div class="contact-form-card tw-grid tw-gap-[var(--spacing-5)] tw-rounded-xl tw-border tw-border-solid tw-border-border tw-border-t-[0.2rem] tw-border-t-brand tw-bg-surface-grey tw-p-[clamp(1.5rem,3vw,2.25rem)] tw-shadow-none">
-	<div class="tw-grid tw-gap-[var(--spacing-2)]">
-		{eyebrow && <p class="mtc-kicker">{eyebrow}</p>}
-		<h2 id={headingId} class="mtc-heading mtc-h2">
+<div class="grid gap-5 rounded-xl border border-solid border-border border-t-[0.2rem] border-t-brand bg-surface-grey p-[clamp(1.5rem,3vw,2.25rem)] shadow-none">
+	<div class="grid gap-2">
+		{eyebrow && <p class="inline-flex items-center font-body text-label font-semibold uppercase tracking-[0.14em] text-brand [.bg-surface-charcoal_&]:text-[color:var(--on-charcoal-link)]">{eyebrow}</p>}
+		<h2 id={headingId} class="break-words text-balance font-heading font-title text-h2 leading-[1.12] tracking-[-0.02em]">
 			{heading || "Formulir Konsultasi & Pendaftaran"}
 		</h2>
 		{intro && (
-			<p class="tw-m-0 tw-text-[length:var(--font-size-sm)] tw-leading-[var(--leading-relaxed)] tw-text-ink-secondary">
+			<p class="m-0 text-sm leading-[var(--leading-relaxed)] text-ink-secondary">
 				{intro}
 			</p>
 		)}
 	</div>
 
 	<form
-		class="tw-grid tw-gap-[var(--spacing-4)]"
+		class="grid gap-4"
 		action="/api/contact"
 		method="POST"
 		aria-labelledby={headingId}
 		data-contact-form
 	>
-		<div class="tw-grid tw-grid-cols-1 tw-gap-[var(--spacing-4)] min-[42.5rem]:tw-grid-cols-2">
-			<div class="mtc-field tw-grid tw-gap-[var(--spacing-2)]">
-				<label for={`${idPrefix}-first-name`}>
-					Nama Depan <span class="tw-text-brand" aria-hidden="true">*</span>
+		<div class="grid grid-cols-1 gap-4 min-[42.5rem]:grid-cols-2">
+			<div class="grid gap-2">
+				<label class="text-xs font-semibold text-ink" for={`${idPrefix}-first-name`}>
+					Nama Depan <span class="text-brand" aria-hidden="true">*</span>
 				</label>
-				<input
+				<input class={fieldClass}
 					id={`${idPrefix}-first-name`}
 					name="firstName"
 					type="text"
@@ -68,7 +71,7 @@ const fallbackWaHref = buildWhatsappHref(whatsappNumber);
 				/>
 				<p
 					id={`${idPrefix}-first-name-error`}
-					class="tw-m-0 tw-text-[length:var(--font-size-xs)] tw-font-medium tw-text-[color:var(--color-danger)] [&[hidden]]:tw-hidden"
+					class="m-0 text-xs font-medium text-[color:var(--color-danger)] [&[hidden]]:hidden"
 					hidden
 					aria-hidden="true"
 				>
@@ -77,9 +80,9 @@ const fallbackWaHref = buildWhatsappHref(whatsappNumber);
 				</p>
 			</div>
 
-			<div class="mtc-field tw-grid tw-gap-[var(--spacing-2)]">
-				<label for={`${idPrefix}-last-name`}>Nama Belakang</label>
-				<input
+			<div class="grid gap-2">
+				<label class="text-xs font-semibold text-ink" for={`${idPrefix}-last-name`}>Nama Belakang</label>
+				<input class={fieldClass}
 					id={`${idPrefix}-last-name`}
 					name="lastName"
 					type="text"
@@ -90,12 +93,12 @@ const fallbackWaHref = buildWhatsappHref(whatsappNumber);
 			</div>
 		</div>
 
-		<div class="tw-grid tw-grid-cols-1 tw-gap-[var(--spacing-4)] min-[42.5rem]:tw-grid-cols-2">
-			<div class="mtc-field tw-grid tw-gap-[var(--spacing-2)]">
-				<label for={`${idPrefix}-whatsapp`}>
-					Nomor WhatsApp <span class="tw-text-brand" aria-hidden="true">*</span>
+		<div class="grid grid-cols-1 gap-4 min-[42.5rem]:grid-cols-2">
+			<div class="grid gap-2">
+				<label class="text-xs font-semibold text-ink" for={`${idPrefix}-whatsapp`}>
+					Nomor WhatsApp <span class="text-brand" aria-hidden="true">*</span>
 				</label>
-				<input
+				<input class={fieldClass}
 					id={`${idPrefix}-whatsapp`}
 					name="whatsapp"
 					type="tel"
@@ -109,13 +112,13 @@ const fallbackWaHref = buildWhatsappHref(whatsappNumber);
 				/>
 				<span
 					id={`${idPrefix}-whatsapp-hint`}
-					class="tw-text-[length:var(--font-size-xs)] tw-text-muted"
+					class="text-xs text-muted"
 				>
 					9–16 digit nomor aktif (mis. 081234567890)
 				</span>
 				<p
 					id={`${idPrefix}-whatsapp-error`}
-					class="tw-m-0 tw-text-[length:var(--font-size-xs)] tw-font-medium tw-text-[color:var(--color-danger)] [&[hidden]]:tw-hidden"
+					class="m-0 text-xs font-medium text-[color:var(--color-danger)] [&[hidden]]:hidden"
 					hidden
 					aria-hidden="true"
 				>
@@ -124,9 +127,9 @@ const fallbackWaHref = buildWhatsappHref(whatsappNumber);
 				</p>
 			</div>
 
-			<div class="mtc-field tw-grid tw-gap-[var(--spacing-2)]">
-				<label for={`${idPrefix}-email`}>Email (Opsional)</label>
-				<input
+			<div class="grid gap-2">
+				<label class="text-xs font-semibold text-ink" for={`${idPrefix}-email`}>Email (Opsional)</label>
+				<input class={fieldClass}
 					id={`${idPrefix}-email`}
 					name="email"
 					type="email"
@@ -142,13 +145,13 @@ const fallbackWaHref = buildWhatsappHref(whatsappNumber);
 				/>
 				<span
 					id={`${idPrefix}-email-hint`}
-					class="tw-text-[length:var(--font-size-xs)] tw-text-muted"
+					class="text-xs text-muted"
 				>
 					Format: nama@domain.com
 				</span>
 				<p
 					id={`${idPrefix}-email-error`}
-					class="tw-m-0 tw-text-[length:var(--font-size-xs)] tw-font-medium tw-text-[color:var(--color-danger)] [&[hidden]]:tw-hidden"
+					class="m-0 text-xs font-medium text-[color:var(--color-danger)] [&[hidden]]:hidden"
 					hidden
 					aria-hidden="true"
 				>
@@ -158,9 +161,9 @@ const fallbackWaHref = buildWhatsappHref(whatsappNumber);
 			</div>
 		</div>
 
-		<div class="mtc-field tw-grid tw-gap-[var(--spacing-2)]">
-			<label for={`${idPrefix}-program`}>Program Vokasi yang Diminati</label>
-			<select id={`${idPrefix}-program`} name="program">
+		<div class="grid gap-2">
+			<label class="text-xs font-semibold text-ink" for={`${idPrefix}-program`}>Program Vokasi yang Diminati</label>
+			<select class={fieldClass} id={`${idPrefix}-program`} name="program">
 				<option value="">Konsultasi Umum / Belum Memutuskan</option>
 				{
 					programs.map((program) => (
@@ -170,11 +173,11 @@ const fallbackWaHref = buildWhatsappHref(whatsappNumber);
 			</select>
 		</div>
 
-		<div class="mtc-field tw-grid tw-gap-[var(--spacing-2)]">
-			<label for={`${idPrefix}-message`}>
-				Pesan atau Pertanyaan <span class="tw-text-brand" aria-hidden="true">*</span>
+		<div class="grid gap-2">
+			<label class="text-xs font-semibold text-ink" for={`${idPrefix}-message`}>
+				Pesan atau Pertanyaan <span class="text-brand" aria-hidden="true">*</span>
 			</label>
-			<textarea
+			<textarea class:list={[fieldClass, "!min-h-[6.5rem] resize-y"]}
 				id={`${idPrefix}-message`}
 				name="message"
 				required
@@ -186,7 +189,7 @@ const fallbackWaHref = buildWhatsappHref(whatsappNumber);
 			/>
 			<p
 				id={`${idPrefix}-message-error`}
-				class="tw-m-0 tw-text-[length:var(--font-size-xs)] tw-font-medium tw-text-[color:var(--color-danger)] [&[hidden]]:tw-hidden"
+				class="m-0 text-xs font-medium text-[color:var(--color-danger)] [&[hidden]]:hidden"
 				hidden
 				aria-hidden="true"
 			>
@@ -206,8 +209,8 @@ const fallbackWaHref = buildWhatsappHref(whatsappNumber);
 			/>
 		</div>
 
-		<div class="tw-pt-[var(--spacing-1)]">
-			<button type="submit" class="mtc-btn" data-contact-submit>
+		<div class="pt-1">
+			<button type="submit" class={buttonVariants({ className: "!rounded-full" })} data-contact-submit>
 				<span data-submit-label>{submitLabel || "Kirim Pesan"}</span>
 				<svg
 					viewBox="0 0 24 24"
@@ -225,18 +228,18 @@ const fallbackWaHref = buildWhatsappHref(whatsappNumber);
 		</div>
 
 		<div
-			class="contact-status tw-grid tw-justify-items-start tw-gap-[var(--spacing-3)] tw-rounded-lg tw-border-0 tw-border-s-[0.2rem] tw-border-solid tw-border-brand tw-bg-surface-mist tw-px-[var(--spacing-4)] tw-py-[var(--spacing-3)] tw-text-[length:var(--font-size-sm)] tw-text-ink [&[hidden]]:tw-hidden"
+			class="data-[status=error]:border-s-[color:var(--color-danger-border)] data-[status=error]:bg-[color:var(--color-danger-bg)] grid justify-items-start gap-3 rounded-lg border-0 border-s-[0.2rem] border-solid border-brand bg-surface-mist px-4 py-3 text-sm text-ink [&[hidden]]:hidden"
 			role="status"
 			aria-live="polite"
 			hidden
 			data-contact-status
 		>
-			<p class="tw-m-0 tw-text-[length:var(--font-size-sm)] tw-leading-[var(--leading-normal)]" data-contact-status-text />
+			<p class="m-0 text-sm leading-[var(--leading-normal)]" data-contact-status-text />
 			<a
 				href={fallbackWaHref}
 				target="_blank"
 				rel="noopener noreferrer"
-				class="mtc-btn mtc-btn--sm [&[hidden]]:tw-hidden"
+				class={buttonVariants({ size: "sm", className: "!rounded-full [&[hidden]]:hidden" })}
 				hidden
 				data-contact-wa
 			>
@@ -313,7 +316,6 @@ const fallbackWaHref = buildWhatsappHref(whatsappNumber);
 		const isInvalid = Boolean(errorMsg);
 
 		control.setAttribute("aria-invalid", isInvalid ? "true" : "false");
-		control.classList.toggle("is-invalid", isInvalid);
 		syncErrorDescribedBy(control, isInvalid);
 
 		if (errorEl) {
@@ -401,7 +403,7 @@ const fallbackWaHref = buildWhatsappHref(whatsappNumber);
 			if (submitLabel) submitLabel.textContent = "Mengirim...";
 			if (statusBox) {
 				statusBox.hidden = true;
-				statusBox.classList.remove("contact-status--error", "contact-status--success");
+				delete statusBox.dataset.status;
 			}
 			if (waLink) waLink.hidden = true;
 
@@ -437,7 +439,7 @@ const fallbackWaHref = buildWhatsappHref(whatsappNumber);
 					}
 
 					if (statusBox && statusText) {
-						statusBox.classList.add("contact-status--error");
+						statusBox.dataset.status = "error";
 						statusText.textContent =
 							data?.error ||
 							data?.message ||
@@ -451,7 +453,7 @@ const fallbackWaHref = buildWhatsappHref(whatsappNumber);
 				controls.forEach((control) => setFieldState(control, null));
 
 				if (statusBox && statusText) {
-					statusBox.classList.add("contact-status--success");
+					statusBox.dataset.status = "success";
 					statusText.textContent =
 						data.message ||
 						"Terima kasih! Pesan konsultasi Anda telah diterima.";
@@ -463,7 +465,7 @@ const fallbackWaHref = buildWhatsappHref(whatsappNumber);
 				}
 			} catch {
 				if (statusBox && statusText) {
-					statusBox.classList.add("contact-status--error");
+					statusBox.dataset.status = "error";
 					statusText.textContent =
 						"Terjadi gangguan koneksi jaringan. Silakan coba lagi atau hubungi WhatsApp resmi kami.";
 					if (waLink) waLink.hidden = false;
@@ -479,56 +481,3 @@ const fallbackWaHref = buildWhatsappHref(whatsappNumber);
 
 	document.addEventListener("astro:page-load", initContactForms);
 </script>
-
-<style>
-	.mtc-field label {
-		font-size: var(--font-size-xs);
-		font-weight: 600;
-		color: var(--color-text);
-	}
-
-	.contact-form-card :global(.mtc-field) :is(input, select, textarea) {
-		width: 100%;
-		min-height: 2.75rem;
-		padding: 0.6rem 0.85rem;
-		border: 1px solid var(--color-border);
-		border-radius: var(--radius-lg);
-		background: var(--color-surface);
-		color: var(--color-text);
-		font-family: var(--font-body);
-		font-size: var(--font-size-sm);
-		transition:
-			border-color 200ms ease,
-			box-shadow 200ms ease;
-	}
-
-	.mtc-field textarea {
-		min-height: 6.5rem;
-		resize: vertical;
-	}
-
-	.contact-form-card :global(.mtc-field) :is(input, select, textarea):focus {
-		outline: 0.125rem solid transparent;
-		border-color: var(--color-brand);
-		box-shadow: 0 0 0 0.2rem var(--color-brand-ring);
-	}
-
-	.contact-form-card :global(.mtc-btn) {
-		border-radius: var(--radius-full);
-	}
-
-	:global(.mtc-field) :is(input, textarea).is-invalid {
-		border-color: var(--color-danger-border);
-		background: var(--color-danger-bg);
-	}
-
-	.contact-status--error {
-		border-inline-start-color: var(--color-danger-border);
-		background: var(--color-danger-bg);
-	}
-
-	.contact-status--success {
-		border-inline-start-color: var(--color-brand);
-		background: var(--surface-mist);
-	}
-</style>

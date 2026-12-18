@@ -1,4 +1,6 @@
 ---
+import { cardClass, galleryStyles } from "@/components/ui/cardStyles";
+import { buttonVariants, filterButtonClass } from "@/components/ui/buttonVariants";
 import type {
 	ContentEntry,
 	ImageValue,
@@ -67,12 +69,12 @@ const visibleAlbumTerms = albumTerms.filter(
 const count = items.length;
 const gridModifier =
 	count === 1
-		? "tw-grid-cols-1 tw-auto-rows-[17.5rem] tw-justify-center sm:tw-grid-cols-[minmax(0,52rem)] sm:tw-auto-rows-[clamp(20rem,34vw,28rem)]"
+		? "grid-cols-1 auto-rows-[17.5rem] justify-center sm:grid-cols-[minmax(0,52rem)] sm:auto-rows-[clamp(20rem,34vw,28rem)]"
 		: count === 2
-			? "tw-grid-cols-1 tw-auto-rows-[17.5rem] sm:tw-grid-cols-2 sm:tw-auto-rows-[clamp(18rem,26vw,24rem)]"
+			? "grid-cols-1 auto-rows-[17.5rem] sm:grid-cols-2 sm:auto-rows-[clamp(18rem,26vw,24rem)]"
 			: count === 3
-				? "tw-grid-cols-1 tw-auto-rows-[17.5rem] sm:tw-grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] sm:tw-auto-rows-[clamp(14rem,18vw,17rem)]"
-				: "tw-grid-cols-1 tw-auto-rows-[17.5rem] tw-grid-flow-dense sm:tw-grid-cols-2 sm:tw-auto-rows-[15rem] lg:tw-grid-cols-4 lg:tw-auto-rows-[clamp(13.5rem,17vw,16rem)]";
+				? "grid-cols-1 auto-rows-[17.5rem] sm:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] sm:auto-rows-[clamp(14rem,18vw,17rem)]"
+				: "grid-cols-1 auto-rows-[17.5rem] grid-flow-dense sm:grid-cols-2 sm:auto-rows-[15rem] lg:grid-cols-4 lg:auto-rows-[clamp(13.5rem,17vw,16rem)]";
 
 type BentoSpanType = "hero" | "wide" | "trio-lead" | "none";
 
@@ -90,11 +92,11 @@ function resolveBentoSpanType(index: number, totalItems: number): BentoSpanType 
 function getBentoSpanClasses(spanType: BentoSpanType): string {
 	switch (spanType) {
 		case "hero":
-			return "sm:tw-col-span-2 lg:tw-row-span-2";
+			return "sm:col-span-2 lg:row-span-2";
 		case "wide":
-			return "sm:tw-col-span-2";
+			return "sm:col-span-2";
 		case "trio-lead":
-			return "sm:tw-row-span-2";
+			return "sm:row-span-2";
 		default:
 			return "";
 	}
@@ -115,11 +117,11 @@ function getBentoSpanClasses(spanType: BentoSpanType): string {
 >
 	{
 		showFilterNav && visibleAlbumTerms.length > 0 && (
-			<nav class="tw-grid tw-gap-3" aria-label={ui.gallery.filterAriaLabel}>
-				<div class="mtc-filter-bar">
+			<nav class="grid gap-3" aria-label={ui.gallery.filterAriaLabel}>
+				<div data-filter-bar class="flex flex-wrap items-center gap-5 border-0 border-b border-solid border-border">
 					<a
 						href={localizePath("/gallery", locale)}
-						class="mtc-filter-btn"
+						data-filter-trigger class={filterButtonClass}
 						aria-current={!activeAlbum ? "page" : undefined}
 						data-preserve-scroll
 					>
@@ -128,7 +130,7 @@ function getBentoSpanClasses(spanType: BentoSpanType): string {
 					{visibleAlbumTerms.map((term) => (
 						<a
 							href={localizePath(`/gallery?album=${encodeURIComponent(term.slug)}`, locale)}
-							class="mtc-filter-btn"
+							data-filter-trigger class={filterButtonClass}
 							aria-current={activeAlbum?.slug === term.slug ? "page" : undefined}
 							data-preserve-scroll
 						>
@@ -136,7 +138,7 @@ function getBentoSpanClasses(spanType: BentoSpanType): string {
 						</a>
 					))}
 				</div>
-				<p class="mtc-mono gallery-filter-status tw-m-0 tw-text-on-charcoal-muted">
+				<p class="font-mono text-xs uppercase tracking-wider tabular-nums m-0 text-ink-secondary [.bg-surface-charcoal_&]:text-on-charcoal-muted">
 					{activeAlbum
 						? ui.gallery.showingAlbum(items.length, activeAlbum.label)
 						: ui.gallery.showingDocs(items.length)}
@@ -156,7 +158,7 @@ function getBentoSpanClasses(spanType: BentoSpanType): string {
 	{
 		items.length > 0 ? (
 			<div data-gallery-page-root>
-				<div class:list={["tw-grid tw-gap-4", gridModifier]}>
+				<div class:list={["grid gap-4", gridModifier]}>
 					{items.map(({ entry, albums }, index) => {
 						const albumLabels = albums.map((a) => a.label).join(" • ");
 						const altText = entry.data.image?.alt || entry.data.title;
@@ -170,7 +172,7 @@ function getBentoSpanClasses(spanType: BentoSpanType): string {
 						return (
 							<figure
 								class:list={[
-									"tw-relative tw-m-0 tw-min-w-0 tw-h-full tw-rounded-xl tw-overflow-hidden tw-bg-surface-charcoal tw-border tw-border-solid tw-border-ring tw-shadow-card tw-transition-[transform,box-shadow] tw-duration-[360ms] tw-ease-[cubic-bezier(0.22,1,0.36,1)] hover:tw--translate-y-0.5 hover:tw-shadow-card-hover focus-within:tw--translate-y-0.5 focus-within:tw-shadow-card-hover motion-reduce:tw-transition-none motion-reduce:hover:tw-translate-y-0 motion-reduce:focus-within:tw-translate-y-0",
+									"relative m-0 min-w-0 h-full rounded-xl overflow-hidden bg-surface-charcoal border border-solid border-ring shadow-card transition-[transform,box-shadow] duration-[360ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:shadow-card-hover focus-within:-translate-y-0.5 focus-within:shadow-card-hover motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:focus-within:translate-y-0",
 									spanClass,
 								]}
 								data-reveal
@@ -178,7 +180,7 @@ function getBentoSpanClasses(spanType: BentoSpanType): string {
 							>
 								<button
 									type="button"
-									class="bento-trigger tw-relative tw-block tw-w-full tw-h-full tw-p-0 tw-border-0 tw-bg-transparent tw-text-on-charcoal [font:inherit] tw-text-start tw-cursor-pointer focus-visible:tw-outline focus-visible:tw-outline-2 focus-visible:tw-outline-brand focus-visible:tw-outline-offset-[-0.125rem] focus-visible:tw-rounded-xl"
+									class={galleryStyles.trigger}
 									data-gallery-trigger
 									data-title={entry.data.title}
 									data-caption={entry.data.caption || ""}
@@ -186,24 +188,25 @@ function getBentoSpanClasses(spanType: BentoSpanType): string {
 									aria-label={`Perbesar foto: ${entry.data.title}`}
 								>
 									<span
-										class="bento-media tw-absolute tw-inset-0 tw-block tw-w-full tw-h-full"
+										class={galleryStyles.media}
 										{...entry.edit.image}
 									>
 										<Image
 											image={entry.data.image}
+											priority={index === 0 && (!bannerImage || (headerTheme ?? "charcoal") !== "charcoal")}
 											alt={altText}
 											sizes={sizesAttr}
 										/>
 									</span>
 
 									<span
-										class="bento-scrim tw-absolute tw-inset-0 tw-z-[1] tw-pointer-events-none"
+										class={galleryStyles.scrim}
 										aria-hidden="true"
 									/>
 
-									<span class="tw-absolute tw-top-4 tw-inset-x-4 tw-z-[2] tw-flex tw-items-center tw-justify-end tw-gap-2 tw-pointer-events-none">
+									<span class="absolute top-4 inset-x-4 z-[2] flex items-center justify-end gap-2 pointer-events-none">
 										<span
-											class="bento-expand tw-ms-auto tw-grid tw-place-items-center tw-w-[2.1rem] tw-h-[2.1rem] tw-rounded-full tw-text-on-charcoal"
+											class={galleryStyles.expand}
 											aria-hidden="true"
 										>
 											<svg
@@ -213,7 +216,7 @@ function getBentoSpanClasses(spanType: BentoSpanType): string {
 												stroke-width="2"
 												stroke-linecap="round"
 												stroke-linejoin="round"
-												class="tw-w-[0.875rem] tw-h-[0.875rem]"
+												class="w-[0.875rem] h-[0.875rem]"
 											>
 												<path d="M15 3h6v6" />
 												<path d="M10 14 21 3" />
@@ -222,25 +225,25 @@ function getBentoSpanClasses(spanType: BentoSpanType): string {
 										</span>
 									</span>
 
-									<span class="tw-absolute tw-inset-x-0 tw-bottom-0 tw-z-[2] tw-grid tw-gap-[0.3rem] tw-p-5 tw-pointer-events-none">
+									<span class="absolute inset-x-0 bottom-0 z-[2] grid gap-[0.3rem] p-5 pointer-events-none">
 										{albumLabels && (
-											<span class="tw-text-[length:var(--font-size-xs)] tw-font-semibold tw-tracking-[0.04em] tw-uppercase tw-text-on-charcoal-secondary">
+											<span class="text-xs font-semibold tracking-[0.04em] uppercase text-on-charcoal-secondary">
 												{albumLabels}
 											</span>
 										)}
 										<span
 											class:list={[
-												"mtc-heading tw-font-medium tw-leading-[1.25] tw-text-on-charcoal",
+												"break-words text-balance font-heading font-medium leading-[1.25] text-on-charcoal tracking-[-0.02em]",
 												isHero
-													? "tw-text-[clamp(1.3rem,1.1rem+0.85vw,1.75rem)]"
-													: "tw-text-[clamp(1rem,0.95rem+0.35vw,1.2rem)]",
+													? "text-[clamp(1.3rem,1.1rem+0.85vw,1.75rem)]"
+													: "text-[clamp(1rem,0.95rem+0.35vw,1.2rem)]",
 											]}
 											{...entry.edit.title}
 										>
 											{entry.data.title}
 										</span>
 										{entry.data.caption && (
-											<span class="tw-text-[length:var(--font-size-xs)] tw-leading-[var(--leading-snug)] tw-text-on-charcoal-secondary tw-line-clamp-2 tw-max-w-[48ch] tw-opacity-[0.88]">
+											<span class="text-xs leading-[var(--leading-snug)] text-on-charcoal-secondary line-clamp-2 max-w-[48ch] opacity-[0.88]">
 												{entry.data.caption}
 											</span>
 										)}
@@ -252,26 +255,26 @@ function getBentoSpanClasses(spanType: BentoSpanType): string {
 				</div>
 
 				<dialog
-					class="gallery-lightbox tw-w-[min(92vw,56rem)] tw-max-w-none tw-max-h-[90dvh] tw-m-auto tw-p-0 tw-border tw-border-solid tw-border-border-strong tw-rounded-xl tw-overflow-hidden tw-bg-surface tw-text-ink tw-shadow-lg"
+					class={galleryStyles.dialog}
 					closedby="any"
 					aria-labelledby="gallery-page-lightbox-title"
 					data-gallery-lightbox
 				>
-					<div class="tw-grid tw-grid-rows-[auto_minmax(0,1fr)_auto]">
-						<header class="tw-flex tw-items-start tw-justify-between tw-gap-4 tw-px-5 tw-py-4 tw-border-0 tw-border-b tw-border-solid tw-border-border">
-							<div class="tw-grid tw-gap-1">
-								<div class="tw-flex tw-flex-wrap tw-items-center tw-gap-2">
+					<div class="grid grid-rows-[auto_minmax(0,1fr)_auto]">
+						<header class="flex items-start justify-between gap-4 px-5 py-4 border-0 border-b border-solid border-border">
+							<div class="grid gap-1">
+								<div class="flex flex-wrap items-center gap-2">
 									<span
-										class="mtc-mono tw-text-muted tw-tabular-nums"
+										class="font-mono text-xs uppercase tracking-wider tabular-nums text-muted"
 										data-lightbox-counter
 									>
 										01 / {String(items.length).padStart(2, "0")}
 									</span>
-									<p class="mtc-mono tw-text-brand" data-lightbox-album />
+									<p class="font-mono text-xs uppercase tracking-wider tabular-nums text-brand" data-lightbox-album />
 								</div>
 								<h3
 									id="gallery-page-lightbox-title"
-									class="mtc-heading mtc-h3 tw-text-[length:var(--font-size-lg)]"
+									class="break-words text-balance font-heading font-title leading-[1.22] tracking-[-0.02em] text-lg"
 									data-lightbox-title
 								>
 									{ui.gallery.lightboxFallbackTitle}
@@ -280,7 +283,7 @@ function getBentoSpanClasses(spanType: BentoSpanType): string {
 							<form method="dialog">
 								<button
 									type="submit"
-									class="tw-grid tw-place-items-center tw-w-10 tw-h-10 tw-p-0 tw-border tw-border-solid tw-border-border-strong tw-rounded-sharp tw-bg-bg tw-text-ink tw-cursor-pointer hover:tw-bg-fill"
+									class="grid place-items-center w-10 h-10 p-0 border border-solid border-border-strong rounded-sharp bg-bg text-ink cursor-pointer hover:bg-fill"
 									aria-label={ui.gallery.closeLightbox}
 									autofocus
 								>
@@ -292,7 +295,7 @@ function getBentoSpanClasses(spanType: BentoSpanType): string {
 										stroke-linecap="round"
 										stroke-linejoin="round"
 										aria-hidden="true"
-										class="tw-w-[1.125rem] tw-h-[1.125rem]"
+										class="w-[1.125rem] h-[1.125rem]"
 									>
 										<path d="M18 6 6 18" />
 										<path d="m6 6 12 12" />
@@ -301,10 +304,10 @@ function getBentoSpanClasses(spanType: BentoSpanType): string {
 							</form>
 						</header>
 
-						<div class="tw-grid tw-place-items-center tw-p-4 tw-bg-surface-grey tw-max-h-[62dvh] tw-overflow-hidden">
+						<div class="grid place-items-center p-4 bg-surface-grey max-h-[62dvh] overflow-hidden">
 							<img
 								alt=""
-								class="tw-w-auto tw-max-w-full tw-h-auto tw-max-h-[58dvh] tw-object-contain"
+								class="w-auto max-w-full h-auto max-h-[58dvh] object-contain"
 								decoding="async"
 								fetchpriority="low"
 								hidden
@@ -312,15 +315,15 @@ function getBentoSpanClasses(spanType: BentoSpanType): string {
 							/>
 						</div>
 
-						<footer class="tw-flex tw-flex-wrap tw-items-center tw-justify-between tw-gap-4 tw-px-5 tw-py-4 tw-border-0 tw-border-t tw-border-solid tw-border-border">
+						<footer class="flex flex-wrap items-center justify-between gap-4 px-5 py-4 border-0 border-t border-solid border-border">
 							<p
-								class="tw-m-0 tw-text-[length:var(--font-size-sm)] tw-leading-[var(--leading-normal)] tw-text-ink-secondary tw-max-w-[56ch]"
+								class="m-0 text-sm leading-[var(--leading-normal)] text-ink-secondary max-w-[56ch]"
 								data-lightbox-caption
 							/>
-							<div class="tw-flex tw-gap-2 tw-ms-auto">
+							<div class="flex gap-2 ms-auto">
 								<button
 									type="button"
-									class="mtc-btn mtc-btn--outline mtc-btn--sm"
+									class={buttonVariants({ variant: "outline", size: "sm" })}
 									data-lightbox-prev
 									aria-label={ui.gallery.prevPhoto}
 								>
@@ -328,7 +331,7 @@ function getBentoSpanClasses(spanType: BentoSpanType): string {
 								</button>
 								<button
 									type="button"
-									class="mtc-btn mtc-btn--outline mtc-btn--sm"
+									class={buttonVariants({ variant: "outline", size: "sm" })}
 									data-lightbox-next
 									aria-label={ui.gallery.nextPhoto}
 								>
@@ -340,17 +343,17 @@ function getBentoSpanClasses(spanType: BentoSpanType): string {
 				</dialog>
 			</div>
 		) : (
-			<div class="mtc-card tw-p-[clamp(1.75rem,3vw,2.75rem)] tw-gap-5 tw-items-start">
-				<div class="tw-grid tw-gap-2 tw-max-w-[40rem]">
-					<p class="mtc-mono tw-text-brand tw-font-semibold">
+			<div class:list={[cardClass, "p-[clamp(1.75rem,3vw,2.75rem)] gap-5 items-start"]}>
+				<div class="grid gap-2 max-w-[40rem]">
+					<p class="font-mono text-xs uppercase tracking-wider tabular-nums text-brand font-semibold">
 						{ui.gallery.emptyAlbumKicker}
 					</p>
-					<h3 class="mtc-heading mtc-h3">
+					<h3 class="break-words text-balance font-heading font-title text-h3 leading-[1.22] tracking-[-0.02em]">
 						{activeAlbum
 							? ui.gallery.emptyAlbumHeading(activeAlbum.label)
 							: ui.gallery.emptyAllHeading}
 					</h3>
-					<p class="tw-text-[length:var(--font-size-sm)] tw-leading-[var(--leading-relaxed)] tw-text-ink-secondary">
+					<p class="text-sm leading-[var(--leading-relaxed)] text-ink-secondary">
 						{activeAlbum
 							? ui.gallery.emptyAlbumBody
 							: ui.gallery.emptyAllBody}
@@ -517,89 +520,3 @@ function getBentoSpanClasses(spanType: BentoSpanType): string {
 
 	document.addEventListener("astro:page-load", initGalleryPage);
 </script>
-
-<style>
-	:global(.editorial-header--bordered) .gallery-filter-status {
-		color: var(--color-text-secondary);
-	}
-
-	.bento-media :global(picture),
-	.bento-media :global(img) {
-		width: 100%;
-		height: 100%;
-		max-width: none;
-		max-height: none;
-		object-fit: cover;
-		object-position: center 25%;
-		display: block;
-		transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
-	}
-
-	.bento-trigger:hover .bento-media :global(img),
-	.bento-trigger:focus-visible .bento-media :global(img) {
-		transform: scale(1.06);
-	}
-
-	.bento-scrim {
-		background: linear-gradient(
-			180deg,
-			rgb(16 15 20 / 0.22) 0%,
-			transparent 38%,
-			rgb(16 15 20 / 0.55) 70%,
-			rgb(16 15 20 / 0.88) 100%
-		);
-		transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1);
-	}
-
-	.bento-expand {
-		background: rgb(20 19 24 / 0.72);
-		border: 1px solid rgb(255 255 255 / 0.26);
-		backdrop-filter: blur(8px);
-		-webkit-backdrop-filter: blur(8px);
-		opacity: 0;
-		transform: translate3d(0, 0.25rem, 0) scale(0.92);
-		transition:
-			opacity 260ms cubic-bezier(0.22, 1, 0.36, 1),
-			transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
-			background-color var(--transition-fast);
-	}
-
-	.bento-trigger:hover .bento-expand,
-	.bento-trigger:focus-visible .bento-expand {
-		opacity: 1;
-		transform: translate3d(0, 0, 0) scale(1);
-		background: var(--brand-fixed);
-		border-color: var(--on-charcoal-accent-border-soft);
-	}
-
-	@media (hover: none) {
-		.bento-expand {
-			opacity: 0.9;
-			transform: none;
-		}
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.bento-media :global(img),
-		.bento-expand {
-			transition: none !important;
-			transform: none !important;
-		}
-	}
-
-	/* Native Lightbox Dialog */
-	.gallery-lightbox[open] {
-		display: grid;
-	}
-
-	.gallery-lightbox:modal {
-		overscroll-behavior: contain;
-	}
-
-	.gallery-lightbox::backdrop {
-		overflow: hidden;
-		overscroll-behavior: contain;
-		background: rgb(16 15 20 / 0.82);
-		backdrop-filter: blur(4px);
-	}
-</style>

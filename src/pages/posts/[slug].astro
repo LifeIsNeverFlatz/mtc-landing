@@ -1,4 +1,5 @@
 ---
+import { cardGrid } from "@/components/ui/cardStyles";
 import {
 	getEmDashEntry,
 	getTermsForEntries,
@@ -127,6 +128,9 @@ const hasHeadings = (post.data.content ?? []).some(
 		"style" in block &&
 		(block.style === "h2" || block.style === "h3"),
 );
+
+// Let the blurred backdrop reuse the foreground image candidate.
+const featuredImageSizes = "(min-width: 1356px) 1260px, 92vw";
 ---
 
 <Base
@@ -142,13 +146,13 @@ const hasHeadings = (post.data.content ?? []).some(
 	content={{ collection: "posts", id: post.data.id, slug }}
 >
 	<article class="post">
-		<header class="mtc-section mtc-section--charcoal post-banner">
+		<header class="relative py-section bg-surface-charcoal text-on-charcoal [&_:is(h1,h2,h3,h4)]:text-on-charcoal post-banner">
 			{
 				post.data.featured_image && (
 					<div class="post-banner__backdrop" aria-hidden="true">
 						<Image
 							image={post.data.featured_image}
-							sizes="100vw"
+							sizes={featuredImageSizes}
 							class="post-banner__bg-img"
 						/>
 						<div class="post-banner__scrim" />
@@ -156,11 +160,11 @@ const hasHeadings = (post.data.content ?? []).some(
 				)
 			}
 
-			<div class="mtc-wrap tw-relative tw-z-[1] tw-grid tw-gap-[clamp(2rem,3.5vw,3rem)]">
-				<div class="tw-grid tw-max-w-[52rem] tw-gap-[var(--spacing-4)]">
+			<div class="mx-auto w-frame relative z-[1] grid gap-[clamp(2rem,3.5vw,3rem)]">
+				<div class="grid max-w-[52rem] gap-4">
 					<a
 						href={localizePath("/posts", locale)}
-						class="arrow-link back-link tw-justify-self-start tw-text-on-charcoal-muted hover:tw-text-on-charcoal focus-visible:tw-rounded-sharp focus-visible:tw-outline focus-visible:tw-outline-2 focus-visible:tw-outline-offset-[0.2rem] focus-visible:tw-outline-on-charcoal"
+						class="inline-flex items-center gap-1 whitespace-nowrap text-sm font-medium no-underline transition-colors hover:text-ink [&_svg]:size-[16px] [&_svg]:transition-[translate] hover:[&_svg]:[translate:2px_0] rtl:[&_svg]:[scale:-1_1] rtl:hover:[&_svg]:[translate:-2px_0] back-link justify-self-start text-on-charcoal-muted hover:text-on-charcoal focus-visible:rounded-sharp focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[0.2rem] focus-visible:outline-on-charcoal"
 					>
 						<svg
 							viewBox="0 0 24 24"
@@ -180,14 +184,14 @@ const hasHeadings = (post.data.content ?? []).some(
 					{
 						(categories.length > 0 || tags.length > 0) && (
 							<ul
-								class="tw-m-0 tw-flex tw-w-fit tw-max-w-full tw-list-none tw-flex-wrap tw-items-center tw-gap-[var(--spacing-4)] tw-border-0 tw-border-b tw-border-solid tw-border-white/20 tw-p-0"
+								class="m-0 flex w-fit max-w-full list-none flex-wrap items-center gap-4 border-0 border-b border-solid border-white/20 p-0"
 								aria-label={ui.posts.taxonomiesAria}
 							>
 								{categories.map((cat) => (
 									<li>
 										<a
 											href={localizePath(`/category/${cat.slug}`, locale)}
-											class="-tw-mb-px tw-inline-flex tw-items-center tw-rounded-none tw-border-0 tw-border-b-2 tw-border-solid tw-border-on-charcoal tw-bg-transparent tw-pb-[var(--spacing-2)] tw-pt-[var(--spacing-1)] tw-font-body tw-text-[length:var(--font-size-xs)] tw-font-semibold tw-text-on-charcoal tw-no-underline tw-transition-[color,border-color] tw-duration-150 hover:tw-border-white/55 hover:tw-bg-transparent hover:tw-text-on-charcoal focus-visible:tw-outline focus-visible:tw-outline-2 focus-visible:tw-outline-offset-[0.125rem] focus-visible:tw-outline-on-charcoal"
+											class="-mb-px inline-flex items-center rounded-none border-0 border-b-2 border-solid border-on-charcoal bg-transparent pb-2 pt-1 font-body text-xs font-semibold text-on-charcoal no-underline transition-[color,border-color] duration-150 hover:border-white/55 hover:bg-transparent hover:text-on-charcoal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[0.125rem] focus-visible:outline-on-charcoal"
 										>
 											{cat.label}
 										</a>
@@ -197,7 +201,7 @@ const hasHeadings = (post.data.content ?? []).some(
 									<li>
 										<a
 											href={localizePath(`/tag/${t.slug}`, locale)}
-											class="-tw-mb-px tw-inline-flex tw-items-center tw-rounded-none tw-border-0 tw-border-b-2 tw-border-solid tw-border-transparent tw-bg-transparent tw-pb-[var(--spacing-2)] tw-pt-[var(--spacing-1)] tw-font-body tw-text-[length:var(--font-size-xs)] tw-font-medium tw-text-on-charcoal-muted tw-no-underline tw-transition-[color,border-color] tw-duration-150 hover:tw-border-white/55 hover:tw-bg-transparent hover:tw-text-on-charcoal focus-visible:tw-outline focus-visible:tw-outline-2 focus-visible:tw-outline-offset-[0.125rem] focus-visible:tw-outline-on-charcoal"
+											class="-mb-px inline-flex items-center rounded-none border-0 border-b-2 border-solid border-transparent bg-transparent pb-2 pt-1 font-body text-xs font-medium text-on-charcoal-muted no-underline transition-[color,border-color] duration-150 hover:border-white/55 hover:bg-transparent hover:text-on-charcoal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[0.125rem] focus-visible:outline-on-charcoal"
 										>
 											{t.label}
 										</a>
@@ -208,7 +212,7 @@ const hasHeadings = (post.data.content ?? []).some(
 					}
 
 					<h1
-						class="mtc-heading mtc-h1 tw-max-w-[24ch] tw-text-on-charcoal"
+						class="break-words text-balance font-heading font-title text-h1 leading-[1.04] tracking-[-0.025em] max-w-[24ch] text-on-charcoal"
 						{...post.edit.title}
 					>
 						{post.data.title}
@@ -217,7 +221,7 @@ const hasHeadings = (post.data.content ?? []).some(
 					{
 						post.data.excerpt && (
 							<p
-								class="mtc-lead tw-max-w-[62ch] tw-text-[length:var(--font-size-base)] tw-text-on-charcoal-secondary min-[45rem]:tw-text-[length:var(--font-size-lg)]"
+								class="leading-[1.65] [.bg-surface-charcoal_&]:text-on-charcoal-muted max-w-[62ch] text-base text-on-charcoal-secondary min-[45rem]:text-lg"
 								{...post.edit.excerpt}
 							>
 								{post.data.excerpt}
@@ -225,9 +229,9 @@ const hasHeadings = (post.data.content ?? []).some(
 						)
 					}
 
-					<div class="post-banner__meta tw-flex tw-flex-wrap tw-items-center tw-gap-x-[var(--spacing-5)] tw-gap-y-[var(--spacing-3)] tw-pt-[var(--spacing-2)] tw-text-on-charcoal min-[68.75rem]:tw-hidden">
-						<Byline bylines={bylines} layout="inline" max={2} size="md" />
-						<p class="post-banner__dateline tw-flex tw-flex-wrap tw-gap-x-[var(--spacing-2)] tw-font-mono tw-text-[length:var(--font-size-xs)] tw-tabular-nums tw-text-on-charcoal-muted">
+					<div class="[--avatar-ring:var(--surface-charcoal-deep)] flex flex-wrap items-center gap-x-5 gap-y-3 pt-2 text-on-charcoal min-[68.75rem]:hidden">
+						<Byline bylines={bylines} layout="inline" max={2} size="md" wrap />
+						<p class="post-banner__dateline flex flex-wrap gap-x-2 font-mono text-xs tabular-nums text-on-charcoal-muted">
 							{
 								publishedAt && (
 									<time datetime={publishedAt.toISOString()}>
@@ -244,12 +248,12 @@ const hasHeadings = (post.data.content ?? []).some(
 				{
 					post.data.featured_image && (
 						<div
-							class="post-banner__media tw-relative tw-aspect-[16/9] tw-overflow-hidden tw-rounded-sharp tw-border tw-border-solid tw-border-white/15 tw-bg-surface-charcoal"
+							class="post-banner__media relative aspect-[16/9] overflow-hidden rounded-sharp border border-solid border-white/15 bg-surface-charcoal"
 							{...post.edit.featured_image}
 						>
 							<Image
 								image={post.data.featured_image}
-								sizes="(min-width: 1260px) 1260px, 92vw"
+								sizes={featuredImageSizes}
 								priority
 							/>
 						</div>
@@ -258,20 +262,20 @@ const hasHeadings = (post.data.content ?? []).some(
 			</div>
 		</header>
 
-		<div class="mtc-section tw-border-0 tw-border-t tw-border-solid tw-border-border">
-			<div class="mtc-wrap tw-grid tw-grid-cols-1 tw-gap-y-[var(--spacing-12)] min-[68.75rem]:tw-grid-cols-[minmax(10.625rem,11.25rem)_minmax(0,var(--content-width))_minmax(15.5rem,17.5rem)] min-[68.75rem]:tw-items-start min-[68.75rem]:tw-justify-between min-[68.75rem]:tw-gap-x-[clamp(1.5rem,2.2vw,2.5rem)] min-[68.75rem]:tw-gap-y-[var(--spacing-10)]">
+		<div class="relative py-section bg-surface text-ink border-0 border-t border-solid border-border">
+			<div class="mx-auto w-frame grid grid-cols-1 gap-y-12 min-[68.75rem]:grid-cols-[minmax(10.625rem,11.25rem)_minmax(0,var(--content-width))_minmax(15.5rem,17.5rem)] min-[68.75rem]:items-start min-[68.75rem]:justify-between min-[68.75rem]:gap-x-[clamp(1.5rem,2.2vw,2.5rem)] min-[68.75rem]:gap-y-10">
 				<aside
-					class="tw-hidden tw-rounded-none tw-border-0 tw-border-t-2 tw-border-solid tw-border-brand tw-bg-transparent tw-pt-[var(--spacing-4)] min-[68.75rem]:tw-sticky min-[68.75rem]:tw-top-[calc(var(--header-height,var(--nav-height))+var(--spacing-6))] min-[68.75rem]:tw-block"
+					class="hidden rounded-none border-0 border-t-2 border-solid border-brand bg-transparent pt-4 min-[68.75rem]:sticky min-[68.75rem]:top-[calc(var(--header-height,var(--nav-height))+var(--spacing-6))] min-[68.75rem]:block"
 					aria-label="Metadata artikel"
 				>
-					<dl class="tw-grid tw-gap-[var(--spacing-4)]">
+					<dl class="grid gap-4">
 						{
 							bylines.length > 0 && (
-								<div class="tw-border-0 tw-border-t tw-border-solid tw-border-border-subtle tw-pt-[var(--spacing-3)] first:tw-border-t-0 first:tw-pt-0">
-									<dt class="mtc-mono tw-mb-[var(--spacing-2)] tw-font-semibold tw-text-brand">
+								<div class="border-0 border-t border-solid border-border-subtle pt-3 first:border-t-0 first:pt-0">
+									<dt class="font-mono text-xs uppercase tracking-wider tabular-nums mb-2 font-semibold text-brand">
 										{bylines.length === 1 ? "Penulis" : "Tim Penulis"}
 									</dt>
-									<dd class="tw-m-0 tw-text-[length:var(--font-size-xs)] tw-leading-[var(--leading-normal)] tw-tabular-nums tw-text-ink">
+									<dd class="m-0 text-xs leading-[var(--leading-normal)] tabular-nums text-ink">
 										<Byline bylines={bylines} layout="list" />
 									</dd>
 								</div>
@@ -279,11 +283,11 @@ const hasHeadings = (post.data.content ?? []).some(
 						}
 						{
 							publishedAt && (
-								<div class="tw-border-0 tw-border-t tw-border-solid tw-border-border-subtle tw-pt-[var(--spacing-3)] first:tw-border-t-0 first:tw-pt-0">
-									<dt class="mtc-mono tw-mb-[var(--spacing-2)] tw-font-semibold tw-text-brand">
+								<div class="border-0 border-t border-solid border-border-subtle pt-3 first:border-t-0 first:pt-0">
+									<dt class="font-mono text-xs uppercase tracking-wider tabular-nums mb-2 font-semibold text-brand">
 										{ui.posts.publishedLabel}
 									</dt>
-									<dd class="tw-m-0 tw-text-[length:var(--font-size-xs)] tw-leading-[var(--leading-normal)] tw-tabular-nums tw-text-ink">
+									<dd class="m-0 text-xs leading-[var(--leading-normal)] tabular-nums text-ink">
 										<time datetime={publishedAt.toISOString()}>
 											{publishDate}
 										</time>
@@ -291,25 +295,25 @@ const hasHeadings = (post.data.content ?? []).some(
 								</div>
 							)
 						}
-						<div class="tw-border-0 tw-border-t tw-border-solid tw-border-border-subtle tw-pt-[var(--spacing-3)] first:tw-border-t-0 first:tw-pt-0">
-							<dt class="mtc-mono tw-mb-[var(--spacing-2)] tw-font-semibold tw-text-brand">
+						<div class="border-0 border-t border-solid border-border-subtle pt-3 first:border-t-0 first:pt-0">
+							<dt class="font-mono text-xs uppercase tracking-wider tabular-nums mb-2 font-semibold text-brand">
 								{ui.posts.readingTimeLabel}
 							</dt>
-							<dd class="tw-m-0 tw-text-[length:var(--font-size-xs)] tw-leading-[var(--leading-normal)] tw-tabular-nums tw-text-ink">
+							<dd class="m-0 text-xs leading-[var(--leading-normal)] tabular-nums text-ink">
 								{formatReadingTime(readingTime, locale)}
 							</dd>
 						</div>
 						{
 							categories.length > 0 && (
-								<div class="tw-border-0 tw-border-t tw-border-solid tw-border-border-subtle tw-pt-[var(--spacing-3)] first:tw-border-t-0 first:tw-pt-0">
-									<dt class="mtc-mono tw-mb-[var(--spacing-2)] tw-font-semibold tw-text-brand">
+								<div class="border-0 border-t border-solid border-border-subtle pt-3 first:border-t-0 first:pt-0">
+									<dt class="font-mono text-xs uppercase tracking-wider tabular-nums mb-2 font-semibold text-brand">
 										{ui.posts.categoryLabel}
 									</dt>
-									<dd class="tw-m-0 tw-flex tw-flex-wrap tw-gap-[0.35rem] tw-text-[length:var(--font-size-xs)] tw-leading-[var(--leading-normal)] tw-tabular-nums tw-text-ink">
+									<dd class="m-0 flex flex-wrap gap-[0.35rem] text-xs leading-[var(--leading-normal)] tabular-nums text-ink">
 										{categories.map((cat) => (
 											<a
 												href={localizePath(`/category/${cat.slug}`, locale)}
-												class="tw-inline-flex tw-items-center tw-rounded-none tw-border-0 tw-bg-transparent tw-p-0 tw-text-[length:var(--font-size-xs)] tw-font-semibold tw-text-brand tw-no-underline tw-transition-colors tw-duration-150 hover:tw-bg-transparent hover:tw-text-brand-hover hover:tw-underline hover:tw-underline-offset-[0.2em]"
+												class="inline-flex items-center rounded-none border-0 bg-transparent p-0 text-xs font-semibold text-brand no-underline transition-colors duration-150 hover:bg-transparent hover:text-brand-hover hover:underline hover:underline-offset-[0.2em]"
 											>
 												{cat.label}
 											</a>
@@ -320,12 +324,12 @@ const hasHeadings = (post.data.content ?? []).some(
 						}
 						{
 							eventLocation && (
-								<div class="tw-border-0 tw-border-t tw-border-solid tw-border-border-subtle tw-pt-[var(--spacing-3)] first:tw-border-t-0 first:tw-pt-0">
-									<dt class="mtc-mono tw-mb-[var(--spacing-2)] tw-font-semibold tw-text-brand">
+								<div class="border-0 border-t border-solid border-border-subtle pt-3 first:border-t-0 first:pt-0">
+									<dt class="font-mono text-xs uppercase tracking-wider tabular-nums mb-2 font-semibold text-brand">
 										{ui.posts.locationLabel}
 									</dt>
 									<dd
-										class="tw-m-0 tw-text-[length:var(--font-size-xs)] tw-leading-[var(--leading-normal)] tw-tabular-nums tw-text-ink"
+										class="m-0 text-xs leading-[var(--leading-normal)] tabular-nums text-ink"
 										{...post.edit.event_location}
 									>
 										{eventLocation}
@@ -335,12 +339,12 @@ const hasHeadings = (post.data.content ?? []).some(
 						}
 						{
 							partnerCountry && (
-								<div class="tw-border-0 tw-border-t tw-border-solid tw-border-border-subtle tw-pt-[var(--spacing-3)] first:tw-border-t-0 first:tw-pt-0">
-									<dt class="mtc-mono tw-mb-[var(--spacing-2)] tw-font-semibold tw-text-brand">
+								<div class="border-0 border-t border-solid border-border-subtle pt-3 first:border-t-0 first:pt-0">
+									<dt class="font-mono text-xs uppercase tracking-wider tabular-nums mb-2 font-semibold text-brand">
 										{ui.posts.partnerCountryLabel}
 									</dt>
 									<dd
-										class="tw-m-0 tw-text-[length:var(--font-size-xs)] tw-leading-[var(--leading-normal)] tw-tabular-nums tw-text-ink"
+										class="m-0 text-xs leading-[var(--leading-normal)] tabular-nums text-ink"
 										{...post.edit.partner_country}
 									>
 										{partnerCountry}
@@ -351,33 +355,33 @@ const hasHeadings = (post.data.content ?? []).some(
 					</dl>
 				</aside>
 
-				<div class="tw-mx-auto tw-w-full tw-max-w-content min-[68.75rem]:tw-max-w-none">
+				<div class="mx-auto w-full max-w-content min-[68.75rem]:max-w-none">
 					<div class="prose" data-post-content>
 						<PortableText value={post.data.content} />
 					</div>
 				</div>
 
-				<div class="post-rail tw-mx-auto tw-grid tw-w-full tw-max-w-content tw-grid-cols-[minmax(0,1fr)] tw-items-start tw-gap-[var(--spacing-5)] [overflow-wrap:anywhere] min-[68.75rem]:tw-max-w-none">
+				<div class="post-rail mx-auto grid w-full max-w-content grid-cols-[minmax(0,1fr)] items-start gap-5 [overflow-wrap:anywhere] min-[68.75rem]:max-w-none">
 					<nav
-						class="toc tw-hidden tw-rounded-none tw-border-0 tw-border-t tw-border-solid tw-border-border tw-bg-transparent tw-pt-[var(--spacing-4)] min-[68.75rem]:tw-block"
+						class="toc hidden rounded-none border-0 border-t border-solid border-border bg-transparent pt-4 min-[68.75rem]:block"
 						aria-labelledby="toc-title"
 						hidden={!hasHeadings}
 						data-toc
 					>
 						<h2
 							id="toc-title"
-							class="tw-mb-[var(--spacing-3)] tw-border-b-0 tw-pb-0 tw-font-body tw-text-[length:var(--font-size-xs)] tw-font-semibold tw-uppercase tw-leading-[var(--leading-snug)] tw-tracking-[0.05em] tw-text-brand"
+							class="mb-3 border-b-0 pb-0 font-body text-xs font-semibold uppercase leading-[var(--leading-snug)] tracking-[0.05em] text-brand"
 						>
 							{ui.posts.tocTitle}
 						</h2>
 						<ol
-							class="tw-list-none tw-border-0 tw-border-s tw-border-solid tw-border-border"
+							class="list-none border-0 border-s border-solid border-border"
 							data-toc-list
 						></ol>
 					</nav>
 
 					<aside
-						class="post-widgets tw-border-0 tw-border-t tw-border-solid tw-border-border tw-pt-[var(--spacing-8)] min-[68.75rem]:tw-border-t-0 min-[68.75rem]:tw-pt-0"
+						class="post-widgets border-0 border-t border-solid border-border pt-8 min-[68.75rem]:border-t-0 min-[68.75rem]:pt-0"
 						aria-labelledby="widgets-title"
 					>
 						<h2 id="widgets-title" class="sr-only">
@@ -404,7 +408,7 @@ const hasHeadings = (post.data.content ?? []).some(
 					actionHref={localizePath("/posts", locale)}
 					titleId="continue-reading"
 				/>
-				<div class="mtc-grid-3 related-grid">
+				<div class:list={[cardGrid, "[&>article]:rounded-sharp [&>article]:shadow-none [&>article:has(a:is([aria-labelledby],[aria-hidden]):hover)]:border-border-strong [&>article:has(a:is([aria-labelledby],[aria-hidden]):hover)]:shadow-card [&>article>a]:rounded-none"]}>
 					{otherPostsWithTags.map(({ post: p, tags: postTags }) => (
 						<PostCard
 							locale={locale}
@@ -544,21 +548,6 @@ const hasHeadings = (post.data.content ?? []).some(
 
 	.back-link:hover svg:dir(rtl) {
 		translate: 0.125rem 0;
-	}
-
-	.post-banner__meta {
-		--avatar-ring: var(--surface-charcoal-deep);
-	}
-
-	.post-banner__meta :global(.byline),
-	.post-banner__meta :global(.byline--md) {
-		color: var(--on-charcoal);
-	}
-
-	/* The meta rail is hidden below 68.75rem, so names wrap instead of truncating */
-	.post-banner__meta :global(.byline__names) {
-		overflow: visible;
-		white-space: normal;
 	}
 
 	.post-banner__dateline > * + *::before {
@@ -902,26 +891,6 @@ const hasHeadings = (post.data.content ?? []).some(
 		font-size: 0.69rem;
 		color: var(--color-muted);
 		font-variant-numeric: tabular-nums;
-	}
-
-	/* Related posts cards aligned with editorial 2px geometry */
-	.related-grid :global(.post--card) {
-		border-radius: var(--radius-sharp);
-		border: 1px solid var(--color-border);
-		box-shadow: none;
-	}
-
-	.related-grid :global(.post--card:has(.post__link:hover, .post__media:hover)) {
-		border-color: var(--color-border-strong);
-		box-shadow: var(--shadow-card);
-	}
-
-	.related-grid :global(.post--card .post__media) {
-		border-radius: 0;
-	}
-
-	.related-grid :global(.post--card .chip) {
-		border-radius: var(--radius-sharp);
 	}
 
 	@media (min-width: 68.75rem) {

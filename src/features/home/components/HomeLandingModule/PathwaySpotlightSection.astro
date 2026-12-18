@@ -1,4 +1,5 @@
 ---
+import { mediaClass } from "@/components/ui/cardStyles";
 import { Image } from "emdash/ui";
 import type { PageSectionsPathwaySpotlightBlock } from "@emdash-env";
 import Band from "@/components/ui/Band.astro";
@@ -17,41 +18,41 @@ const mediaCaption = block.image?.caption || block.image?.alt || null;
 ---
 
 <Band id="pathway" surface="mist" labelledBy="pathway-heading">
-	<div class="tw-grid tw-grid-cols-1 tw-items-center tw-gap-[clamp(2rem,4vw,4rem)] min-[60rem]:tw-grid-cols-[minmax(0,1.12fr)_minmax(0,0.88fr)]">
-		<div class="tw-grid tw-gap-[var(--spacing-6)]">
-			<div class="tw-grid tw-gap-[var(--spacing-3)]" data-reveal>
-				{block.eyebrow && <p class="mtc-kicker">{block.eyebrow}</p>}
-				<h2 id="pathway-heading" class="mtc-heading mtc-h2">
+	<div class="grid grid-cols-1 items-center gap-[clamp(2rem,4vw,4rem)] min-[60rem]:grid-cols-[minmax(0,1.12fr)_minmax(0,0.88fr)]">
+		<div class="grid gap-6">
+			<div class="grid gap-3" data-reveal>
+				{block.eyebrow && <p class="inline-flex items-center font-body text-label font-semibold uppercase tracking-[0.14em] text-brand [.bg-surface-charcoal_&]:text-[color:var(--on-charcoal-link)]">{block.eyebrow}</p>}
+				<h2 id="pathway-heading" class="break-words text-balance font-heading font-title text-h2 leading-[1.12] tracking-[-0.02em]">
 					{block.heading}
 				</h2>
-				{block.lead && <p class="mtc-lead">{block.lead}</p>}
+				{block.lead && <p class="max-w-[58ch] text-lead leading-[1.65] text-ink-secondary [.bg-surface-charcoal_&]:text-on-charcoal-muted">{block.lead}</p>}
 			</div>
 
 			{
 				steps.length > 0 && (
-					<ol class="tw-m-0 tw-grid tw-list-none tw-gap-[var(--spacing-4)] tw-p-0">
+					<ol class="m-0 grid list-none gap-4 p-0">
 						{steps.map((step, index) => {
 							const stepNum =
 								step.step_number || String(index + 1).padStart(2, "0");
 							const isLast = index === steps.length - 1;
 							return (
 								<li
-									class="tw-group tw-grid tw-grid-cols-[2.35rem_minmax(0,1fr)] tw-items-stretch tw-gap-[var(--spacing-3)] xs:tw-grid-cols-[2.65rem_minmax(0,1fr)] xs:tw-gap-[var(--spacing-4)]"
+									class="group grid grid-cols-[2.35rem_minmax(0,1fr)] items-stretch gap-3 xs:grid-cols-[2.65rem_minmax(0,1fr)] xs:gap-4"
 									data-reveal
 								>
-									<div class="tw-flex tw-flex-col tw-items-center" aria-hidden="true">
-										<span class="mtc-mono tw-inline-flex tw-h-[2.35rem] tw-w-[2.35rem] xs:tw-h-[2.65rem] xs:tw-w-[2.65rem] tw-shrink-0 tw-items-center tw-justify-center tw-rounded-full tw-border tw-border-solid tw-border-surface-mist-border tw-bg-surface tw-font-semibold tw-tabular-nums tw-text-brand tw-shadow-card tw-transition-[background-color,color,border-color,transform] tw-duration-[220ms] tw-ease-out group-hover:tw-scale-[1.06] group-hover:tw-border-brand group-hover:tw-bg-brand group-hover:tw-text-on-brand motion-reduce:tw-transition-none motion-reduce:group-hover:tw-transform-none">
+									<div class="flex flex-col items-center" aria-hidden="true">
+										<span class="font-mono text-xs uppercase tracking-wider tabular-nums inline-flex h-[2.35rem] w-[2.35rem] xs:h-[2.65rem] xs:w-[2.65rem] shrink-0 items-center justify-center rounded-full border border-solid border-surface-mist-border bg-surface font-semibold text-brand shadow-card transition-[background-color,color,border-color,transform] duration-[220ms] ease-out group-hover:scale-[1.06] group-hover:border-brand group-hover:bg-brand group-hover:text-on-brand motion-reduce:transition-none motion-reduce:group-hover:transform-none">
 											{stepNum}
 										</span>
 										{!isLast && (
-											<span class="pathway-step__line tw-mt-[var(--spacing-2)] tw-w-px tw-flex-1" />
+											<span class="bg-[linear-gradient(180deg,var(--surface-mist-border),color-mix(in_srgb,var(--color-brand)_30%,transparent))] mt-2 w-px flex-1" />
 										)}
 									</div>
-									<div class="tw-grid tw-content-start tw-gap-[var(--spacing-2)] tw-rounded-xl tw-border tw-border-solid tw-border-surface-mist-border tw-bg-surface tw-p-[var(--spacing-5)] tw-shadow-card tw-transition-[transform,box-shadow,border-color] tw-duration-[240ms] tw-ease-out group-hover:tw--translate-y-[0.125rem] group-hover:tw-border-brand group-hover:tw-shadow-card-hover motion-reduce:tw-transition-none motion-reduce:group-hover:tw-transform-none">
-										<h3 class="mtc-heading mtc-h3 tw-m-0 tw-text-[length:var(--font-size-lg)] tw-text-ink tw-transition-colors tw-duration-[220ms] tw-ease-out group-hover:tw-text-brand motion-reduce:tw-transition-none">
+									<div class="grid content-start gap-2 rounded-xl border border-solid border-surface-mist-border bg-surface p-5 shadow-card transition-[transform,box-shadow,border-color] duration-[240ms] ease-out group-hover:-translate-y-[0.125rem] group-hover:border-brand group-hover:shadow-card-hover motion-reduce:transition-none motion-reduce:group-hover:transform-none">
+										<h3 class="break-words text-balance font-heading font-title leading-[1.22] tracking-[-0.02em] m-0 text-lg text-ink transition-colors duration-[220ms] ease-out group-hover:text-brand motion-reduce:transition-none">
 											{step.title}
 										</h3>
-										<p class="tw-m-0 tw-text-[length:var(--font-size-sm)] tw-leading-[var(--leading-relaxed)] tw-text-ink-secondary">
+										<p class="m-0 text-sm leading-[var(--leading-relaxed)] text-ink-secondary">
 											{step.description}
 										</p>
 									</div>
@@ -64,7 +65,7 @@ const mediaCaption = block.image?.caption || block.image?.alt || null;
 
 			{
 				buttons.length > 0 && (
-					<div class="tw-pt-[var(--spacing-1)]" data-reveal>
+					<div class="pt-1" data-reveal>
 						<ButtonGroup
 							buttons={buttons}
 							registrationUrl={siteConfig?.registrationUrl}
@@ -77,10 +78,10 @@ const mediaCaption = block.image?.caption || block.image?.alt || null;
 		</div>
 
 		<figure
-			class="tw-m-0 tw-grid tw-gap-0 tw-rounded-xl tw-border tw-border-solid tw-border-surface-mist-border tw-bg-surface tw-p-[var(--spacing-2)] tw-shadow-card"
+			class="m-0 grid gap-0 rounded-xl border border-solid border-surface-mist-border bg-surface p-2 shadow-card"
 			data-reveal
 		>
-			<div class="mtc-media mtc-media--4x3 tw-relative tw-overflow-hidden tw-rounded-lg tw-border-0">
+			<div class:list={[mediaClass, "aspect-[4/3] rounded-lg border-0"]}>
 				{
 					block.image && (
 						<Image
@@ -91,28 +92,17 @@ const mediaCaption = block.image?.caption || block.image?.alt || null;
 				}
 			</div>
 			{(mediaCaption || block.eyebrow) && (
-				<figcaption class="tw-grid tw-gap-[var(--spacing-2)] tw-px-[var(--spacing-3)] tw-pt-[var(--spacing-4)] tw-pb-[var(--spacing-2)]">
+				<figcaption class="grid gap-2 px-3 pt-4 pb-2">
 					{mediaCaption && (
-						<span class="tw-font-heading tw-text-[length:var(--font-size-base)] tw-font-semibold tw-text-ink">
+						<span class="font-heading text-base font-semibold text-ink">
 							{mediaCaption}
 						</span>
 					)}
 					{block.eyebrow && (
-						<span class="mtc-mono tw-text-muted">{block.eyebrow}</span>
+						<span class="font-mono text-xs uppercase tracking-wider tabular-nums text-muted">{block.eyebrow}</span>
 					)}
 				</figcaption>
 			)}
 		</figure>
 	</div>
 </Band>
-
-<style>
-	/* Custom gradient connector line using color-mix() */
-	.pathway-step__line {
-		background: linear-gradient(
-			180deg,
-			var(--surface-mist-border) 0%,
-			color-mix(in srgb, var(--color-brand) 30%, transparent) 100%
-		);
-	}
-</style>

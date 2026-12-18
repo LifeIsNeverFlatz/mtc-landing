@@ -1,0 +1,23 @@
+---
+import { Image } from "astro:assets";
+import defaultLogo from "../../../public/images/branding/mtc-internasional.png";
+import { DEFAULT_SITE_LOGO, type MediaReference } from "@/utils/site-identity";
+
+interface Props {
+	logo: MediaReference;
+	siteTitle: string;
+	loading: "eager" | "lazy";
+	class: string;
+}
+
+const { logo, siteTitle, loading, class: className } = Astro.props;
+const alt = logo.alt || siteTitle;
+---
+
+{
+	logo.url === DEFAULT_SITE_LOGO.url ? (
+		<Image src={defaultLogo} alt={alt} layout="none" loading={loading} class={className} />
+	) : (
+		<img src={logo.url} alt={alt} loading={loading} decoding="async" class={className} />
+	)
+}

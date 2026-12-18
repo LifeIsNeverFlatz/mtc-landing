@@ -1,4 +1,5 @@
 ---
+import { buttonVariants, filterButtonClass } from "@/components/ui/buttonVariants";
 import { getTermsForEntries } from "emdash";
 import Base from "@/layouts/Base.astro";
 import Breadcrumbs from "@/components/shared/Breadcrumbs/index.astro";
@@ -54,29 +55,29 @@ const postsWithTags = posts.map((post) => ({
 	title={ui.posts.kicker}
 	description={ui.posts.lead}
 >
-	<header class="band intro">
-		<div class="frame">
+	<header class="band pt-[calc(var(--header-height,5rem)+clamp(2rem,1.5rem+2.5vw,3.25rem))] pb-[clamp(2.5rem,1.75rem+2.5vw,3.5rem)]">
+		<div class="mx-auto w-frame">
 			<Breadcrumbs
 				items={[{ label: ui.nav.home, href: "/" }, { label: "Blog" }]}
 				tone="light"
-				class="tw-mb-[var(--spacing-4)]"
+				class="mb-4"
 			/>
-			<p class="eyebrow">{ui.posts.kicker}</p>
-			<h1 class="intro__title">{ui.posts.heading}</h1>
-			<p class="intro__lead">
+			<p class="font-mono text-label font-medium uppercase leading-[var(--leading-snug)] tracking-[var(--tracking-wider)] text-muted">{ui.posts.kicker}</p>
+			<h1 class="mt-4 max-w-[22ch] text-display leading-[1.05]">{ui.posts.heading}</h1>
+			<p class="mt-5 break-words text-lg leading-[var(--leading-normal)] text-ink-secondary max-w-[60ch]">
 				{ui.posts.lead}
 			</p>
 			{
 				categories.length > 0 && (
 					<nav
-						class="mtc-filter-bar tw-mt-[var(--spacing-6)]"
+						data-filter-bar class="flex flex-wrap items-center gap-5 border-0 border-b border-solid border-border mt-6"
 						aria-label={ui.posts.filterCategoryAria}
 					>
-						<a href={localizePath("/posts", locale)} class="mtc-filter-btn" aria-current="page" data-preserve-scroll>
+						<a href={localizePath("/posts", locale)} data-filter-trigger class={filterButtonClass} aria-current="page" data-preserve-scroll>
 							{ui.posts.allCategories}
 						</a>
 						{categories.map((cat) => (
-							<a href={localizePath(`/category/${cat.slug}`, locale)} class="mtc-filter-btn" data-preserve-scroll>
+							<a href={localizePath(`/category/${cat.slug}`, locale)} data-filter-trigger class={filterButtonClass} data-preserve-scroll>
 								{cat.label}
 							</a>
 						))}
@@ -86,20 +87,20 @@ const postsWithTags = posts.map((post) => ({
 		</div>
 	</header>
 
-	<section class="band section tw-pt-0">
-		<div class="frame">
+	<section class="band pb-[clamp(2.5rem,1.75rem+2.5vw,4rem)]">
+		<div class="mx-auto w-frame">
 			{
 				posts.length === 0 ? (
-					<div class="empty-state">
-						<h2 class="empty-state__title">
+					<div class="mx-auto flex max-w-[420px] flex-col items-center gap-3 py-16 text-center">
+						<h2 class="text-2xl">
 							{cursor ? ui.posts.noMoreArticlesTitle : ui.posts.noArticlesTitle}
 						</h2>
-						<p class="empty-state__text">
+						<p class="text-ink-secondary">
 							{cursor ? ui.posts.archiveEndText : ui.posts.empty}
 						</p>
 						{cursor && (
-							<div class="empty-state__actions">
-								<a href={localizePath("/posts", locale)} class="btn btn--ghost">
+							<div class="mt-3 flex flex-wrap justify-center gap-3">
+								<a href={localizePath("/posts", locale)} class={buttonVariants({ variant: "ghost", size: "pill" })}>
 									{ui.pagination.backToFirstPage}
 								</a>
 							</div>
@@ -107,10 +108,10 @@ const postsWithTags = posts.map((post) => ({
 					</div>
 				) : (
 					<>
-						<ol class="tw-list-none [&>li+li]:tw-border-0 [&>li+li]:tw-border-t [&>li+li]:tw-border-solid [&>li+li]:tw-border-border">
-							{postsWithTags.map(({ post, tags }) => (
+						<ol class="list-none [&>li+li]:border-0 [&>li+li]:border-t [&>li+li]:border-solid [&>li+li]:border-border">
+							{postsWithTags.map(({ post, tags }, index) => (
 								<li>
-									<PostCard locale={locale} post={post} tags={tags} variant="row" />
+									<PostCard locale={locale} post={post} tags={tags} variant="row" priority={index === 0} />
 								</li>
 							))}
 						</ol>

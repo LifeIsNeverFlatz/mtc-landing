@@ -15,7 +15,7 @@ export interface BlogSiteIdentitySettings {
 const DEFAULT_SITE_TITLE = "MTC Internasional";
 const DEFAULT_SITE_TAGLINE =
 	"Kuliah Singkat, Cepat Kerja — Sekolah Vokasi Perhotelan & Spa Berstandar Internasional di Bali.";
-const DEFAULT_SITE_LOGO: MediaReference = {
+export const DEFAULT_SITE_LOGO: MediaReference = {
 	mediaId: "",
 	url: "/images/branding/mtc-internasional.png",
 	alt: "MTC Internasional",

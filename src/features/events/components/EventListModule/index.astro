@@ -39,7 +39,7 @@ const ui = getUiCopy(locale);
 
 	{
 		events.length > 0 ? (
-			<ol class="tw-m-0 tw-grid tw-list-none tw-gap-[var(--spacing-5)] tw-p-0">
+			<ol class="m-0 grid list-none gap-5 p-0">
 				{events.map((event) => {
 					const dateParts = formatEventDateParts(event.data.event_date, locale);
 					const typeLabel =
@@ -47,24 +47,24 @@ const ui = getUiCopy(locale);
 					const detailHref = localizePath(`/events/${event.id}`, locale);
 					return (
 						<li
-							class="tw-grid tw-grid-cols-1 tw-items-center tw-gap-[var(--spacing-4)] tw-rounded-xl tw-border tw-border-solid tw-border-border tw-bg-surface tw-p-[var(--spacing-6)] tw-shadow-card tw-transition-[transform,box-shadow,border-color] tw-duration-[220ms] tw-ease-out hover:tw--translate-y-0.5 hover:tw-border-surface-mist-border hover:tw-shadow-card-hover min-[54rem]:tw-grid-cols-[7.5rem_minmax(0,1fr)_auto] min-[54rem]:tw-gap-[var(--spacing-6)] motion-reduce:tw-transition-none motion-reduce:hover:tw-transform-none"
+							class="grid grid-cols-1 items-center gap-4 rounded-xl border border-solid border-border bg-surface p-6 shadow-card transition-[transform,box-shadow,border-color] duration-[220ms] ease-out hover:-translate-y-0.5 hover:border-surface-mist-border hover:shadow-card-hover min-[54rem]:grid-cols-[7.5rem_minmax(0,1fr)_auto] min-[54rem]:gap-6 motion-reduce:transition-none motion-reduce:hover:transform-none"
 							data-reveal
 						>
-							<div class="tw-inline-flex tw-w-fit tw-items-center tw-justify-items-center tw-gap-[var(--spacing-3)] tw-rounded-lg tw-border tw-border-solid tw-border-surface-mist-border tw-bg-surface-mist tw-px-[var(--spacing-4)] tw-py-[var(--spacing-2)] tw-text-left min-[54rem]:tw-grid min-[54rem]:tw-w-full min-[54rem]:tw-gap-[var(--spacing-2)] min-[54rem]:tw-px-[var(--spacing-3)] min-[54rem]:tw-py-[var(--spacing-4)] min-[54rem]:tw-text-center">
+							<div class="inline-flex w-fit items-center justify-items-center gap-3 rounded-lg border border-solid border-surface-mist-border bg-surface-mist px-4 py-2 text-left min-[54rem]:grid min-[54rem]:w-full min-[54rem]:gap-2 min-[54rem]:px-3 min-[54rem]:py-4 min-[54rem]:text-center">
 								<time
 									datetime={dateParts.isoAttr}
-									class="tw-grid tw-gap-[0.15rem]"
+									class="grid gap-[0.15rem]"
 								>
-									<span class="tw-font-heading tw-text-[clamp(1.75rem,2.5vw,2.25rem)] tw-font-medium tw-leading-none tw-text-brand">
+									<span class="font-heading text-[clamp(1.75rem,2.5vw,2.25rem)] font-medium leading-none text-brand">
 										{dateParts.day}
 									</span>
-									<span class="mtc-mono tw-font-semibold tw-text-ink-secondary">
+									<span class="font-mono text-xs uppercase tracking-wider tabular-nums font-semibold text-ink-secondary">
 										{dateParts.monthYear}
 									</span>
 								</time>
 								{event.data.time_label && (
 									<span
-										class="mtc-mono tw-text-muted"
+										class="font-mono text-xs uppercase tracking-wider tabular-nums text-muted"
 										{...event.edit.time_label}
 									>
 										{event.data.time_label}
@@ -72,14 +72,14 @@ const ui = getUiCopy(locale);
 								)}
 							</div>
 
-							<div class="tw-grid tw-min-w-0 tw-gap-[var(--spacing-2)]">
-								<div class="tw-flex tw-flex-wrap tw-items-center tw-gap-[0.45rem] tw-text-[length:var(--font-size-xs)] tw-text-ink-secondary">
-									<span class="mtc-mono tw-font-semibold tw-text-brand">
+							<div class="grid min-w-0 gap-2">
+								<div class="flex flex-wrap items-center gap-[0.45rem] text-xs text-ink-secondary">
+									<span class="font-mono text-xs uppercase tracking-wider tabular-nums font-semibold text-brand">
 										{typeLabel}
 									</span>
 									{event.data.location && (
 										<>
-											<span class="tw-text-muted" aria-hidden="true">·</span>
+											<span class="text-muted" aria-hidden="true">·</span>
 											<span {...event.edit.location}>
 												{event.data.location}
 											</span>
@@ -87,10 +87,10 @@ const ui = getUiCopy(locale);
 									)}
 								</div>
 
-								<h3 class="mtc-heading mtc-h3 tw-m-0">
+								<h3 class="break-words text-balance font-heading font-title text-h3 leading-[1.22] tracking-[-0.02em] m-0">
 									<a
 										href={detailHref}
-										class="tw-text-ink tw-no-underline tw-transition-colors tw-duration-[180ms] tw-ease-out hover:tw-text-brand motion-reduce:tw-transition-none"
+										class="text-ink no-underline transition-colors duration-[180ms] ease-out hover:text-brand motion-reduce:transition-none"
 										{...event.edit.title}
 									>
 										{event.data.title}
@@ -99,7 +99,7 @@ const ui = getUiCopy(locale);
 
 								{event.data.summary && (
 									<p
-										class="tw-m-0 tw-max-w-[62ch] tw-text-[length:var(--font-size-sm)] tw-leading-[var(--leading-relaxed)] tw-text-ink-secondary"
+										class="m-0 max-w-[62ch] text-sm leading-[var(--leading-relaxed)] text-ink-secondary"
 										{...event.edit.summary}
 									>
 										{event.data.summary}
@@ -107,21 +107,21 @@ const ui = getUiCopy(locale);
 								)}
 							</div>
 
-							<div class="tw-grid tw-items-center tw-justify-items-start tw-gap-[var(--spacing-3)] min-[54rem]:tw-justify-items-end">
+							<div class="grid items-center justify-items-start gap-3 min-[54rem]:justify-items-end">
 								{event.data.image && (
 									<div
-										class="event-card__thumb tw-aspect-[16/10] tw-w-full tw-max-w-[22rem] tw-overflow-hidden tw-rounded-lg tw-border tw-border-solid tw-border-border min-[54rem]:tw-w-[9.5rem]"
+										class="[&_:is(picture,img)]:block [&_:is(picture,img)]:size-full [&_:is(picture,img)]:object-cover aspect-[16/10] w-full max-w-[22rem] overflow-hidden rounded-lg border border-solid border-border min-[54rem]:w-[9.5rem]"
 										{...event.edit.image}
 									>
 										<Image
 											image={event.data.image}
-											sizes="(min-width: 860px) 160px, 100vw"
+											sizes="(min-width: 54rem) 9.5rem, (min-width: 24rem) 22rem, 92vw"
 										/>
 									</div>
 								)}
 								<a
 									href={detailHref}
-									class="tw-inline-flex tw-items-center tw-gap-[var(--spacing-2)] tw-whitespace-nowrap tw-rounded-full tw-border tw-border-solid tw-border-border tw-bg-surface tw-px-[1.05rem] tw-py-[0.55rem] tw-text-[length:var(--font-size-xs)] tw-font-semibold tw-text-ink tw-no-underline tw-transition-[background-color,border-color,color] tw-duration-[180ms] tw-ease-out hover:tw-border-brand hover:tw-bg-brand hover:tw-text-on-brand motion-reduce:tw-transition-none"
+									class="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-solid border-border bg-surface px-[1.05rem] py-[0.55rem] text-xs font-semibold text-ink no-underline transition-[background-color,border-color,color] duration-[180ms] ease-out hover:border-brand hover:bg-brand hover:text-on-brand motion-reduce:transition-none"
 								>
 									<span>{ui.events.viewDetail}</span>
 									<svg
@@ -132,7 +132,7 @@ const ui = getUiCopy(locale);
 										stroke-linecap="round"
 										stroke-linejoin="round"
 										aria-hidden="true"
-										class="tw-h-[0.875rem] tw-w-[0.875rem]"
+										class="h-[0.875rem] w-[0.875rem]"
 									>
 										<path d="M5 12h14" />
 										<path d="m12 5 7 7-7 7" />
@@ -144,19 +144,9 @@ const ui = getUiCopy(locale);
 				})}
 			</ol>
 		) : (
-			<div class="tw-rounded-xl tw-border tw-border-solid tw-border-border tw-bg-surface-grey tw-p-[var(--spacing-8)] tw-text-center tw-text-ink-secondary">
+			<div class="rounded-xl border border-solid border-border bg-surface-grey p-8 text-center text-ink-secondary">
 				<p>{ui.events.empty}</p>
 			</div>
 		)
 	}
 </Band>
-
-<style>
-	.event-card__thumb :global(picture),
-	.event-card__thumb :global(img) {
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
-		display: block;
-	}
-</style>

@@ -47,39 +47,46 @@ const visibleTags = tags.slice(0, variant === "card" ? 2 : 3);
 const sizes = {
 	card: "(min-width: 1080px) 360px, (min-width: 700px) 45vw, 100vw",
 	feature: "(min-width: 900px) 640px, 100vw",
-	row: "(min-width: 720px) 240px, 120px",
+	row: "(min-width: 35rem) clamp(7.5rem, 22vw, 15rem), (min-width: 25rem) 6rem, 4.5rem",
 }[variant];
 ---
 
 <article
 	class:list={[
-		"post",
-		`post--${variant}`,
-		"tw-relative tw-flex tw-flex-col tw-min-w-0",
+		"group/post relative min-w-0",
+		"has-[a[aria-labelledby]:focus-visible]:outline has-[a[aria-labelledby]:focus-visible]:outline-[0.125rem] has-[a[aria-labelledby]:focus-visible]:outline-brand",
+		variant === "row"
+			? "[--avatar-ring:var(--color-bg)] [transition:box-shadow_var(--transition-base),outline-color_var(--transition-fast)] has-[a[aria-labelledby]:focus-visible]:outline-offset-[0.125rem]"
+			: "rounded-xl border border-solid border-border bg-surface p-[var(--card-padding)] shadow-card has-[a[aria-labelledby]:focus-visible]:outline-offset-[0.2rem] motion-safe:hover:-translate-y-0.5 motion-safe:[transition:transform_360ms_cubic-bezier(0.22,1,0.36,1),border-color_var(--transition-fast),box-shadow_360ms_cubic-bezier(0.22,1,0.36,1)] hover:border-surface-mist-border hover:shadow-card-hover",
 		variant === "card" &&
-			"tw-p-[var(--card-padding)] tw-rounded-xl tw-bg-surface tw-border tw-border-solid tw-border-border tw-shadow-card hover:tw--translate-y-0.5 hover:tw-border-surface-mist-border hover:tw-shadow-card-hover motion-reduce:hover:tw-translate-y-0",
+			"flex flex-col",
 		variant === "feature" &&
-			"tw-grid tw-grid-cols-1 min-[56.25rem]:tw-grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] tw-p-[var(--card-padding)] tw-rounded-xl tw-bg-surface tw-border tw-border-solid tw-border-border tw-shadow-card hover:tw--translate-y-0.5 hover:tw-border-surface-mist-border hover:tw-shadow-card-hover",
+			"grid grid-cols-1 min-[56.25rem]:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]",
 		variant === "row" &&
-			"tw-grid tw-grid-cols-[minmax(0,1fr)_4.5rem] min-[25rem]:tw-grid-cols-[minmax(0,1fr)_6rem] xs:tw-grid-cols-[minmax(0,1fr)_clamp(7.5rem,24%,15rem)] tw-items-start tw-gap-[var(--spacing-3)] min-[25rem]:tw-gap-[var(--spacing-4)] xs:tw-gap-[var(--spacing-8)] tw-py-[var(--spacing-6)] xs:tw-py-[var(--spacing-8)] tw-rounded-lg",
+			"grid grid-cols-[minmax(0,1fr)_4.5rem] min-[25rem]:grid-cols-[minmax(0,1fr)_6rem] xs:grid-cols-[minmax(0,1fr)_clamp(7.5rem,24%,15rem)] items-start gap-3 min-[25rem]:gap-4 xs:gap-8 py-6 xs:py-8 rounded-lg",
 	]}
 	data-reveal={reveal ? "" : undefined}
 >
 	<a
 		href={href}
 		class:list={[
-			"post__media tw-relative tw-block tw-overflow-hidden tw-rounded-lg tw-bg-fill",
-			variant === "card" && "tw-aspect-[16/10]",
-			variant === "feature" && "tw-aspect-[16/9] min-[56.25rem]:tw-aspect-[4/3]",
+			"relative block overflow-hidden rounded-lg bg-fill after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:outline after:outline-1 after:-outline-offset-1 after:outline-[color:var(--color-media-outline)] after:content-['']",
+			variant === "card" && "aspect-[16/10]",
+			variant === "feature" && "aspect-[16/9] min-[56.25rem]:aspect-[4/3]",
 			variant === "row" &&
-				"tw-col-start-2 tw-row-start-1 tw-aspect-square xs:tw-aspect-[16/10]",
+				"col-start-2 row-start-1 aspect-square xs:aspect-[16/10]",
 		]}
 		tabindex="-1"
 		aria-hidden="true"
 	>
 		{
 			post.data.featured_image ? (
-				<div class="post__image tw-h-full" {...post.edit.featured_image}>
+				<div class:list={[
+					"h-full [&_img]:size-full [&_img]:max-h-none [&_img]:max-w-none [&_img]:object-cover motion-safe:[&_img]:transition-[scale] motion-safe:[&_img]:duration-500 motion-safe:[&_img]:ease-[var(--ease-out)]",
+					variant === "row"
+						? "motion-safe:group-has-[a:is([aria-labelledby],[aria-hidden]):hover]/post:[&_img]:[scale:1.03]"
+						: "motion-safe:group-hover/post:[&_img]:[scale:1.03]",
+				]} {...post.edit.featured_image}>
 					<Image
 						image={post.data.featured_image}
 						sizes={sizes}
@@ -87,41 +94,41 @@ const sizes = {
 					/>
 				</div>
 			) : (
-				<div class="post__placeholder tw-absolute tw-inset-0" />
+				<div class="bg-[radial-gradient(circle,var(--color-border-strong)_1px,transparent_0.1rem)] bg-[length:0.875rem_0.875rem] [mask-image:radial-gradient(ellipse_at_center,#000_20%,transparent_75%)] absolute inset-0" />
 			)
 		}
 	</a>
 	<div
 		class:list={[
-			"tw-flex tw-flex-1 tw-flex-col tw-min-w-0",
+			"flex flex-1 flex-col min-w-0",
 			variant === "feature" &&
-				"tw-justify-center tw-gap-[var(--spacing-8)] tw-p-[var(--spacing-6)_var(--spacing-4)_var(--spacing-4)] min-[56.25rem]:tw-p-[clamp(1.5rem,1rem+2vw,3rem)]",
+				"justify-center gap-8 p-[var(--spacing-6)_var(--spacing-4)_var(--spacing-4)] min-[56.25rem]:p-[clamp(1.5rem,1rem+2vw,3rem)]",
 			variant === "row" &&
-				"tw-col-start-1 tw-row-start-1 tw-gap-[var(--spacing-4)] tw-max-w-[44rem]",
+				"col-start-1 row-start-1 gap-4 max-w-[44rem]",
 		]}
 	>
 		<a
 			href={href}
 			class:list={[
-				"post__link tw-flex tw-flex-col tw-text-inherit tw-no-underline",
+				"group/link supports-[selector(:has(*))]:focus-visible:[outline:none] flex flex-col text-inherit no-underline",
 				variant === "card" &&
-					"tw-gap-[var(--spacing-2)] tw-px-[var(--spacing-3)] tw-py-[var(--spacing-4)]",
-				variant === "feature" && "tw-gap-[var(--spacing-4)]",
-				variant === "row" && "tw-gap-[var(--spacing-2)]",
+					"gap-2 px-3 py-4",
+				variant === "feature" && "gap-4",
+				variant === "row" && "gap-2",
 			]}
 			aria-labelledby={titleId}
 		>
 			<span
 				class:list={[
-					"post__meta tw-flex tw-flex-wrap tw-items-center tw-gap-x-[var(--spacing-2)] tw-text-muted tw-tabular-nums",
+					"flex flex-wrap items-center gap-x-2 text-muted tabular-nums",
 					variant === "feature"
-						? "tw-text-[length:var(--font-size-sm)]"
-						: "tw-text-[length:var(--font-size-xs)]",
+						? "text-sm"
+						: "text-xs",
 				]}
 			>
 				{
 					publishedAt && (
-						<time datetime={publishedAt.toISOString()}>
+						<time class="after:ms-2 after:content-['·'/'']" datetime={publishedAt.toISOString()}>
 							{formatDate(publishedAt, "short", locale)}
 						</time>
 					)
@@ -130,13 +137,16 @@ const sizes = {
 			</span>
 			<Heading
 				class:list={[
-					"post__title tw-text-ink",
+					"text-ink underline decoration-transparent decoration-1 underline-offset-[0.18em] [transition:color_var(--transition-fast),text-decoration-color_var(--transition-fast)]",
+					variant === "row"
+						? "group-has-[a:is([aria-labelledby],[aria-hidden]):hover]/post:text-brand group-hover/link:decoration-current"
+						: "group-hover/post:text-brand",
 					variant === "card" &&
-						"tw-text-[length:var(--font-size-lg)] tw-leading-[var(--leading-snug)]",
+						"text-lg leading-[var(--leading-snug)]",
 					variant === "feature" &&
-						"tw-text-[clamp(1.75rem,1.2rem+1.6vw,2.5rem)] tw-leading-[var(--leading-tight)] tw-font-[var(--font-weight-display)] tw-tracking-[var(--tracking-tight)]",
+						"text-[clamp(1.75rem,1.2rem+1.6vw,2.5rem)] leading-[var(--leading-tight)] font-[var(--font-weight-display)] tracking-[var(--tracking-tight)]",
 					variant === "row" &&
-						"tw-text-[length:var(--font-size-lg)] xs:tw-text-[length:var(--font-size-xl)] tw-leading-[var(--leading-snug)]",
+						"text-lg xs:text-xl leading-[var(--leading-snug)]",
 				]}
 				id={titleId}
 				{...post.edit.title}
@@ -147,12 +157,12 @@ const sizes = {
 				post.data.excerpt && (
 					<p
 						class:list={[
-							"post__excerpt tw-text-ink-secondary",
+							"data-[emdash-editing]:line-clamp-none text-ink-secondary",
 							variant === "feature"
-								? "tw-line-clamp-3 tw-text-[length:var(--font-size-lg)] tw-leading-[var(--leading-normal)]"
+								? "line-clamp-3 text-lg leading-[var(--leading-normal)]"
 								: variant === "row"
-									? "tw-line-clamp-2 tw-text-[length:var(--font-size-sm)] xs:tw-text-[length:var(--font-size-base)] tw-leading-[var(--leading-normal)]"
-									: "tw-line-clamp-2 tw-text-[length:var(--font-size-sm)] tw-leading-[var(--leading-normal)]",
+									? "line-clamp-2 text-sm xs:text-base leading-[var(--leading-normal)]"
+									: "line-clamp-2 text-sm leading-[var(--leading-normal)]",
 						]}
 						{...post.edit.excerpt}
 					>
@@ -162,7 +172,7 @@ const sizes = {
 			}
 			{
 				variant === "feature" && (
-					<span class="post__cta arrow-link tw-mt-[var(--spacing-2)] tw-text-ink" aria-hidden="true">
+					<span class="inline-flex items-center gap-1 whitespace-nowrap text-sm font-medium no-underline transition-colors hover:text-ink [&_svg]:size-[16px] [&_svg]:transition-[translate] group-hover/link:[&_svg]:[translate:2px_0] rtl:[&_svg]:[scale:-1_1] rtl:group-hover/link:[&_svg]:[translate:-2px_0] mt-2 text-ink" aria-hidden="true">
 						{ui.posts.readMore}
 						<svg
 							viewBox="0 0 24 24"
@@ -183,13 +193,13 @@ const sizes = {
 			(bylines.length > 0 || visibleTags.length > 0) && (
 				<div
 					class:list={[
-						"post__footer tw-flex tw-flex-wrap tw-items-center tw-gap-[var(--spacing-3)]",
+						"[&>*]:min-w-0 [&>*]:max-w-full flex flex-wrap items-center gap-3",
 						variant === "card" &&
-							"tw-flex-col tw-items-start tw-mx-[var(--spacing-3)] tw-mb-[var(--spacing-3)] tw-mt-auto tw-pt-[var(--spacing-3)] tw-border-0 tw-border-t tw-border-solid tw-border-border-subtle",
+							"flex-col items-start mx-3 mb-3 mt-auto pt-3 border-0 border-t border-solid border-border-subtle",
 						variant === "feature" &&
-							"tw-justify-between tw-mt-0 tw-pt-[var(--spacing-6)] tw-border-0 tw-border-t tw-border-solid tw-border-border-subtle",
+							"justify-between mt-0 pt-6 border-0 border-t border-solid border-border-subtle",
 						variant === "row" &&
-							"tw-justify-start tw-gap-x-[var(--spacing-4)] tw-mt-auto",
+							"justify-start gap-x-4 mt-auto",
 					]}
 				>
 					<Byline
@@ -199,12 +209,12 @@ const sizes = {
 					/>
 					{visibleTags.length > 0 && (
 						<ul
-							class="chips post__tags tw-flex tw-flex-wrap tw-items-center tw-gap-x-2 tw-gap-y-[0.2rem]"
+							class="flex list-none flex-wrap p-0 [&>li]:min-w-0 [&>li]:max-w-full items-center gap-x-2 gap-y-[0.2rem]"
 							aria-label="Tag"
 						>
 							{visibleTags.map((tag) => (
-								<li class="tw-inline-flex tw-items-center tw-gap-2">
-									<a href={localizePath(`/tag/${tag.slug}`, locale)} class="chip">
+								<li class="inline-flex items-center gap-2 after:text-xs after:text-border-strong [&:not(:last-child)]:after:content-['·']">
+									<a href={localizePath(`/tag/${tag.slug}`, locale)} class="relative z-[2] inline-block max-w-full truncate align-middle text-xs font-medium leading-[1.4] text-ink-secondary no-underline [transition:color_var(--transition-fast)] hover:text-brand hover:underline hover:underline-offset-[0.2em]">
 										{tag.label}
 									</a>
 								</li>
@@ -216,167 +226,3 @@ const sizes = {
 		}
 	</div>
 </article>
-
-<style>
-	.post {
-		transition:
-			box-shadow var(--transition-base),
-			outline-color var(--transition-fast);
-	}
-
-	.post:has(.post__link:focus-visible) {
-		outline: 0.125rem solid var(--color-brand);
-		outline-offset: 0.125rem;
-	}
-
-	.post--card:has(.post__link:focus-visible),
-	.post--feature:has(.post__link:focus-visible) {
-		outline-offset: 0.2rem;
-	}
-
-	@supports selector(:has(*)) {
-		.post__link:focus-visible {
-			outline: none;
-		}
-	}
-
-	.post__media::after {
-		content: "";
-		position: absolute;
-		inset: 0;
-		border-radius: inherit;
-		outline: 1px solid var(--color-media-outline);
-		outline-offset: -1px;
-		pointer-events: none;
-	}
-
-	.post__image :global(img) {
-		width: 100%;
-		max-width: none;
-		height: 100%;
-		max-height: none;
-		object-fit: cover;
-		transition: scale 500ms var(--ease-out);
-	}
-
-	.post--card:hover .post__image :global(img),
-	.post--feature:hover .post__image :global(img),
-	.post:has(.post__link:hover, .post__media:hover) .post__image :global(img) {
-		scale: 1.03;
-	}
-
-	.post__placeholder {
-		background-image: radial-gradient(
-			circle,
-			var(--color-border-strong) 1px,
-			transparent 0.1rem
-		);
-		background-size: 0.875rem 0.875rem;
-		mask-image: radial-gradient(ellipse at center, #000 20%, transparent 75%);
-	}
-
-	/* Trailing separators, so a wrapped line never starts with a dot */
-	.post__meta > :not(:last-child)::after {
-		content: "·";
-		content: "·" / "";
-		margin-inline-start: var(--spacing-2);
-	}
-
-	.post__title {
-		text-decoration-line: underline;
-		text-decoration-thickness: 1px;
-		text-decoration-color: transparent;
-		text-underline-offset: 0.18em;
-		transition:
-			color var(--transition-fast),
-			text-decoration-color var(--transition-fast);
-	}
-
-	.post--card:hover .post__title,
-	.post--feature:hover .post__title,
-	.post:has(.post__link:hover, .post__media:hover) .post__title {
-		color: var(--color-brand);
-	}
-
-	.post--row:has(.post__link:hover) .post__title {
-		text-decoration-color: currentColor;
-	}
-
-	/* Inline editing needs the whole excerpt, not the clamped preview */
-	.post__excerpt[data-emdash-editing] {
-		display: block;
-		-webkit-line-clamp: unset;
-		overflow: visible;
-	}
-
-	.post__footer > * {
-		min-width: 0;
-		max-width: 100%;
-	}
-
-	.post__tags li:not(:last-child)::after {
-		content: "·";
-		color: var(--color-border-strong);
-		font-size: var(--font-size-xs);
-	}
-
-	.post__tags :global(.chip) {
-		position: relative;
-		z-index: 2;
-		padding: 0;
-		border: 0;
-		border-radius: 0;
-		background: transparent;
-		box-shadow: none;
-		font-size: var(--font-size-xs);
-		font-weight: 500;
-		line-height: 1.4;
-		color: var(--color-text-secondary);
-		text-decoration: none;
-		transition: color var(--transition-fast);
-	}
-
-	.post__tags :global(.chip:hover) {
-		background: transparent;
-		box-shadow: none;
-		color: var(--color-brand);
-		text-decoration: underline;
-		text-underline-offset: 0.2em;
-	}
-
-	.post--card,
-	.post--feature {
-		transition:
-			transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
-			border-color var(--transition-fast),
-			box-shadow 360ms cubic-bezier(0.22, 1, 0.36, 1);
-	}
-
-	.post--row {
-		--avatar-ring: var(--color-bg);
-	}
-
-	.post--feature:has(.post__link:hover) .post__cta :global(svg) {
-		translate: 0.125rem 0;
-	}
-
-	.post--feature:has(.post__link:hover) .post__cta :global(svg:dir(rtl)) {
-		translate: -0.125rem 0;
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.post--card,
-		.post--feature,
-		.post__image :global(img) {
-			transition: none;
-		}
-
-		.post--card:has(.post__link:hover, .post__media:hover) {
-			transform: none;
-		}
-
-		.post:has(.post__link:hover, .post__media:hover) .post__image :global(img) {
-			scale: none;
-		}
-	}
-</style>

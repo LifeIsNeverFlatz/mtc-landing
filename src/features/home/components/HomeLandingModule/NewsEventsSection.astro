@@ -1,4 +1,6 @@
 ---
+import { cardClass, cardGrid } from "@/components/ui/cardStyles";
+import { textLinkClass } from "@/components/ui/buttonVariants";
 import { Image } from "emdash/ui";
 import type {
 	PageSectionsEventShowcaseBlock,
@@ -35,7 +37,7 @@ const visibleEvents = events.slice(0, eventBlock?.limit && eventBlock.limit > 0 
 <Band id="berita-agenda" surface="white" labelledBy="news-events-heading">
 	{
 		newsBlock && (
-			<div class="tw-grid">
+			<div class="grid">
 				<SectionHeader
 					kicker={newsBlock.eyebrow || "Latest News"}
 					title={newsBlock.heading}
@@ -55,7 +57,7 @@ const visibleEvents = events.slice(0, eventBlock?.limit && eventBlock.limit > 0 
 				</SectionHeader>
 
 				{visiblePosts.length > 0 ? (
-					<div class="mtc-grid-3">
+					<div class={cardGrid}>
 						{visiblePosts.map(({ post, tags }) => (
 							<PostCard
 								post={post}
@@ -67,7 +69,7 @@ const visibleEvents = events.slice(0, eventBlock?.limit && eventBlock.limit > 0 
 						))}
 					</div>
 				) : (
-					<div class="mtc-card tw-rounded-xl tw-p-[var(--spacing-6)] tw-text-ink-secondary">
+					<div class:list={[cardClass, "rounded-xl p-6 text-ink-secondary"]}>
 						<p>{ui.posts.empty}</p>
 					</div>
 				)}
@@ -79,26 +81,26 @@ const visibleEvents = events.slice(0, eventBlock?.limit && eventBlock.limit > 0 
 		eventBlock && (
 			<div
 				class:list={[
-					"tw-grid tw-gap-[var(--spacing-8)]",
+					"grid gap-8",
 					newsBlock &&
-						"tw-mt-[clamp(2.5rem,4vw,4rem)] tw-border-0 tw-border-t tw-border-solid tw-border-border tw-pt-[clamp(2.5rem,4vw,4rem)]",
+						"mt-[clamp(2.5rem,4vw,4rem)] border-0 border-t border-solid border-border pt-[clamp(2.5rem,4vw,4rem)]",
 				]}
 			>
 				<div
-					class="tw-flex tw-flex-wrap tw-items-end tw-justify-between tw-gap-[var(--spacing-4)]"
+					class="flex flex-wrap items-end justify-between gap-4"
 					data-reveal
 				>
-					<div class="tw-grid tw-gap-[var(--spacing-3)]">
-						{eventBlock.eyebrow && <p class="mtc-kicker">{eventBlock.eyebrow}</p>}
+					<div class="grid gap-3">
+						{eventBlock.eyebrow && <p class="inline-flex items-center font-body text-label font-semibold uppercase tracking-[0.14em] text-brand [.bg-surface-charcoal_&]:text-[color:var(--on-charcoal-link)]">{eventBlock.eyebrow}</p>}
 						{newsBlock ? (
-							<h3 class="mtc-heading mtc-h2">{eventBlock.heading}</h3>
+							<h3 class="break-words text-balance font-heading font-title text-h2 leading-[1.12] tracking-[-0.02em]">{eventBlock.heading}</h3>
 						) : (
-							<h2 id="news-events-heading" class="mtc-heading mtc-h2">
+							<h2 id="news-events-heading" class="break-words text-balance font-heading font-title text-h2 leading-[1.12] tracking-[-0.02em]">
 								{eventBlock.heading}
 							</h2>
 						)}
 					</div>
-					<a href={localizePath("/events", locale)} class="mtc-text-link">
+					<a href={localizePath("/events", locale)} class={textLinkClass}>
 						{ui.events.viewAll}
 						<svg
 							viewBox="0 0 24 24"
@@ -116,7 +118,7 @@ const visibleEvents = events.slice(0, eventBlock?.limit && eventBlock.limit > 0 
 				</div>
 
 				{visibleEvents.length > 0 ? (
-					<ol class="tw-m-0 tw-list-none tw-border-0 tw-border-t tw-border-solid tw-border-border tw-p-0">
+					<ol class="m-0 list-none border-0 border-t border-solid border-border p-0">
 						{visibleEvents.map((event) => {
 							const dateParts = formatEventDateParts(event.data.event_date, locale);
 							const typeLabel =
@@ -129,28 +131,28 @@ const visibleEvents = events.slice(0, eventBlock?.limit && eventBlock.limit > 0 
 							const isActionExternal = isExternalHref(actionHref);
 							return (
 								<li
-									class="event-row tw-group tw-grid tw-grid-cols-1 tw-items-center tw-gap-[var(--spacing-4)] tw-rounded-lg tw-border-0 tw-border-b tw-border-solid tw-border-border tw-px-0 tw-py-[var(--spacing-6)] tw-transition-colors tw-duration-200 tw-ease-out min-[54rem]:tw-grid-cols-[minmax(10.5rem,12.5rem)_minmax(0,1fr)_auto] min-[54rem]:tw-gap-[var(--spacing-6)] min-[54rem]:tw-px-[var(--spacing-4)] motion-reduce:tw-transition-none"
+									class="hover:bg-[color-mix(in_srgb,var(--surface-mist)_55%,transparent)] group grid grid-cols-1 items-center gap-4 rounded-lg border-0 border-b border-solid border-border px-0 py-6 transition-colors duration-200 ease-out min-[54rem]:grid-cols-[minmax(10.5rem,12.5rem)_minmax(0,1fr)_auto] min-[54rem]:gap-6 min-[54rem]:px-4 motion-reduce:transition-none"
 									data-reveal
 								>
-									<div class="tw-grid tw-gap-[0.35rem] tw-tabular-nums">
+									<div class="grid gap-[0.35rem] tabular-nums">
 										<time
 											datetime={dateParts.isoAttr}
-											class="tw-flex tw-items-baseline tw-gap-[var(--spacing-2)]"
+											class="flex items-baseline gap-2"
 										>
-											<span class="tw-font-heading tw-text-[clamp(1.75rem,1.35rem+0.9vw,2.25rem)] tw-font-medium tw-leading-none tw-tracking-[-0.02em] tw-text-brand">
+											<span class="font-heading text-[clamp(1.75rem,1.35rem+0.9vw,2.25rem)] font-medium leading-none tracking-[-0.02em] text-brand">
 												{dateParts.day}
 											</span>
-											<span class="mtc-mono tw-whitespace-nowrap tw-font-semibold tw-text-ink">
+											<span class="font-mono text-xs uppercase tracking-wider tabular-nums whitespace-nowrap font-semibold text-ink">
 												{dateParts.monthYear}
 											</span>
 										</time>
 										{event.data.time_label && (
 											<span
-												class="mtc-mono tw-inline-flex tw-items-center tw-gap-[0.35rem] tw-whitespace-nowrap tw-text-muted"
+												class="font-mono text-xs uppercase tracking-wider tabular-nums inline-flex items-center gap-[0.35rem] whitespace-nowrap text-muted"
 												{...event.edit.time_label}
 											>
 												<svg
-													class="tw-h-[0.8rem] tw-w-[0.8rem] tw-shrink-0 tw-text-muted"
+													class="h-[0.8rem] w-[0.8rem] shrink-0 text-muted"
 													viewBox="0 0 24 24"
 													fill="none"
 													stroke="currentColor"
@@ -167,16 +169,16 @@ const visibleEvents = events.slice(0, eventBlock?.limit && eventBlock.limit > 0 
 										)}
 									</div>
 
-									<div class="tw-grid tw-min-w-0 tw-gap-[0.35rem]">
-										<div class="tw-flex tw-flex-wrap tw-items-center tw-gap-[0.45rem]">
-											<span class="mtc-mono tw-font-semibold tw-text-brand">
+									<div class="grid min-w-0 gap-[0.35rem]">
+										<div class="flex flex-wrap items-center gap-[0.45rem]">
+											<span class="font-mono text-xs uppercase tracking-wider tabular-nums font-semibold text-brand">
 												{typeLabel}
 											</span>
 											{event.data.location && (
 												<>
-													<span class="tw-text-border-strong" aria-hidden="true">·</span>
+													<span class="text-border-strong" aria-hidden="true">·</span>
 													<span
-														class="tw-text-[length:var(--font-size-xs)] tw-text-muted"
+														class="text-xs text-muted"
 														{...event.edit.location}
 													>
 														{event.data.location}
@@ -186,20 +188,20 @@ const visibleEvents = events.slice(0, eventBlock?.limit && eventBlock.limit > 0 
 										</div>
 
 										{newsBlock ? (
-											<h4 class="mtc-heading mtc-h3 tw-m-0 tw-text-[length:var(--font-size-lg)] tw-text-ink tw-transition-colors tw-duration-200 tw-ease-out group-hover:tw-text-brand motion-reduce:tw-transition-none">
+											<h4 class="break-words text-balance font-heading font-title leading-[1.22] tracking-[-0.02em] m-0 text-lg text-ink transition-colors duration-200 ease-out group-hover:text-brand motion-reduce:transition-none">
 												<a
 													href={detailHref}
-													class="tw-text-inherit tw-no-underline tw-transition-colors tw-duration-[180ms] tw-ease-out hover:tw-text-brand motion-reduce:tw-transition-none"
+													class="text-inherit no-underline transition-colors duration-[180ms] ease-out hover:text-brand motion-reduce:transition-none"
 													{...event.edit.title}
 												>
 													{event.data.title}
 												</a>
 											</h4>
 										) : (
-											<h3 class="mtc-heading mtc-h3 tw-m-0 tw-text-[length:var(--font-size-lg)] tw-text-ink tw-transition-colors tw-duration-200 tw-ease-out group-hover:tw-text-brand motion-reduce:tw-transition-none">
+											<h3 class="break-words text-balance font-heading font-title leading-[1.22] tracking-[-0.02em] m-0 text-lg text-ink transition-colors duration-200 ease-out group-hover:text-brand motion-reduce:transition-none">
 												<a
 													href={detailHref}
-													class="tw-text-inherit tw-no-underline tw-transition-colors tw-duration-[180ms] tw-ease-out hover:tw-text-brand motion-reduce:tw-transition-none"
+													class="text-inherit no-underline transition-colors duration-[180ms] ease-out hover:text-brand motion-reduce:transition-none"
 													{...event.edit.title}
 												>
 													{event.data.title}
@@ -209,7 +211,7 @@ const visibleEvents = events.slice(0, eventBlock?.limit && eventBlock.limit > 0 
 
 										{event.data.summary && (
 											<p
-												class="tw-m-0 tw-max-w-[60ch] tw-text-[length:var(--font-size-sm)] tw-leading-[var(--leading-relaxed)] tw-text-ink-secondary"
+												class="m-0 max-w-[60ch] text-sm leading-[var(--leading-relaxed)] text-ink-secondary"
 												{...event.edit.summary}
 											>
 												{event.data.summary}
@@ -217,28 +219,28 @@ const visibleEvents = events.slice(0, eventBlock?.limit && eventBlock.limit > 0 
 										)}
 									</div>
 
-									<div class="tw-flex tw-flex-wrap tw-items-center tw-gap-[var(--spacing-4)] tw-justify-self-start min-[54rem]:tw-flex-nowrap min-[54rem]:tw-justify-self-end">
+									<div class="flex flex-wrap items-center gap-4 justify-self-start min-[54rem]:flex-nowrap min-[54rem]:justify-self-end">
 										{event.data.image && (
 											<div
-												class="event-row__thumb tw-aspect-[4/3] tw-w-[5.25rem] tw-shrink-0 tw-overflow-hidden tw-rounded-lg tw-border tw-border-solid tw-border-border tw-bg-surface-grey"
+												class="[&_:is(picture,img)]:block [&_:is(picture,img)]:size-full [&_:is(picture,img)]:object-cover [&_:is(picture,img)]:max-h-none [&_:is(picture,img)]:max-w-none aspect-[4/3] w-[5.25rem] shrink-0 overflow-hidden rounded-lg border border-solid border-border bg-surface-grey"
 												{...event.edit.image}
 											>
 												<Image
 													image={event.data.image}
-													sizes="(min-width: 860px) 128px, 100vw"
+													sizes="5.25rem"
 												/>
 											</div>
 										)}
-										<div class="tw-justify-self-start min-[54rem]:tw-justify-self-end">
+										<div class="justify-self-start min-[54rem]:justify-self-end">
 											<a
 												href={actionHref}
 												target={isActionExternal ? "_blank" : undefined}
 												rel={isActionExternal ? "noopener noreferrer" : undefined}
-												class="tw-group/btn tw-inline-flex tw-min-h-[2.35rem] tw-items-center tw-justify-center tw-gap-[var(--spacing-2)] tw-whitespace-nowrap tw-rounded-full tw-border tw-border-solid tw-border-border-strong tw-bg-transparent tw-px-[1.05rem] tw-py-[0.45rem] tw-text-[length:var(--font-size-sm)] tw-font-semibold tw-text-ink tw-no-underline tw-transition-[background-color,border-color,color] tw-duration-200 tw-ease-out hover:tw-border-brand hover:tw-bg-brand hover:tw-text-on-brand hover:tw-no-underline focus-visible:tw-outline focus-visible:tw-outline-2 focus-visible:tw-outline-offset-2 focus-visible:tw-outline-brand motion-reduce:tw-transition-none"
+												class="group/btn inline-flex min-h-[2.35rem] items-center justify-center gap-2 whitespace-nowrap rounded-full border border-solid border-border-strong bg-transparent px-[1.05rem] py-[0.45rem] text-sm font-semibold text-ink no-underline transition-[background-color,border-color,color] duration-200 ease-out hover:border-brand hover:bg-brand hover:text-on-brand hover:no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand motion-reduce:transition-none"
 											>
 												<span>{actionLabel}</span>
 												<svg
-													class="tw-h-[0.9rem] tw-w-[0.9rem] tw-shrink-0 tw-transition-transform tw-duration-200 tw-ease-out group-hover/btn:tw-translate-x-[0.125rem] motion-reduce:tw-transition-none motion-reduce:group-hover/btn:tw-transform-none"
+													class="h-[0.9rem] w-[0.9rem] shrink-0 transition-transform duration-200 ease-out group-hover/btn:translate-x-[0.125rem] motion-reduce:transition-none motion-reduce:group-hover/btn:transform-none"
 													viewBox="0 0 24 24"
 													fill="none"
 													stroke="currentColor"
@@ -258,7 +260,7 @@ const visibleEvents = events.slice(0, eventBlock?.limit && eventBlock.limit > 0 
 						})}
 					</ol>
 				) : (
-					<div class="mtc-card tw-rounded-xl tw-p-[var(--spacing-6)] tw-text-ink-secondary">
+					<div class:list={[cardClass, "rounded-xl p-6 text-ink-secondary"]}>
 						<p>Belum ada agenda kampus atau seleksi terjadwal saat ini.</p>
 					</div>
 				)}
@@ -266,20 +268,3 @@ const visibleEvents = events.slice(0, eventBlock?.limit && eventBlock.limit > 0 
 		)
 	}
 </Band>
-
-<style>
-	/* Custom color-mix() hover wash & EmDash <Image /> cover sizing */
-	.event-row:hover {
-		background: color-mix(in srgb, var(--surface-mist) 55%, transparent);
-	}
-
-	.event-row__thumb :global(picture),
-	.event-row__thumb :global(img) {
-		width: 100%;
-		height: 100%;
-		max-width: none;
-		max-height: none;
-		object-fit: cover;
-		display: block;
-	}
-</style>

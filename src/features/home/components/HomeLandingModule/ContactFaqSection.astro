@@ -1,4 +1,5 @@
 ---
+import { textLinkClass } from "@/components/ui/buttonVariants";
 import type { PageSectionsContactSectionBlock } from "@emdash-env";
 import Band from "@/components/ui/Band.astro";
 import FaqAccordion from "@/features/home/components/FaqAccordion/index.astro";
@@ -28,29 +29,29 @@ const fallbackWaHref = buildWhatsappHref(
 ---
 
 <Band id="konsultasi" surface="grey" labelledBy="faq-heading">
-	<div class="tw-grid tw-grid-cols-1 tw-items-start tw-gap-[var(--spacing-6)] min-[60rem]:tw-grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] min-[60rem]:tw-gap-[clamp(2rem,4.5vw,4.5rem)]">
+	<div class="grid grid-cols-1 items-start gap-6 min-[60rem]:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] min-[60rem]:gap-[clamp(2rem,4.5vw,4.5rem)]">
 		<div
-			class="tw-grid tw-gap-[var(--spacing-5)] min-[60rem]:tw-sticky min-[60rem]:tw-top-[calc(var(--header-height,5rem)+var(--spacing-6))]"
+			class="grid gap-5 min-[60rem]:sticky min-[60rem]:top-[calc(var(--header-height,5rem)+var(--spacing-6))]"
 			data-reveal
 		>
-			<div class="tw-grid tw-gap-[var(--spacing-3)]">
-				<p class="mtc-kicker">{ui.home.faqKicker}</p>
-				<h2 id="faq-heading" class="mtc-heading mtc-h2">
+			<div class="grid gap-3">
+				<p class="inline-flex items-center font-body text-label font-semibold uppercase tracking-[0.14em] text-brand [.bg-surface-charcoal_&]:text-[color:var(--on-charcoal-link)]">{ui.home.faqKicker}</p>
+				<h2 id="faq-heading" class="break-words text-balance font-heading font-title text-h2 leading-[1.12] tracking-[-0.02em]">
 					{ui.home.faqHeading}
 				</h2>
-				<p class="mtc-lead">
+				<p class="max-w-[58ch] text-lead leading-[1.65] text-ink-secondary [.bg-surface-charcoal_&]:text-on-charcoal-muted">
 					{ui.home.faqLead}
 				</p>
 			</div>
 
 			{showDirectContacts && (
-				<div class="tw-flex tw-flex-wrap tw-gap-x-[var(--spacing-4)] tw-gap-y-[var(--spacing-2)] tw-pt-[var(--spacing-1)]">
+				<div class="flex flex-wrap gap-x-4 gap-y-2 pt-1">
 					{siteConfig.phoneDisplay && (
 						<a
 							href={fallbackWaHref}
 							target={isExternalHref(fallbackWaHref) ? "_blank" : undefined}
 							rel={isExternalHref(fallbackWaHref) ? "noopener noreferrer" : undefined}
-							class="mtc-mono tw-text-ink-secondary tw-no-underline hover:tw-text-brand hover:tw-underline"
+							class="font-mono text-xs uppercase tracking-wider tabular-nums text-ink-secondary no-underline hover:text-brand hover:underline"
 						>
 							WA: {siteConfig.phoneDisplay}
 						</a>
@@ -58,7 +59,7 @@ const fallbackWaHref = buildWhatsappHref(
 					{siteConfig.email && (
 						<a
 							href={`mailto:${siteConfig.email}`}
-							class="mtc-mono tw-text-ink-secondary tw-no-underline hover:tw-text-brand hover:tw-underline"
+							class="font-mono text-xs uppercase tracking-wider tabular-nums text-ink-secondary no-underline hover:text-brand hover:underline"
 						>
 							{siteConfig.email}
 						</a>
@@ -66,8 +67,8 @@ const fallbackWaHref = buildWhatsappHref(
 				</div>
 			)}
 
-			<div class="tw-flex tw-items-center tw-pt-[var(--spacing-1)]">
-				<a href={localizePath("/contact-us#faq", locale)} class="mtc-text-link">
+			<div class="flex items-center pt-1">
+				<a href={localizePath("/contact-us#faq", locale)} class={textLinkClass}>
 					{ui.home.faqViewAll}
 					<svg
 						viewBox="0 0 24 24"
@@ -89,7 +90,7 @@ const fallbackWaHref = buildWhatsappHref(
 			{visibleFaqs.length > 0 ? (
 				<FaqAccordion faqs={visibleFaqs} openFirst />
 			) : (
-				<p class="tw-border-0 tw-border-t tw-border-solid tw-border-border tw-py-[var(--spacing-4)] tw-text-ink-secondary">
+				<p class="border-0 border-t border-solid border-border py-4 text-ink-secondary">
 					{ui.home.faqEmpty}
 				</p>
 			)}

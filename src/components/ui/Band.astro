@@ -17,25 +17,25 @@ const {
 
 const surfaceClass =
 	surface === "grey"
-		? "mtc-section--grey"
+		? "bg-surface-grey text-ink"
 		: surface === "mist"
-			? "mtc-section--mist"
+			? "bg-surface-mist text-ink"
 			: surface === "charcoal"
-				? "mtc-section--charcoal"
-				: "";
+				? "bg-surface-charcoal text-on-charcoal [&_:is(h1,h2,h3,h4)]:text-on-charcoal"
+				: "bg-surface text-ink";
 ---
 
 <section
 	id={id}
 	aria-labelledby={labelledBy}
 	class:list={[
-		"mtc-section tw-overflow-x-clip",
+		"relative overflow-x-clip",
 		surfaceClass,
-		compact && "mtc-section--compact",
+		compact ? "py-[clamp(1.75rem,1.25rem+1.2vw,2.75rem)]" : "py-section",
 		className,
 	]}
 >
-	<div class="mtc-wrap tw-min-w-0">
+	<div class="mx-auto w-frame min-w-0">
 		<slot />
 	</div>
 </section>

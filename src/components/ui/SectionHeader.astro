@@ -1,4 +1,5 @@
 ---
+import { textLinkClass } from "./buttonVariants";
 import { localizePath, normalizeLocale } from "@/i18n/index";
 
 interface Props {
@@ -26,18 +27,21 @@ const {
 const locale = normalizeLocale(Astro.currentLocale);
 const resolvedActionHref = actionHref ? localizePath(actionHref, locale) : null;
 const Heading = `h${headingLevel}` as const;
-const headingSizeClass =
-	headingLevel === 1 ? "mtc-h1" : headingLevel === 3 ? "mtc-h3" : "mtc-h2";
+const headingSizeClass = {
+	1: "text-h1 leading-[1.04] tracking-[-0.025em]",
+	2: "text-h2 leading-[1.12] tracking-[-0.02em]",
+	3: "text-h3 leading-[1.22] tracking-[-0.02em]",
+}[headingLevel];
 const hasActionSlot = Astro.slots.has("actions");
 ---
 
-<div class:list={["mtc-section-head", className]} data-reveal>
-	<div class="mtc-section-head__group">
-		{kicker && <p class="mtc-kicker">{kicker}</p>}
-		<Heading id={titleId} class:list={["mtc-heading", headingSizeClass]}>
+<div class:list={["mb-10 flex flex-wrap items-end justify-between gap-6", className]} data-reveal>
+	<div class="grid max-w-[640px] gap-3">
+		{kicker && <p class="inline-flex items-center font-body text-label font-semibold uppercase tracking-[0.14em] text-brand [.bg-surface-charcoal_&]:text-[color:var(--on-charcoal-link)]">{kicker}</p>}
+		<Heading id={titleId} class:list={["break-words text-balance font-heading font-title", headingSizeClass]}>
 			{title}
 		</Heading>
-		{lead && <p class="mtc-lead">{lead}</p>}
+		{lead && <p class="max-w-[58ch] text-lead leading-[1.65] text-ink-secondary [.bg-surface-charcoal_&]:text-on-charcoal-muted">{lead}</p>}
 	</div>
 
 	{
@@ -46,7 +50,7 @@ const hasActionSlot = Astro.slots.has("actions");
 		) : (
 			actionLabel &&
 			resolvedActionHref && (
-				<a href={resolvedActionHref} class="mtc-text-link">
+				<a href={resolvedActionHref} class={textLinkClass}>
 					{actionLabel}
 					<svg
 						viewBox="0 0 24 24"

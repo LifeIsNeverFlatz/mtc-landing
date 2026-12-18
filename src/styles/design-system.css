@@ -2,10 +2,5 @@
 @import "./base/layout.css";
 @import "./base/typography.css";
 
-@import "./components/section-header.css";
-@import "./components/buttons.css";
-@import "./components/cards.css";
-
-@import "./utilities/grid.css";
 @import "./utilities/accessibility.css";
 @import "./utilities/animation.css";

@@ -25,7 +25,7 @@ function resolveFaqAnchorId(faq: FaqEntry): string | undefined {
 
 <div
 	class:list={[
-		"mtc-accordion tw-block tw-border-0 tw-border-t tw-border-solid tw-border-border-strong",
+		"forced-colors:border-[CanvasText] block border-0 border-t border-solid border-border-strong",
 		className,
 	]}
 >
@@ -34,24 +34,33 @@ function resolveFaqAnchorId(faq: FaqEntry): string | undefined {
 			<details
 				id={resolveFaqAnchorId(faq)}
 				open={openFirst && index === 0 ? true : undefined}
-				class="tw-group tw-rounded-none tw-border-0 tw-border-b tw-border-solid tw-border-border tw-bg-transparent tw-shadow-none tw-transition-colors tw-duration-150 open:tw-border-border-strong"
+				class:list={[
+					"group rounded-none border-0 border-b border-solid border-border bg-transparent shadow-none transition-colors duration-150 open:border-border-strong forced-colors:border-[CanvasText]",
+					"[&::details-content]:[interpolate-size:allow-keywords] [&::details-content]:overflow-clip [&::details-content]:[contain:layout] [&:not([open])::details-content]:[block-size:0]",
+					"motion-safe:[&::details-content]:transition-[block-size,content-visibility,display] motion-safe:[&::details-content]:duration-[250ms] motion-safe:[&::details-content]:ease-[var(--ease-out)] motion-safe:[&::details-content]:[transition-behavior:allow-discrete]",
+				]}
 			>
-				<summary class="tw-group/summary tw-grid tw-cursor-pointer tw-list-none tw-grid-cols-[auto_minmax(0,1fr)_1.5rem] tw-items-center tw-gap-[var(--spacing-4)] tw-py-[var(--spacing-5)] tw-text-[clamp(0.97rem,0.92rem+0.16vw,1.06rem)] tw-font-medium tw-leading-[var(--leading-snug)] tw-text-ink tw-transition-colors tw-duration-150 hover:tw-text-brand focus-visible:tw-rounded-sharp focus-visible:tw-outline focus-visible:tw-outline-2 focus-visible:tw-outline-offset-2 focus-visible:tw-outline-brand group-open:tw-text-brand max-sm:tw-gap-[var(--spacing-3)] max-sm:tw-py-[var(--spacing-4)]">
+				<summary class:list={[
+					"group/summary [&::-webkit-details-marker]:hidden grid cursor-pointer list-none grid-cols-[auto_minmax(0,1fr)_1.5rem] items-center gap-4 py-5",
+					"text-[clamp(0.97rem,0.92rem+0.16vw,1.06rem)] font-medium leading-[var(--leading-snug)] text-ink transition-colors duration-150 hover:text-brand",
+					"focus-visible:rounded-sharp focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
+					"group-open:text-brand max-sm:gap-3 max-sm:py-4",
+				]}>
 					<span
-						class="mtc-mono tw-min-w-[1.5rem] tw-font-medium tw-text-muted tw-transition-colors tw-duration-150 group-hover/summary:tw-text-brand group-open:tw-text-brand"
+						class="font-mono text-xs uppercase tracking-wider tabular-nums min-w-[1.5rem] font-medium text-muted transition-colors duration-150 group-hover/summary:text-brand group-open:text-brand"
 						aria-hidden="true"
 					>
 						{String(index + 1).padStart(2, "0")}
 					</span>
-					<span class="tw-min-w-0 tw-break-words" {...faq.edit.question}>
+					<span class="min-w-0 break-words" {...faq.edit.question}>
 						{faq.data.question}
 					</span>
 					<span
-						class="mtc-accordion__icon tw-grid tw-h-[1.5rem] tw-w-[1.5rem] tw-shrink-0 tw-place-items-center tw-rounded-none tw-border-0 tw-bg-transparent tw-text-ink-secondary tw-transition-colors tw-duration-150 group-hover/summary:tw-text-brand group-open:tw-text-brand"
+						class="forced-colors:group-open:text-[Highlight] grid h-[1.5rem] w-[1.5rem] shrink-0 place-items-center rounded-none border-0 bg-transparent text-ink-secondary transition-colors duration-150 group-hover/summary:text-brand group-open:text-brand"
 						aria-hidden="true"
 					>
 						<svg
-							class="tw-h-[0.94rem] tw-w-[0.94rem]"
+							class="h-[0.94rem] w-[0.94rem]"
 							viewBox="0 0 16 16"
 							fill="none"
 							stroke="currentColor"
@@ -60,12 +69,12 @@ function resolveFaqAnchorId(faq: FaqEntry): string | undefined {
 							aria-hidden="true"
 						>
 							<path d="M3 8h10" />
-							<path class="mtc-accordion__icon-v" d="M8 3v10" />
+							<path class="origin-center [transform-box:fill-box] group-open:rotate-90 group-open:scale-y-0 group-open:opacity-0 motion-safe:[transition:transform_200ms_var(--ease-out),opacity_160ms_var(--ease-out)]" d="M8 3v10" />
 						</svg>
 					</span>
 				</summary>
 				<div
-					class="mtc-accordion__body tw-max-w-[66ch] tw-pb-[var(--spacing-6)] tw-pe-[var(--spacing-8)] tw-ps-[calc(1.5rem+var(--spacing-4))] tw-pt-0 tw-text-[length:var(--font-size-sm)] tw-leading-[var(--leading-relaxed)] tw-text-ink-secondary max-sm:tw-px-0 max-sm:tw-pb-[var(--spacing-5)]"
+					class="[&_p+p]:mt-3 [&_a]:text-brand max-w-[66ch] pb-6 pe-8 ps-[calc(1.5rem+var(--spacing-4))] pt-0 text-sm leading-[var(--leading-relaxed)] text-ink-secondary max-sm:px-0 max-sm:pb-5"
 					{...faq.edit.answer}
 				>
 					<PortableText value={faq.data.answer} />
@@ -74,67 +83,3 @@ function resolveFaqAnchorId(faq: FaqEntry): string | undefined {
 		))
 	}
 </div>
-
-<style>
-	/* Custom native <details> marker reset, ::details-content intrinsic animation, SVG path pivot, <PortableText> children & forced-colors */
-	.mtc-accordion summary::-webkit-details-marker {
-		display: none;
-	}
-
-	.mtc-accordion__icon-v {
-		transform-box: fill-box;
-		transform-origin: center;
-	}
-
-	.mtc-accordion details[open] .mtc-accordion__icon-v {
-		opacity: 0;
-		transform: rotate(90deg) scaleY(0);
-	}
-
-	.mtc-accordion details::details-content {
-		interpolate-size: allow-keywords;
-		overflow: clip;
-		contain: layout;
-	}
-
-	.mtc-accordion details:not([open])::details-content {
-		block-size: 0;
-	}
-
-	.mtc-accordion__body :global(p + p) {
-		margin-top: var(--spacing-3);
-	}
-
-	.mtc-accordion__body :global(a) {
-		color: var(--color-brand);
-	}
-
-	@media (prefers-reduced-motion: no-preference) {
-		.mtc-accordion__icon-v {
-			transition:
-				transform 200ms var(--ease-out),
-				opacity 160ms var(--ease-out);
-		}
-
-		.mtc-accordion details::details-content {
-			transition: block-size, content-visibility, display;
-			transition-duration: 250ms;
-			transition-timing-function: var(--ease-out);
-			transition-behavior: allow-discrete;
-		}
-	}
-
-	@media (forced-colors: active) {
-		.mtc-accordion {
-			border-top: 1px solid CanvasText;
-		}
-
-		.mtc-accordion details {
-			border-bottom: 1px solid CanvasText;
-		}
-
-		.mtc-accordion details[open] .mtc-accordion__icon {
-			color: Highlight;
-		}
-	}
-</style>

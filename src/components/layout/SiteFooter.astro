@@ -1,4 +1,5 @@
 ---
+import SiteLogo from "./SiteLogo.astro";
 import type { MenuItem } from "emdash";
 import { getUiCopy, localizePath, type AppLocale } from "@/i18n/index";
 import { buildWhatsappHref } from "@/utils/site-config";
@@ -49,54 +50,68 @@ const waDigits = whatsappNumber.replace(/\D/g, "");
 const whatsappHref = waDigits
 	? buildWhatsappHref(whatsappNumber, whatsappMessage)
 	: localizePath("/contact-us", locale);
+const footerLink =
+	"inline-flex items-center gap-2 text-sm text-[color:var(--on-footer)] no-underline [overflow-wrap:anywhere] [transition:color_var(--transition-fast)] hover:text-[color:var(--on-footer-link-hover)] hover:underline hover:underline-offset-[0.2em] focus-visible:rounded-sharp focus-visible:outline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[color:var(--on-footer)] print:text-ink [&_svg]:size-[15px] [&_svg]:shrink-0";
 ---
 
-<footer class="site-footer">
-	<div class="site-footer__glow" aria-hidden="true"></div>
+<footer class:list={[
+	"border-0 border-t border-solid border-[var(--footer-border)] before:content-[''] before:absolute before:top-0 before:inset-x-0 before:h-px",
+	"before:pointer-events-none before:bg-[linear-gradient(90deg,transparent_6%,var(--footer-highlight-border)_50%,transparent_94%)] print:bg-none",
+	"print:text-ink print:border-border relative overflow-hidden bg-[image:var(--footer-gradient)] text-[color:var(--on-footer)]",
+]}>
+	<div class="left-1/2 -translate-x-1/2 print:hidden absolute top-0 w-[min(100%,_960px)] h-[320px] bg-[image:var(--footer-glow)] pointer-events-none" aria-hidden="true"></div>
 
-	<div class="mtc-wrap site-footer__shell">
-		<div class="site-footer__grid">
-			<div class="site-footer__brand">
+	<div class="mx-auto w-frame relative z-[1]">
+		<div class="border-0 border-b border-solid border-[var(--footer-border)] [@media(max-width:960px)]:grid-cols-2 [@media(max-width:960px)]:gap-8 [@media(max-width:560px)]:!grid-cols-1 grid grid-cols-[minmax(0,_1.75fr)_repeat(3,_minmax(0,_1fr))] gap-10 pt-[clamp(3rem,_5vw,_4.25rem)] pb-[clamp(2rem,_3.5vw,_3rem)]">
+			<div class="[@media(max-width:960px)]:col-span-full">
 				<h2 class="sr-only">{siteTitle}</h2>
-				<a href={homeHref} class="wordmark wordmark--footer">
+				<a href={homeHref} class="focus-visible:outline focus-visible:outline-2 focus-visible:outline-[color:var(--on-footer)] print:text-ink focus-visible:outline-offset-[3px] focus-visible:rounded-sharp hover:no-underline inline-flex items-center gap-[0.7rem] no-underline text-[color:var(--on-footer)]">
 					{
 						siteLogo ? (
-							<img
-								src={siteLogo.url}
-								alt={siteLogo.alt || siteTitle}
-								class="wordmark__logo"
+							<SiteLogo
+								logo={siteLogo}
+								siteTitle={siteTitle}
+								loading="lazy"
+								class="py-[0.45rem] px-[0.9rem] bg-white/[0.96] block h-[48px] w-auto max-w-[240px] rounded-lg shadow-sm object-contain"
 							/>
 						) : (
 							<>
 								{monogram && (
-									<span class="wordmark__crest" aria-hidden="true">
+									<span class="bg-white/[0.14] border border-solid border-[var(--footer-highlight-border)] grid place-items-center shrink-0 w-[2.15rem] h-[2.15rem] rounded-sharp text-[color:var(--on-footer)] font-heading text-[1.125rem] font-semibold leading-none" aria-hidden="true">
 										{monogram}
 									</span>
 								)}
-								<span class="wordmark__text">
-									<span class="wordmark__title">{siteTitle}</span>
-									<span class="wordmark__sub">Hospitality &amp; Spa Bali</span>
+								<span class="grid gap-[0.1rem] leading-[1.1]">
+									<span class="print:text-ink font-heading text-[1.1rem] font-semibold tracking-[-0.01em] text-[color:var(--on-footer)]">{siteTitle}</span>
+									<span class="print:text-ink font-body text-[0.625rem] font-semibold tracking-[0.13em] uppercase text-[color:var(--on-footer-muted)]">Hospitality &amp; Spa Bali</span>
 								</span>
 							</>
 						)
 					}
 				</a>
 
-				{siteTagline && <p class="site-footer__tagline">{siteTagline}</p>}
-				{address && <address class="site-footer__address">{address}</address>}
+				{siteTagline && <p class="mt-3 text-sm leading-[var(--leading-relaxed)] text-[color:var(--on-footer-secondary)] max-w-[34ch]">{siteTagline}</p>}
+				{address && <address class="print:text-ink mt-5 max-w-[38ch] not-italic text-sm leading-[var(--leading-relaxed)] text-[color:var(--on-footer-muted)]">{address}</address>}
 
-				<div class="site-footer__widgets">
+				<div class:list={[
+					"mt-5 max-w-[40ch]",
+					String.raw`[&_.widget-area]:grid [&_.widget-area]:gap-4`,
+					String.raw`[&_.widget\_\_title]:mb-2 [&_.widget\_\_title]:font-body [&_.widget\_\_title]:text-xs [&_.widget\_\_title]:font-semibold [&_.widget\_\_title]:tracking-[0.06em] [&_.widget\_\_title]:uppercase [&_.widget\_\_title]:text-[color:var(--on-footer)] [&_.widget\_\_title]:print:text-ink`,
+					String.raw`[&_.widget\_\_content]:text-sm [&_.widget\_\_content]:leading-[var(--leading-relaxed)] [&_.widget\_\_content]:text-[color:var(--on-footer-muted)] [&_.widget\_\_content]:print:text-ink`,
+					String.raw`[&_.widget\_\_content_a]:text-[color:var(--on-footer)] [&_.widget\_\_content_a]:decoration-white/35 [&_.widget\_\_content_a:hover]:text-[color:var(--on-footer-link-hover)] [&_.widget\_\_content_a:focus-visible]:outline-offset-2 [&_.widget\_\_content_a:focus-visible]:outline [&_.widget\_\_content_a:focus-visible]:outline-2 [&_.widget\_\_content_a:focus-visible]:outline-[color:var(--on-footer)]`,
+					String.raw`[&_.widget\_\_content_ul]:grid [&_.widget\_\_content_ul]:gap-2 [&_.widget\_\_content_ul]:list-none`,
+				]}>
 					<slot name="widgets" />
 				</div>
 			</div>
 
-			<nav class="site-footer__col" aria-labelledby="footer-explore">
-				<h2 id="footer-explore" class="site-footer__heading">{ui.footer.exploreTitle}</h2>
-				<ul class="site-footer__links">
+			<nav aria-labelledby="footer-explore">
+				<h2 id="footer-explore" class="print:text-ink mb-4 font-body text-xs font-semibold tracking-[0.06em] uppercase text-[color:var(--on-footer-muted)]">{ui.footer.exploreTitle}</h2>
+				<ul class="grid gap-3 list-none m-0 p-0">
 					{
 						exploreItems.map((item) => (
 							<li>
-								<a
+								<a class={footerLink}
 									href={localizePath(item.url, locale)}
 									target={item.target || undefined}
 									rel={
@@ -111,7 +126,7 @@ const whatsappHref = waDigits
 						))
 					}
 					<li>
-						<a href="/rss.xml">
+						<a class={footerLink} href="/rss.xml">
 							<svg
 								viewBox="0 0 24 24"
 								fill="none"
@@ -131,16 +146,16 @@ const whatsappHref = waDigits
 				</ul>
 			</nav>
 
-			<nav class="site-footer__col" aria-labelledby="footer-programs">
-				<h2 id="footer-programs" class="site-footer__heading">
+			<nav aria-labelledby="footer-programs">
+				<h2 id="footer-programs" class="print:text-ink mb-4 font-body text-xs font-semibold tracking-[0.06em] uppercase text-[color:var(--on-footer-muted)]">
 					{ui.footer.programsTitle}
 				</h2>
 				{
 					programItems.length > 0 && (
-						<ul class="site-footer__links">
+						<ul class="grid gap-3 list-none m-0 p-0">
 							{programItems.map((item) => (
 								<li>
-									<a
+									<a class={footerLink}
 										href={localizePath(item.url, locale)}
 										target={item.target || undefined}
 										rel={
@@ -158,13 +173,13 @@ const whatsappHref = waDigits
 				}
 			</nav>
 
-			<div class="site-footer__col">
-				<h2 class="site-footer__heading">{ui.footer.contactTitle}</h2>
-				<ul class="site-footer__links">
+			<div>
+				<h2 class="print:text-ink mb-4 font-body text-xs font-semibold tracking-[0.06em] uppercase text-[color:var(--on-footer-muted)]">{ui.footer.contactTitle}</h2>
+				<ul class="grid gap-3 list-none m-0 p-0">
 					{
 						waDigits && (
 							<li>
-								<a href={whatsappHref} target="_blank" rel="noopener noreferrer">
+								<a class={footerLink} href={whatsappHref} target="_blank" rel="noopener noreferrer">
 									WA: {phoneDisplay}
 								</a>
 							</li>
@@ -173,21 +188,21 @@ const whatsappHref = waDigits
 					{
 						email && (
 							<li>
-								<a href={`mailto:${email}`}>{email}</a>
+								<a class={footerLink} href={`mailto:${email}`}>{email}</a>
 							</li>
 						)
 					}
 					{
 						officeHours && (
 							<li>
-								<span class="site-footer__text">{officeHours}</span>
+								<span class="print:text-ink block text-sm text-[color:var(--on-footer-muted)] leading-[var(--leading-normal)]">{officeHours}</span>
 							</li>
 						)
 					}
 					{
 						mapsDirectionsUrl && (
 							<li>
-								<a
+								<a class={footerLink}
 									href={mapsDirectionsUrl}
 									target="_blank"
 									rel="noopener noreferrer"
@@ -201,19 +216,19 @@ const whatsappHref = waDigits
 			</div>
 		</div>
 
-		<div class="site-footer__monument" aria-hidden="true">
-			<span class="site-footer__monument-text">{siteTitle}</span>
+		<div class="print:hidden pt-[clamp(1.5rem,_3vw,_2.75rem)] pb-[clamp(0.75rem,_1.5vw,_1.25rem)] text-center overflow-hidden select-none pointer-events-none" aria-hidden="true">
+			<span class="bg-[linear-gradient(180deg,var(--on-footer-watermark-start),var(--on-footer-watermark-end)_88%)] bg-clip-text block font-body text-[clamp(2.1rem,_8.6vw,_7.6rem)] font-bold leading-[0.92] tracking-[-0.06em] whitespace-nowrap text-transparent">{siteTitle}</span>
 		</div>
 	</div>
 
-	<div class="site-footer__bottom">
-		<div class="mtc-wrap site-footer__bottom-inner">
-			<p class="site-footer__meta">
+	<div class="border-0 border-t border-solid border-[var(--footer-border)] print:bg-transparent print:border-border relative z-[1] bg-[color:var(--footer-bottom-bg)]">
+		<div class="mx-auto w-frame flex flex-wrap items-center justify-between gap-4 py-5">
+			<p class="print:text-ink font-body text-sm font-normal leading-[var(--leading-normal)] text-[color:var(--on-footer-muted)]">
 				{`© ${year} ${copyrightText}`}
 			</p>
-			<div class="site-footer__bottom-links">
-				<a href="/rss.xml" class="site-footer__bottom-link">RSS</a>
-				<a href="#" class="site-footer__bottom-link site-footer__top-link">
+			<div class="print:hidden flex flex-wrap items-center gap-5">
+				<a href="/rss.xml" class="focus-visible:outline focus-visible:outline-2 focus-visible:outline-[color:var(--on-footer)] focus-visible:outline-offset-[2px] focus-visible:rounded-sharp hover:text-[color:var(--on-footer)] hover:no-underline inline-flex items-center gap-[0.35rem] font-body text-sm font-normal leading-[var(--leading-normal)] text-[color:var(--on-footer-muted)] no-underline transition-[color]">RSS</a>
+				<a href="#" class="focus-visible:outline focus-visible:outline-2 focus-visible:outline-[color:var(--on-footer)] focus-visible:outline-offset-[2px] focus-visible:rounded-sharp hover:text-[color:var(--on-footer)] hover:no-underline inline-flex items-center gap-[0.35rem] font-body text-sm font-normal leading-[var(--leading-normal)] text-[color:var(--on-footer-muted)] no-underline transition-[color] [&_svg]:size-3.5 [&_svg]:[transition:translate_var(--transition-fast)] hover:[&_svg]:[translate:0_-2px]">
 					<span>{ui.footer.backToTop}</span>
 					<svg
 						viewBox="0 0 24 24"
@@ -232,381 +247,3 @@ const whatsappHref = waDigits
 		</div>
 	</div>
 </footer>
-
-<style>
-	.site-footer {
-		position: relative;
-		overflow: hidden;
-		background: var(--footer-gradient);
-		color: var(--on-footer);
-		border-top: 1px solid var(--footer-border);
-	}
-
-	/* Luminous top highlight hairline (21st.dev signature elevation) */
-	.site-footer::before {
-		content: "";
-		position: absolute;
-		top: 0;
-		inset-inline: 0;
-		height: 1px;
-		background: linear-gradient(
-			90deg,
-			transparent 6%,
-			var(--footer-highlight-border) 50%,
-			transparent 94%
-		);
-		pointer-events: none;
-	}
-
-	.site-footer__glow {
-		position: absolute;
-		top: 0;
-		left: 50%;
-		translate: -50% 0;
-		width: min(100%, 960px);
-		height: 320px;
-		background: var(--footer-glow);
-		pointer-events: none;
-	}
-
-	.site-footer__shell {
-		position: relative;
-		z-index: 1;
-	}
-
-	/* Main 4-Column Architectural Grid */
-	.site-footer__grid {
-		display: grid;
-		grid-template-columns: minmax(0, 1.75fr) repeat(3, minmax(0, 1fr));
-		gap: var(--spacing-10);
-		padding-block: clamp(3rem, 5vw, 4.25rem) clamp(2rem, 3.5vw, 3rem);
-		border-bottom: 1px solid var(--footer-border);
-	}
-
-	.site-footer__tagline {
-		margin-top: var(--spacing-3);
-		font-size: var(--font-size-sm);
-		line-height: var(--leading-relaxed);
-		color: var(--on-footer-secondary);
-		max-width: 34ch;
-	}
-
-	.wordmark--footer {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.7rem;
-		text-decoration: none;
-		color: var(--on-footer);
-	}
-
-	.wordmark--footer:hover {
-		text-decoration: none;
-	}
-
-	.wordmark--footer:focus-visible {
-		outline: 2px solid var(--on-footer);
-		outline-offset: 3px;
-		border-radius: var(--radius-sharp);
-	}
-
-	.wordmark__logo {
-		display: block;
-		height: 48px;
-		width: auto;
-		max-width: 240px;
-		padding: 0.45rem 0.9rem;
-		border-radius: var(--radius-lg);
-		background: rgb(255 255 255 / 0.96);
-		box-shadow: var(--shadow-sm);
-		object-fit: contain;
-	}
-
-	.wordmark__crest {
-		display: grid;
-		place-items: center;
-		flex-shrink: 0;
-		width: 2.15rem;
-		height: 2.15rem;
-		border-radius: var(--radius-sharp);
-		background: rgb(255 255 255 / 0.14);
-		color: var(--on-footer);
-		border: 1px solid var(--footer-highlight-border);
-		font-family: var(--font-heading);
-		font-size: 1.125rem;
-		font-weight: 600;
-		line-height: 1;
-	}
-
-	.wordmark__text {
-		display: grid;
-		gap: 0.1rem;
-		line-height: 1.1;
-	}
-
-	.wordmark__title {
-		font-family: var(--font-heading);
-		font-size: 1.1rem;
-		font-weight: 600;
-		letter-spacing: -0.01em;
-		color: var(--on-footer);
-	}
-
-	.wordmark__sub {
-		font-family: var(--font-body);
-		font-size: 0.625rem;
-		font-weight: 600;
-		letter-spacing: 0.13em;
-		text-transform: uppercase;
-		color: var(--on-footer-muted);
-	}
-
-	.site-footer__address {
-		margin-top: var(--spacing-5);
-		max-width: 38ch;
-		font-style: normal;
-		font-size: var(--font-size-sm);
-		line-height: var(--leading-relaxed);
-		color: var(--on-footer-muted);
-	}
-
-	.site-footer__widgets {
-		margin-top: var(--spacing-5);
-		max-width: 40ch;
-	}
-
-	.site-footer__widgets :global(.widget-area) {
-		display: grid;
-		gap: var(--spacing-4);
-	}
-
-	.site-footer__widgets :global(.widget__title) {
-		margin-bottom: var(--spacing-2);
-		font-family: var(--font-body);
-		font-size: var(--font-size-xs);
-		font-weight: 600;
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
-		color: var(--on-footer);
-	}
-
-	.site-footer__widgets :global(.widget__content) {
-		font-size: var(--font-size-sm);
-		line-height: var(--leading-relaxed);
-		color: var(--on-footer-muted);
-	}
-
-	.site-footer__widgets :global(.widget__content a) {
-		color: var(--on-footer);
-		text-decoration-color: rgb(255 255 255 / 0.35);
-	}
-
-	.site-footer__widgets :global(.widget__content a:hover) {
-		color: var(--on-footer-link-hover);
-	}
-
-	.site-footer__widgets :global(.widget__content a:focus-visible) {
-		outline: 2px solid var(--on-footer);
-		outline-offset: 2px;
-	}
-
-	.site-footer__widgets :global(.widget__content ul) {
-		display: grid;
-		gap: var(--spacing-2);
-		list-style: none;
-	}
-
-	.site-footer__heading {
-		margin-bottom: var(--spacing-4);
-		font-family: var(--font-body);
-		font-size: var(--font-size-xs);
-		font-weight: 600;
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
-		color: var(--on-footer-muted);
-	}
-
-	.site-footer__links {
-		display: grid;
-		gap: var(--spacing-3);
-		list-style: none;
-		margin: 0;
-		padding: 0;
-	}
-
-	.site-footer__links a {
-		display: inline-flex;
-		align-items: center;
-		gap: var(--spacing-2);
-		font-size: var(--font-size-sm);
-		color: var(--on-footer);
-		text-decoration: none;
-		overflow-wrap: anywhere;
-		transition: color var(--transition-fast);
-	}
-
-	.site-footer__links a:hover {
-		color: var(--on-footer-link-hover);
-		text-decoration: underline;
-		text-underline-offset: 0.2em;
-	}
-
-	.site-footer__links a:focus-visible {
-		outline: 2px solid var(--on-footer);
-		outline-offset: 2px;
-		border-radius: var(--radius-sharp);
-	}
-
-	.site-footer__links svg {
-		width: 15px;
-		height: 15px;
-		flex-shrink: 0;
-	}
-
-	.site-footer__text {
-		font-size: var(--font-size-sm);
-		color: var(--on-footer-muted);
-		line-height: var(--leading-normal);
-	}
-
-	/* Giant Background Wordmark (21st.dev editorial signature) */
-	.site-footer__monument {
-		padding-block: clamp(1.5rem, 3vw, 2.75rem) clamp(0.75rem, 1.5vw, 1.25rem);
-		text-align: center;
-		overflow: hidden;
-		user-select: none;
-		pointer-events: none;
-	}
-
-	.site-footer__monument-text {
-		display: block;
-		font-family: var(--font-body);
-		font-size: clamp(2.1rem, 8.6vw, 7.6rem);
-		font-weight: 700;
-		line-height: 0.92;
-		letter-spacing: -0.06em;
-		white-space: nowrap;
-		background: linear-gradient(
-			180deg,
-			var(--on-footer-watermark-start) 0%,
-			var(--on-footer-watermark-end) 88%
-		);
-		-webkit-background-clip: text;
-		background-clip: text;
-		color: transparent;
-	}
-
-	/* Bottom Utility Bar */
-	.site-footer__bottom {
-		position: relative;
-		z-index: 1;
-		border-top: 1px solid var(--footer-border);
-		background: var(--footer-bottom-bg);
-	}
-
-	.site-footer__bottom-inner {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		justify-content: space-between;
-		gap: var(--spacing-4);
-		padding-block: var(--spacing-5);
-	}
-
-	.site-footer__meta {
-		font-family: var(--font-body);
-		font-size: var(--font-size-sm);
-		font-weight: 400;
-		line-height: var(--leading-normal);
-		color: var(--on-footer-muted);
-	}
-
-	.site-footer__bottom-links {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: var(--spacing-5);
-	}
-
-	.site-footer__bottom-link {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.35rem;
-		font-family: var(--font-body);
-		font-size: var(--font-size-sm);
-		font-weight: 400;
-		line-height: var(--leading-normal);
-		color: var(--on-footer-muted);
-		text-decoration: none;
-		transition: color var(--transition-fast);
-	}
-
-	.site-footer__bottom-link:hover {
-		color: var(--on-footer);
-		text-decoration: none;
-	}
-
-	.site-footer__bottom-link:focus-visible {
-		outline: 2px solid var(--on-footer);
-		outline-offset: 2px;
-		border-radius: var(--radius-sharp);
-	}
-
-	.site-footer__top-link svg {
-		width: 14px;
-		height: 14px;
-		transition: translate var(--transition-fast);
-	}
-
-	.site-footer__top-link:hover svg {
-		translate: 0 -2px;
-	}
-
-	@media (max-width: 960px) {
-		.site-footer__grid {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-			gap: var(--spacing-8);
-		}
-
-		.site-footer__brand {
-			grid-column: 1 / -1;
-		}
-	}
-
-	@media (max-width: 560px) {
-		.site-footer__grid {
-			grid-template-columns: minmax(0, 1fr);
-		}
-	}
-
-	@media print {
-		.site-footer {
-			background: none;
-			color: var(--color-text);
-			border-top: 1px solid var(--color-border);
-		}
-
-		.site-footer__glow,
-		.site-footer__monument,
-		.site-footer__bottom-links {
-			display: none;
-		}
-
-		.wordmark--footer,
-		.wordmark__title,
-		.wordmark__sub,
-		.site-footer__address,
-		.site-footer__heading,
-		.site-footer__links a,
-		.site-footer__text,
-		.site-footer__meta,
-		.site-footer__widgets :global(.widget__title),
-		.site-footer__widgets :global(.widget__content) {
-			color: var(--color-text);
-		}
-
-		.site-footer__bottom {
-			background: none;
-			border-top-color: var(--color-border);
-		}
-	}
-</style>

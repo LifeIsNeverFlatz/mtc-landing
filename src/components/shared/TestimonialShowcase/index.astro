@@ -30,16 +30,16 @@ const formatIndex = (n: number) => String(n + 1).padStart(2, "0");
 {
 	total > 0 && (
 		<div
-			class="tw-grid tw-grid-cols-1 tw-items-center tw-gap-[var(--spacing-10)] tw-py-[var(--spacing-4)] min-[56.25rem]:tw-grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] min-[56.25rem]:tw-gap-[clamp(2.5rem,5vw,5.5rem)]"
+			class="grid grid-cols-1 items-center gap-10 py-4 min-[56.25rem]:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] min-[56.25rem]:gap-[clamp(2.5rem,5vw,5.5rem)]"
 			data-stacked-testimonials
 			data-reveal
 			role={isInteractive ? "region" : undefined}
 			aria-roledescription={isInteractive ? "carousel" : undefined}
 			aria-label={isInteractive ? ariaLabel : undefined}
 		>
-			<div class="tw-grid tw-justify-items-center tw-gap-[var(--spacing-6)] tw-px-[var(--spacing-6)] min-[56.25rem]:tw-px-[var(--spacing-4)]">
+			<div class="grid justify-items-center gap-6 px-6 min-[56.25rem]:px-4">
 				<div
-					class="at-deck tw-relative tw-aspect-[4/5] tw-w-full tw-max-w-[16.5rem] tw-cursor-pointer [perspective:62.5rem] xs:tw-max-w-[19rem] min-[56.25rem]:tw-max-w-[22.5rem]"
+					class="group/deck relative aspect-[4/5] w-full max-w-[16.5rem] cursor-pointer [perspective:62.5rem] xs:max-w-[19rem] min-[56.25rem]:max-w-[22.5rem]"
 					data-at-deck
 				>
 					{testimonials.map((testimonial, index) => {
@@ -54,8 +54,14 @@ const formatIndex = (n: number) => String(n + 1).padStart(2, "0");
 						return (
 							<div
 								class:list={[
-									"at-card tw-absolute tw-inset-0 tw-origin-bottom tw-overflow-hidden tw-rounded-xl tw-border tw-border-solid tw-border-ring tw-bg-surface-mist tw-shadow-lg",
-									index === 0 && "is-active",
+									"group/card absolute inset-0 origin-bottom overflow-hidden rounded-xl border border-solid border-ring bg-surface-mist shadow-lg",
+									"will-change-[transform,opacity] motion-safe:[transition:transform_520ms_cubic-bezier(0.22,1,0.36,1),_opacity_420ms_cubic-bezier(0.22,1,0.36,1),_filter_420ms_ease]",
+									"data-[deck-offset=0]:z-[30] data-[deck-offset=0]:opacity-[1] data-[deck-offset=0]:brightness-[1] data-[deck-offset=0]:[transform:translate3d(0,0,0)_scale(1)_rotate(0deg)]",
+									"data-[deck-offset=1]:z-[20] data-[deck-offset=1]:opacity-[0.86] data-[deck-offset=1]:brightness-[0.92] data-[deck-offset=1]:[transform:translate3d(1.25rem,0.625rem,-2.5rem)_scale(0.94)_rotate(5deg)]",
+									"data-[deck-offset=2]:z-[15] data-[deck-offset=2]:opacity-[0.68] data-[deck-offset=2]:brightness-[0.84] data-[deck-offset=2]:[transform:translate3d(-1.125rem,1rem,-5rem)_scale(0.89)_rotate(-6deg)]",
+									"data-[deck-offset=3]:z-[10] data-[deck-offset=3]:opacity-[0.45] data-[deck-offset=3]:brightness-[0.76] data-[deck-offset=3]:[transform:translate3d(0.875rem,1.375rem,-6.875rem)_scale(0.84)_rotate(3.5deg)]",
+									"data-[deck-offset=4]:z-[5] data-[deck-offset=4]:opacity-[0.25] data-[deck-offset=4]:brightness-[0.7] data-[deck-offset=4]:[transform:translate3d(-0.625rem,1.625rem,-8.125rem)_scale(0.8)_rotate(-3.5deg)]",
+									"motion-safe:group-hover/deck:data-[deck-offset=0]:[transform:translate3d(0,-0.25rem,0)_scale(1.01)]",
 								]}
 								data-at-card
 								data-at-index={index}
@@ -63,7 +69,11 @@ const formatIndex = (n: number) => String(n + 1).padStart(2, "0");
 								aria-hidden={index === 0 ? "false" : "true"}
 							>
 								<div
-									class="at-card__media tw-relative tw-h-full tw-w-full"
+									class:list={[
+										"[&_:is(picture,img)]:block [&_:is(picture,img)]:size-full [&_:is(picture,img)]:max-h-none [&_:is(picture,img)]:max-w-none",
+										"[&_:is(picture,img)]:object-cover [&_:is(picture,img)]:object-top after:pointer-events-none after:content-[''] after:absolute after:inset-0",
+										"after:bg-[linear-gradient(180deg,transparent_55%,rgb(20_19_24/0.52))] relative h-full w-full",
+									]}
 									{...testimonial.edit.photo}
 								>
 									{testimonial.data.photo ? (
@@ -75,7 +85,7 @@ const formatIndex = (n: number) => String(n + 1).padStart(2, "0");
 										/>
 									) : (
 										<div
-											class="tw-absolute tw-inset-0 tw-grid tw-place-items-center tw-font-heading tw-text-[3.5rem] tw-font-medium tw-text-brand"
+											class="absolute inset-0 grid place-items-center font-heading text-[3.5rem] font-medium text-brand"
 											aria-hidden="true"
 										>
 											<span>{initials}</span>
@@ -83,7 +93,12 @@ const formatIndex = (n: number) => String(n + 1).padStart(2, "0");
 									)}
 								</div>
 								{badgeText && (
-									<span class="mtc-mono at-card__pill tw-absolute tw-bottom-[var(--spacing-4)] tw-start-[var(--spacing-4)] tw-z-[2] tw-rounded-full tw-border tw-border-solid tw-border-white/20 tw-bg-[rgb(20_19_24/0.72)] tw-px-[0.75rem] tw-py-[0.35rem] tw-text-[0.68rem] tw-tracking-[var(--tracking-wider)] tw-text-on-charcoal tw-backdrop-blur-[8px]">
+									<span class:list={[
+										"font-mono uppercase tabular-nums opacity-0 translate-y-1.5 group-aria-[hidden=false]/card:opacity-100 group-aria-[hidden=false]/card:translate-y-0",
+										"motion-safe:[transition:opacity_320ms_cubic-bezier(0.22,1,0.36,1),_transform_320ms_cubic-bezier(0.22,1,0.36,1)] absolute bottom-4 start-4 z-[2]",
+										"rounded-full border border-solid border-white/20 bg-[rgb(20_19_24/0.72)] px-[0.75rem] py-[0.35rem] text-[0.68rem] tracking-[var(--tracking-wider)]",
+										"text-on-charcoal backdrop-blur-[8px]",
+									]}>
 										{badgeText}
 									</span>
 								)}
@@ -93,7 +108,7 @@ const formatIndex = (n: number) => String(n + 1).padStart(2, "0");
 				</div>
 				{isInteractive && (
 					<p
-						class="mtc-mono tw-m-0 tw-text-center tw-text-[0.68rem] tw-text-muted"
+						class="font-mono uppercase tracking-wider tabular-nums m-0 text-center text-[0.68rem] text-muted"
 						aria-hidden="true"
 					>
 						{ui.testimonials.deckHint}
@@ -101,20 +116,20 @@ const formatIndex = (n: number) => String(n + 1).padStart(2, "0");
 				)}
 			</div>
 
-			<div class="tw-grid tw-min-w-0 tw-content-center tw-gap-[var(--spacing-6)]">
-				<div class="tw-flex tw-flex-wrap tw-items-center tw-justify-between tw-gap-[var(--spacing-4)] tw-border-0 tw-border-b tw-border-solid tw-border-border tw-pb-[var(--spacing-4)]">
+			<div class="grid min-w-0 content-center gap-6">
+				<div class="flex flex-wrap items-center justify-between gap-4 border-0 border-b border-solid border-border pb-4">
 					<div
-						class="tw-inline-flex tw-items-center tw-gap-[var(--spacing-2)]"
+						class="inline-flex items-center gap-2"
 						role="img"
 						aria-label={ui.testimonials.ratingAriaLabel}
 					>
 						<div
-							class="tw-inline-flex tw-items-center tw-gap-[0.18rem] tw-text-rating"
+							class="inline-flex items-center gap-[0.18rem] text-rating"
 							aria-hidden="true"
 						>
 							{Array.from({ length: 5 }).map(() => (
 								<svg
-									class="tw-block tw-shrink-0"
+									class="block shrink-0"
 									viewBox="0 0 24 24"
 									fill="currentColor"
 									width="16"
@@ -124,26 +139,26 @@ const formatIndex = (n: number) => String(n + 1).padStart(2, "0");
 								</svg>
 							))}
 						</div>
-						<span class="mtc-mono tw-text-muted">5.0 • {ui.testimonials.verifiedAlumni}</span>
+						<span class="font-mono text-xs uppercase tracking-wider tabular-nums text-muted">5.0 • {ui.testimonials.verifiedAlumni}</span>
 					</div>
 
 					<p
-						class="mtc-mono tw-m-0 tw-inline-flex tw-items-baseline tw-gap-[0.3rem] tw-tabular-nums"
+						class="font-mono text-xs uppercase tracking-wider text-muted tabular-nums m-0 inline-flex items-baseline gap-[0.3rem]"
 						aria-live="polite"
 						aria-atomic="true"
 					>
 						<span
-							class="tw-text-[length:var(--font-size-base)] tw-font-semibold tw-text-brand"
+							class="text-base font-semibold text-brand"
 							data-at-current
 						>
 							{formatIndex(0)}
 						</span>
-						<span class="tw-text-muted" aria-hidden="true">/</span>
-						<span class="tw-text-muted">{formatIndex(total - 1)}</span>
+						<span class="text-muted" aria-hidden="true">/</span>
+						<span class="text-muted">{formatIndex(total - 1)}</span>
 					</p>
 				</div>
 
-				<div class="tw-grid">
+				<div class="grid">
 					{testimonials.map((testimonial, index) => {
 						const isActive = index === 0;
 						const panelId = `${idPrefix}-panel-${index}`;
@@ -153,8 +168,11 @@ const formatIndex = (n: number) => String(n + 1).padStart(2, "0");
 							<article
 								id={panelId}
 								class:list={[
-									"at-story tw-col-start-1 tw-row-start-1 tw-grid tw-content-start tw-gap-[var(--spacing-5)]",
-									isActive && "is-active",
+									"invisible pointer-events-none opacity-0 motion-safe:translate-y-3 aria-[hidden=false]:visible aria-[hidden=false]:pointer-events-auto",
+									"aria-[hidden=false]:opacity-100 motion-safe:aria-[hidden=false]:translate-y-0",
+									"motion-safe:[transition:opacity_360ms_cubic-bezier(0.22,1,0.36,1),_transform_360ms_cubic-bezier(0.22,1,0.36,1),_visibility_0s_linear_360ms]",
+									"motion-safe:aria-[hidden=false]:[transition:opacity_420ms_cubic-bezier(0.22,1,0.36,1)_60ms,_transform_420ms_cubic-bezier(0.22,1,0.36,1)_60ms,_visibility_0s_linear_0s]",
+									"col-start-1 row-start-1 grid content-start gap-5",
 								]}
 								role={isInteractive ? "tabpanel" : undefined}
 								aria-labelledby={isInteractive ? tabId : undefined}
@@ -162,17 +180,17 @@ const formatIndex = (n: number) => String(n + 1).padStart(2, "0");
 								data-at-story
 								data-at-index={index}
 							>
-								<header class="tw-grid tw-gap-[var(--spacing-2)]">
+								<header class="grid gap-2">
 									<h3
-										class="mtc-heading tw-text-[clamp(1.65rem,1.35rem+1vw,2.25rem)] tw-leading-[1.15] tw-text-ink"
+										class="break-words text-balance font-heading font-title text-[clamp(1.65rem,1.35rem+1vw,2.25rem)] leading-[1.15] text-ink tracking-[-0.02em]"
 										{...testimonial.edit.alumni_name}
 									>
 										{testimonial.data.alumni_name}
 									</h3>
-									<div class="tw-flex tw-flex-wrap tw-items-center tw-gap-[var(--spacing-2)]">
+									<div class="flex flex-wrap items-center gap-2">
 										{testimonial.data.role_label && (
 											<span
-												class="tw-me-[var(--spacing-1)] tw-text-[length:var(--font-size-sm)] tw-font-medium tw-text-ink-secondary"
+												class="me-1 text-sm font-medium text-ink-secondary"
 												{...testimonial.edit.role_label}
 											>
 												{testimonial.data.role_label}
@@ -194,7 +212,7 @@ const formatIndex = (n: number) => String(n + 1).padStart(2, "0");
 								</header>
 
 								<blockquote
-									class="tw-m-0 tw-max-w-[44ch] tw-border-0 tw-border-s-2 tw-border-solid tw-border-brand tw-ps-[var(--spacing-4)] tw-font-heading tw-text-[clamp(1.15rem,1rem+0.65vw,1.48rem)] tw-font-normal tw-leading-[1.58] tw-tracking-[-0.01em] tw-text-ink xs:tw-ps-[var(--spacing-5)]"
+									class="m-0 max-w-[44ch] border-0 border-s-2 border-solid border-brand ps-4 font-heading text-[clamp(1.15rem,1rem+0.65vw,1.48rem)] font-normal leading-[1.58] tracking-[-0.01em] text-ink xs:ps-5"
 									{...testimonial.edit.quote}
 								>
 									<p>“{testimonial.data.quote}”</p>
@@ -205,19 +223,23 @@ const formatIndex = (n: number) => String(n + 1).padStart(2, "0");
 				</div>
 
 				{isInteractive && (
-					<div class="tw-flex tw-flex-wrap tw-items-center tw-justify-between tw-gap-[var(--spacing-4)] tw-pt-[var(--spacing-3)]">
+					<div class="flex flex-wrap items-center justify-between gap-4 pt-3">
 						<div
-							class="tw-inline-flex tw-items-center tw-gap-[var(--spacing-3)]"
+							class="inline-flex items-center gap-3"
 							aria-label="Navigasi testimoni"
 						>
 							<button
 								type="button"
-								class="tw-inline-grid tw-h-[2.75rem] tw-w-[2.75rem] tw-cursor-pointer tw-place-items-center tw-rounded-full tw-border tw-border-solid tw-border-border-strong tw-bg-surface tw-p-0 tw-text-ink tw-transition-[background-color,border-color,color,transform] tw-duration-150 hover:tw-border-brand hover:tw-bg-brand hover:tw-text-on-brand active:tw-scale-[0.94] motion-reduce:tw-transition-none motion-reduce:active:tw-transform-none"
+								class:list={[
+									"inline-grid h-[2.75rem] w-[2.75rem] cursor-pointer place-items-center rounded-full border border-solid border-border-strong bg-surface p-0",
+									"text-ink transition-[background-color,border-color,color,transform] duration-150 hover:border-brand hover:bg-brand hover:text-on-brand",
+									"active:scale-[0.94] motion-reduce:transition-none motion-reduce:active:transform-none",
+								]}
 								aria-label={ui.testimonials.prevLabel}
 								data-at-prev
 							>
 								<svg
-									class="tw-h-[1.06rem] tw-w-[1.06rem]"
+									class="h-[1.06rem] w-[1.06rem]"
 									viewBox="0 0 24 24"
 									fill="none"
 									stroke="currentColor"
@@ -232,12 +254,16 @@ const formatIndex = (n: number) => String(n + 1).padStart(2, "0");
 							</button>
 							<button
 								type="button"
-								class="tw-inline-grid tw-h-[2.75rem] tw-w-[2.75rem] tw-cursor-pointer tw-place-items-center tw-rounded-full tw-border tw-border-solid tw-border-border-strong tw-bg-surface tw-p-0 tw-text-ink tw-transition-[background-color,border-color,color,transform] tw-duration-150 hover:tw-border-brand hover:tw-bg-brand hover:tw-text-on-brand active:tw-scale-[0.94] motion-reduce:tw-transition-none motion-reduce:active:tw-transform-none"
+								class:list={[
+									"inline-grid h-[2.75rem] w-[2.75rem] cursor-pointer place-items-center rounded-full border border-solid border-border-strong bg-surface p-0",
+									"text-ink transition-[background-color,border-color,color,transform] duration-150 hover:border-brand hover:bg-brand hover:text-on-brand",
+									"active:scale-[0.94] motion-reduce:transition-none motion-reduce:active:transform-none",
+								]}
 								aria-label={ui.testimonials.nextLabel}
 								data-at-next
 							>
 								<svg
-									class="tw-h-[1.06rem] tw-w-[1.06rem]"
+									class="h-[1.06rem] w-[1.06rem]"
 									viewBox="0 0 24 24"
 									fill="none"
 									stroke="currentColor"
@@ -253,7 +279,7 @@ const formatIndex = (n: number) => String(n + 1).padStart(2, "0");
 						</div>
 
 						<div
-							class="tw-inline-flex tw-items-center tw-gap-[0.45rem]"
+							class="inline-flex items-center gap-[0.45rem]"
 							role="tablist"
 							aria-label={ui.testimonials.selectStoryLabel}
 							data-at-dots
@@ -269,8 +295,11 @@ const formatIndex = (n: number) => String(n + 1).padStart(2, "0");
 										id={tabId}
 										role="tab"
 										class:list={[
-											"at-dot tw-h-[0.55rem] tw-w-[0.55rem] tw-cursor-pointer tw-rounded-full tw-border-0 tw-bg-border-strong tw-p-0 hover:tw-bg-ink-secondary focus-visible:tw-outline focus-visible:tw-outline-2 focus-visible:tw-outline-offset-[0.2rem] focus-visible:tw-outline-brand",
-											isActive && "is-active",
+											"aria-selected:w-8 aria-selected:bg-brand forced-colors:aria-selected:bg-[Highlight] forced-colors:aria-selected:outline",
+											"forced-colors:aria-selected:outline-1 forced-colors:aria-selected:outline-[Highlight]",
+											"motion-safe:[transition:width_300ms_cubic-bezier(0.22,1,0.36,1),_background-color_var(--transition-fast)] h-[0.55rem] w-[0.55rem] cursor-pointer",
+											"rounded-full border-0 bg-border-strong p-0 hover:bg-ink-secondary focus-visible:outline focus-visible:outline-2",
+											"focus-visible:outline-offset-[0.2rem] focus-visible:outline-brand",
 										]}
 										aria-selected={isActive ? "true" : "false"}
 										aria-controls={panelId}
@@ -344,20 +373,17 @@ const formatIndex = (n: number) => String(n + 1).padStart(2, "0");
 			cards.forEach((card, i) => {
 				const offset = (i - normalized + total) % total;
 				const active = offset === 0;
-				card.classList.toggle("is-active", active);
 				card.dataset.deckOffset = String(Math.min(offset, 4));
 				card.setAttribute("aria-hidden", active ? "false" : "true");
 			});
 
 			stories.forEach((story, i) => {
 				const active = i === normalized;
-				story.classList.toggle("is-active", active);
 				story.setAttribute("aria-hidden", active ? "false" : "true");
 			});
 
 			dots.forEach((dot, i) => {
 				const active = i === normalized;
-				dot.classList.toggle("is-active", active);
 				dot.setAttribute("aria-selected", active ? "true" : "false");
 				dot.tabIndex = active ? 0 : -1;
 				if (active && focusDot) {
@@ -455,145 +481,3 @@ const formatIndex = (n: number) => String(n + 1).padStart(2, "0");
 
 	document.addEventListener("astro:page-load", initTestimonials);
 </script>
-
-<style>
-	/* Custom 3D stacked card deck ([data-deck-offset]), EmDash <Image /> cover, JS-toggled .is-active crossfades & dot expansion, reduced-motion & forced-colors */
-	.at-card {
-		will-change: transform, opacity;
-		transition:
-			transform 520ms cubic-bezier(0.22, 1, 0.36, 1),
-			opacity 420ms cubic-bezier(0.22, 1, 0.36, 1),
-			filter 420ms ease;
-	}
-
-	.at-card[data-deck-offset="0"] {
-		z-index: 30;
-		opacity: 1;
-		filter: brightness(1);
-		transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
-	}
-
-	.at-deck:hover .at-card[data-deck-offset="0"] {
-		transform: translate3d(0, -0.25rem, 0) scale(1.01) rotate(0deg);
-	}
-
-	.at-card[data-deck-offset="1"] {
-		z-index: 20;
-		opacity: 0.86;
-		filter: brightness(0.92);
-		transform: translate3d(1.25rem, 0.625rem, -2.5rem) scale(0.94) rotate(5deg);
-	}
-
-	.at-card[data-deck-offset="2"] {
-		z-index: 15;
-		opacity: 0.68;
-		filter: brightness(0.84);
-		transform: translate3d(-1.125rem, 1rem, -5rem) scale(0.89) rotate(-6deg);
-	}
-
-	.at-card[data-deck-offset="3"] {
-		z-index: 10;
-		opacity: 0.45;
-		filter: brightness(0.76);
-		transform: translate3d(0.875rem, 1.375rem, -6.875rem) scale(0.84) rotate(3.5deg);
-	}
-
-	.at-card[data-deck-offset="4"] {
-		z-index: 5;
-		opacity: 0.25;
-		filter: brightness(0.7);
-		transform: translate3d(-0.625rem, 1.625rem, -8.125rem) scale(0.8) rotate(-3.5deg);
-	}
-
-	.at-card__media::after {
-		content: "";
-		position: absolute;
-		inset: 0;
-		background: linear-gradient(
-			180deg,
-			transparent 55%,
-			rgb(20 19 24 / 0.52) 100%
-		);
-		pointer-events: none;
-	}
-
-	.at-card__media :global(picture),
-	.at-card__media :global(img) {
-		width: 100%;
-		height: 100%;
-		max-width: none;
-		max-height: none;
-		object-fit: cover;
-		object-position: center top;
-		display: block;
-	}
-
-	.at-card__pill {
-		opacity: 0;
-		transform: translate3d(0, 0.375rem, 0);
-		transition:
-			opacity 320ms cubic-bezier(0.22, 1, 0.36, 1),
-			transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
-	}
-
-	.at-card.is-active .at-card__pill {
-		opacity: 1;
-		transform: translate3d(0, 0, 0);
-	}
-
-	.at-story {
-		opacity: 0;
-		visibility: hidden;
-		pointer-events: none;
-		transform: translate3d(0, 0.75rem, 0);
-		transition:
-			opacity 360ms cubic-bezier(0.22, 1, 0.36, 1),
-			transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
-			visibility 0s linear 360ms;
-	}
-
-	.at-story.is-active {
-		opacity: 1;
-		visibility: visible;
-		pointer-events: auto;
-		transform: translate3d(0, 0, 0);
-		transition:
-			opacity 420ms cubic-bezier(0.22, 1, 0.36, 1) 60ms,
-			transform 420ms cubic-bezier(0.22, 1, 0.36, 1) 60ms,
-			visibility 0s linear 0s;
-	}
-
-	.at-dot {
-		transition:
-			width 300ms cubic-bezier(0.22, 1, 0.36, 1),
-			background-color var(--transition-fast);
-	}
-
-	.at-dot.is-active {
-		width: 2rem;
-		background: var(--color-brand);
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.at-card,
-		.at-card__pill,
-		.at-story,
-		.at-story.is-active,
-		.at-dot {
-			transition: none !important;
-		}
-
-		.at-deck:hover .at-card[data-deck-offset="0"],
-		.at-story,
-		.at-story.is-active {
-			transform: none !important;
-		}
-	}
-
-	@media (forced-colors: active) {
-		.at-dot.is-active {
-			background: Highlight;
-			outline: 1px solid Highlight;
-		}
-	}
-</style>

@@ -78,7 +78,7 @@ export const DEFAULT_SITE_CONFIG_DATA: SiteConfigData = {
 	whatsappDefaultMessage:
 		"Halo MTC Internasional, saya ingin berkonsultasi mengenai program pelatihan vokasi dan pendaftaran.",
 	email: "info@mtcinternasional.com",
-	officeHours: "Senin – Sabtu, 08:00 – 17:00 WITA",
+	officeHours: "Senin – Jumat, 08:00 – 17:00 WITA · Sabtu, 08:00 – 14:00 WITA",
 	registrationUrl: "https://forms.gle/J7xnLrJRk5d6ZJRD9",
 	registrationCtaLabel: "Daftar Online",
 	mapsEmbedUrl:

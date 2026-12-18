@@ -1,4 +1,5 @@
 ---
+import { buttonVariants } from "@/components/ui/buttonVariants";
 import {
 	decodeSlug,
 	getSiteSettingsWithCacheHint,
@@ -69,9 +70,9 @@ const filteredPosts = posts.map((post) => ({
 	description={term.description ||
 		ui.posts.categoryDescriptionFallback(term.label, siteTitle)}
 >
-	<header class="band intro">
-		<div class="frame tw-flex tw-flex-wrap tw-items-end [align-items:last_baseline] tw-justify-between tw-gap-x-[var(--spacing-10)] tw-gap-y-[var(--spacing-5)]">
-			<div class="tw-min-w-0">
+	<header class="band pt-[calc(var(--header-height,5rem)+clamp(2rem,1.5rem+2.5vw,3.25rem))] pb-[clamp(2.5rem,1.75rem+2.5vw,3.5rem)]">
+		<div class="mx-auto w-frame flex flex-wrap items-end [align-items:last_baseline] justify-between gap-x-10 gap-y-5">
+			<div class="min-w-0">
 				<Breadcrumbs
 					items={[
 						{ label: ui.nav.home, href: "/" },
@@ -79,18 +80,18 @@ const filteredPosts = posts.map((post) => ({
 						{ label: ui.posts.categoryLabel },
 					]}
 					tone="light"
-					class="tw-mb-[var(--spacing-4)]"
+					class="mb-4"
 				/>
-				<p class="eyebrow">{ui.posts.categoryLabel}</p>
-				<h1 class="intro__title">{term.label}</h1>
-				<p class="intro__lead">
+				<p class="font-mono text-label font-medium uppercase leading-[var(--leading-snug)] tracking-[var(--tracking-wider)] text-muted">{ui.posts.categoryLabel}</p>
+				<h1 class="mt-4 max-w-[22ch] text-display leading-[1.05]">{term.label}</h1>
+				<p class="mt-5 break-words text-lg leading-[var(--leading-normal)] text-ink-secondary max-w-[60ch]">
 					{term.description || ui.posts.categoryLeadFallback(term.label)}
 				</p>
-				<p class="tw-mt-[var(--spacing-3)] tw-font-mono tw-text-[length:var(--font-size-label)] tw-tracking-[0.06em] tw-uppercase tw-text-muted tw-tabular-nums">
+				<p class="mt-3 font-mono text-label tracking-[0.06em] uppercase text-muted tabular-nums">
 					{ui.posts.articlesShown(filteredPosts.length)}
 				</p>
 			</div>
-			<a href={localizePath("/posts", locale)} class="arrow-link">
+			<a href={localizePath("/posts", locale)} class="inline-flex items-center gap-1 whitespace-nowrap text-sm font-medium text-ink-secondary no-underline transition-colors hover:text-ink [&_svg]:size-[16px] [&_svg]:transition-[translate] hover:[&_svg]:[translate:2px_0] rtl:[&_svg]:[scale:-1_1] rtl:hover:[&_svg]:[translate:-2px_0]">
 				{ui.posts.backToPosts}
 				<svg
 					viewBox="0 0 24 24"
@@ -108,14 +109,15 @@ const filteredPosts = posts.map((post) => ({
 		</div>
 	</header>
 
-	<section class="band section">
-		<div class="frame">
+	<section class="band py-[clamp(2.5rem,1.75rem+2.5vw,4rem)]">
+		<div class="mx-auto w-frame">
 			{
 				filteredPosts.length > 0 ? (
 					<>
-						<div class="post-grid">
-							{filteredPosts.map(({ post, tags }) => (
+						<div class="grid grid-cols-[repeat(auto-fill,minmax(min(100%,300px),1fr))] gap-6">
+							{filteredPosts.map(({ post, tags }, index) => (
 								<PostCard
+									priority={index === 0}
 									locale={locale}
 									post={post}
 									tags={tags.map((t) => ({ slug: t.slug, label: t.label }))}
@@ -129,19 +131,19 @@ const filteredPosts = posts.map((post) => ({
 						/>
 					</>
 				) : (
-					<div class="empty-state">
-						<h2 class="empty-state__title">
+					<div class="mx-auto flex max-w-[420px] flex-col items-center gap-3 py-16 text-center">
+						<h2 class="text-2xl">
 							{cursor ? ui.posts.noArticlesOnPage : ui.posts.noArticlesInCategory}
 						</h2>
-						<p class="empty-state__text">
+						<p class="text-ink-secondary">
 							{cursor
 								? ui.posts.passedEndText
 								: ui.posts.noArticlesInCategoryText(term.label)}
 						</p>
-						<div class="empty-state__actions">
+						<div class="mt-3 flex flex-wrap justify-center gap-3">
 							<a
 								href={localizePath(cursor ? `/category/${term.slug}` : "/posts", locale)}
-								class="btn btn--ghost"
+								class={buttonVariants({ variant: "ghost", size: "pill" })}
 							>
 								{cursor ? ui.pagination.backToFirstPage : ui.posts.backToPosts}
 							</a>

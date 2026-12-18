@@ -2419,7 +2419,7 @@
           "phone_tel": "+6282342496889",
           "whatsapp_number": "6282342496889",
           "email": "info@mtcinternasional.com",
-          "office_hours": "Senin – Sabtu, 08:00 – 17:00 WITA",
+          "office_hours": "Senin – Jumat, 08:00 – 17:00 WITA · Sabtu, 08:00 – 14:00 WITA",
           "registration_url": "https://forms.gle/J7xnLrJRk5d6ZJRD9",
           "registration_cta_label": "Daftar Online",
           "maps_embed_url": "https://maps.google.com/maps?q=MTC%20INTERNASIONAL%20Denpasar&t=m&z=14&output=embed",
@@ -3735,7 +3735,7 @@
                 {
                   "_type": "span",
                   "_key": "fq5s",
-                  "text": "Sangat bisa dan kami anjurkan. Kamu bersama orang tua dapat berkunjung langsung ke kampus MTC Internasional di Jl. Pulau Moyo Gg. Taman Suci, Pedungan, Denpasar Selatan pada jam operasional Senin–Sabtu (08:00–17:00 WITA) untuk melihat fasilitas praktik dan berdiskusi langsung dengan tim kami."
+                  "text": "Sangat bisa dan kami anjurkan. Kamu bersama orang tua dapat berkunjung langsung ke kampus MTC Internasional di Jl. Pulau Moyo Gg. Taman Suci, Pedungan, Denpasar Selatan pada jam operasional Senin–Jumat (08:00–17:00 WITA) dan Sabtu (08:00–14:00 WITA) untuk melihat fasilitas praktik dan berdiskusi langsung dengan tim kami."
                 }
               ]
             }

@@ -4,56 +4,56 @@ import type { PageSectionsHeroBannerBlock } from "@emdash-env";
 import ButtonGroup from "@/components/ui/ButtonGroup.astro";
 
 interface Props {
+	priority: boolean;
 	block: PageSectionsHeroBannerBlock;
 	registrationUrl: string;
 	whatsappNumber: string;
 }
 
-const { block, registrationUrl, whatsappNumber } = Astro.props;
+const { priority, block, registrationUrl, whatsappNumber } = Astro.props;
 
 const buttons = block.buttons ?? [];
 const quickFacts = (block.quick_facts ?? []).slice(0, 4);
 ---
 
 <section
-	class="tw-relative tw-overflow-hidden tw-bg-surface-charcoal-deep tw-text-on-charcoal"
+	class="relative overflow-hidden bg-surface-charcoal-deep text-on-charcoal"
 	aria-labelledby="home-hero-title"
 >
-	<div class="hero__backdrop tw-absolute tw-inset-0 tw-z-0">
+	<div class="[&_:is(picture,img)]:block [&_:is(picture,img)]:size-full [&_:is(picture,img)]:max-h-none [&_:is(picture,img)]:max-w-none [&_:is(picture,img)]:object-cover [&_:is(picture,img)]:object-[center_35%] absolute inset-0 z-0">
 		{
 			block.hero_image ? (
 				<Image
 					image={block.hero_image}
-					priority
+					priority={priority}
 					sizes="100vw"
-					class="hero__img"
 				/>
 			) : (
-				<div class="hero__fallback-bg tw-h-full tw-w-full" aria-hidden="true" />
+				<div class="bg-[image:radial-gradient(ellipse_70%_60%_at_75%_25%,var(--hero-tint),transparent_70%),var(--hero-gradient)] h-full w-full" aria-hidden="true" />
 			)
 		}
-		<div class="hero__scrim tw-absolute tw-inset-0" aria-hidden="true" />
+		<div class="bg-[image:linear-gradient(100deg,rgb(20_19_24_/_0.92)_0%,rgb(20_19_24_/_0.8)_46%,rgb(20_19_24_/_0.45)_100%),linear-gradient(180deg,rgb(20_19_24_/_0.35)_0%,rgb(20_19_24_/_0.15)_45%,rgb(20_19_24_/_0.88)_100%)] absolute inset-0" aria-hidden="true" />
 	</div>
 
-	<div class="mtc-wrap tw-relative tw-z-[1] tw-grid tw-gap-[clamp(2.5rem,4vw,4rem)] tw-pt-[calc(var(--header-height,5rem)+clamp(2.5rem,4.5vw,4.75rem))] tw-pb-[clamp(2rem,3vw,3rem)]">
-		<div class="tw-grid tw-max-w-[44rem] tw-gap-[var(--spacing-5)]">
+	<div class="mx-auto w-frame relative z-[1] grid gap-[clamp(2.5rem,4vw,4rem)] pt-[calc(var(--header-height,5rem)+clamp(2.5rem,4.5vw,4.75rem))] pb-[clamp(2rem,3vw,3rem)]">
+		<div class="grid max-w-[44rem] gap-5">
 			{
 				block.eyebrow && (
-					<p class="mtc-kicker hero__kicker tw-text-on-charcoal-accent">
+					<p class="inline-flex items-center font-body text-label font-semibold uppercase tracking-[0.14em] [.bg-surface-charcoal_&]:text-[color:var(--on-charcoal-link)] motion-safe:[html.reveal-enabled_&]:animate-hero text-on-charcoal-accent">
 						{block.eyebrow}
 					</p>
 				)
 			}
 			<h1
 				id="home-hero-title"
-				class="mtc-heading mtc-h1 hero__title tw-text-on-charcoal"
+				class="break-words text-balance font-heading font-title text-h1 leading-[1.04] tracking-[-0.025em] motion-safe:[html.reveal-enabled_&]:animate-hero [--delay:80ms] text-on-charcoal"
 			>
-				<span class="tw-block">{block.heading}</span>
+				<span class="block">{block.heading}</span>
 				{
 					block.heading_accent && (
 						<>
 							{" "}
-							<em class="tw-block tw-font-normal tw-italic tw-text-on-charcoal-accent-soft">
+							<em class="block font-normal italic text-on-charcoal-accent-soft">
 								{block.heading_accent}
 							</em>
 						</>
@@ -62,7 +62,7 @@ const quickFacts = (block.quick_facts ?? []).slice(0, 4);
 			</h1>
 			{
 				block.description && (
-					<p class="mtc-lead hero__desc tw-max-w-[56ch] tw-text-on-charcoal-secondary">
+					<p class="text-lead leading-[1.65] [.bg-surface-charcoal_&]:text-on-charcoal-muted motion-safe:[html.reveal-enabled_&]:animate-hero [--delay:160ms] max-w-[56ch] text-on-charcoal-secondary">
 						{block.description}
 					</p>
 				)
@@ -70,7 +70,7 @@ const quickFacts = (block.quick_facts ?? []).slice(0, 4);
 
 			{
 				buttons.length > 0 && (
-					<div class="hero__actions tw-flex tw-flex-wrap tw-items-center tw-gap-[var(--spacing-3)] tw-pt-[var(--spacing-2)]">
+					<div class="[&_:is(a,button):focus-visible]:outline [&_:is(a,button):focus-visible]:outline-[0.125rem] [&_:is(a,button):focus-visible]:outline-on-charcoal [&_:is(a,button):focus-visible]:outline-offset-[0.2rem] motion-safe:[html.reveal-enabled_&]:animate-hero [--delay:240ms] flex flex-wrap items-center gap-3 pt-2">
 						<ButtonGroup
 							buttons={buttons}
 							registrationUrl={registrationUrl}
@@ -85,16 +85,21 @@ const quickFacts = (block.quick_facts ?? []).slice(0, 4);
 		{
 			quickFacts.length > 0 && (
 				<dl
-					class="hero__facts tw-m-0 tw-grid tw-border-0 tw-border-t tw-border-solid tw-border-white/20 tw-bg-[rgb(20_19_24/0.52)] tw-backdrop-blur-[8px]"
+					class="max-[35rem]:grid-cols-1 max-[60rem]:grid-cols-2 grid-cols-[repeat(var(--facts-count,4),minmax(0,1fr))] motion-safe:[html.reveal-enabled_&]:animate-facts m-0 grid border-0 border-t border-solid border-white/20 bg-[rgb(20_19_24/0.52)] backdrop-blur-[8px]"
 					style={`--facts-count: ${quickFacts.length}`}
 					aria-label="Ringkasan fakta MTC Internasional"
 				>
 					{quickFacts.map((fact) => (
-						<div class="hero__fact tw-flex tw-flex-col-reverse tw-justify-between tw-gap-[var(--spacing-2)] tw-p-[var(--spacing-5)] max-[35rem]:tw-p-[var(--spacing-4)]">
-							<dt class="tw-text-[length:var(--font-size-xs)] tw-leading-[1.45] tw-text-on-charcoal-muted">
+						<div class:list={[
+							"border-0 border-solid border-white/[0.14] max-[35rem]:border-b max-[35rem]:last:!border-b-0 border-e max-[35rem]:border-e-0",
+							"last:border-e-0 max-[60rem]:even:border-e-0 max-[60rem]:[&:nth-child(-n+2)]:border-b",
+							"motion-safe:[html.reveal-enabled_&]:animate-hero first:[--delay:300ms] [&:nth-child(2)]:[--delay:360ms] [&:nth-child(3)]:[--delay:420ms]",
+							"[&:nth-child(4)]:[--delay:480ms] flex flex-col-reverse justify-between gap-2 p-5 max-[35rem]:p-4",
+						]}>
+							<dt class="text-xs leading-[1.45] text-on-charcoal-muted">
 								{fact.label}
 							</dt>
-							<dd class="tw-m-0 tw-font-heading tw-text-[clamp(1.35rem,1.1rem+0.8vw,1.85rem)] tw-font-medium tw-leading-[1.1] tw-tabular-nums tw-text-on-charcoal">
+							<dd class="m-0 font-heading text-[clamp(1.35rem,1.1rem+0.8vw,1.85rem)] font-medium leading-[1.1] tabular-nums text-on-charcoal">
 								{fact.value}
 							</dd>
 						</div>
@@ -104,171 +109,3 @@ const quickFacts = (block.quick_facts ?? []).slice(0, 4);
 		}
 	</div>
 </section>
-
-<style>
-	/* Custom EmDash <Image /> cover sizing, layered scrims, dynamic --facts-count grid & entrance keyframes */
-	.hero__backdrop :global(.hero__img),
-	.hero__backdrop :global(picture),
-	.hero__backdrop :global(img) {
-		width: 100%;
-		height: 100%;
-		max-width: none;
-		max-height: none;
-		object-fit: cover;
-		object-position: center 35%;
-		display: block;
-	}
-
-	.hero__fallback-bg {
-		background:
-			radial-gradient(
-				ellipse 70% 60% at 75% 25%,
-				var(--hero-tint),
-				transparent 70%
-			),
-			var(--hero-gradient);
-	}
-
-	.hero__scrim {
-		background:
-			linear-gradient(
-				100deg,
-				rgb(20 19 24 / 0.92) 0%,
-				rgb(20 19 24 / 0.8) 46%,
-				rgb(20 19 24 / 0.45) 100%
-			),
-			linear-gradient(
-				180deg,
-				rgb(20 19 24 / 0.35) 0%,
-				rgb(20 19 24 / 0.15) 45%,
-				rgb(20 19 24 / 0.88) 100%
-			);
-	}
-
-	.hero__actions :global(a:focus-visible),
-	.hero__actions :global(button:focus-visible) {
-		outline: 0.125rem solid var(--on-charcoal);
-		outline-offset: 0.2rem;
-	}
-
-	.hero__facts {
-		grid-template-columns: repeat(var(--facts-count, 4), minmax(0, 1fr));
-	}
-
-	.hero__fact {
-		border-inline-end: 1px solid rgb(255 255 255 / 0.14);
-	}
-
-	.hero__fact:last-child {
-		border-inline-end: 0;
-	}
-
-	@media (max-width: 60rem) {
-		.hero__facts {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
-
-		.hero__fact:nth-child(2n) {
-			border-inline-end: 0;
-		}
-
-		.hero__fact:nth-child(-n + 2) {
-			border-bottom: 1px solid rgb(255 255 255 / 0.14);
-		}
-	}
-
-	@media (max-width: 35rem) {
-		.hero__facts {
-			grid-template-columns: minmax(0, 1fr);
-		}
-
-		.hero__fact {
-			border-inline-end: 0;
-			border-bottom: 1px solid rgb(255 255 255 / 0.14);
-		}
-
-		.hero__fact:last-child {
-			border-bottom: 0;
-		}
-	}
-
-	@keyframes hero-enter {
-		from {
-			opacity: 0;
-			transform: translate3d(0, 1rem, 0);
-		}
-		to {
-			opacity: 1;
-			transform: translate3d(0, 0, 0);
-		}
-	}
-
-	@keyframes hero-facts-fade {
-		from {
-			opacity: 0;
-		}
-		to {
-			opacity: 1;
-		}
-	}
-
-	@media (prefers-reduced-motion: no-preference) {
-		:global(html.mtc-anim) .hero__kicker,
-		:global(html.mtc-anim) .hero__title,
-		:global(html.mtc-anim) .hero__desc,
-		:global(html.mtc-anim) .hero__actions,
-		:global(html.mtc-anim) .hero__fact {
-			animation: hero-enter 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
-			animation-delay: var(--hero-delay, 0ms);
-		}
-
-		:global(html.mtc-anim) .hero__facts {
-			animation: hero-facts-fade 480ms cubic-bezier(0.22, 1, 0.36, 1) 300ms both;
-		}
-
-		:global(html.mtc-anim) .hero__kicker {
-			--hero-delay: 0ms;
-		}
-
-		:global(html.mtc-anim) .hero__title {
-			--hero-delay: 80ms;
-		}
-
-		:global(html.mtc-anim) .hero__desc {
-			--hero-delay: 160ms;
-		}
-
-		:global(html.mtc-anim) .hero__actions {
-			--hero-delay: 240ms;
-		}
-
-		:global(html.mtc-anim) .hero__fact:nth-child(1) {
-			--hero-delay: 300ms;
-		}
-
-		:global(html.mtc-anim) .hero__fact:nth-child(2) {
-			--hero-delay: 360ms;
-		}
-
-		:global(html.mtc-anim) .hero__fact:nth-child(3) {
-			--hero-delay: 420ms;
-		}
-
-		:global(html.mtc-anim) .hero__fact:nth-child(4) {
-			--hero-delay: 480ms;
-		}
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.hero__kicker,
-		.hero__title,
-		.hero__desc,
-		.hero__actions,
-		.hero__facts,
-		.hero__fact {
-			opacity: 1 !important;
-			transform: none !important;
-			animation: none !important;
-		}
-	}
-</style>

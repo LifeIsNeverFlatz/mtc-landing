@@ -1,4 +1,5 @@
 ---
+import { cardClass } from "@/components/ui/cardStyles";
 import { Image } from "emdash/ui";
 import type { PageSectionsPartnerShowcaseBlock } from "@emdash-env";
 import Band from "@/components/ui/Band.astro";
@@ -61,15 +62,15 @@ const groupedPartners = GROUPED_CATEGORIES.map((category) => ({
 const isGroupedMode = mode === "grouped";
 const sectionSurfaceClass =
 	surface === "grey"
-		? "mtc-section--grey"
+		? "bg-surface-grey text-ink"
 		: surface === "mist"
-			? "mtc-section--mist"
-			: "";
+			? "bg-surface-mist"
+			: "bg-surface";
 ---
 
 {
 	isGroupedMode ? (
-		<Band id="kemitraan" surface={surface} labelledBy="partners-heading" class="tw-overflow-x-clip">
+		<Band id="kemitraan" surface={surface} labelledBy="partners-heading" class="overflow-x-clip">
 				<SectionHeader
 					kicker={block.eyebrow}
 					title={block.heading}
@@ -90,37 +91,37 @@ const sectionSurfaceClass =
 				</SectionHeader>
 
 				{groupedPartners.length > 0 ? (
-					<div class="tw-grid tw-gap-[var(--spacing-10)]">
+					<div class="grid gap-10">
 						{groupedPartners.map((group) => (
 							<section
-								class="tw-grid tw-gap-[var(--spacing-5)] tw-border-0 tw-border-t tw-border-solid tw-border-border tw-pt-[var(--spacing-6)] first:tw-border-t-0 first:tw-pt-0"
+								class="grid gap-5 border-0 border-t border-solid border-border pt-6 first:border-t-0 first:pt-0"
 								aria-labelledby={`partner-group-${group.type}`}
 							>
 								<div
-									class="tw-flex tw-flex-wrap tw-items-baseline tw-gap-[var(--spacing-3)]"
+									class="flex flex-wrap items-baseline gap-3"
 									data-reveal
 								>
 									<h3
 										id={`partner-group-${group.type}`}
-										class="mtc-heading mtc-h3 tw-m-0 tw-text-ink"
+										class="break-words text-balance font-heading font-title text-h3 leading-[1.22] tracking-[-0.02em] m-0 text-ink"
 									>
 										{group.title}
 									</h3>
-									<span class="tw-ms-auto tw-text-[length:var(--font-size-xs)] tw-font-medium tw-tabular-nums tw-text-muted">
+									<span class="ms-auto text-xs font-medium tabular-nums text-muted">
 										{ui.partners.countLabel(group.items.length)}
 									</span>
 								</div>
 
 								{group.type === "industry" ? (
-									<ul class="mtc-grid-4 tw-m-0 tw-list-none tw-p-0">
+									<ul class="grid grid-cols-4 gap-4 [@media(max-width:1024px)]:grid-cols-2 m-0 list-none p-0">
 										{group.items.map((partner) => (
 											<li
-												class="tw-grid tw-content-between tw-gap-[var(--spacing-3)] tw-rounded-xl tw-border tw-border-solid tw-border-border tw-bg-surface tw-p-[var(--spacing-4)] tw-shadow-card tw-transition-[transform,box-shadow,border-color] tw-duration-[220ms] tw-ease-out hover:tw--translate-y-[0.125rem] hover:tw-border-surface-mist-border hover:tw-shadow-card-hover motion-reduce:tw-transition-none motion-reduce:hover:tw-transform-none"
+												class="grid content-between gap-3 rounded-xl border border-solid border-border bg-surface p-4 shadow-card transition-[transform,box-shadow,border-color] duration-[220ms] ease-out hover:-translate-y-[0.125rem] hover:border-surface-mist-border hover:shadow-card-hover motion-reduce:transition-none motion-reduce:hover:transform-none"
 												data-reveal
 											>
 												{partner.data.logo ? (
 													<div
-														class="industry-group-card__logo tw-flex tw-h-[3.75rem] tw-items-center tw-justify-center tw-rounded-lg tw-border tw-border-solid tw-border-border-subtle tw-bg-logo-plate tw-px-[var(--spacing-3)] tw-py-[var(--spacing-2)]"
+														class="[&_img]:w-auto [&_img]:h-full [&_img]:max-w-full [&_img]:max-h-11 [&_img]:object-contain flex h-[3.75rem] items-center justify-center rounded-lg border border-solid border-border-subtle bg-logo-plate px-3 py-2"
 														{...partner.edit.logo}
 													>
 														<Image
@@ -129,21 +130,21 @@ const sectionSurfaceClass =
 														/>
 													</div>
 												) : (
-													<div class="tw-flex tw-h-[3.75rem] tw-items-center tw-justify-center tw-rounded-lg tw-border tw-border-solid tw-border-border-subtle tw-bg-surface-mist tw-px-[var(--spacing-3)] tw-py-[var(--spacing-2)]">
-														<span class="mtc-mono">
+													<div class="flex h-[3.75rem] items-center justify-center rounded-lg border border-solid border-border-subtle bg-surface-mist px-3 py-2">
+														<span class="font-mono text-xs uppercase tracking-wider text-muted tabular-nums">
 															{partner.data.name.slice(0, 3)}
 														</span>
 													</div>
 												)}
-												<div class="tw-grid tw-gap-[0.2rem]">
+												<div class="grid gap-[0.2rem]">
 													<span
-														class="tw-text-[length:var(--font-size-sm)] tw-font-semibold tw-text-ink"
+														class="text-sm font-semibold text-ink"
 														{...partner.edit.name}
 													>
 														{partner.data.name}
 													</span>
 													{partner.data.country && (
-														<span class="mtc-mono tw-text-[0.68rem] tw-text-muted">
+														<span class="font-mono uppercase tracking-wider tabular-nums text-[0.68rem] text-muted">
 															{partner.data.country}
 														</span>
 													)}
@@ -152,16 +153,26 @@ const sectionSurfaceClass =
 										))}
 									</ul>
 								) : (
-									<div class="mtc-grid-2">
+									<div class="grid grid-cols-2 gap-6 [@media(max-width:680px)]:grid-cols-1">
 										{group.items.map((partner) => (
 											<article
-												class="partner-card tw-group tw-relative tw-grid tw-content-start tw-gap-[var(--spacing-3)] tw-overflow-hidden tw-rounded-xl tw-border tw-border-solid tw-border-border tw-bg-surface tw-p-[var(--spacing-6)] tw-shadow-card tw-transition-[transform,box-shadow,border-color] tw-duration-[240ms] tw-ease-out hover:tw--translate-y-0.5 hover:tw-border-surface-mist-border hover:tw-shadow-card-hover motion-reduce:tw-transition-none motion-reduce:hover:tw-transform-none"
+												class:list={[
+													"before:pointer-events-none before:content-[''] before:absolute before:inset-0",
+													"before:bg-[linear-gradient(180deg,var(--surface-mist),transparent_72%)] before:opacity-0 motion-safe:before:transition-opacity",
+													"before:duration-[240ms] before:ease-[ease] hover:before:opacity-100 group relative grid content-start gap-3 overflow-hidden rounded-xl border",
+													"border-solid border-border bg-surface p-6 shadow-card transition-[transform,box-shadow,border-color] duration-[240ms] ease-out",
+													"hover:-translate-y-0.5 hover:border-surface-mist-border hover:shadow-card-hover motion-reduce:transition-none motion-reduce:hover:transform-none",
+												]}
 												data-reveal
 											>
-												<div class="tw-relative tw-z-[1] tw-grid tw-justify-items-start tw-gap-[var(--spacing-3)]">
+												<div class="relative z-[1] grid justify-items-start gap-3">
 													{partner.data.logo ? (
 														<div
-															class="partner-card__logo tw-flex tw-h-[3.5rem] tw-w-[6rem] tw-shrink-0 tw-items-center tw-justify-center tw-overflow-hidden tw-rounded-lg tw-border tw-border-solid tw-border-border tw-bg-logo-plate tw-px-[0.75rem] tw-py-[0.45rem] tw-transition-colors tw-duration-[220ms] tw-ease-out group-hover:tw-border-surface-mist-border motion-reduce:tw-transition-none"
+															class:list={[
+																"[&_img]:size-full [&_img]:max-w-none [&_img]:max-h-none [&_img]:object-contain flex h-[3.5rem] w-[6rem] shrink-0 items-center justify-center",
+																"overflow-hidden rounded-lg border border-solid border-border bg-logo-plate px-[0.75rem] py-[0.45rem] transition-colors duration-[220ms] ease-out",
+																"group-hover:border-surface-mist-border motion-reduce:transition-none",
+															]}
 															{...partner.edit.logo}
 														>
 															<Image
@@ -170,20 +181,20 @@ const sectionSurfaceClass =
 															/>
 														</div>
 													) : (
-														<div class="tw-flex tw-h-[3.5rem] tw-w-[6rem] tw-shrink-0 tw-items-center tw-justify-center tw-overflow-hidden tw-rounded-lg tw-border tw-border-solid tw-border-border tw-bg-surface-mist tw-px-[0.75rem] tw-py-[0.45rem] tw-text-brand tw-transition-colors tw-duration-[220ms] tw-ease-out group-hover:tw-border-surface-mist-border motion-reduce:tw-transition-none">
-															<span class="mtc-mono">
+														<div class="flex h-[3.5rem] w-[6rem] shrink-0 items-center justify-center overflow-hidden rounded-lg border border-solid border-border bg-surface-mist px-[0.75rem] py-[0.45rem] text-brand transition-colors duration-[220ms] ease-out group-hover:border-surface-mist-border motion-reduce:transition-none">
+															<span class="font-mono text-xs uppercase tracking-wider text-muted tabular-nums">
 																{partner.data.name.slice(0, 3)}
 															</span>
 														</div>
 													)}
-													<p class="tw-relative tw-z-[1] tw-m-0 tw-flex tw-flex-wrap tw-items-center tw-gap-x-[0.4rem] tw-gap-y-[0.15rem] tw-text-[length:var(--font-size-xs)] tw-leading-[1.4]">
-														<span class="tw-font-semibold tw-uppercase tw-tracking-[0.04em] tw-text-brand">
+													<p class="relative z-[1] m-0 flex flex-wrap items-center gap-x-[0.4rem] gap-y-[0.15rem] text-xs leading-[1.4]">
+														<span class="font-semibold uppercase tracking-[0.04em] text-brand">
 															{PARTNER_TYPE_LABELS[partner.data.partner_type]}
 														</span>
 														{partner.data.country && (
 															<>
-																<span class="tw-text-border-strong" aria-hidden="true">·</span>
-																<span class="tw-font-medium tw-text-muted">
+																<span class="text-border-strong" aria-hidden="true">·</span>
+																<span class="font-medium text-muted">
 																	{partner.data.country}
 																</span>
 															</>
@@ -192,7 +203,7 @@ const sectionSurfaceClass =
 												</div>
 
 												<h4
-													class="mtc-heading mtc-h3 tw-relative tw-z-[1] tw-m-0 tw-text-[length:var(--font-size-lg)] tw-text-ink tw-transition-colors tw-duration-[220ms] tw-ease-out group-hover:tw-text-brand motion-reduce:tw-transition-none"
+													class="break-words text-balance font-heading font-title leading-[1.22] tracking-[-0.02em] relative z-[1] m-0 text-lg text-ink transition-colors duration-[220ms] ease-out group-hover:text-brand motion-reduce:transition-none"
 													{...partner.edit.name}
 												>
 													{partner.data.website_url ? (
@@ -200,11 +211,11 @@ const sectionSurfaceClass =
 															href={partner.data.website_url}
 															target="_blank"
 															rel="noopener noreferrer"
-															class="tw-inline-flex tw-items-center tw-gap-[0.35rem] tw-text-inherit tw-no-underline hover:tw-text-brand"
+															class="inline-flex items-center gap-[0.35rem] text-inherit no-underline hover:text-brand"
 														>
 															<span>{partner.data.name}</span>
 															<svg
-																class="tw-h-[0.95rem] tw-w-[0.95rem] tw-shrink-0 tw-text-muted tw-transition-[transform,color] tw-duration-200 tw-ease-out group-hover:tw-translate-x-[0.125rem] group-hover:tw--translate-y-[0.125rem] group-hover:tw-text-brand motion-reduce:tw-transition-none motion-reduce:group-hover:tw-transform-none"
+																class="h-[0.95rem] w-[0.95rem] shrink-0 text-muted transition-[transform,color] duration-200 ease-out group-hover:translate-x-[0.125rem] group-hover:-translate-y-[0.125rem] group-hover:text-brand motion-reduce:transition-none motion-reduce:group-hover:transform-none"
 																viewBox="0 0 24 24"
 																fill="none"
 																stroke="currentColor"
@@ -224,7 +235,7 @@ const sectionSurfaceClass =
 
 												{partner.data.summary && (
 													<p
-														class="tw-relative tw-z-[1] tw-m-0 tw-text-[length:var(--font-size-sm)] tw-leading-[var(--leading-relaxed)] tw-text-ink-secondary"
+														class="relative z-[1] m-0 text-sm leading-[var(--leading-relaxed)] text-ink-secondary"
 														{...partner.edit.summary}
 													>
 														{partner.data.summary}
@@ -238,8 +249,8 @@ const sectionSurfaceClass =
 						))}
 					</div>
 				) : (
-					<div class="mtc-card tw-rounded-xl tw-p-[var(--spacing-6)]">
-						<p class="tw-m-0 tw-text-[length:var(--font-size-sm)] tw-leading-[var(--leading-relaxed)] tw-text-ink-secondary">
+					<div class:list={[cardClass, "rounded-xl p-6"]}>
+						<p class="m-0 text-sm leading-[var(--leading-relaxed)] text-ink-secondary">
 							{ui.partners.empty}
 						</p>
 					</div>
@@ -249,19 +260,19 @@ const sectionSurfaceClass =
 		<section
 			id="kemitraan"
 			aria-labelledby="partners-heading"
-			class:list={["mtc-section", sectionSurfaceClass, "tw-overflow-x-clip"]}
+			class:list={["relative py-section text-ink", sectionSurfaceClass, "overflow-x-clip"]}
 		>
-			<div class="mtc-wrap">
-				<div class="tw-grid tw-grid-cols-1 tw-items-start tw-gap-[clamp(2rem,4vw,4rem)] min-[60rem]:tw-grid-cols-[minmax(0,0.9fr)_minmax(0,1.35fr)]">
-					<div class="tw-grid tw-gap-[var(--spacing-4)]" data-reveal>
-						{block.eyebrow && <p class="mtc-kicker">{block.eyebrow}</p>}
-						<h2 id="partners-heading" class="mtc-heading mtc-h2">
+			<div class="mx-auto w-frame">
+				<div class="grid grid-cols-1 items-start gap-[clamp(2rem,4vw,4rem)] min-[60rem]:grid-cols-[minmax(0,0.9fr)_minmax(0,1.35fr)]">
+					<div class="grid gap-4" data-reveal>
+						{block.eyebrow && <p class="inline-flex items-center font-body text-label font-semibold uppercase tracking-[0.14em] text-brand [.bg-surface-charcoal_&]:text-[color:var(--on-charcoal-link)]">{block.eyebrow}</p>}
+						<h2 id="partners-heading" class="break-words text-balance font-heading font-title text-h2 leading-[1.12] tracking-[-0.02em]">
 							{block.heading}
 						</h2>
-						{block.intro && <p class="mtc-lead">{block.intro}</p>}
+						{block.intro && <p class="max-w-[58ch] text-lead leading-[1.65] text-ink-secondary [.bg-surface-charcoal_&]:text-on-charcoal-muted">{block.intro}</p>}
 						{
 							block.buttons && block.buttons.length > 0 && (
-								<div class="tw-pt-[var(--spacing-2)]">
+								<div class="pt-2">
 									<ButtonGroup
 										buttons={block.buttons}
 										registrationUrl={siteConfig?.registrationUrl}
@@ -276,19 +287,29 @@ const sectionSurfaceClass =
 					<div>
 						{
 							primaryPartners.length > 0 ? (
-								<div class="mtc-grid-2">
+								<div class="grid grid-cols-2 gap-6 [@media(max-width:680px)]:grid-cols-1">
 									{primaryPartners.map((partner) => {
 										const typeLabel =
 											PARTNER_TYPE_LABELS[partner.data.partner_type] ?? ui.partners.partnerFallback;
 										return (
 											<article
-												class="partner-card tw-group tw-relative tw-grid tw-content-start tw-gap-[var(--spacing-3)] tw-overflow-hidden tw-rounded-xl tw-border tw-border-solid tw-border-border tw-bg-surface tw-p-[var(--spacing-6)] tw-shadow-card tw-transition-[transform,box-shadow,border-color] tw-duration-[240ms] tw-ease-out hover:tw--translate-y-0.5 hover:tw-border-surface-mist-border hover:tw-shadow-card-hover motion-reduce:tw-transition-none motion-reduce:hover:tw-transform-none"
+												class:list={[
+													"before:pointer-events-none before:content-[''] before:absolute before:inset-0",
+													"before:bg-[linear-gradient(180deg,var(--surface-mist),transparent_72%)] before:opacity-0 motion-safe:before:transition-opacity",
+													"before:duration-[240ms] before:ease-[ease] hover:before:opacity-100 group relative grid content-start gap-3 overflow-hidden rounded-xl border",
+													"border-solid border-border bg-surface p-6 shadow-card transition-[transform,box-shadow,border-color] duration-[240ms] ease-out",
+													"hover:-translate-y-0.5 hover:border-surface-mist-border hover:shadow-card-hover motion-reduce:transition-none motion-reduce:hover:transform-none",
+												]}
 												data-reveal
 											>
-												<div class="tw-relative tw-z-[1] tw-grid tw-justify-items-start tw-gap-[var(--spacing-3)]">
+												<div class="relative z-[1] grid justify-items-start gap-3">
 													{partner.data.logo ? (
 														<div
-															class="partner-card__logo tw-flex tw-h-[3.5rem] tw-w-[6rem] tw-shrink-0 tw-items-center tw-justify-center tw-overflow-hidden tw-rounded-lg tw-border tw-border-solid tw-border-border tw-bg-logo-plate tw-px-[0.75rem] tw-py-[0.45rem] tw-transition-colors tw-duration-[220ms] tw-ease-out group-hover:tw-border-surface-mist-border motion-reduce:tw-transition-none"
+															class:list={[
+																"[&_img]:size-full [&_img]:max-w-none [&_img]:max-h-none [&_img]:object-contain flex h-[3.5rem] w-[6rem] shrink-0 items-center justify-center",
+																"overflow-hidden rounded-lg border border-solid border-border bg-logo-plate px-[0.75rem] py-[0.45rem] transition-colors duration-[220ms] ease-out",
+																"group-hover:border-surface-mist-border motion-reduce:transition-none",
+															]}
 															{...partner.edit.logo}
 														>
 															<Image
@@ -297,18 +318,18 @@ const sectionSurfaceClass =
 															/>
 														</div>
 													) : (
-														<div class="tw-flex tw-h-[3.5rem] tw-w-[6rem] tw-shrink-0 tw-items-center tw-justify-center tw-overflow-hidden tw-rounded-lg tw-border tw-border-solid tw-border-border tw-bg-surface-mist tw-px-[0.75rem] tw-py-[0.45rem] tw-text-brand tw-transition-colors tw-duration-[220ms] tw-ease-out group-hover:tw-border-surface-mist-border motion-reduce:tw-transition-none">
-															<span class="mtc-mono">{partner.data.name.slice(0, 3)}</span>
+														<div class="flex h-[3.5rem] w-[6rem] shrink-0 items-center justify-center overflow-hidden rounded-lg border border-solid border-border bg-surface-mist px-[0.75rem] py-[0.45rem] text-brand transition-colors duration-[220ms] ease-out group-hover:border-surface-mist-border motion-reduce:transition-none">
+															<span class="font-mono text-xs uppercase tracking-wider text-muted tabular-nums">{partner.data.name.slice(0, 3)}</span>
 														</div>
 													)}
-													<p class="tw-relative tw-z-[1] tw-m-0 tw-flex tw-flex-wrap tw-items-center tw-gap-x-[0.4rem] tw-gap-y-[0.15rem] tw-text-[length:var(--font-size-xs)] tw-leading-[1.4]">
-														<span class="tw-font-semibold tw-uppercase tw-tracking-[0.04em] tw-text-brand">
+													<p class="relative z-[1] m-0 flex flex-wrap items-center gap-x-[0.4rem] gap-y-[0.15rem] text-xs leading-[1.4]">
+														<span class="font-semibold uppercase tracking-[0.04em] text-brand">
 															{typeLabel}
 														</span>
 														{partner.data.country && (
 															<>
-																<span class="tw-text-border-strong" aria-hidden="true">·</span>
-																<span class="tw-font-medium tw-text-muted">
+																<span class="text-border-strong" aria-hidden="true">·</span>
+																<span class="font-medium text-muted">
 																	{partner.data.country}
 																</span>
 															</>
@@ -317,7 +338,7 @@ const sectionSurfaceClass =
 												</div>
 
 												<h3
-													class="mtc-heading mtc-h3 tw-relative tw-z-[1] tw-m-0 tw-text-[length:var(--font-size-lg)] tw-text-ink tw-transition-colors tw-duration-[220ms] tw-ease-out group-hover:tw-text-brand motion-reduce:tw-transition-none"
+													class="break-words text-balance font-heading font-title leading-[1.22] tracking-[-0.02em] relative z-[1] m-0 text-lg text-ink transition-colors duration-[220ms] ease-out group-hover:text-brand motion-reduce:transition-none"
 													{...partner.edit.name}
 												>
 													{partner.data.website_url ? (
@@ -325,11 +346,11 @@ const sectionSurfaceClass =
 															href={partner.data.website_url}
 															target="_blank"
 															rel="noopener noreferrer"
-															class="tw-inline-flex tw-items-center tw-gap-[0.35rem] tw-text-inherit tw-no-underline hover:tw-text-brand"
+															class="inline-flex items-center gap-[0.35rem] text-inherit no-underline hover:text-brand"
 														>
 															<span>{partner.data.name}</span>
 															<svg
-																class="tw-h-[0.95rem] tw-w-[0.95rem] tw-shrink-0 tw-text-muted tw-transition-[transform,color] tw-duration-200 tw-ease-out group-hover:tw-translate-x-[0.125rem] group-hover:tw--translate-y-[0.125rem] group-hover:tw-text-brand motion-reduce:tw-transition-none motion-reduce:group-hover:tw-transform-none"
+																class="h-[0.95rem] w-[0.95rem] shrink-0 text-muted transition-[transform,color] duration-200 ease-out group-hover:translate-x-[0.125rem] group-hover:-translate-y-[0.125rem] group-hover:text-brand motion-reduce:transition-none motion-reduce:group-hover:transform-none"
 																viewBox="0 0 24 24"
 																fill="none"
 																stroke="currentColor"
@@ -349,7 +370,7 @@ const sectionSurfaceClass =
 
 												{partner.data.summary && (
 													<p
-														class="tw-relative tw-z-[1] tw-m-0 tw-text-[length:var(--font-size-sm)] tw-leading-[var(--leading-relaxed)] tw-text-ink-secondary"
+														class="relative z-[1] m-0 text-sm leading-[var(--leading-relaxed)] text-ink-secondary"
 														{...partner.edit.summary}
 													>
 														{partner.data.summary}
@@ -360,8 +381,8 @@ const sectionSurfaceClass =
 									})}
 								</div>
 							) : (
-								<div class="mtc-card tw-rounded-xl tw-p-[var(--spacing-6)]">
-									<p class="tw-m-0 tw-text-[length:var(--font-size-sm)] tw-leading-[var(--leading-relaxed)] tw-text-ink-secondary">
+								<div class:list={[cardClass, "rounded-xl p-6"]}>
+									<p class="m-0 text-sm leading-[var(--leading-relaxed)] text-ink-secondary">
 										{ui.partners.empty}
 									</p>
 								</div>
@@ -372,8 +393,8 @@ const sectionSurfaceClass =
 
 				{
 					industryPartners.length > 0 && (
-						<div class="tw-mt-[clamp(2.5rem,4vw,3.5rem)] tw-border-0 tw-border-t tw-border-solid tw-border-border tw-pt-[var(--spacing-8)]">
-							<p class="mtc-mono tw-m-0">
+						<div class="mt-[clamp(2.5rem,4vw,3.5rem)] border-0 border-t border-solid border-border pt-8">
+							<p class="font-mono text-xs uppercase tracking-wider text-muted tabular-nums m-0">
 								{ui.partners.industryStripLabel}
 							</p>
 						</div>
@@ -384,25 +405,25 @@ const sectionSurfaceClass =
 			{
 				industryPartners.length > 0 && (
 					<div
-						class="tw-mt-[var(--spacing-5)] tw-w-full"
+						class="mt-5 w-full"
 						aria-label={ui.partners.industryAriaLabel}
 						data-reveal
 						style={`--marquee-duration: ${marqueeDurationSeconds}s;`}
 					>
-						<div class="industry-strip__viewport">
-							<div class="industry-strip__track">
-								<ul class="industry-strip__list">
+						<div class="group/strip relative w-full max-w-full py-2 motion-safe:overflow-hidden motion-safe:[mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)]">
+							<div class="flex motion-safe:w-max motion-safe:will-change-transform motion-safe:animate-marquee group-hover/strip:[animation-play-state:paused] group-focus-within/strip:[animation-play-state:paused]">
+								<ul class="m-0 flex list-none items-stretch gap-4 p-0 motion-safe:pe-4 motion-reduce:flex-wrap">
 									{marqueeTrackItems.map(({ partner, cycleIdx }) => (
 										<li
 											class:list={[
-												"tw-flex tw-min-h-[4.75rem] tw-flex-[0_0_clamp(10rem,15vw,12.5rem)] tw-items-center tw-justify-center tw-rounded-xl tw-border tw-border-solid tw-border-border tw-bg-logo-plate tw-px-[var(--spacing-4)] tw-py-[var(--spacing-3)] tw-shadow-card tw-transition-[border-color,box-shadow,transform] tw-duration-[220ms] tw-ease-out hover:tw--translate-y-[0.125rem] hover:tw-border-surface-mist-border hover:tw-shadow-card-hover motion-reduce:tw-transition-none motion-reduce:hover:tw-transform-none",
-												cycleIdx > 0 && "industry-strip__item--repeat",
+												"flex min-h-[4.75rem] flex-[0_0_clamp(10rem,15vw,12.5rem)] items-center justify-center rounded-xl border border-solid border-border bg-logo-plate px-4 py-3 shadow-card transition-[border-color,box-shadow,transform] duration-[220ms] ease-out hover:-translate-y-[0.125rem] hover:border-surface-mist-border hover:shadow-card-hover motion-reduce:transition-none motion-reduce:hover:transform-none",
+												cycleIdx > 0 && "motion-reduce:hidden",
 											]}
 											aria-hidden={cycleIdx > 0 ? "true" : undefined}
 											{...(cycleIdx === 0 ? partner.edit.name : {})}
 										>
 											{partner.data.logo ? (
-												<div class="industry-strip__logo tw-flex tw-h-[2.75rem] tw-w-full tw-items-center tw-justify-center">
+												<div class="[&_img]:w-auto [&_img]:h-full [&_img]:max-w-full [&_img]:max-h-11 [&_img]:object-contain flex h-[2.75rem] w-full items-center justify-center">
 													<Image
 														image={partner.data.logo}
 														alt={
@@ -414,7 +435,7 @@ const sectionSurfaceClass =
 													/>
 												</div>
 											) : (
-												<span class="tw-text-center tw-text-[length:var(--font-size-xs)] tw-font-semibold tw-text-on-logo-plate">
+												<span class="text-center text-xs font-semibold text-on-logo-plate">
 													{partner.data.name}
 												</span>
 											)}
@@ -422,13 +443,17 @@ const sectionSurfaceClass =
 									))}
 								</ul>
 								<ul
-									class="industry-strip__list industry-strip__list--clone"
+									class="m-0 flex list-none items-stretch gap-4 p-0 motion-safe:pe-4 motion-reduce:flex-wrap motion-reduce:hidden"
 									aria-hidden="true"
 								>
 									{marqueeTrackItems.map(({ partner }) => (
-										<li class="tw-flex tw-min-h-[4.75rem] tw-flex-[0_0_clamp(10rem,15vw,12.5rem)] tw-items-center tw-justify-center tw-rounded-xl tw-border tw-border-solid tw-border-border tw-bg-logo-plate tw-px-[var(--spacing-4)] tw-py-[var(--spacing-3)] tw-shadow-card tw-transition-[border-color,box-shadow,transform] tw-duration-[220ms] tw-ease-out hover:tw--translate-y-[0.125rem] hover:tw-border-surface-mist-border hover:tw-shadow-card-hover motion-reduce:tw-transition-none motion-reduce:hover:tw-transform-none">
+										<li class:list={[
+											"flex min-h-[4.75rem] flex-[0_0_clamp(10rem,15vw,12.5rem)] items-center justify-center rounded-xl border border-solid border-border bg-logo-plate",
+											"px-4 py-3 shadow-card transition-[border-color,box-shadow,transform] duration-[220ms] ease-out hover:-translate-y-[0.125rem]",
+											"hover:border-surface-mist-border hover:shadow-card-hover motion-reduce:transition-none motion-reduce:hover:transform-none",
+										]}>
 											{partner.data.logo ? (
-												<div class="industry-strip__logo tw-flex tw-h-[2.75rem] tw-w-full tw-items-center tw-justify-center">
+												<div class="[&_img]:w-auto [&_img]:h-full [&_img]:max-w-full [&_img]:max-h-11 [&_img]:object-contain flex h-[2.75rem] w-full items-center justify-center">
 													<Image
 														image={partner.data.logo}
 														alt=""
@@ -436,7 +461,7 @@ const sectionSurfaceClass =
 													/>
 												</div>
 											) : (
-												<span class="tw-text-center tw-text-[length:var(--font-size-xs)] tw-font-semibold tw-text-on-logo-plate">
+												<span class="text-center text-xs font-semibold text-on-logo-plate">
 													{partner.data.name}
 												</span>
 											)}
@@ -451,127 +476,3 @@ const sectionSurfaceClass =
 		</section>
 	)
 }
-
-<style>
-	/* ::before gradient wash, EmDash <Image /> contain sizing & infinite logo marquee */
-	.industry-group-card__logo :global(img) {
-		width: auto;
-		height: 100%;
-		max-width: 100%;
-		max-height: 2.75rem;
-		object-fit: contain;
-	}
-
-	.partner-card::before {
-		content: "";
-		position: absolute;
-		inset: 0;
-		pointer-events: none;
-		background: linear-gradient(180deg, var(--surface-mist) 0%, transparent 72%);
-		opacity: 0;
-		transition: opacity 240ms ease;
-	}
-
-	.partner-card:hover::before {
-		opacity: 1;
-	}
-
-	.partner-card__logo :global(img) {
-		width: 100%;
-		height: 100%;
-		max-width: none;
-		max-height: none;
-		object-fit: contain;
-	}
-
-	.industry-strip__viewport {
-		position: relative;
-		width: 100%;
-		max-width: 100%;
-		padding-block: var(--spacing-2);
-		overflow: hidden;
-		mask-image: linear-gradient(
-			to right,
-			transparent 0%,
-			#000 5%,
-			#000 95%,
-			transparent 100%
-		);
-		-webkit-mask-image: linear-gradient(
-			to right,
-			transparent 0%,
-			#000 5%,
-			#000 95%,
-			transparent 100%
-		);
-	}
-
-	.industry-strip__track {
-		display: flex;
-		width: max-content;
-		will-change: transform;
-		animation: industry-marquee var(--marquee-duration, 42s) linear infinite;
-	}
-
-	.industry-strip__viewport:hover .industry-strip__track,
-	.industry-strip__viewport:focus-within .industry-strip__track {
-		animation-play-state: paused;
-	}
-
-	@keyframes industry-marquee {
-		from {
-			transform: translate3d(0, 0, 0);
-		}
-		to {
-			transform: translate3d(-50%, 0, 0);
-		}
-	}
-
-	.industry-strip__list {
-		display: flex;
-		align-items: stretch;
-		gap: var(--spacing-4);
-		padding: 0;
-		padding-inline-end: var(--spacing-4);
-		margin: 0;
-		list-style: none;
-	}
-
-	.industry-strip__logo :global(img) {
-		width: auto;
-		height: 100%;
-		max-width: 100%;
-		max-height: 2.75rem;
-		object-fit: contain;
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.partner-card::before {
-			transition: none;
-		}
-
-		.industry-strip__list--clone,
-		.industry-strip__item--repeat {
-			display: none;
-		}
-
-		.industry-strip__viewport {
-			width: 100%;
-			margin-inline: 0;
-			overflow: visible;
-			mask-image: none;
-			-webkit-mask-image: none;
-		}
-
-		.industry-strip__track {
-			width: auto;
-			animation: none;
-			transform: none;
-		}
-
-		.industry-strip__list {
-			flex-wrap: wrap;
-			padding-inline-end: 0;
-		}
-	}
-</style>

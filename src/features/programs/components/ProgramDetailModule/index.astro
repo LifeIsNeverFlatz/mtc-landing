@@ -1,4 +1,6 @@
 ---
+import { cardClass, cardGrid, mediaClass } from "@/components/ui/cardStyles";
+import { textLinkClass } from "@/components/ui/buttonVariants";
 import type { ContentEntry, InferCollectionData } from "emdash";
 import { Image, PortableText } from "emdash/ui";
 import Breadcrumbs from "@/components/shared/Breadcrumbs/index.astro";
@@ -81,43 +83,50 @@ const curriculumIconKeys = [
 
 const curriculumColsClass =
 	curriculum.length === 1
-		? "tw-grid-cols-1"
+		? "grid-cols-1"
 		: curriculum.length === 2 || curriculum.length === 4
-			? "tw-grid-cols-1 min-[42.5rem]:tw-grid-cols-2"
-			: "tw-grid-cols-1 min-[42.5rem]:tw-grid-cols-2 min-[60rem]:tw-grid-cols-3";
+			? "grid-cols-1 min-[42.5rem]:grid-cols-2"
+			: "grid-cols-1 min-[42.5rem]:grid-cols-2 min-[60rem]:grid-cols-3";
 
+const wideTimeline = careerProspects.length >= 4;
 const careerColsClass =
 	careerProspects.length <= 1
-		? "career-timeline--cols-1"
+		? "min-[53.8125rem]:gap-6"
 		: careerProspects.length === 2
-			? "career-timeline--cols-2"
+			? "min-[53.8125rem]:grid-cols-2 min-[53.8125rem]:gap-6"
 			: careerProspects.length === 3
-				? "career-timeline--cols-3"
-				: "career-timeline--cols-4";
+				? "min-[53.8125rem]:grid-cols-3 min-[53.8125rem]:gap-6"
+				: "min-[64.0625rem]:grid-cols-4 min-[64.0625rem]:gap-5";
+
+// Let the blurred backdrop reuse the foreground image candidate.
+const featuredImageSizes = "(min-width: 85rem) 580px, (min-width: 60rem) 42vw, 92vw";
 ---
 
 <section
-	class="tw-relative tw-overflow-hidden tw-bg-surface-charcoal-deep tw-pt-[calc(var(--header-height,5rem)+clamp(2rem,3vw,3.25rem))] tw-pb-[clamp(2rem,3vw,3rem)] tw-text-on-charcoal"
+	class="relative overflow-hidden bg-surface-charcoal-deep pt-[calc(var(--header-height,5rem)+clamp(2rem,3vw,3.25rem))] pb-[clamp(2rem,3vw,3rem)] text-on-charcoal"
 	aria-labelledby="program-hero-title"
 >
 	{
 		program.data.featured_image && (
 			<div
-				class="program-hero__backdrop tw-pointer-events-none tw-absolute tw-inset-0 tw-z-0"
+				class:list={[
+					"[&_:is(picture,img)]:block [&_:is(picture,img)]:size-full [&_:is(picture,img)]:max-h-none [&_:is(picture,img)]:max-w-none",
+					"[&_:is(picture,img)]:object-cover [&_:is(picture,img)]:object-[center_35%] [&_:is(picture,img)]:blur-[18px] [&_:is(picture,img)]:saturate-[1.05]",
+					"[&_:is(picture,img)]:scale-[1.08] [&_:is(picture,img)]:opacity-[0.36] pointer-events-none absolute inset-0 z-0",
+				]}
 				aria-hidden="true"
 			>
 				<Image
 					image={program.data.featured_image}
-					sizes="100vw"
-					class="program-hero__bg-img"
+					sizes={featuredImageSizes}
 				/>
-				<div class="program-hero__scrim tw-absolute tw-inset-0" />
+				<div class="bg-[image:linear-gradient(100deg,rgb(20_19_24_/_0.92)_0%,rgb(20_19_24_/_0.8)_50%,rgb(20_19_24_/_0.56)_100%),linear-gradient(180deg,rgb(20_19_24_/_0.45)_0%,rgb(20_19_24_/_0.25)_45%,rgb(20_19_24_/_0.9)_100%)] absolute inset-0" />
 			</div>
 		)
 	}
-	<div class="mtc-wrap tw-relative tw-z-[1] tw-grid tw-gap-[clamp(2rem,4vw,3.5rem)]">
-		<div class="tw-grid tw-grid-cols-1 tw-items-center tw-gap-[clamp(2rem,4vw,4rem)] min-[60rem]:tw-grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
-			<div class="tw-grid tw-min-w-0 tw-gap-[var(--spacing-4)]">
+	<div class="mx-auto w-frame relative z-[1] grid gap-[clamp(2rem,4vw,3.5rem)]">
+		<div class="grid grid-cols-1 items-center gap-[clamp(2rem,4vw,4rem)] min-[60rem]:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
+			<div class="grid min-w-0 gap-4">
 				<Breadcrumbs
 					items={[
 						{ label: ui.nav.home, href: "/" },
@@ -129,7 +138,7 @@ const careerColsClass =
 
 				{
 					program.data.eyebrow && (
-						<p class="mtc-kicker tw-text-on-charcoal-accent" {...program.edit.eyebrow}>
+						<p class="inline-flex items-center font-body text-label font-semibold uppercase tracking-[0.14em] [.bg-surface-charcoal_&]:text-[color:var(--on-charcoal-link)] text-on-charcoal-accent" {...program.edit.eyebrow}>
 							{program.data.eyebrow}
 						</p>
 					)
@@ -137,20 +146,20 @@ const careerColsClass =
 
 				<h1
 					id="program-hero-title"
-					class="mtc-heading mtc-h1 tw-text-on-charcoal"
+					class="break-words text-balance font-heading font-title text-h1 leading-[1.04] tracking-[-0.025em] text-on-charcoal"
 					{...program.edit.title}
 				>
 					{program.data.title}
 				</h1>
 
 				<p
-					class="mtc-lead tw-max-w-[56ch] tw-text-on-charcoal-secondary"
+					class="text-lead leading-[1.65] [.bg-surface-charcoal_&]:text-on-charcoal-muted max-w-[56ch] text-on-charcoal-secondary"
 					{...program.edit.short_description}
 				>
 					{program.data.short_description}
 				</p>
 
-				<div class="program-hero__actions tw-flex tw-flex-wrap tw-items-center tw-gap-[var(--spacing-3)] tw-pt-[var(--spacing-2)]">
+				<div class="[&_:is(a,button):focus-visible]:outline [&_:is(a,button):focus-visible]:outline-[0.125rem] [&_:is(a,button):focus-visible]:outline-on-charcoal [&_:is(a,button):focus-visible]:outline-offset-[0.2rem] flex flex-wrap items-center gap-3 pt-2">
 					<Button
 						href={registerHref}
 						external={isExternalHref(registerHref)}
@@ -169,7 +178,7 @@ const careerColsClass =
 			</div>
 
 			<div
-				class="mtc-media mtc-media--4x3 tw-border tw-border-solid tw-border-white/15"
+				class:list={[mediaClass, "aspect-[4/3] border border-solid border-white/15"]}
 				{...program.edit.featured_image}
 			>
 				{
@@ -177,7 +186,7 @@ const careerColsClass =
 						<Image
 							image={program.data.featured_image}
 							priority
-							sizes="(min-width: 960px) 540px, 100vw"
+							sizes={featuredImageSizes}
 						/>
 					)
 				}
@@ -187,16 +196,16 @@ const careerColsClass =
 		{
 			keyFacts.length > 0 && (
 				<dl
-					class="program-hero__facts tw-m-0 tw-grid tw-border-0 tw-border-t tw-border-solid tw-border-white/20 tw-bg-white/[0.04]"
+					class="max-[35rem]:grid-cols-1 max-[60rem]:grid-cols-2 grid-cols-4 m-0 grid border-0 border-t border-solid border-white/20 bg-white/[0.04]"
 					aria-label={`Fakta kunci ${program.data.title}`}
 				>
 					{keyFacts.map((fact) => (
-						<div class="program-hero__fact tw-grid tw-gap-[var(--spacing-2)] tw-p-[var(--spacing-5)] max-[35rem]:tw-p-[var(--spacing-4)]">
-							<dt class="tw-font-mono tw-text-[length:var(--font-size-label)] tw-uppercase tw-tracking-[0.08em] tw-text-on-charcoal-accent">
+						<div class="border-0 border-solid border-white/[0.14] max-[35rem]:border-b max-[35rem]:last:!border-b-0 border-e max-[35rem]:border-e-0 last:border-e-0 max-[60rem]:even:border-e-0 max-[60rem]:[&:nth-child(-n+2)]:border-b grid gap-2 p-5 max-[35rem]:p-4">
+							<dt class="font-mono text-label uppercase tracking-[0.08em] text-on-charcoal-accent">
 								{fact.label}
 							</dt>
 							<dd
-								class="tw-m-0 tw-text-[length:var(--font-size-sm)] tw-font-medium tw-leading-[1.45] tw-text-on-charcoal"
+								class="m-0 text-sm font-medium leading-[1.45] text-on-charcoal"
 								{...fact.edit}
 							>
 								{fact.value}
@@ -210,17 +219,17 @@ const careerColsClass =
 </section>
 
 <Band id="silabus-program" surface="white" labelledBy="program-overview-heading">
-	<div class="tw-grid tw-grid-cols-1 tw-items-start tw-gap-[clamp(2rem,4vw,4rem)] min-[60rem]:tw-grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)]">
-		<div class="tw-grid tw-gap-[var(--spacing-6)]">
-			<div class="tw-grid tw-gap-[var(--spacing-3)]">
-				<p class="mtc-kicker">{ui.program.aboutKicker}</p>
-				<h2 id="program-overview-heading" class="mtc-heading mtc-h2">
+	<div class="grid grid-cols-1 items-start gap-[clamp(2rem,4vw,4rem)] min-[60rem]:grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)]">
+		<div class="grid gap-6">
+			<div class="grid gap-3">
+				<p class="inline-flex items-center font-body text-label font-semibold uppercase tracking-[0.14em] text-brand [.bg-surface-charcoal_&]:text-[color:var(--on-charcoal-link)]">{ui.program.aboutKicker}</p>
+				<h2 id="program-overview-heading" class="break-words text-balance font-heading font-title text-h2 leading-[1.12] tracking-[-0.02em]">
 					{ui.program.aboutHeading}
 				</h2>
 			</div>
 
 			<div
-				class="prose tw-text-[length:var(--font-size-base)]"
+				class="prose text-base"
 				{...program.edit.description}
 			>
 				<PortableText value={program.data.description} />
@@ -228,15 +237,15 @@ const careerColsClass =
 
 			{
 				requirements.length > 0 && (
-					<div class="tw-grid tw-gap-[var(--spacing-4)] tw-border-0 tw-border-t tw-border-solid tw-border-border tw-pt-[var(--spacing-4)]">
-						<h3 class="mtc-heading mtc-h3">{ui.program.requirementsHeading}</h3>
+					<div class="grid gap-4 border-0 border-t border-solid border-border pt-4">
+						<h3 class="break-words text-balance font-heading font-title text-h3 leading-[1.22] tracking-[-0.02em]">{ui.program.requirementsHeading}</h3>
 						<ul
-							class="tw-m-0 tw-list-none tw-border-0 tw-border-t tw-border-solid tw-border-border tw-p-0"
+							class="m-0 list-none border-0 border-t border-solid border-border p-0"
 							{...program.edit.requirements}
 						>
 							{requirements.map((req, index) => (
-								<li class="tw-grid tw-grid-cols-[2.5rem_minmax(0,1fr)] tw-items-baseline tw-gap-[var(--spacing-3)] tw-border-0 tw-border-b tw-border-solid tw-border-border tw-py-[var(--spacing-4)] tw-text-[length:var(--font-size-sm)] tw-leading-[var(--leading-relaxed)] tw-text-ink-secondary">
-									<span class="mtc-mono tw-font-semibold tw-text-brand">
+								<li class="grid grid-cols-[2.5rem_minmax(0,1fr)] items-baseline gap-3 border-0 border-b border-solid border-border py-4 text-sm leading-[var(--leading-relaxed)] text-ink-secondary">
+									<span class="font-mono text-xs uppercase tracking-wider tabular-nums font-semibold text-brand">
 										{String(index + 1).padStart(2, "0")}
 									</span>
 									<span>{req.item}</span>
@@ -249,21 +258,21 @@ const careerColsClass =
 		</div>
 
 		<aside
-			class="min-[60rem]:tw-sticky min-[60rem]:tw-top-[calc(var(--header-height,var(--nav-height))+var(--spacing-6))]"
+			class="min-[60rem]:sticky min-[60rem]:top-[calc(var(--header-height,var(--nav-height))+var(--spacing-6))]"
 			aria-labelledby="program-sticky-title"
 		>
-			<div class="mtc-card mtc-card--accent-top tw-gap-[var(--spacing-4)] tw-p-[var(--spacing-6)]">
-				<p class="mtc-mono tw-font-semibold tw-text-brand">Info Pendaftaran</p>
-				<h3 id="program-sticky-title" class="mtc-heading mtc-h3">
+			<div class:list={[cardClass, "border-t-[3px] border-t-brand gap-4 p-6"]}>
+				<p class="font-mono text-xs uppercase tracking-wider tabular-nums font-semibold text-brand">Info Pendaftaran</p>
+				<h3 id="program-sticky-title" class="break-words text-balance font-heading font-title text-h3 leading-[1.22] tracking-[-0.02em]">
 					{program.data.title}
 				</h3>
 
-				<dl class="tw-m-0 tw-grid tw-gap-[var(--spacing-3)] tw-border-x-0 tw-border-y tw-border-solid tw-border-border tw-py-[var(--spacing-4)]">
+				<dl class="m-0 grid gap-3 border-x-0 border-y border-solid border-border py-4">
 					{
 						keyFacts.map((fact) => (
-							<div class="tw-grid tw-gap-[0.2rem]">
-								<dt class="mtc-mono tw-text-muted">{fact.label}</dt>
-								<dd class="tw-m-0 tw-text-[length:var(--font-size-sm)] tw-leading-[var(--leading-normal)] tw-text-ink">
+							<div class="grid gap-[0.2rem]">
+								<dt class="font-mono text-xs uppercase tracking-wider tabular-nums text-muted">{fact.label}</dt>
+								<dd class="m-0 text-sm leading-[var(--leading-normal)] text-ink">
 									{fact.value}
 								</dd>
 							</div>
@@ -271,9 +280,9 @@ const careerColsClass =
 					}
 					{
 						siteConfig.address && (
-							<div class="tw-grid tw-gap-[0.2rem]">
-								<dt class="mtc-mono tw-text-muted">{ui.program.campusLocationLabel}</dt>
-								<dd class="tw-m-0 tw-text-[length:var(--font-size-sm)] tw-leading-[var(--leading-normal)] tw-text-ink">
+							<div class="grid gap-[0.2rem]">
+								<dt class="font-mono text-xs uppercase tracking-wider tabular-nums text-muted">{ui.program.campusLocationLabel}</dt>
+								<dd class="m-0 text-sm leading-[var(--leading-normal)] text-ink">
 									{siteConfig.address}
 								</dd>
 							</div>
@@ -281,9 +290,9 @@ const careerColsClass =
 					}
 					{
 						siteConfig.officeHours && (
-							<div class="tw-grid tw-gap-[0.2rem]">
-								<dt class="mtc-mono tw-text-muted">{ui.program.consultHoursLabel}</dt>
-								<dd class="tw-m-0 tw-text-[length:var(--font-size-sm)] tw-leading-[var(--leading-normal)] tw-text-ink">
+							<div class="grid gap-[0.2rem]">
+								<dt class="font-mono text-xs uppercase tracking-wider tabular-nums text-muted">{ui.program.consultHoursLabel}</dt>
+								<dd class="m-0 text-sm leading-[var(--leading-normal)] text-ink">
 									{siteConfig.officeHours}
 								</dd>
 							</div>
@@ -291,12 +300,12 @@ const careerColsClass =
 					}
 				</dl>
 
-				<div class="sticky-panel__actions tw-grid tw-gap-[var(--spacing-2)]">
+				<div class="w-full grid gap-2">
 					<Button
 						href={registerHref}
 						external={isExternalHref(registerHref)}
 						arrow
-						class="sticky-panel__btn"
+						class="w-full"
 					>
 						{siteConfig.registrationCtaLabel}
 					</Button>
@@ -304,14 +313,14 @@ const careerColsClass =
 						href={whatsappHref}
 						variant="outline"
 						external={isExternalHref(whatsappHref)}
-						class="sticky-panel__btn"
+						class="w-full"
 					>
 						{ui.footer.ctaWhatsapp}
 					</Button>
 				</div>
 
-				<div class="tw-pt-[var(--spacing-1)]">
-					<a href={localizePath("/programs", locale)} class="mtc-text-link">
+				<div class="pt-1">
+					<a href={localizePath("/programs", locale)} class={textLinkClass}>
 						{ui.program.compareAll}
 						<svg
 							viewBox="0 0 24 24"
@@ -343,70 +352,83 @@ const careerColsClass =
 			/>
 
 			<div
-				class="tw-overflow-hidden tw-rounded-xl tw-border tw-border-solid tw-border-border tw-bg-surface tw-shadow-card"
+				class="overflow-hidden rounded-xl border border-solid border-border bg-surface shadow-card"
 				{...program.edit.curriculum_highlights}
 			>
-				<div class:list={["tw-grid -tw-ms-px -tw-mt-px", curriculumColsClass]}>
+				<div class:list={["grid -ms-px -mt-px", curriculumColsClass]}>
 					{curriculum.map((item, index) => {
 						const iconKey = curriculumIconKeys[index % curriculumIconKeys.length];
 						return (
-							<article class="curriculum-cell tw-group tw-relative tw-grid tw-content-start tw-gap-[var(--spacing-3)] tw-overflow-hidden tw-border-0 tw-border-s tw-border-t tw-border-solid tw-border-border tw-bg-surface tw-p-[var(--cell-pad)]">
-								<div class="tw-relative tw-z-[1] tw-mb-[var(--spacing-2)] tw-flex tw-items-center tw-justify-between tw-gap-[var(--spacing-3)]">
+							<article class:list={[
+								"[--cell-pad:clamp(1.5rem,2.6vw,2.25rem)] before:pointer-events-none before:content-[''] before:absolute before:inset-0",
+								"before:bg-[linear-gradient(180deg,var(--surface-mist),transparent_90%)] before:opacity-0 motion-safe:before:transition-opacity",
+								"before:duration-[240ms] before:ease-[ease] hover:before:opacity-100 group relative grid content-start gap-3 overflow-hidden border-0 border-s",
+								"border-t border-solid border-border bg-surface p-[var(--cell-pad)]",
+							]}>
+								<div class="relative z-[1] mb-2 flex items-center justify-between gap-3">
 									<span
-										class="tw-inline-flex tw-h-[2.5rem] tw-w-[2.5rem] tw-items-center tw-justify-center tw-rounded-lg tw-border tw-border-solid tw-border-surface-mist-border tw-bg-surface-mist tw-text-brand tw-transition-[background-color,color,border-color,transform] tw-duration-[220ms] tw-ease-out group-hover:tw--translate-y-[1px] group-hover:tw-border-brand group-hover:tw-bg-brand group-hover:tw-text-on-brand motion-reduce:tw-transition-none motion-reduce:group-hover:tw-transform-none"
+										class:list={[
+											"inline-flex h-[2.5rem] w-[2.5rem] items-center justify-center rounded-lg border border-solid border-surface-mist-border bg-surface-mist text-brand",
+											"transition-[background-color,color,border-color,transform] duration-[220ms] ease-out group-hover:-translate-y-[1px] group-hover:border-brand",
+											"group-hover:bg-brand group-hover:text-on-brand motion-reduce:transition-none motion-reduce:group-hover:transform-none",
+										]}
 										aria-hidden="true"
 									>
 										{iconKey === "layers" && (
-											<svg class="tw-h-[1.2rem] tw-w-[1.2rem]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+											<svg class="h-[1.2rem] w-[1.2rem]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
 												<path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z" />
 												<path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65" />
 												<path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65" />
 											</svg>
 										)}
 										{iconKey === "shield" && (
-											<svg class="tw-h-[1.2rem] tw-w-[1.2rem]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+											<svg class="h-[1.2rem] w-[1.2rem]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
 												<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
 												<path d="m9 12 2 2 4-4" />
 											</svg>
 										)}
 										{iconKey === "clipboard" && (
-											<svg class="tw-h-[1.2rem] tw-w-[1.2rem]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+											<svg class="h-[1.2rem] w-[1.2rem]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
 												<rect width="8" height="4" x="8" y="2" rx="1" ry="1" />
 												<path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
 												<path d="m9 14 2 2 4-4" />
 											</svg>
 										)}
 										{iconKey === "globe" && (
-											<svg class="tw-h-[1.2rem] tw-w-[1.2rem]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+											<svg class="h-[1.2rem] w-[1.2rem]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
 												<circle cx="12" cy="12" r="10" />
 												<path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
 												<path d="M2 12h20" />
 											</svg>
 										)}
 										{iconKey === "award" && (
-											<svg class="tw-h-[1.2rem] tw-w-[1.2rem]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+											<svg class="h-[1.2rem] w-[1.2rem]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
 												<path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526" />
 												<circle cx="12" cy="8" r="6" />
 											</svg>
 										)}
 										{iconKey === "compass" && (
-											<svg class="tw-h-[1.2rem] tw-w-[1.2rem]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+											<svg class="h-[1.2rem] w-[1.2rem]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
 												<circle cx="12" cy="12" r="10" />
 												<polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
 											</svg>
 										)}
 									</span>
-									<span class="mtc-mono tw-font-semibold tw-text-muted tw-transition-colors tw-duration-[220ms] tw-ease-out group-hover:tw-text-brand motion-reduce:tw-transition-none">
+									<span class="font-mono text-xs uppercase tracking-wider tabular-nums font-semibold text-muted transition-colors duration-[220ms] ease-out group-hover:text-brand motion-reduce:transition-none">
 										{String(index + 1).padStart(2, "0")}
 									</span>
 								</div>
-								<div class="curriculum-cell__title-wrap tw-relative tw-z-[1]">
-									<h3 class="mtc-heading mtc-h3 tw-m-0 tw-text-ink tw-transition-[transform,color] tw-duration-[220ms] tw-ease-out group-hover:tw-translate-x-[0.35rem] group-hover:tw-text-brand motion-reduce:tw-transition-none motion-reduce:group-hover:tw-transform-none">
+								<div class:list={[
+									"before:content-[''] before:absolute before:-start-[var(--cell-pad)] before:top-1/2 before:-translate-y-1/2 before:w-1 before:h-[1.35rem]",
+									"before:rounded-e-full before:bg-border motion-safe:before:transition-[height,background-color] before:duration-[220ms] before:ease-[ease]",
+									"group-hover:before:h-[2.1rem] group-hover:before:bg-brand relative z-[1]",
+								]}>
+									<h3 class="break-words text-balance font-heading font-title text-h3 leading-[1.22] tracking-[-0.02em] m-0 text-ink transition-[transform,color] duration-[220ms] ease-out group-hover:translate-x-[0.35rem] group-hover:text-brand motion-reduce:transition-none motion-reduce:group-hover:transform-none">
 										{item.topic}
 									</h3>
 								</div>
 								{item.detail && (
-									<p class="tw-relative tw-z-[1] tw-m-0 tw-max-w-[46ch] tw-text-[length:var(--font-size-sm)] tw-leading-[var(--leading-relaxed)] tw-text-ink-secondary">
+									<p class="relative z-[1] m-0 max-w-[46ch] text-sm leading-[var(--leading-relaxed)] text-ink-secondary">
 										{item.detail}
 									</p>
 								)}
@@ -432,7 +454,7 @@ const careerColsClass =
 			{careerProspects.length > 0 && (
 				<ol
 					class:list={[
-						"career-timeline tw-m-0 tw-grid tw-list-none tw-items-stretch tw-gap-[var(--spacing-6)] tw-p-0",
+						"grid-cols-1 m-0 grid list-none items-stretch gap-4 p-0",
 						careerColsClass,
 					]}
 					{...program.edit.career_prospects}
@@ -441,16 +463,46 @@ const careerColsClass =
 						const stepNum = String(index + 1).padStart(2, "0");
 						const isLast = index === careerProspects.length - 1;
 						return (
-							<li class="career-step tw-group">
-								<div class="career-step__track" aria-hidden="true">
-									<span class="mtc-mono career-step__node tw-inline-flex tw-shrink-0 tw-items-center tw-justify-center tw-rounded-full tw-border tw-border-solid tw-border-surface-mist-border tw-bg-surface tw-font-semibold tw-text-brand tw-shadow-card tw-transition-[background-color,color,border-color,transform] tw-duration-[220ms] tw-ease-out group-hover:tw-scale-[1.06] group-hover:tw-border-brand group-hover:tw-bg-brand group-hover:tw-text-on-brand motion-reduce:tw-transition-none motion-reduce:group-hover:tw-transform-none">
+							<li class:list={[
+								"grid gap-4 grid-cols-[2.5rem_minmax(0,1fr)] group",
+								wideTimeline
+									? "min-[64.0625rem]:grid-cols-1 min-[64.0625rem]:grid-rows-[auto_minmax(0,1fr)]"
+									: "min-[53.8125rem]:grid-cols-1 min-[53.8125rem]:grid-rows-[auto_minmax(0,1fr)]",
+							]}>
+								<div class:list={[
+									"flex items-center flex-col",
+									wideTimeline
+										? "min-[64.0625rem]:flex-row min-[64.0625rem]:gap-3"
+										: "min-[53.8125rem]:flex-row min-[53.8125rem]:gap-3",
+								]} aria-hidden="true">
+									<span class:list={[
+										"font-mono text-xs uppercase tracking-wider tabular-nums inline-flex shrink-0 size-10 items-center justify-center rounded-full border border-solid border-surface-mist-border bg-surface font-semibold text-brand shadow-card transition-[background-color,color,border-color,transform] duration-[220ms] ease-out group-hover:scale-[1.06] group-hover:border-brand group-hover:bg-brand group-hover:text-on-brand motion-reduce:transition-none motion-reduce:group-hover:transform-none",
+										wideTimeline
+											? "min-[64.0625rem]:size-[2.65rem]"
+											: "min-[53.8125rem]:size-[2.65rem]",
+									]}>
 										{stepNum}
 									</span>
 									{!isLast && (
-										<span class="career-step__connector tw-text-surface-mist-border tw-transition-colors tw-duration-[220ms] tw-ease-out group-hover:tw-text-brand motion-reduce:tw-transition-none">
-											<span class="career-step__line" />
+										<span class:list={[
+											"flex flex-1 items-center gap-[0.15rem] flex-col mt-2 w-px text-surface-mist-border transition-colors duration-[220ms] ease-out group-hover:text-brand motion-reduce:transition-none",
+											wideTimeline
+												? "min-[64.0625rem]:flex-row min-[64.0625rem]:mt-0 min-[64.0625rem]:w-auto"
+												: "min-[53.8125rem]:flex-row min-[53.8125rem]:mt-0 min-[53.8125rem]:w-auto",
+										]}>
+											<span class:list={[
+												"flex-1 w-px h-full bg-[linear-gradient(180deg,var(--surface-mist-border),color-mix(in_srgb,var(--color-brand)_28%,transparent))]",
+												wideTimeline
+													? "min-[64.0625rem]:w-auto min-[64.0625rem]:h-px min-[64.0625rem]:bg-[linear-gradient(90deg,var(--surface-mist-border),color-mix(in_srgb,var(--color-brand)_42%,transparent))]"
+													: "min-[53.8125rem]:w-auto min-[53.8125rem]:h-px min-[53.8125rem]:bg-[linear-gradient(90deg,var(--surface-mist-border),color-mix(in_srgb,var(--color-brand)_42%,transparent))]",
+											]} />
 											<svg
-												class="career-step__chevron tw-h-4 tw-w-4 tw-shrink-0"
+												class:list={[
+												"hidden size-4 shrink-0",
+												wideTimeline
+													? "min-[64.0625rem]:block"
+													: "min-[53.8125rem]:block",
+											]}
 												viewBox="0 0 16 16"
 												fill="none"
 												stroke="currentColor"
@@ -466,17 +518,17 @@ const careerColsClass =
 
 								<article
 									class:list={[
-										"tw-grid tw-content-start tw-gap-[var(--spacing-3)] tw-rounded-xl tw-border tw-border-solid tw-border-surface-mist-border tw-bg-surface tw-shadow-card tw-transition-[transform,box-shadow,border-color] tw-duration-[240ms] tw-ease-out group-hover:tw--translate-y-[0.25rem] group-hover:tw-border-brand group-hover:tw-shadow-card-hover motion-reduce:tw-transition-none motion-reduce:group-hover:tw-transform-none",
+										"grid content-start gap-3 rounded-xl border border-solid border-surface-mist-border bg-surface shadow-card transition-[transform,box-shadow,border-color] duration-[240ms] ease-out group-hover:-translate-y-[0.25rem] group-hover:border-brand group-hover:shadow-card-hover motion-reduce:transition-none motion-reduce:group-hover:transform-none",
 										careerProspects.length >= 4
-											? "tw-p-[var(--spacing-5)]"
-											: "tw-p-[var(--spacing-6)]",
+											? "p-5"
+											: "p-6",
 									]}
 								>
-									<h3 class="mtc-heading mtc-h3 tw-m-0 tw-text-ink">
+									<h3 class="break-words text-balance font-heading font-title text-h3 leading-[1.22] tracking-[-0.02em] m-0 text-ink">
 										{prospect.role}
 									</h3>
 									{prospect.summary && (
-										<p class="tw-m-0 tw-text-[length:var(--font-size-sm)] tw-leading-[var(--leading-relaxed)] tw-text-ink-secondary">
+										<p class="m-0 text-sm leading-[var(--leading-relaxed)] text-ink-secondary">
 											{prospect.summary}
 										</p>
 									)}
@@ -504,16 +556,16 @@ const careerColsClass =
 			<div
 				class:list={[
 					galleryPhotos.length === 1
-						? "tw-grid tw-grid-cols-[minmax(0,38rem)]"
+						? "grid grid-cols-[minmax(0,38rem)]"
 						: galleryPhotos.length === 2
-							? "mtc-grid-2"
-							: "mtc-grid-3",
+							? "grid grid-cols-2 gap-6 [@media(max-width:680px)]:grid-cols-1"
+							: cardGrid,
 				]}
 				{...program.edit.gallery}
 			>
 				{galleryPhotos.map((item, index) => (
-					<figure class="tw-m-0 tw-border tw-border-solid tw-border-border tw-bg-surface">
-						<div class="mtc-media mtc-media--4x3">
+					<figure class="m-0 border border-solid border-border bg-surface">
+						<div class:list={[mediaClass, "aspect-[4/3]"]}>
 							<Image
 								image={item.image}
 								alt={
@@ -525,7 +577,7 @@ const careerColsClass =
 							/>
 						</div>
 						{item.caption && (
-							<figcaption class="tw-border-0 tw-border-t tw-border-solid tw-border-border-subtle tw-px-[var(--spacing-4)] tw-py-[var(--spacing-3)] tw-text-[length:var(--font-size-sm)] tw-font-medium tw-text-ink-secondary">
+							<figcaption class="border-0 border-t border-solid border-border-subtle px-4 py-3 text-sm font-medium text-ink-secondary">
 								{item.caption}
 							</figcaption>
 						)}
@@ -573,7 +625,7 @@ const careerColsClass =
 				titleId="other-programs-heading"
 			/>
 
-			<div class="mtc-grid-3">
+			<div class={cardGrid}>
 				{otherPrograms.map((other, idx) => (
 					<ProgramCard program={other} index={idx} headingLevel={3} />
 				))}
@@ -594,276 +646,3 @@ const careerColsClass =
 	registrationUrl={siteConfig.registrationUrl}
 	whatsappMessage={whatsappMessage}
 />
-
-<style>
-	/* Custom blurred hero backdrop, layered scrim, key facts border matrix, ::before competency hover effects & responsive horizontal->vertical career timeline */
-	.program-hero__backdrop :global(.program-hero__bg-img),
-	.program-hero__backdrop :global(picture),
-	.program-hero__backdrop :global(img) {
-		width: 100%;
-		height: 100%;
-		max-width: none;
-		max-height: none;
-		object-fit: cover;
-		object-position: center 35%;
-		display: block;
-		filter: blur(18px) saturate(1.05);
-		transform: scale(1.08);
-		opacity: 0.36;
-	}
-
-	.program-hero__scrim {
-		background:
-			linear-gradient(
-				100deg,
-				rgb(20 19 24 / 0.92) 0%,
-				rgb(20 19 24 / 0.8) 50%,
-				rgb(20 19 24 / 0.56) 100%
-			),
-			linear-gradient(
-				180deg,
-				rgb(20 19 24 / 0.45) 0%,
-				rgb(20 19 24 / 0.25) 45%,
-				rgb(20 19 24 / 0.9) 100%
-			);
-	}
-
-	.program-hero__actions :global(a:focus-visible),
-	.program-hero__actions :global(button:focus-visible) {
-		outline: 0.125rem solid var(--on-charcoal);
-		outline-offset: 0.2rem;
-	}
-
-	.program-hero__facts {
-		grid-template-columns: repeat(4, minmax(0, 1fr));
-	}
-
-	.program-hero__fact {
-		border-inline-end: 1px solid rgb(255 255 255 / 0.14);
-	}
-
-	.program-hero__fact:last-child {
-		border-inline-end: 0;
-	}
-
-	.sticky-panel__actions :global(.sticky-panel__btn) {
-		width: 100%;
-	}
-
-	.curriculum-cell {
-		--cell-pad: clamp(1.5rem, 2.6vw, 2.25rem);
-	}
-
-	.curriculum-cell::before {
-		content: "";
-		position: absolute;
-		inset: 0;
-		pointer-events: none;
-		background: linear-gradient(180deg, var(--surface-mist) 0%, transparent 90%);
-		opacity: 0;
-		transition: opacity 240ms ease;
-	}
-
-	.curriculum-cell:hover::before {
-		opacity: 1;
-	}
-
-	.curriculum-cell__title-wrap::before {
-		content: "";
-		position: absolute;
-		inset-inline-start: calc(var(--cell-pad) * -1);
-		top: 50%;
-		transform: translateY(-50%);
-		width: 0.25rem;
-		height: 1.35rem;
-		border-start-end-radius: var(--radius-full);
-		border-end-end-radius: var(--radius-full);
-		background: var(--color-border);
-		transition:
-			height 220ms ease,
-			background-color 220ms ease;
-	}
-
-	.curriculum-cell:hover .curriculum-cell__title-wrap::before {
-		height: 2.1rem;
-		background: var(--color-brand);
-	}
-
-	/* Band 4: Responsive Horizontal -> Vertical Career Timeline */
-	.career-timeline--cols-1 {
-		grid-template-columns: minmax(0, 1fr);
-	}
-
-	.career-timeline--cols-2 {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-	}
-
-	.career-timeline--cols-3 {
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-	}
-
-	.career-timeline--cols-4 {
-		grid-template-columns: repeat(4, minmax(0, 1fr));
-		gap: var(--spacing-5);
-	}
-
-	.career-step {
-		display: grid;
-		grid-template-rows: auto minmax(0, 1fr);
-		gap: var(--spacing-4);
-	}
-
-	.career-step__track {
-		display: flex;
-		align-items: center;
-		gap: var(--spacing-3);
-	}
-
-	.career-step__node {
-		width: 2.65rem;
-		height: 2.65rem;
-	}
-
-	.career-step__connector {
-		flex: 1;
-		display: flex;
-		align-items: center;
-		gap: 0.15rem;
-	}
-
-	.career-step__line {
-		flex: 1;
-		height: 1px;
-		background: linear-gradient(
-			90deg,
-			var(--surface-mist-border) 0%,
-			color-mix(in srgb, var(--color-brand) 42%, transparent) 100%
-		);
-	}
-
-	@media (max-width: 64rem) {
-		.career-timeline--cols-4 {
-			grid-template-columns: minmax(0, 1fr);
-			gap: var(--spacing-4);
-		}
-
-		.career-timeline--cols-4 .career-step {
-			grid-template-columns: 2.5rem minmax(0, 1fr);
-			grid-template-rows: auto;
-			gap: var(--spacing-4);
-			align-items: stretch;
-		}
-
-		.career-timeline--cols-4 .career-step__track {
-			flex-direction: column;
-			align-items: center;
-			gap: 0;
-		}
-
-		.career-timeline--cols-4 .career-step__node {
-			width: 2.5rem;
-			height: 2.5rem;
-		}
-
-		.career-timeline--cols-4 .career-step__connector {
-			flex-direction: column;
-			margin-top: var(--spacing-2);
-			width: 1px;
-		}
-
-		.career-timeline--cols-4 .career-step__line {
-			width: 1px;
-			height: 100%;
-			background: linear-gradient(
-				180deg,
-				var(--surface-mist-border) 0%,
-				color-mix(in srgb, var(--color-brand) 28%, transparent) 100%
-			);
-		}
-
-		.career-timeline--cols-4 .career-step__chevron {
-			display: none;
-		}
-	}
-
-	@media (max-width: 60rem) {
-		.program-hero__facts {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
-
-		.program-hero__fact:nth-child(2n) {
-			border-inline-end: 0;
-		}
-
-		.program-hero__fact:nth-child(-n + 2) {
-			border-bottom: 1px solid rgb(255 255 255 / 0.14);
-		}
-	}
-
-	@media (max-width: 53.75rem) {
-		.career-timeline {
-			grid-template-columns: minmax(0, 1fr);
-			gap: var(--spacing-4);
-		}
-
-		.career-step {
-			grid-template-columns: 2.5rem minmax(0, 1fr);
-			grid-template-rows: auto;
-			gap: var(--spacing-4);
-			align-items: stretch;
-		}
-
-		.career-step__track {
-			flex-direction: column;
-			align-items: center;
-			gap: 0;
-		}
-
-		.career-step__node {
-			width: 2.5rem;
-			height: 2.5rem;
-		}
-
-		.career-step__connector {
-			flex-direction: column;
-			margin-top: var(--spacing-2);
-			width: 1px;
-		}
-
-		.career-step__line {
-			width: 1px;
-			height: 100%;
-			background: linear-gradient(
-				180deg,
-				var(--surface-mist-border) 0%,
-				color-mix(in srgb, var(--color-brand) 28%, transparent) 100%
-			);
-		}
-
-		.career-step__chevron {
-			display: none;
-		}
-	}
-
-	@media (max-width: 35rem) {
-		.program-hero__facts {
-			grid-template-columns: minmax(0, 1fr);
-		}
-
-		.program-hero__fact {
-			border-inline-end: 0;
-			border-bottom: 1px solid rgb(255 255 255 / 0.14);
-		}
-
-		.program-hero__fact:last-child {
-			border-bottom: 0;
-		}
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.curriculum-cell::before,
-		.curriculum-cell__title-wrap::before {
-			transition: none;
-		}
-	}
-</style>

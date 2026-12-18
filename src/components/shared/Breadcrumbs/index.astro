@@ -26,15 +26,15 @@ const isCharcoal = tone === "charcoal";
 	items.length > 0 && (
 		<nav
 			class:list={[
-				"tw-w-full tw-min-w-0 tw-max-w-full",
+				"w-full min-w-0 max-w-full",
 				className,
 			]}
 			aria-label="Breadcrumb"
 		>
 			<ol
 				class:list={[
-					"mtc-breadcrumbs__list tw-m-0 tw-flex tw-w-full tw-min-w-0 tw-list-none tw-flex-nowrap tw-items-center tw-gap-[0.45rem] tw-overflow-x-auto tw-p-0 tw-font-mono tw-text-[length:var(--font-size-label)] tw-leading-[1.4] tw-uppercase tw-tracking-[0.08em] [scrollbar-width:none]",
-					isCharcoal ? "tw-text-on-charcoal-muted" : "tw-text-muted",
+					"[&::-webkit-scrollbar]:hidden m-0 flex w-full min-w-0 list-none flex-nowrap items-center gap-[0.45rem] overflow-x-auto p-0 font-mono text-label leading-[1.4] uppercase tracking-[0.08em] [scrollbar-width:none]",
+					isCharcoal ? "text-on-charcoal-muted" : "text-muted",
 				]}
 			>
 				{items.map((crumb, index) => {
@@ -42,12 +42,12 @@ const isCharcoal = tone === "charcoal";
 					return (
 						<li
 							class:list={[
-								"tw-inline-flex tw-min-w-0 tw-items-center tw-gap-[0.45rem]",
-								isCurrent ? "tw-flex-[0_1_auto] tw-max-w-full" : "tw-shrink-0",
+								"inline-flex min-w-0 items-center gap-[0.45rem]",
+								isCurrent ? "flex-[0_1_auto] max-w-full" : "shrink-0",
 							]}
 						>
 							{index > 0 && (
-								<span class="tw-shrink-0 tw-opacity-55" aria-hidden="true">
+								<span class="shrink-0 opacity-55" aria-hidden="true">
 									/
 								</span>
 							)}
@@ -55,8 +55,8 @@ const isCharcoal = tone === "charcoal";
 								<span
 									aria-current="page"
 									class:list={[
-										"tw-block tw-min-w-0 tw-truncate tw-font-medium",
-										isCharcoal ? "tw-text-on-charcoal" : "tw-text-ink",
+										"block min-w-0 truncate font-medium",
+										isCharcoal ? "text-on-charcoal" : "text-ink",
 									]}
 									title={crumb.label}
 								>
@@ -66,10 +66,10 @@ const isCharcoal = tone === "charcoal";
 								<a
 									href={localizePath(crumb.href!, locale)}
 									class:list={[
-										"tw-whitespace-nowrap tw-text-inherit tw-no-underline tw-transition-colors tw-duration-150 hover:tw-underline hover:tw-underline-offset-[0.2em] focus-visible:tw-rounded-sharp focus-visible:tw-outline focus-visible:tw-outline-2 focus-visible:tw-outline-offset-2",
+										"whitespace-nowrap text-inherit no-underline transition-colors duration-150 hover:underline hover:underline-offset-[0.2em] focus-visible:rounded-sharp focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2",
 										isCharcoal
-											? "hover:tw-text-on-charcoal-accent focus-visible:tw-outline-on-charcoal"
-											: "hover:tw-text-brand focus-visible:tw-outline-brand",
+											? "hover:text-on-charcoal-accent focus-visible:outline-on-charcoal"
+											: "hover:text-brand focus-visible:outline-brand",
 									]}
 								>
 									{crumb.label}
@@ -82,10 +82,3 @@ const isCharcoal = tone === "charcoal";
 		</nav>
 	)
 }
-
-<style>
-	/* Hide horizontal scrollbar in WebKit */
-	.mtc-breadcrumbs__list::-webkit-scrollbar {
-		display: none;
-	}
-</style>

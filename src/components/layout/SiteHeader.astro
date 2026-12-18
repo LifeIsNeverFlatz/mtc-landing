@@ -1,4 +1,6 @@
 ---
+import SiteLogo from "./SiteLogo.astro";
+import { buttonVariants } from "@/components/ui/buttonVariants";
 import type { MenuItem } from "emdash";
 import {
 	getUiCopy,
@@ -60,28 +62,43 @@ function navCurrent(url: string): "page" | "true" | undefined {
 }
 
 const isRegistrationExternal = /^https?:\/\//i.test(registrationUrl);
+const languageLink =
+	"tabular-nums transition-[background-color,color,box-shadow] duration-[180ms] ease-[ease] aria-[current=true]:bg-surface aria-[current=true]:text-brand aria-[current=true]:shadow-card focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-[2px] hover:text-brand inline-flex items-center justify-center min-w-[2rem] h-7 px-[0.55rem] rounded-full font-body text-xs font-semibold tracking-[0.04em] text-ink-secondary no-underline";
+const navLink =
+	"[&[aria-current]]:text-brand [&[aria-current]]:bg-surface-mist forced-colors:[&[aria-current]]:outline forced-colors:[&[aria-current]]:outline-2 forced-colors:[&[aria-current]]:outline-[Highlight] [transition:color_var(--transition-fast),background-color_var(--transition-fast)] py-[0.44rem] px-[0.78rem] [@media(min-width:1121px)_and_(max-width:1280px)]:py-[0.4rem] [@media(min-width:1121px)_and_(max-width:1280px)]:px-[0.56rem] [@media(min-width:1121px)_and_(max-width:1280px)]:text-[0.81rem] [@media(max-width:1120px)]:flex-1 [@media(max-width:1120px)]:min-h-11 [@media(max-width:1120px)]:px-[0.9rem] [@media(max-width:1120px)]:py-[0.65rem] [@media(max-width:1120px)]:rounded-lg hover:text-ink hover:bg-fill hover:no-underline inline-flex items-center rounded-full text-sm font-medium text-ink-secondary no-underline whitespace-nowrap";
 ---
 
-<header class="site-header" data-site-header>
-	<div class="site-header__inner">
-		<a href={homeHref} class="wordmark">
+<header class="group/header inset-x-0 px-[clamp(0.75rem,3vw,2rem)] pt-3 [@media(max-width:640px)]:px-3 [@media(max-width:640px)]:pt-2 print:static print:!p-0 fixed top-0 max-w-[100vw] z-[60] pointer-events-none" data-site-header>
+	<div class:list={[
+		"border border-solid border-[color:color-mix(in_srgb,var(--color-border-strong)_72%,transparent)]",
+		"bg-[color-mix(in_srgb,var(--color-surface)_86%,transparent)] backdrop-saturate-150 backdrop-blur-lg p-[0.375rem_0.45rem_0.375rem_0.9rem]",
+		"[transition:background-color_var(--transition-base),border-color_var(--transition-base),box-shadow_var(--transition-base)]",
+		"group-data-[scrolled]/header:bg-[color-mix(in_srgb,var(--color-surface)_95%,transparent)] group-data-[scrolled]/header:border-border-strong",
+		"forced-colors:border-[CanvasText] print:!bg-transparent print:backdrop-filter-none print:shadow-none print:border-0",
+		"[@media(min-width:1121px)_and_(max-width:1280px)]:gap-2 [@media(min-width:1121px)_and_(max-width:1280px)]:p-[0.35rem_0.4rem_0.35rem_0.75rem]",
+		"[@media(max-width:1120px)]:w-full [@media(max-width:1120px)]:p-[0.35rem_0.45rem_0.35rem_0.85rem] [@media(max-width:640px)]:gap-2",
+		"[@media(max-width:640px)]:min-h-[52px] [@media(max-width:640px)]:p-[0.3rem_0.38rem_0.3rem_0.75rem] relative pointer-events-auto flex items-center",
+		"justify-between gap-3 w-fit max-w-[min(100%,_1240px)] min-h-[58px] mx-auto rounded-full shadow-lg",
+	]}>
+		<a href={homeHref} class="[@media(max-width:640px)]:gap-2 [@media(max-width:640px)]:shrink hover:no-underline inline-flex items-center gap-[0.65rem] shrink-0 min-w-0 no-underline text-ink rounded-full">
 			{
 				siteLogo ? (
-					<img
-						src={siteLogo.url}
-						alt={siteLogo.alt || siteTitle}
-						class="wordmark__logo"
+					<SiteLogo
+						logo={siteLogo}
+						siteTitle={siteTitle}
+						loading="eager"
+						class="[@media(min-width:1121px)_and_(max-width:1280px)]:h-[30px] [@media(min-width:1121px)_and_(max-width:1280px)]:max-w-[128px] [@media(max-width:640px)]:h-[30px] [@media(max-width:640px)]:max-w-[min(135px,100%)] block h-[34px] w-auto max-w-[150px] object-contain"
 					/>
 				) : (
 					<>
 						{monogram && (
-							<span class="wordmark__crest" aria-hidden="true">
+							<span class="[@media(max-width:640px)]:size-[1.85rem] [@media(max-width:640px)]:text-[0.95rem] grid place-items-center shrink-0 w-8 h-8 rounded-full bg-brand text-on-brand font-heading text-[1rem] font-semibold leading-none" aria-hidden="true">
 								{monogram}
 							</span>
 						)}
-						<span class="wordmark__text">
-							<span class="wordmark__title">{siteTitle}</span>
-							<span class="wordmark__sub">Hospitality &amp; Spa Bali</span>
+						<span class="grid gap-[0.1rem] leading-[1.1] min-w-0">
+							<span class="text-ellipsis [@media(max-width:640px)]:text-[0.9rem] font-heading text-[1rem] font-semibold tracking-[-0.01em] text-ink whitespace-nowrap overflow-hidden">{siteTitle}</span>
+							<span class="[@media(max-width:640px)]:tracking-[0.06em] [@media(max-width:640px)]:truncate font-body text-xs font-semibold tracking-[0.08em] uppercase text-muted whitespace-nowrap">Hospitality &amp; Spa Bali</span>
 						</span>
 					</>
 				)
@@ -90,13 +107,19 @@ const isRegistrationExternal = /^https?:\/\//i.test(registrationUrl);
 
 		<nav
 			id="primary-nav-panel"
-			class="site-nav"
+			class:list={[
+				"[@media(max-width:1120px)]:hidden [@media(max-width:1120px)]:absolute [@media(max-width:1120px)]:top-[calc(100%+var(--spacing-2))]",
+				"[@media(max-width:1120px)]:inset-x-0 [@media(max-width:1120px)]:z-[49] [@media(max-width:1120px)]:bg-surface [@media(max-width:1120px)]:border",
+				"[@media(max-width:1120px)]:border-solid [@media(max-width:1120px)]:border-border [@media(max-width:1120px)]:rounded-xl",
+				"[@media(max-width:1120px)]:shadow-lg [@media(max-width:1120px)]:max-h-[calc(100dvh-var(--header-height,84px)-var(--spacing-4))]",
+				"[@media(max-width:1120px)]:overflow-y-auto [@media(max-width:1120px)]:p-4 [@media(max-width:1120px)]:data-[open]:block min-w-0",
+			]}
 			aria-label={ui.nav.primaryNavLabel}
 			data-nav-panel
 		>
 			{
 				menuItems.length > 0 && (
-					<ul class="site-nav__list">
+					<ul class="[@media(max-width:1120px)]:flex-col [@media(max-width:1120px)]:items-stretch [@media(max-width:1120px)]:gap-1 [@media(min-width:1121px)_and_(max-width:1280px)]:gap-[0.05rem] flex items-center gap-[0.15rem] list-none m-0 p-0">
 						{menuItems.map((item, index) => {
 							const itemUrl = localizePath(item.url, locale);
 							const children = item.children ?? [];
@@ -115,7 +138,7 @@ const isRegistrationExternal = /^https?:\/\//i.test(registrationUrl);
 
 							if (!hasChildren) {
 								return (
-									<li class="site-nav__item">
+									<li class="relative">
 										<a
 											href={itemUrl}
 											target={item.target || undefined}
@@ -125,7 +148,7 @@ const isRegistrationExternal = /^https?:\/\//i.test(registrationUrl);
 													: undefined
 											}
 											aria-current={directCurrent}
-											class="site-nav__link"
+											class={navLink}
 										>
 											{item.label}
 										</a>
@@ -135,10 +158,10 @@ const isRegistrationExternal = /^https?:\/\//i.test(registrationUrl);
 
 							return (
 								<li
-									class="site-nav__item site-nav__item--has-children"
+									class="relative"
 									data-nav-dropdown
 								>
-									<div class="site-nav__parent">
+									<div class="[@media(max-width:1120px)]:flex [@media(max-width:1120px)]:justify-between [@media(max-width:1120px)]:gap-2 inline-flex items-center gap-[0.05rem]">
 										<a
 											href={itemUrl}
 											target={item.target || undefined}
@@ -148,13 +171,19 @@ const isRegistrationExternal = /^https?:\/\//i.test(registrationUrl);
 													: undefined
 											}
 											aria-current={parentCurrent}
-											class="site-nav__link"
+											class={navLink}
 										>
 											{item.label}
 										</a>
 										<button
 											type="button"
-											class="site-nav__submenu-toggle"
+											class:list={[
+												"border-0 [&_svg]:size-[14px] [&_svg]:[transition:rotate_var(--transition-fast)] aria-expanded:[&_svg]:[rotate:180deg]",
+												"[transition:color_var(--transition-fast),background-color_var(--transition-fast)] [@media(min-width:1121px)_and_(max-width:1280px)]:size-6",
+												"[@media(max-width:1120px)]:size-11 [@media(max-width:1120px)]:shrink-0 [@media(max-width:1120px)]:border [@media(max-width:1120px)]:border-solid",
+												"[@media(max-width:1120px)]:border-border hover:text-ink hover:bg-fill inline-grid place-items-center w-7 h-7 p-0 rounded-full bg-transparent",
+												"text-ink-secondary cursor-pointer",
+											]}
 											aria-expanded="false"
 											aria-controls={submenuId}
 											aria-label={ui.nav.submenuLabel(item.label)}
@@ -173,7 +202,15 @@ const isRegistrationExternal = /^https?:\/\//i.test(registrationUrl);
 											</svg>
 										</button>
 									</div>
-									<ul id={submenuId} class="site-nav__submenu" hidden>
+									<ul data-submenu id={submenuId} class:list={[
+										"border border-solid border-border [&[hidden]]:hidden [&:not([hidden])]:grid gap-0.5 before:content-[''] before:absolute before:inset-x-0",
+										"before:bottom-full before:h-[0.8rem] [@media(max-width:1120px)]:static [@media(max-width:1120px)]:min-w-0 [@media(max-width:1120px)]:mt-1",
+										"[@media(max-width:1120px)]:mb-2 [@media(max-width:1120px)]:ms-3 [@media(max-width:1120px)]:p-[0.25rem_0_0.25rem_0.75rem]",
+										"[@media(max-width:1120px)]:border-0 [@media(max-width:1120px)]:border-s-2 [@media(max-width:1120px)]:border-border-strong",
+										"[@media(max-width:1120px)]:rounded-none [@media(max-width:1120px)]:bg-transparent [@media(max-width:1120px)]:shadow-none",
+										"[@media(max-width:1120px)]:before:content-none absolute top-[calc(100%_+_0.7rem)] start-0 z-[60] min-w-[15.5rem] list-none m-0 p-[0.4rem]",
+										"bg-surface rounded-lg shadow-lg",
+									]} hidden>
 										{children.map((child) => {
 											const childUrl = localizePath(child.url, locale);
 											return (
@@ -187,7 +224,14 @@ const isRegistrationExternal = /^https?:\/\//i.test(registrationUrl);
 																: undefined
 														}
 														aria-current={navCurrent(childUrl)}
-														class="site-nav__sublink"
+														class:list={[
+															"[&[aria-current]]:text-brand [&[aria-current]]:bg-surface-mist forced-colors:[&[aria-current]]:outline forced-colors:[&[aria-current]]:outline-2",
+															"forced-colors:[&[aria-current]]:outline-[Highlight] aria-[current=page]:font-semibold py-[0.55rem] px-[0.8rem] rounded",
+															"[transition:color_var(--transition-fast),background-color_var(--transition-fast)] [@media(max-width:1120px)]:min-h-10",
+															"[@media(max-width:1120px)]:flex [@media(max-width:1120px)]:items-center [@media(max-width:1120px)]:py-2 [@media(max-width:1120px)]:px-3",
+															"[@media(max-width:1120px)]:whitespace-normal hover:text-ink hover:bg-fill hover:no-underline block text-sm font-medium text-ink-secondary",
+															"no-underline whitespace-nowrap",
+														]}
 													>
 														{child.label}
 													</a>
@@ -202,11 +246,16 @@ const isRegistrationExternal = /^https?:\/\//i.test(registrationUrl);
 				)
 			}
 
-			<div class="site-nav__mobile-actions">
-				<div class="lang-switch lang-switch--mobile" role="group" aria-label={ui.nav.languageSwitcherLabel}>
+			<div class:list={[
+				"[@media(max-width:640px)]:grid [@media(max-width:640px)]:grid-cols-1 [@media(max-width:640px)]:gap-2 [@media(max-width:640px)]:mt-4",
+				"[@media(max-width:640px)]:pt-4 [@media(max-width:640px)]:border-0 [@media(max-width:640px)]:border-t [@media(max-width:640px)]:border-solid",
+				"[@media(max-width:640px)]:border-border [@media(max-width:640px)]:[&>a]:w-full [@media(max-width:640px)]:[&>a]:min-h-11",
+				"[@media(max-width:640px)]:[&>a]:rounded-full hidden",
+			]}>
+				<div class="border border-solid border-surface-mist-border inline-flex items-center p-[0.2rem] rounded-full bg-surface-mist gap-[0.125rem] w-fit" role="group" aria-label={ui.nav.languageSwitcherLabel}>
 					<a
 						href={idHref}
-						class:list={["lang-switch__btn", locale === "id" && "is-active"]}
+						class={languageLink}
 						aria-current={locale === "id" ? "true" : undefined}
 						hreflang="id"
 						data-preserve-scroll
@@ -215,7 +264,7 @@ const isRegistrationExternal = /^https?:\/\//i.test(registrationUrl);
 					</a>
 					<a
 						href={enHref}
-						class:list={["lang-switch__btn", locale === "en" && "is-active"]}
+						class={languageLink}
 						aria-current={locale === "en" ? "true" : undefined}
 						hreflang="en"
 						data-preserve-scroll
@@ -227,13 +276,13 @@ const isRegistrationExternal = /^https?:\/\//i.test(registrationUrl);
 					href={registrationUrl}
 					target={isRegistrationExternal ? "_blank" : undefined}
 					rel={isRegistrationExternal ? "noopener noreferrer" : undefined}
-					class="mtc-btn mtc-btn--sm"
+					class={buttonVariants({ size: "sm" })}
 				>
 					{registrationCtaLabel}
 				</a>
 				{
 					isLoggedIn && (
-						<a href="/_emdash/admin" class="mtc-btn mtc-btn--outline mtc-btn--sm nav-admin">
+						<a href="/_emdash/admin" class={buttonVariants({ variant: "outline", size: "sm", className: "w-full" })}>
 							Admin
 						</a>
 					)
@@ -241,11 +290,11 @@ const isRegistrationExternal = /^https?:\/\//i.test(registrationUrl);
 			</div>
 		</nav>
 
-		<div class="site-header__actions">
-			<div class="lang-switch" role="group" aria-label={ui.nav.languageSwitcherLabel}>
+		<div class="print:hidden [@media(max-width:640px)]:gap-1  flex items-center gap-[0.35rem] shrink-0">
+			<div class="border border-solid border-surface-mist-border inline-flex items-center p-[0.2rem] rounded-full bg-surface-mist gap-[0.125rem] [@media(max-width:1120px)]:hidden" role="group" aria-label={ui.nav.languageSwitcherLabel}>
 				<a
 					href={idHref}
-					class:list={["lang-switch__btn", locale === "id" && "is-active"]}
+					class={languageLink}
 					aria-current={locale === "id" ? "true" : undefined}
 					hreflang="id"
 					data-preserve-scroll
@@ -254,7 +303,7 @@ const isRegistrationExternal = /^https?:\/\//i.test(registrationUrl);
 				</a>
 				<a
 					href={enHref}
-					class:list={["lang-switch__btn", locale === "en" && "is-active"]}
+					class={languageLink}
 					aria-current={locale === "en" ? "true" : undefined}
 					hreflang="en"
 					data-preserve-scroll
@@ -263,10 +312,10 @@ const isRegistrationExternal = /^https?:\/\//i.test(registrationUrl);
 				</a>
 			</div>
 
-			<div class="header-cta-group">
+			<div class="[@media(max-width:640px)]:hidden flex items-center gap-[0.3rem]">
 				{
 					isLoggedIn && (
-						<a href="/_emdash/admin" class="header-cta-link nav-admin">
+						<a href="/_emdash/admin" class="py-[0.42rem] px-[0.85rem] [transition:color_var(--transition-fast),background-color_var(--transition-fast)] [@media(min-width:1121px)_and_(max-width:1280px)]:py-[0.38rem] [@media(min-width:1121px)_and_(max-width:1280px)]:px-[0.65rem] hover:text-ink hover:bg-fill hover:no-underline inline-flex items-center justify-center min-h-[2.35rem] rounded-full text-xs font-medium text-ink-secondary no-underline whitespace-nowrap">
 							Admin
 						</a>
 					)
@@ -275,7 +324,12 @@ const isRegistrationExternal = /^https?:\/\//i.test(registrationUrl);
 					href={registrationUrl}
 					target={isRegistrationExternal ? "_blank" : undefined}
 					rel={isRegistrationExternal ? "noopener noreferrer" : undefined}
-					class="header-cta-primary"
+					class:list={[
+						"py-[0.48rem] px-[1.15rem] [transition:background-color_var(--transition-fast),transform_var(--transition-fast)] active:scale-[0.97]",
+						"[@media(min-width:1121px)_and_(max-width:1280px)]:py-[0.42rem] [@media(min-width:1121px)_and_(max-width:1280px)]:px-[0.9rem] hover:bg-brand-hover",
+						"hover:text-on-brand hover:no-underline inline-flex items-center justify-center min-h-[2.45rem] rounded-full bg-brand text-on-brand text-xs",
+						"font-semibold tracking-[0.01em] no-underline whitespace-nowrap shadow-sm",
+					]}
 				>
 					{registrationCtaLabel}
 				</a>
@@ -283,14 +337,18 @@ const isRegistrationExternal = /^https?:\/\//i.test(registrationUrl);
 
 			<button
 				type="button"
-				class="nav-toggle"
+				class:list={[
+					"group/toggle border border-solid border-border-strong [transition:border-color_var(--transition-fast),background-color_var(--transition-fast)]",
+					"[&_svg]:size-[19px] print:!hidden [@media(max-width:1120px)]:inline-flex [@media(max-width:640px)]:size-9 hover:bg-fill hover:border-ink hidden",
+					"items-center justify-center w-[2.45rem] h-[2.45rem] p-0 rounded-full bg-surface text-ink cursor-pointer",
+				]}
 				aria-expanded="false"
 				aria-controls="primary-nav-panel"
 				aria-label={ui.nav.toggleMenu}
 				data-nav-toggle
 			>
 				<svg
-					class="nav-toggle__icon nav-toggle__icon--open"
+					class="group-aria-expanded/toggle:hidden"
 					viewBox="0 0 24 24"
 					fill="none"
 					stroke="currentColor"
@@ -304,7 +362,7 @@ const isRegistrationExternal = /^https?:\/\//i.test(registrationUrl);
 					<line x1="4" x2="20" y1="18" y2="18" />
 				</svg>
 				<svg
-					class="nav-toggle__icon nav-toggle__icon--close"
+					class="group-aria-expanded/toggle:block hidden"
 					viewBox="0 0 24 24"
 					fill="none"
 					stroke="currentColor"
@@ -332,7 +390,7 @@ const isRegistrationExternal = /^https?:\/\//i.test(registrationUrl);
 				ro.disconnect();
 				ro = null;
 			}
-			var header = document.querySelector(".site-header");
+			var header = document.querySelector("[data-site-header]");
 			if (!header) return;
 			function setHeight() {
 				document.documentElement.style.setProperty(
@@ -382,7 +440,7 @@ const isRegistrationExternal = /^https?:\/\//i.test(registrationUrl);
 
 	dropdowns.forEach((root) => {
 		const button = root.querySelector<HTMLButtonElement>("[data-submenu-toggle]");
-		const submenu = root.querySelector<HTMLUListElement>(".site-nav__submenu");
+		const submenu = root.querySelector<HTMLUListElement>("[data-submenu]");
 		if (!button || !submenu) return;
 
 		let pinned = false;
@@ -480,7 +538,7 @@ const isRegistrationExternal = /^https?:\/\//i.test(registrationUrl);
 	function setNavDrawerOpen(nextOpen: boolean, restoreFocus = false) {
 		if (!navToggle || !navPanel) return;
 		navToggle.setAttribute("aria-expanded", String(nextOpen));
-		navPanel.classList.toggle("is-open", nextOpen);
+		navPanel.toggleAttribute("data-open", nextOpen);
 		if (!nextOpen) {
 			closeAllDropdowns(false);
 			if (restoreFocus) {
@@ -552,7 +610,7 @@ const isRegistrationExternal = /^https?:\/\//i.test(registrationUrl);
 
 	// Subtle glass elevation increase on scroll for floating pill header
 	function syncScrolledState() {
-		headerEl?.classList.toggle("is-scrolled", window.scrollY > 16);
+		headerEl?.toggleAttribute("data-scrolled", window.scrollY > 16);
 	}
 	syncScrolledState();
 	window.addEventListener("scroll", syncScrolledState, { passive: true, signal });
@@ -560,825 +618,3 @@ const isRegistrationExternal = /^https?:\/\//i.test(registrationUrl);
 
 	document.addEventListener("astro:page-load", initSiteHeader);
 </script>
-
-<style>
-	/* Floating Pill Bar Header (MyMTC glass pill aesthetic) */
-	.site-header {
-		position: fixed;
-		top: 0;
-		inset-inline: 0;
-		max-width: 100vw;
-		z-index: 60;
-		padding: var(--spacing-3) clamp(0.75rem, 3vw, 2rem) 0;
-		pointer-events: none;
-	}
-
-	.site-header__inner {
-		position: relative;
-		pointer-events: auto;
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: var(--spacing-3);
-		width: fit-content;
-		max-width: min(100%, 1240px);
-		min-height: 58px;
-		margin-inline: auto;
-		padding: 0.375rem 0.45rem 0.375rem 0.9rem;
-		border-radius: var(--radius-full);
-		background: var(--color-surface);
-		background: color-mix(in srgb, var(--color-surface) 86%, transparent);
-		backdrop-filter: saturate(1.5) blur(16px);
-		-webkit-backdrop-filter: saturate(1.5) blur(16px);
-		border: 1px solid color-mix(in srgb, var(--color-border-strong) 72%, transparent);
-		box-shadow: var(--shadow-lg);
-		transition:
-			background-color var(--transition-base),
-			border-color var(--transition-base),
-			box-shadow var(--transition-base);
-	}
-
-	.site-header.is-scrolled .site-header__inner {
-		background: color-mix(in srgb, var(--color-surface) 95%, transparent);
-		border-color: var(--color-border-strong);
-	}
-
-	/* Wordmark */
-	.wordmark {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.65rem;
-		flex-shrink: 0;
-		min-width: 0;
-		text-decoration: none;
-		color: var(--color-text);
-		border-radius: var(--radius-full);
-	}
-
-	.wordmark:hover {
-		text-decoration: none;
-	}
-
-	.wordmark__logo {
-		display: block;
-		height: 34px;
-		width: auto;
-		max-width: 150px;
-		object-fit: contain;
-	}
-
-	.wordmark__crest {
-		display: grid;
-		place-items: center;
-		flex-shrink: 0;
-		width: 2rem;
-		height: 2rem;
-		border-radius: var(--radius-full);
-		background: var(--color-brand);
-		color: var(--color-on-brand);
-		font-family: var(--font-heading);
-		font-size: 1rem;
-		font-weight: 600;
-		line-height: 1;
-	}
-
-	.wordmark__text {
-		display: grid;
-		gap: 0.1rem;
-		line-height: 1.1;
-		min-width: 0;
-	}
-
-	.wordmark__title {
-		font-family: var(--font-heading);
-		font-size: 1rem;
-		font-weight: 600;
-		letter-spacing: -0.01em;
-		color: var(--color-text);
-		white-space: nowrap;
-		overflow: hidden;
-		text-overflow: ellipsis;
-	}
-
-	.wordmark__sub {
-		font-family: var(--font-body);
-		font-size: var(--font-size-xs);
-		font-weight: 600;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
-		color: var(--color-muted);
-		white-space: nowrap;
-	}
-
-	/* Single Primary Navigation */
-	.site-nav {
-		min-width: 0;
-	}
-
-	.site-nav__list {
-		display: flex;
-		align-items: center;
-		gap: 0.15rem;
-		list-style: none;
-		margin: 0;
-		padding: 0;
-	}
-
-	.site-nav__item {
-		position: relative;
-	}
-
-	.site-nav__parent {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.05rem;
-	}
-
-	.site-nav__link {
-		display: inline-flex;
-		align-items: center;
-		padding: 0.44rem 0.78rem;
-		border-radius: var(--radius-full);
-		font-size: var(--font-size-sm);
-		font-weight: 500;
-		color: var(--color-text-secondary);
-		text-decoration: none;
-		white-space: nowrap;
-		transition:
-			color var(--transition-fast),
-			background-color var(--transition-fast);
-	}
-
-	.site-nav__link:hover {
-		color: var(--color-text);
-		background: var(--color-fill);
-		text-decoration: none;
-	}
-
-	.site-nav__link[aria-current="page"],
-	.site-nav__link[aria-current="true"] {
-		color: var(--color-brand);
-		background: var(--surface-mist);
-		font-weight: 600;
-	}
-
-	.site-nav__submenu-toggle {
-		display: inline-grid;
-		place-items: center;
-		width: 1.75rem;
-		height: 1.75rem;
-		padding: 0;
-		border: 0;
-		border-radius: var(--radius-full);
-		background: transparent;
-		color: var(--color-text-secondary);
-		cursor: pointer;
-		transition:
-			color var(--transition-fast),
-			background-color var(--transition-fast);
-	}
-
-	.site-nav__submenu-toggle:hover {
-		color: var(--color-text);
-		background: var(--color-fill);
-	}
-
-	.site-nav__submenu-toggle svg {
-		width: 14px;
-		height: 14px;
-		transition: rotate var(--transition-fast);
-	}
-
-	.site-nav__submenu-toggle[aria-expanded="true"] svg {
-		rotate: 180deg;
-	}
-
-	/* Submenu dropdown (desktop default) */
-	.site-nav__submenu {
-		position: absolute;
-		top: calc(100% + 0.7rem);
-		inset-inline-start: 0;
-		z-index: 60;
-		min-width: 15.5rem;
-		list-style: none;
-		margin: 0;
-		padding: 0.4rem;
-		background: var(--color-surface);
-		border: 1px solid var(--color-border);
-		border-radius: var(--radius-lg);
-		box-shadow: var(--shadow-lg);
-	}
-
-	.site-nav__submenu[hidden] {
-		display: none;
-	}
-
-	.site-nav__submenu:not([hidden]) {
-		display: grid;
-		gap: 2px;
-	}
-
-	/* Invisible hover bridge so cursor movement into dropdown stays continuous */
-	.site-nav__submenu::before {
-		content: "";
-		position: absolute;
-		inset-inline: 0;
-		bottom: 100%;
-		height: 0.8rem;
-	}
-
-	.site-nav__sublink {
-		display: block;
-		padding: 0.55rem 0.8rem;
-		border-radius: var(--radius);
-		font-size: var(--font-size-sm);
-		font-weight: 500;
-		color: var(--color-text-secondary);
-		text-decoration: none;
-		white-space: nowrap;
-		transition:
-			color var(--transition-fast),
-			background-color var(--transition-fast);
-	}
-
-	.site-nav__sublink:hover {
-		color: var(--color-text);
-		background: var(--color-fill);
-		text-decoration: none;
-	}
-
-	.site-nav__sublink[aria-current="page"] {
-		color: var(--color-brand);
-		font-weight: 600;
-		background: var(--surface-mist);
-	}
-
-	.site-nav__mobile-actions {
-		display: none;
-	}
-
-	/* Right Actions */
-	.site-header__actions {
-		display: flex;
-		align-items: center;
-		gap: 0.35rem;
-		flex-shrink: 0;
-	}
-
-	.header-cta-group {
-		display: flex;
-		align-items: center;
-		gap: 0.3rem;
-	}
-
-	.header-cta-link {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		min-height: 2.35rem;
-		padding: 0.42rem 0.85rem;
-		border-radius: var(--radius-full);
-		font-size: var(--font-size-xs);
-		font-weight: 500;
-		color: var(--color-text-secondary);
-		text-decoration: none;
-		white-space: nowrap;
-		transition:
-			color var(--transition-fast),
-			background-color var(--transition-fast);
-	}
-
-	.header-cta-link:hover {
-		color: var(--color-text);
-		background: var(--color-fill);
-		text-decoration: none;
-	}
-
-	.header-cta-primary {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		min-height: 2.45rem;
-		padding: 0.48rem 1.15rem;
-		border-radius: var(--radius-full);
-		background: var(--color-brand);
-		color: var(--color-on-brand);
-		font-size: var(--font-size-xs);
-		font-weight: 600;
-		letter-spacing: 0.01em;
-		text-decoration: none;
-		white-space: nowrap;
-		box-shadow: var(--shadow-sm);
-		transition:
-			background-color var(--transition-fast),
-			transform var(--transition-fast);
-	}
-
-	.header-cta-primary:hover {
-		background: var(--color-brand-hover);
-		color: var(--color-on-brand);
-		text-decoration: none;
-	}
-
-	.header-cta-primary:active {
-		transform: scale(0.97);
-	}
-
-	/* LiveSearch (compact pill) */
-	.site-search {
-		position: relative;
-		width: clamp(132px, 11vw, 168px);
-	}
-
-	.site-search__icon {
-		position: absolute;
-		inset-inline-start: 11px;
-		top: 50%;
-		z-index: 1;
-		width: 14px;
-		height: 14px;
-		translate: 0 -50%;
-		color: var(--color-muted);
-		pointer-events: none;
-	}
-
-	.site-search :global(.site-search__field) {
-		display: block;
-		width: 100%;
-	}
-
-	.site-search :global(.site-search-input) {
-		width: 100%;
-		height: 36px;
-		padding-block: 0;
-		padding-inline: 30px 42px;
-		border: 1px solid var(--color-border);
-		border-radius: var(--radius-full);
-		background: color-mix(in srgb, var(--color-bg) 75%, transparent);
-		color: var(--color-text);
-		font-family: var(--font-body);
-		font-size: var(--font-size-xs);
-		transition:
-			border-color var(--transition-fast),
-			background-color var(--transition-fast),
-			box-shadow var(--transition-fast);
-	}
-
-	.site-search :global(.site-search-input)::placeholder {
-		color: var(--color-muted);
-	}
-
-	.site-search :global(.site-search-input):hover {
-		border-color: var(--color-border-strong);
-		background: var(--color-surface);
-	}
-
-	.site-search :global(.site-search-input):focus {
-		outline: 2px solid transparent;
-		border-color: var(--color-brand);
-		background: var(--color-surface);
-		box-shadow: 0 0 0 3px var(--color-brand-ring);
-	}
-
-	.site-search__kbd {
-		position: absolute;
-		inset-inline-end: 8px;
-		top: 50%;
-		translate: 0 -50%;
-		padding: 2px 6px;
-		border-radius: var(--radius-full);
-		background: var(--color-surface);
-		box-shadow: inset 0 0 0 1px var(--color-border);
-		color: var(--color-muted);
-		font-size: 10px;
-		font-weight: 500;
-		line-height: 1.35;
-		pointer-events: none;
-		transition: opacity var(--transition-fast);
-	}
-
-	.site-search:focus-within .site-search__kbd,
-	.site-search:has(input:not(:placeholder-shown)) .site-search__kbd {
-		opacity: 0;
-	}
-
-	.site-search :global(.site-search-results) {
-		top: calc(100% + 12px);
-		inset-inline: auto 0;
-		width: max(100%, 380px);
-		max-inline-size: calc(100dvw - 2rem);
-		margin-top: 0;
-		padding: 6px;
-		border: 1px solid var(--color-border);
-		border-radius: var(--radius-lg);
-		background: var(--color-surface);
-		box-shadow: var(--shadow-lg);
-		max-height: min(420px, 70dvh);
-		overflow-y: auto;
-		z-index: 60;
-	}
-
-	.site-search :global(.emdash-live-search-loading),
-	.site-search :global(.emdash-live-search-no-results) {
-		padding: var(--spacing-4);
-		text-align: center;
-		color: var(--color-muted);
-		font-size: var(--font-size-sm);
-	}
-
-	.site-search :global(.site-search-result) {
-		display: grid;
-		gap: 2px;
-		padding: 10px 12px;
-		border: 0;
-		border-radius: var(--radius);
-		color: var(--color-text);
-		text-decoration: none;
-	}
-
-	.site-search :global(.site-search-result):hover,
-	.site-search :global(.site-search-result):focus,
-	.site-search :global(.site-search-result.focused) {
-		background: var(--color-fill);
-		outline: 2px solid transparent;
-		outline-offset: -2px;
-	}
-
-	.site-search :global(.emdash-live-search-result-title) {
-		order: 2;
-		font-size: var(--font-size-sm);
-		font-weight: 500;
-	}
-
-	.site-search :global(.emdash-live-search-result-collection) {
-		order: 1;
-		font-family: var(--font-mono);
-		font-size: 11px;
-		letter-spacing: var(--tracking-wider);
-		text-transform: uppercase;
-		color: var(--color-muted);
-	}
-
-	.site-search :global(.emdash-live-search-result-snippet) {
-		order: 3;
-		display: -webkit-box;
-		-webkit-line-clamp: 2;
-		-webkit-box-orient: vertical;
-		overflow: hidden;
-		font-size: var(--font-size-xs);
-		line-height: var(--leading-snug);
-		color: var(--color-text-secondary);
-	}
-
-	.site-search :global(.emdash-live-search-result-snippet mark) {
-		padding: 0 2px;
-		border-radius: var(--radius-sharp);
-		background: var(--surface-mist);
-		color: var(--color-brand);
-	}
-
-	.site-search-link {
-		display: none;
-		border-radius: var(--radius-full);
-	}
-
-	/* Mobile Nav Toggle */
-	.nav-toggle {
-		display: none;
-		align-items: center;
-		justify-content: center;
-		width: 2.45rem;
-		height: 2.45rem;
-		padding: 0;
-		border: 1px solid var(--color-border-strong);
-		border-radius: var(--radius-full);
-		background: var(--color-surface);
-		color: var(--color-text);
-		cursor: pointer;
-		transition:
-			border-color var(--transition-fast),
-			background-color var(--transition-fast);
-	}
-
-	.nav-toggle:hover {
-		background: var(--color-fill);
-		border-color: var(--color-text);
-	}
-
-	.nav-toggle svg {
-		width: 19px;
-		height: 19px;
-	}
-
-	.nav-toggle__icon--close {
-		display: none;
-	}
-
-	.nav-toggle[aria-expanded="true"] .nav-toggle__icon--open {
-		display: none;
-	}
-
-	.nav-toggle[aria-expanded="true"] .nav-toggle__icon--close {
-		display: block;
-	}
-
-	@media (max-width: 1280px) {
-		.site-search__kbd {
-			display: none;
-		}
-
-		.site-search :global(.site-search-input) {
-			padding-inline-end: 12px;
-		}
-	}
-
-	@media (min-width: 1121px) and (max-width: 1280px) {
-		.site-header__inner {
-			gap: var(--spacing-2);
-			padding: 0.35rem 0.4rem 0.35rem 0.75rem;
-		}
-
-		.wordmark__logo {
-			height: 30px;
-			max-width: 128px;
-		}
-
-		.site-nav__list {
-			gap: 0.05rem;
-		}
-
-		.site-nav__link {
-			padding: 0.4rem 0.56rem;
-			font-size: 0.81rem;
-		}
-
-		.site-nav__submenu-toggle {
-			width: 1.5rem;
-			height: 1.5rem;
-		}
-
-		.site-search {
-			width: 108px;
-		}
-
-		.header-cta-link {
-			padding: 0.38rem 0.65rem;
-			font-size: var(--font-size-xs);
-		}
-
-		.header-cta-primary {
-			padding: 0.42rem 0.9rem;
-			font-size: var(--font-size-xs);
-		}
-	}
-
-	/* Collapsible Navigation Panel (<= 1120px) */
-	@media (max-width: 1120px) {
-		.site-header__inner {
-			width: 100%;
-			padding: 0.35rem 0.45rem 0.35rem 0.85rem;
-		}
-
-		.nav-toggle {
-			display: inline-flex;
-		}
-
-		.site-search {
-			display: none;
-		}
-
-		.site-search-link {
-			display: inline-grid;
-			width: 2.45rem;
-			height: 2.45rem;
-		}
-
-		.site-nav {
-			display: none;
-			position: absolute;
-			inset-block-start: calc(100% + var(--spacing-2));
-			inset-inline: 0;
-			z-index: 49;
-			background: var(--color-surface);
-			border: 1px solid var(--color-border);
-			border-radius: var(--radius-xl);
-			box-shadow: var(--shadow-lg);
-			max-block-size: calc(100dvh - var(--header-height, 84px) - var(--spacing-4));
-			overflow-y: auto;
-			padding: var(--spacing-4);
-		}
-
-		.site-nav.is-open {
-			display: block;
-		}
-
-		.site-nav__list {
-			flex-direction: column;
-			align-items: stretch;
-			gap: var(--spacing-1);
-		}
-
-		.site-nav__parent {
-			display: flex;
-			align-items: center;
-			justify-content: space-between;
-			gap: var(--spacing-2);
-		}
-
-		.site-nav__link {
-			flex: 1;
-			min-height: 2.75rem;
-			padding: 0.65rem 0.9rem;
-			border-radius: var(--radius-lg);
-		}
-
-		.site-nav__submenu-toggle {
-			width: 2.75rem;
-			height: 2.75rem;
-			flex-shrink: 0;
-			border: 1px solid var(--color-border);
-			border-radius: var(--radius-full);
-		}
-
-		.site-nav__submenu {
-			position: static;
-			min-width: 0;
-			margin-top: var(--spacing-1);
-			margin-bottom: var(--spacing-2);
-			margin-inline-start: var(--spacing-3);
-			padding: var(--spacing-1) 0 var(--spacing-1) var(--spacing-3);
-			border: 0;
-			border-inline-start: 2px solid var(--color-border-strong);
-			border-radius: 0;
-			background: transparent;
-			box-shadow: none;
-		}
-
-		.site-nav__submenu::before {
-			content: none;
-		}
-
-		.site-nav__sublink {
-			min-height: 2.5rem;
-			display: flex;
-			align-items: center;
-			padding: 0.5rem 0.75rem;
-			white-space: normal;
-		}
-	}
-
-	@media (max-width: 640px) {
-		.site-header {
-			padding: var(--spacing-2) var(--spacing-3) 0;
-		}
-
-		.site-header__inner {
-			gap: var(--spacing-2);
-			min-height: 52px;
-			padding: 0.3rem 0.38rem 0.3rem 0.75rem;
-		}
-
-		.site-header__actions {
-			gap: 0.25rem;
-		}
-
-		.site-search-link,
-		.nav-toggle {
-			width: 2.25rem;
-			height: 2.25rem;
-		}
-
-		.header-cta-group {
-			display: none;
-		}
-
-		.site-nav__mobile-actions {
-			display: grid;
-			grid-template-columns: minmax(0, 1fr);
-			gap: var(--spacing-2);
-			margin-top: var(--spacing-4);
-			padding-top: var(--spacing-4);
-			border-top: 1px solid var(--color-border);
-		}
-
-		.site-nav__mobile-actions :global(.mtc-btn) {
-			width: 100%;
-			min-height: 2.75rem;
-			border-radius: var(--radius-full);
-		}
-
-		.wordmark {
-			gap: 0.5rem;
-			flex-shrink: 1;
-			min-width: 0;
-		}
-
-		.wordmark__crest {
-			width: 1.85rem;
-			height: 1.85rem;
-			font-size: 0.95rem;
-		}
-
-		.wordmark__logo {
-			height: 30px;
-			max-width: min(135px, 100%);
-		}
-
-		.wordmark__title {
-			font-size: 0.9rem;
-		}
-
-		.wordmark__sub {
-			font-size: var(--font-size-xs);
-			letter-spacing: 0.06em;
-			overflow: hidden;
-			text-overflow: ellipsis;
-		}
-	}
-
-	@media (forced-colors: active) {
-		.site-header__inner {
-			border: 1px solid CanvasText;
-		}
-
-		.site-nav__link[aria-current="page"],
-		.site-nav__link[aria-current="true"],
-		.site-nav__sublink[aria-current="page"] {
-			outline: 2px solid Highlight;
-		}
-	}
-
-	@media print {
-		.site-header {
-			position: static;
-			padding: 0;
-		}
-
-		.site-header__inner {
-			background: none;
-			backdrop-filter: none;
-			box-shadow: none;
-			border: 0;
-		}
-
-		.site-header__actions,
-		.nav-toggle {
-			display: none;
-		}
-	}
-	.lang-switch {
-		display: inline-flex;
-		align-items: center;
-		padding: 0.2rem;
-		border-radius: var(--radius-full);
-		background: var(--surface-mist);
-		border: 1px solid var(--surface-mist-border);
-		gap: 0.125rem;
-	}
-
-	.lang-switch__btn {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		min-width: 2rem;
-		height: 1.75rem;
-		padding-inline: 0.55rem;
-		border-radius: var(--radius-full);
-		font-family: var(--font-body);
-		font-size: var(--font-size-xs);
-		font-weight: 600;
-		font-variant-numeric: tabular-nums;
-		letter-spacing: 0.04em;
-		color: var(--color-text-secondary);
-		text-decoration: none;
-		transition:
-			background-color 180ms ease,
-			color 180ms ease,
-			box-shadow 180ms ease;
-	}
-
-	.lang-switch__btn:hover {
-		color: var(--color-brand);
-	}
-
-	.lang-switch__btn.is-active {
-		background: var(--color-surface);
-		color: var(--color-brand);
-		box-shadow: var(--shadow-card);
-	}
-
-	.lang-switch__btn:focus-visible {
-		outline: 2px solid var(--color-brand);
-		outline-offset: 2px;
-	}
-
-	.lang-switch--mobile {
-		width: fit-content;
-	}
-
-	@media (max-width: 1120px) {
-		.site-header__actions > .lang-switch {
-			display: none;
-		}
-	}
-</style>

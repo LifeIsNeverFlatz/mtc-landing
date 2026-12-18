@@ -1,4 +1,6 @@
 ---
+import { cardGrid } from "@/components/ui/cardStyles";
+import { textLinkClass } from "@/components/ui/buttonVariants";
 import type { ContentEntry, ImageValue, InferCollectionData } from "emdash";
 import { Image } from "emdash/ui";
 import EditorialPageHeader from "@/components/shared/EditorialPageHeader/index.astro";
@@ -60,29 +62,28 @@ const isRsvpExternal = isExternalHref(rsvpHref);
 />
 
 <Band id="detail-agenda" surface="white" labelledBy="event-detail-heading">
-	<div class="tw-grid tw-grid-cols-1 tw-items-start tw-gap-[clamp(2rem,4vw,4rem)] min-[60rem]:tw-grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)]">
-		<div class="tw-grid tw-gap-[var(--spacing-6)]">
+	<div class="grid grid-cols-1 items-start gap-[clamp(2rem,4vw,4rem)] min-[60rem]:grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)]">
+		<div class="grid gap-6">
 			{
 				event.data.image && (
 					<div
-						class="event-detail-media tw-aspect-[16/10] tw-overflow-hidden tw-rounded-xl tw-border tw-border-solid tw-border-border tw-shadow-card"
+						class="[&_:is(picture,img)]:block [&_:is(picture,img)]:size-full [&_:is(picture,img)]:object-cover aspect-[16/10] overflow-hidden rounded-xl border border-solid border-border shadow-card"
 						{...event.edit.image}
 					>
 						<Image
 							image={event.data.image}
-							priority
-							sizes="(min-width: 960px) 760px, 100vw"
+							sizes="100vw"
 						/>
 					</div>
 				)
 			}
 
-			<div class="tw-grid tw-gap-[var(--spacing-3)]">
-				<h2 id="event-detail-heading" class="mtc-heading mtc-h2">
+			<div class="grid gap-3">
+				<h2 id="event-detail-heading" class="break-words text-balance font-heading font-title text-h2 leading-[1.12] tracking-[-0.02em]">
 					{ui.events.summaryHeading}
 				</h2>
 				<p
-					class="tw-m-0 tw-max-w-[65ch] tw-text-[length:var(--font-size-base)] tw-leading-[var(--leading-relaxed)] tw-text-ink-secondary"
+					class="m-0 max-w-[65ch] text-base leading-[var(--leading-relaxed)] text-ink-secondary"
 					{...event.edit.summary}
 				>
 					{event.data.summary}
@@ -91,23 +92,23 @@ const isRsvpExternal = isExternalHref(rsvpHref);
 		</div>
 
 		<aside
-			class="min-[60rem]:tw-sticky min-[60rem]:tw-top-[calc(var(--header-height,5rem)+var(--spacing-6))]"
+			class="min-[60rem]:sticky min-[60rem]:top-[calc(var(--header-height,5rem)+var(--spacing-6))]"
 			aria-label={ui.events.kicker}
 		>
-			<div class="tw-grid tw-gap-[var(--spacing-5)] tw-rounded-xl tw-border tw-border-solid tw-border-border tw-bg-surface tw-p-[var(--spacing-6)] tw-shadow-card">
-				<dl class="tw-m-0 tw-grid tw-gap-[var(--spacing-4)]">
-					<div class="tw-grid tw-gap-1 tw-border-0 tw-border-b tw-border-solid tw-border-border tw-pb-[var(--spacing-3)] last:tw-border-b-0 last:tw-pb-0">
-						<dt class="mtc-mono tw-text-muted">{ui.events.dateLabel}</dt>
-						<dd class="tw-m-0 tw-text-[length:var(--font-size-sm)] tw-font-medium tw-text-ink">
+			<div class="grid gap-5 rounded-xl border border-solid border-border bg-surface p-6 shadow-card">
+				<dl class="m-0 grid gap-4">
+					<div class="grid gap-1 border-0 border-b border-solid border-border pb-3 last:border-b-0 last:pb-0">
+						<dt class="font-mono text-xs uppercase tracking-wider tabular-nums text-muted">{ui.events.dateLabel}</dt>
+						<dd class="m-0 text-sm font-medium text-ink">
 							<time datetime={dateParts.isoAttr}>{dateParts.fullDate}</time>
 						</dd>
 					</div>
 					{
 						event.data.time_label && (
-							<div class="tw-grid tw-gap-1 tw-border-0 tw-border-b tw-border-solid tw-border-border tw-pb-[var(--spacing-3)] last:tw-border-b-0 last:tw-pb-0">
-								<dt class="mtc-mono tw-text-muted">{ui.events.timeLabel}</dt>
+							<div class="grid gap-1 border-0 border-b border-solid border-border pb-3 last:border-b-0 last:pb-0">
+								<dt class="font-mono text-xs uppercase tracking-wider tabular-nums text-muted">{ui.events.timeLabel}</dt>
 								<dd
-									class="tw-m-0 tw-text-[length:var(--font-size-sm)] tw-font-medium tw-text-ink"
+									class="m-0 text-sm font-medium text-ink"
 									{...event.edit.time_label}
 								>
 									{event.data.time_label}
@@ -117,10 +118,10 @@ const isRsvpExternal = isExternalHref(rsvpHref);
 					}
 					{
 						event.data.location && (
-							<div class="tw-grid tw-gap-1 tw-border-0 tw-border-b tw-border-solid tw-border-border tw-pb-[var(--spacing-3)] last:tw-border-b-0 last:tw-pb-0">
-								<dt class="mtc-mono tw-text-muted">{ui.events.locationLabel}</dt>
+							<div class="grid gap-1 border-0 border-b border-solid border-border pb-3 last:border-b-0 last:pb-0">
+								<dt class="font-mono text-xs uppercase tracking-wider tabular-nums text-muted">{ui.events.locationLabel}</dt>
 								<dd
-									class="tw-m-0 tw-text-[length:var(--font-size-sm)] tw-font-medium tw-text-ink"
+									class="m-0 text-sm font-medium text-ink"
 									{...event.edit.location}
 								>
 									{event.data.location}
@@ -128,15 +129,15 @@ const isRsvpExternal = isExternalHref(rsvpHref);
 							</div>
 						)
 					}
-					<div class="tw-grid tw-gap-1 tw-border-0 tw-border-b tw-border-solid tw-border-border tw-pb-[var(--spacing-3)] last:tw-border-b-0 last:tw-pb-0">
-						<dt class="mtc-mono tw-text-muted">{ui.events.categoryLabel}</dt>
-						<dd class="tw-m-0 tw-text-[length:var(--font-size-sm)] tw-font-medium tw-text-ink">
+					<div class="grid gap-1 border-0 border-b border-solid border-border pb-3 last:border-b-0 last:pb-0">
+						<dt class="font-mono text-xs uppercase tracking-wider tabular-nums text-muted">{ui.events.categoryLabel}</dt>
+						<dd class="m-0 text-sm font-medium text-ink">
 							{typeLabel}
 						</dd>
 					</div>
 				</dl>
 
-				<div class="tw-grid tw-gap-[var(--spacing-2)]">
+				<div class="grid gap-2">
 					{
 						event.data.registration_url ? (
 							<>
@@ -144,7 +145,7 @@ const isRsvpExternal = isExternalHref(rsvpHref);
 									href={rsvpHref}
 									external={isRsvpExternal}
 									arrow
-									class="tw-w-full"
+									class="w-full"
 								>
 									{ui.events.registerEvent}
 								</Button>
@@ -152,7 +153,7 @@ const isRsvpExternal = isExternalHref(rsvpHref);
 									href={whatsappHref}
 									variant="outline"
 									external={isExternalHref(whatsappHref)}
-									class="tw-w-full"
+									class="w-full"
 								>
 									{ui.events.askSchedule}
 								</Button>
@@ -162,7 +163,7 @@ const isRsvpExternal = isExternalHref(rsvpHref);
 								href={whatsappHref}
 								external={isExternalHref(whatsappHref)}
 								arrow
-								class="tw-w-full"
+								class="w-full"
 							>
 								{ui.events.askSchedule}
 							</Button>
@@ -170,8 +171,8 @@ const isRsvpExternal = isExternalHref(rsvpHref);
 					}
 				</div>
 
-				<div class="tw-pt-[var(--spacing-1)]">
-					<a href={localizePath("/events", locale)} class="mtc-text-link">
+				<div class="pt-1">
+					<a href={localizePath("/events", locale)} class={textLinkClass}>
 						{ui.events.backToEvents}
 						<svg
 							viewBox="0 0 24 24"
@@ -203,26 +204,26 @@ const isRsvpExternal = isExternalHref(rsvpHref);
 				titleId="other-events-heading"
 			/>
 
-			<div class="mtc-grid-3">
+			<div class={cardGrid}>
 				{otherEvents.map((other) => {
 					const otherDate = formatEventDateParts(other.data.event_date, locale);
 					const otherType =
 						ui.events.typeLabels[other.data.event_type] ?? other.data.event_type;
 					return (
-						<article class="tw-grid tw-content-start tw-gap-[var(--spacing-2)] tw-rounded-xl tw-border tw-border-solid tw-border-border tw-bg-surface tw-p-[var(--spacing-5)] tw-shadow-card tw-transition-[transform,border-color,box-shadow] tw-duration-200 tw-ease-out hover:tw--translate-y-[0.125rem] hover:tw-border-surface-mist-border hover:tw-shadow-card-hover motion-reduce:tw-transition-none motion-reduce:hover:tw-transform-none">
-							<span class="mtc-mono tw-font-semibold tw-text-brand">
+						<article class="grid content-start gap-2 rounded-xl border border-solid border-border bg-surface p-5 shadow-card transition-[transform,border-color,box-shadow] duration-200 ease-out hover:-translate-y-[0.125rem] hover:border-surface-mist-border hover:shadow-card-hover motion-reduce:transition-none motion-reduce:hover:transform-none">
+							<span class="font-mono text-xs uppercase tracking-wider tabular-nums font-semibold text-brand">
 								{otherType} · {otherDate.fullDate}
 							</span>
-							<h3 class="mtc-heading mtc-h3 tw-m-0">
+							<h3 class="break-words text-balance font-heading font-title text-h3 leading-[1.22] tracking-[-0.02em] m-0">
 								<a
 									href={localizePath(`/events/${other.id}`, locale)}
-									class="tw-text-ink tw-no-underline hover:tw-text-brand"
+									class="text-ink no-underline hover:text-brand"
 								>
 									{other.data.title}
 								</a>
 							</h3>
 							{other.data.location && (
-								<p class="tw-m-0 tw-text-[length:var(--font-size-xs)] tw-text-ink-secondary">
+								<p class="m-0 text-xs text-ink-secondary">
 									{other.data.location}
 								</p>
 							)}
@@ -233,13 +234,3 @@ const isRsvpExternal = isExternalHref(rsvpHref);
 		</Band>
 	)
 }
-
-<style>
-	.event-detail-media :global(picture),
-	.event-detail-media :global(img) {
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
-		display: block;
-	}
-</style>

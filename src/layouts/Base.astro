@@ -152,7 +152,7 @@ const homeHref = localizePath("/", locale);
 							!window.matchMedia ||
 							!window.matchMedia("(prefers-reduced-motion: reduce)").matches
 						) {
-							document.documentElement.classList.add("mtc-anim");
+							document.documentElement.classList.add("reveal-enabled");
 						}
 					} catch (e) {}
 				}
@@ -271,7 +271,7 @@ const homeHref = localizePath("/", locale);
 						}
 					}
 
-					if (!root.classList.contains("mtc-anim")) {
+					if (!root.classList.contains("reveal-enabled")) {
 						revealAll();
 						return;
 					}
@@ -339,7 +339,7 @@ const homeHref = localizePath("/", locale);
 						var motionMql = window.matchMedia("(prefers-reduced-motion: reduce)");
 						var onMotionChange = function (e) {
 							if (e.matches) {
-								root.classList.remove("mtc-anim");
+								root.classList.remove("reveal-enabled");
 								var all = document.querySelectorAll("[data-reveal]");
 								for (var q = 0; q < all.length; q++) {
 									all[q].classList.add("is-revealed");

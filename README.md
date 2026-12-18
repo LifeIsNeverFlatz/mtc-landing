@@ -76,7 +76,7 @@ Open `http://localhost:4321/_emdash/admin`:
 - **Runtime:** Node.js (`@astrojs/node` standalone adapter)
 - **Database:** SQLite (`./data.db`)
 - **Media Storage:** S3-compatible object storage (`scripts/s3-dated-storage.mjs` wrapping `emdash/storage/s3` with `assets/YYYY/MM/DD/<key>` WITA folder prefixes, plus optional `STORAGE_DRIVER=local` fallback to `./uploads`)
-- **Framework:** Astro + EmDash CMS + Tailwind CSS 3 (`tw-` prefix, Preflight disabled)
+- **Framework:** Astro + EmDash CMS + Tailwind CSS 3 (no prefix, Preflight disabled)
 
 ## Environment, storage and seed
 

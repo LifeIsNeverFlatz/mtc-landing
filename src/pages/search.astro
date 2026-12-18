@@ -1,4 +1,6 @@
 ---
+import { buttonVariants } from "@/components/ui/buttonVariants";
+import Badge from "@/components/ui/Badge.astro";
 export const prerender = false;
 
 import { search, type SearchResult } from "emdash";
@@ -91,23 +93,23 @@ const countLabel = nextCursor
 	title={query ? `Pencarian: ${query}` : "Pencarian"}
 	description="Cari program pelatihan vokasi, berita & artikel, halaman informasi, dan FAQ MTC Internasional."
 >
-	<header class="band intro">
-		<div class="frame">
-			<p class="eyebrow">Pencarian Situs</p>
-			<h1 class="intro__title">Apa yang sedang kamu cari?</h1>
+	<header class="band pt-[calc(var(--header-height,5rem)+clamp(2rem,1.5rem+2.5vw,3.25rem))] pb-[clamp(2.5rem,1.75rem+2.5vw,3.5rem)]">
+		<div class="mx-auto w-frame">
+			<p class="font-mono text-label font-medium uppercase leading-[var(--leading-snug)] tracking-[var(--tracking-wider)] text-muted">Pencarian Situs</p>
+			<h1 class="mt-4 max-w-[22ch] text-display leading-[1.05]">Apa yang sedang kamu cari?</h1>
 			<form
 				method="get"
 				action="/search"
 				role="search"
 				aria-label="Pencarian konten MTC Internasional"
-				class="tw-mt-[var(--spacing-8)] tw-max-w-[40rem]"
+				class="mt-8 max-w-[40rem]"
 			>
 				<label for="search-query" class="sr-only">
 					Cari program, berita, halaman, atau FAQ
 				</label>
-				<div class="tw-relative">
+				<div class="relative">
 					<svg
-						class="tw-pointer-events-none tw-absolute tw-start-[1.25rem] tw-top-1/2 tw-h-[1.25rem] tw-w-[1.25rem] -tw-translate-y-1/2 tw-text-muted"
+						class="pointer-events-none absolute start-[1.25rem] top-1/2 h-[1.25rem] w-[1.25rem] -translate-y-1/2 text-muted"
 						viewBox="0 0 24 24"
 						fill="none"
 						stroke="currentColor"
@@ -121,7 +123,7 @@ const countLabel = nextCursor
 					</svg>
 					<input
 						id="search-query"
-						class="search-field__input tw-block tw-h-[3.5rem] tw-w-full tw-appearance-none tw-rounded-sharp tw-border tw-border-solid tw-border-border-strong tw-bg-surface tw-py-0 tw-ps-[3.25rem] tw-pe-[7rem] [font:inherit] tw-text-[length:var(--font-size-base)] tw-text-ink tw-shadow-sm tw-transition-[border-color,box-shadow] tw-duration-150 placeholder:tw-text-muted hover:tw-border-ink-secondary focus:tw-border-brand focus:tw-outline focus:tw-outline-2 focus:tw-outline-transparent"
+						class="search-field__input block h-[3.5rem] w-full appearance-none rounded-sharp border border-solid border-border-strong bg-surface py-0 ps-[3.25rem] pe-[7rem] [font:inherit] text-base text-ink shadow-sm transition-[border-color,box-shadow] duration-150 placeholder:text-muted hover:border-ink-secondary focus:border-brand focus:outline focus:outline-2 focus:outline-transparent"
 						type="search"
 						name="q"
 						value={query}
@@ -130,7 +132,7 @@ const countLabel = nextCursor
 					/>
 					<button
 						type="submit"
-						class="mtc-btn tw-absolute tw-inset-y-[0.375rem] tw-end-[0.375rem] tw-h-auto tw-min-h-0"
+						class={buttonVariants({ size: "search", className: "absolute inset-y-[0.375rem] end-[0.375rem] h-auto" })}
 					>
 						Cari
 					</button>
@@ -138,7 +140,7 @@ const countLabel = nextCursor
 			</form>
 			{
 				!query && (
-					<p class="tw-mt-[var(--spacing-4)] tw-max-w-[40rem] tw-text-[length:var(--font-size-sm)] tw-text-muted">
+					<p class="mt-4 max-w-[40rem] text-sm text-muted">
 						Mencari di seluruh program vokasi, berita &amp; artikel, halaman profil, serta FAQ. Belum yakin mulai dari mana?{" "}
 						<a href="/programs">Jelajahi semua program</a> atau{" "}
 						<a href="/posts">baca berita terbaru</a>.
@@ -150,32 +152,32 @@ const countLabel = nextCursor
 
 	{
 		query && (
-			<section class="band section">
-				<div class="frame">
+			<section class="band py-[clamp(2.5rem,1.75rem+2.5vw,4rem)]">
+				<div class="mx-auto w-frame">
 					{searchUnavailable ? (
-						<div class="empty-state">
-							<h2 class="empty-state__title [overflow-wrap:anywhere]">
+						<div class="mx-auto flex max-w-[420px] flex-col items-center gap-3 py-16 text-center">
+							<h2 class="text-2xl [overflow-wrap:anywhere]">
 								Layanan pencarian sedang tidak tersedia
 							</h2>
-							<p class="empty-state__text">
+							<p class="text-ink-secondary">
 								Silakan jelajahi daftar program atau berita resmi MTC Internasional secara langsung.
 							</p>
-							<div class="empty-state__actions">
-								<a href="/programs" class="mtc-btn">
+							<div class="mt-3 flex flex-wrap justify-center gap-3">
+								<a href="/programs" class={buttonVariants()}>
 									Lihat Semua Program
 								</a>
-								<a href="/posts" class="mtc-btn mtc-btn--outline">
+								<a href="/posts" class={buttonVariants({ variant: "outline" })}>
 									Semua Berita
 								</a>
 							</div>
 						</div>
 					) : rows.length > 0 ? (
 						<>
-							<div class="section-head">
-								<p class="tw-min-w-0 tw-text-[length:var(--font-size-sm)] tw-text-muted [overflow-wrap:anywhere] [&>strong]:tw-font-semibold [&>strong]:tw-text-ink">
+							<div class="mb-6 flex items-baseline justify-between gap-4">
+								<p class="min-w-0 text-sm text-muted [overflow-wrap:anywhere] [&>strong]:font-semibold [&>strong]:text-ink">
 									<strong>{countLabel}</strong> untuk “{query}”
 								</p>
-								<a href="/programs" class="arrow-link">
+								<a href="/programs" class="inline-flex items-center gap-1 whitespace-nowrap text-sm font-medium text-ink-secondary no-underline transition-colors hover:text-ink [&_svg]:size-[16px] [&_svg]:transition-[translate] hover:[&_svg]:[translate:2px_0] rtl:[&_svg]:[scale:-1_1] rtl:hover:[&_svg]:[translate:-2px_0]">
 									Semua program
 									<svg
 										viewBox="0 0 24 24"
@@ -192,21 +194,21 @@ const countLabel = nextCursor
 								</a>
 							</div>
 							<ol
-								class="results tw-list-none tw-rounded-sharp tw-border tw-border-solid tw-border-border tw-bg-surface tw-p-[var(--card-padding)]"
+								class="results list-none rounded-sharp border border-solid border-border bg-surface p-[var(--card-padding)]"
 								role="list"
 							>
 								{rows.map((row) => (
-									<li class="result tw-relative tw-grid tw-grid-cols-[1.5rem_minmax(0,1fr)_auto] xs:tw-grid-cols-[2rem_minmax(0,1fr)_auto] tw-items-baseline tw-gap-[var(--spacing-3)] xs:tw-gap-[var(--spacing-4)] tw-p-[var(--spacing-4)] xs:tw-p-[var(--spacing-5)] tw-transition-colors tw-duration-150">
-										<div class="tw-grid tw-min-w-0 tw-grid-cols-[minmax(0,1fr)] tw-gap-[var(--spacing-2)]">
-											<div class="tw-flex tw-items-center tw-gap-[var(--spacing-2)]">
-												<span class="mtc-badge mtc-badge--mono">
+									<li class="result relative grid grid-cols-[1.5rem_minmax(0,1fr)_auto] xs:grid-cols-[2rem_minmax(0,1fr)_auto] items-baseline gap-3 xs:gap-4 p-4 xs:p-5 transition-colors duration-150">
+										<div class="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-2">
+											<div class="flex items-center gap-2">
+												<Badge variant="mono">
 													{row.badgeLabel}
-												</span>
+												</Badge>
 											</div>
-											<h2 class="tw-text-[length:var(--font-size-lg)] tw-leading-[var(--leading-snug)]">
+											<h2 class="text-lg leading-[var(--leading-snug)]">
 												<a
 													href={row.path}
-													class="result__link tw-text-ink tw-no-underline focus-visible:tw-outline-none"
+													class="result__link text-ink no-underline focus-visible:outline-none"
 												>
 													{row.titleHtml ? (
 														<Fragment set:html={row.titleHtml} />
@@ -217,21 +219,21 @@ const countLabel = nextCursor
 											</h2>
 											{row.snippet && (
 												<p
-													class="tw-line-clamp-2 tw-max-w-[72ch] tw-text-[length:var(--font-size-sm)] tw-leading-[var(--leading-normal)] tw-text-ink-secondary"
+													class="line-clamp-2 max-w-[72ch] text-sm leading-[var(--leading-normal)] text-ink-secondary"
 													set:html={row.snippet}
 												/>
 											)}
-											<p class="tw-mt-[var(--spacing-1)] tw-min-w-0 tw-font-mono tw-text-[length:var(--font-size-label)] tw-text-muted">
+											<p class="mt-1 min-w-0 font-mono text-label text-muted">
 												<span
 													dir="ltr"
-													class="tw-block tw-overflow-hidden tw-text-ellipsis tw-whitespace-nowrap"
+													class="block overflow-hidden text-ellipsis whitespace-nowrap"
 												>
 													{row.path}
 												</span>
 											</p>
 										</div>
 										<svg
-											class="result__arrow tw-h-[1rem] tw-w-[1rem] tw-self-center tw-text-muted"
+											class="result__arrow h-[1rem] w-[1rem] self-center text-muted"
 											viewBox="0 0 24 24"
 											fill="none"
 											stroke="currentColor"
@@ -248,18 +250,18 @@ const countLabel = nextCursor
 							</ol>
 						</>
 					) : (
-						<div class="empty-state">
-							<h2 class="empty-state__title [overflow-wrap:anywhere]">
+						<div class="mx-auto flex max-w-[420px] flex-col items-center gap-3 py-16 text-center">
+							<h2 class="text-2xl [overflow-wrap:anywhere]">
 								Tidak ada hasil untuk “{query}”
 							</h2>
-							<p class="empty-state__text">
+							<p class="text-ink-secondary">
 								Periksa ejaan kata kunci, gunakan istilah yang lebih umum, atau jelajahi program dan berita secara langsung.
 							</p>
-							<div class="empty-state__actions">
-								<a href="/programs" class="mtc-btn">
+							<div class="mt-3 flex flex-wrap justify-center gap-3">
+								<a href="/programs" class={buttonVariants()}>
 									Jelajahi Program
 								</a>
-								<a href="/posts" class="mtc-btn mtc-btn--outline">
+								<a href="/posts" class={buttonVariants({ variant: "outline" })}>
 									Lihat Semua Berita
 								</a>
 							</div>

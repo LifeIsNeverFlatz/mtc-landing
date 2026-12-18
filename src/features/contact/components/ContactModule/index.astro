@@ -118,24 +118,24 @@ const groupedFaqs = activeTopics
 {
 	showDirectContacts && (
 		<Band id="konsultasi" surface="white" labelledBy="contact-info-heading">
-			<div class="tw-grid tw-grid-cols-1 tw-items-start tw-gap-[clamp(2rem,4vw,4rem)] min-[60rem]:tw-grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
-				<div class="tw-grid tw-gap-[var(--spacing-6)]">
-					<div class="tw-grid tw-gap-[var(--spacing-3)]">
-						<p class="mtc-kicker">{ui.contact.officialContactKicker}</p>
-						<h2 id="contact-info-heading" class="mtc-heading mtc-h2">
+			<div class="grid grid-cols-1 items-start gap-[clamp(2rem,4vw,4rem)] min-[60rem]:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
+				<div class="grid gap-6">
+					<div class="grid gap-3">
+						<p class="inline-flex items-center font-body text-label font-semibold uppercase tracking-[0.14em] text-brand [.bg-surface-charcoal_&]:text-[color:var(--on-charcoal-link)]">{ui.contact.officialContactKicker}</p>
+						<h2 id="contact-info-heading" class="break-words text-balance font-heading font-title text-h2 leading-[1.12] tracking-[-0.02em]">
 							{siteConfig.institutionName}
 						</h2>
-						<p class="mtc-lead">
+						<p class="max-w-[58ch] text-lead leading-[1.65] text-ink-secondary [.bg-surface-charcoal_&]:text-on-charcoal-muted">
 							{ui.contact.officialContactLead}
 						</p>
 					</div>
 
-					<div class="tw-flex tw-flex-wrap tw-items-center tw-gap-[var(--spacing-3)] tw-pt-[var(--spacing-1)]">
+					<div class="flex flex-wrap items-center gap-3 pt-1">
 						<a
 							href={siteConfig.registrationUrl}
 							target={isExternalHref(siteConfig.registrationUrl) ? "_blank" : undefined}
 							rel={isExternalHref(siteConfig.registrationUrl) ? "noopener noreferrer" : undefined}
-							class="tw-group tw-inline-flex tw-min-h-[2.65rem] tw-items-center tw-justify-center tw-gap-[var(--spacing-2)] tw-whitespace-nowrap tw-rounded-full tw-border tw-border-solid tw-border-brand tw-bg-brand tw-px-[1.35rem] tw-py-[0.55rem] tw-text-[length:var(--font-size-sm)] tw-font-semibold tw-text-on-brand tw-no-underline tw-transition-[background-color,border-color,color] tw-duration-200 tw-ease-out hover:tw-border-brand-hover hover:tw-bg-brand-hover hover:tw-text-on-brand hover:tw-no-underline focus-visible:tw-outline focus-visible:tw-outline-2 focus-visible:tw-outline-offset-[0.125rem] focus-visible:tw-outline-brand motion-reduce:tw-transition-none"
+							class="group inline-flex min-h-[2.65rem] items-center justify-center gap-2 whitespace-nowrap rounded-full border border-solid border-brand bg-brand px-[1.35rem] py-[0.55rem] text-sm font-semibold text-on-brand no-underline transition-[background-color,border-color,color] duration-200 ease-out hover:border-brand-hover hover:bg-brand-hover hover:text-on-brand hover:no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[0.125rem] focus-visible:outline-brand motion-reduce:transition-none"
 						>
 							<span>{siteConfig.registrationCtaLabel || ui.cta.registerOnline}</span>
 							<svg
@@ -146,7 +146,7 @@ const groupedFaqs = activeTopics
 								stroke-linecap="round"
 								stroke-linejoin="round"
 								aria-hidden="true"
-								class="tw-h-[0.95rem] tw-w-[0.95rem] tw-shrink-0 tw-transition-transform tw-duration-200 tw-ease-out group-hover:tw-translate-x-[0.125rem] motion-reduce:tw-transition-none motion-reduce:group-hover:tw-transform-none"
+								class="h-[0.95rem] w-[0.95rem] shrink-0 transition-transform duration-200 ease-out group-hover:translate-x-[0.125rem] motion-reduce:transition-none motion-reduce:group-hover:transform-none"
 							>
 								<path d="M5 12h14" />
 								<path d="m12 5 7 7-7 7" />
@@ -156,7 +156,7 @@ const groupedFaqs = activeTopics
 							href={whatsappHref}
 							target={isExternalHref(whatsappHref) ? "_blank" : undefined}
 							rel={isExternalHref(whatsappHref) ? "noopener noreferrer" : undefined}
-							class="tw-inline-flex tw-min-h-[2.65rem] tw-items-center tw-justify-center tw-gap-[var(--spacing-2)] tw-whitespace-nowrap tw-rounded-full tw-border tw-border-solid tw-border-border-strong tw-bg-surface tw-px-[1.35rem] tw-py-[0.55rem] tw-text-[length:var(--font-size-sm)] tw-font-semibold tw-text-ink tw-no-underline tw-transition-[background-color,border-color,color] tw-duration-200 tw-ease-out hover:tw-border-brand hover:tw-text-brand hover:tw-no-underline focus-visible:tw-outline focus-visible:tw-outline-2 focus-visible:tw-outline-offset-[0.125rem] focus-visible:tw-outline-brand motion-reduce:tw-transition-none"
+							class="inline-flex min-h-[2.65rem] items-center justify-center gap-2 whitespace-nowrap rounded-full border border-solid border-border-strong bg-surface px-[1.35rem] py-[0.55rem] text-sm font-semibold text-ink no-underline transition-[background-color,border-color,color] duration-200 ease-out hover:border-brand hover:text-brand hover:no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[0.125rem] focus-visible:outline-brand motion-reduce:transition-none"
 						>
 							{ui.whatsapp.chatWhatsapp}
 						</a>
@@ -164,54 +164,54 @@ const groupedFaqs = activeTopics
 				</div>
 
 				<ul
-					class="tw-m-0 tw-grid tw-list-none tw-gap-0 tw-border-0 tw-border-t tw-border-solid tw-border-border tw-p-0"
+					class="m-0 grid list-none gap-0 border-0 border-t border-solid border-border p-0"
 					aria-label={ui.contact.officialContactKicker}
 				>
-					<li class="tw-grid tw-grid-cols-[1.75rem_minmax(0,1fr)] tw-items-start tw-gap-[var(--spacing-3)] tw-border-0 tw-border-b tw-border-solid tw-border-border tw-py-[var(--spacing-4)]">
+					<li class="grid grid-cols-[1.75rem_minmax(0,1fr)] items-start gap-3 border-0 border-b border-solid border-border py-4">
 						<span
-							class="tw-inline-flex tw-h-[1.75rem] tw-w-[1.75rem] tw-items-center tw-justify-start tw-pt-[0.1rem] tw-text-brand"
+							class="inline-flex h-[1.75rem] w-[1.75rem] items-center justify-start pt-[0.1rem] text-brand"
 							aria-hidden="true"
 						>
-							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="tw-h-[1.1rem] tw-w-[1.1rem]">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="h-[1.1rem] w-[1.1rem]">
 								<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
 								<circle cx="12" cy="10" r="3" />
 							</svg>
 						</span>
-						<div class="tw-grid tw-min-w-0 tw-gap-[0.25rem]">
-							<span class="mtc-mono tw-font-semibold tw-text-muted">
+						<div class="grid min-w-0 gap-[0.25rem]">
+							<span class="font-mono text-xs uppercase tracking-wider tabular-nums font-semibold text-muted">
 								{ui.contact.addressLabel}
 							</span>
-							<address class="tw-m-0 tw-text-[length:var(--font-size-sm)] tw-not-italic tw-leading-[var(--leading-relaxed)] tw-text-ink">
+							<address class="m-0 text-sm not-italic leading-[var(--leading-relaxed)] text-ink">
 								{siteConfig.address}
 							</address>
 						</div>
 					</li>
 
-					<li class="tw-grid tw-grid-cols-[1.75rem_minmax(0,1fr)] tw-items-start tw-gap-[var(--spacing-3)] tw-border-0 tw-border-b tw-border-solid tw-border-border tw-py-[var(--spacing-4)]">
+					<li class="grid grid-cols-[1.75rem_minmax(0,1fr)] items-start gap-3 border-0 border-b border-solid border-border py-4">
 						<span
-							class="tw-inline-flex tw-h-[1.75rem] tw-w-[1.75rem] tw-items-center tw-justify-start tw-pt-[0.1rem] tw-text-brand"
+							class="inline-flex h-[1.75rem] w-[1.75rem] items-center justify-start pt-[0.1rem] text-brand"
 							aria-hidden="true"
 						>
-							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="tw-h-[1.1rem] tw-w-[1.1rem]">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="h-[1.1rem] w-[1.1rem]">
 								<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
 							</svg>
 						</span>
-						<div class="tw-grid tw-min-w-0 tw-gap-[0.25rem]">
-							<span class="mtc-mono tw-font-semibold tw-text-muted">
+						<div class="grid min-w-0 gap-[0.25rem]">
+							<span class="font-mono text-xs uppercase tracking-wider tabular-nums font-semibold text-muted">
 								{ui.contact.whatsappPhoneLabel}
 							</span>
-							<div class="tw-grid tw-justify-items-start tw-gap-[0.2rem]">
+							<div class="grid justify-items-start gap-[0.2rem]">
 								<a
 									href={whatsappHref}
 									target={isExternalHref(whatsappHref) ? "_blank" : undefined}
 									rel={isExternalHref(whatsappHref) ? "noopener noreferrer" : undefined}
-									class="tw-w-fit tw-text-[length:var(--font-size-sm)] tw-font-semibold tw-text-ink tw-no-underline tw-transition-colors tw-duration-200 hover:tw-text-brand hover:tw-underline hover:tw-underline-offset-[0.2em]"
+									class="w-fit text-sm font-semibold text-ink no-underline transition-colors duration-200 hover:text-brand hover:underline hover:underline-offset-[0.2em]"
 								>
 									WhatsApp: {siteConfig.phoneDisplay}
 								</a>
 								<a
 									href={`tel:${siteConfig.phoneTel}`}
-									class="tw-w-fit tw-text-[length:var(--font-size-xs)] tw-text-ink-secondary tw-no-underline hover:tw-text-brand hover:tw-underline"
+									class="w-fit text-xs text-ink-secondary no-underline hover:text-brand hover:underline"
 								>
 									{ui.contact.directCall(siteConfig.phoneDisplay)}
 								</a>
@@ -219,23 +219,23 @@ const groupedFaqs = activeTopics
 						</div>
 					</li>
 
-					<li class="tw-grid tw-grid-cols-[1.75rem_minmax(0,1fr)] tw-items-start tw-gap-[var(--spacing-3)] tw-border-0 tw-border-b tw-border-solid tw-border-border tw-py-[var(--spacing-4)]">
+					<li class="grid grid-cols-[1.75rem_minmax(0,1fr)] items-start gap-3 border-0 border-b border-solid border-border py-4">
 						<span
-							class="tw-inline-flex tw-h-[1.75rem] tw-w-[1.75rem] tw-items-center tw-justify-start tw-pt-[0.1rem] tw-text-brand"
+							class="inline-flex h-[1.75rem] w-[1.75rem] items-center justify-start pt-[0.1rem] text-brand"
 							aria-hidden="true"
 						>
-							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="tw-h-[1.1rem] tw-w-[1.1rem]">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="h-[1.1rem] w-[1.1rem]">
 								<rect width="20" height="16" x="2" y="4" rx="2" />
 								<path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
 							</svg>
 						</span>
-						<div class="tw-grid tw-min-w-0 tw-gap-[0.25rem]">
-							<span class="mtc-mono tw-font-semibold tw-text-muted">
+						<div class="grid min-w-0 gap-[0.25rem]">
+							<span class="font-mono text-xs uppercase tracking-wider tabular-nums font-semibold text-muted">
 								{ui.contact.emailLabel}
 							</span>
 							<a
 								href={`mailto:${siteConfig.email}`}
-								class="tw-w-fit tw-text-[length:var(--font-size-sm)] tw-font-semibold tw-text-ink tw-no-underline tw-transition-colors tw-duration-200 hover:tw-text-brand hover:tw-underline hover:tw-underline-offset-[0.2em]"
+								class="w-fit text-sm font-semibold text-ink no-underline transition-colors duration-200 hover:text-brand hover:underline hover:underline-offset-[0.2em]"
 							>
 								{siteConfig.email}
 							</a>
@@ -244,21 +244,21 @@ const groupedFaqs = activeTopics
 
 					{
 						siteConfig.officeHours && (
-							<li class="tw-grid tw-grid-cols-[1.75rem_minmax(0,1fr)] tw-items-start tw-gap-[var(--spacing-3)] tw-border-0 tw-border-b tw-border-solid tw-border-border tw-py-[var(--spacing-4)]">
+							<li class="grid grid-cols-[1.75rem_minmax(0,1fr)] items-start gap-3 border-0 border-b border-solid border-border py-4">
 								<span
-									class="tw-inline-flex tw-h-[1.75rem] tw-w-[1.75rem] tw-items-center tw-justify-start tw-pt-[0.1rem] tw-text-brand"
+									class="inline-flex h-[1.75rem] w-[1.75rem] items-center justify-start pt-[0.1rem] text-brand"
 									aria-hidden="true"
 								>
-									<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="tw-h-[1.1rem] tw-w-[1.1rem]">
+									<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="h-[1.1rem] w-[1.1rem]">
 										<circle cx="12" cy="12" r="10" />
 										<polyline points="12 6 12 12 16 14" />
 									</svg>
 								</span>
-								<div class="tw-grid tw-min-w-0 tw-gap-[0.25rem]">
-									<span class="mtc-mono tw-font-semibold tw-text-muted">
+								<div class="grid min-w-0 gap-[0.25rem]">
+									<span class="font-mono text-xs uppercase tracking-wider tabular-nums font-semibold text-muted">
 										{ui.contact.officeHoursLabel}
 									</span>
-									<p class="tw-m-0 tw-text-[length:var(--font-size-sm)] tw-leading-[var(--leading-relaxed)] tw-text-ink">
+									<p class="m-0 text-sm leading-[var(--leading-relaxed)] text-ink">
 										{siteConfig.officeHours}
 									</p>
 								</div>
@@ -313,24 +313,24 @@ const groupedFaqs = activeTopics
 
 	{
 		groupedFaqs.length > 0 ? (
-			<div class="tw-grid tw-gap-[var(--spacing-12)]" data-faq-topics>
+			<div class="grid gap-12" data-faq-topics>
 				{groupedFaqs.map((group, groupIndex) => (
 					<section
 						id={`faq-topic-${group.topic}`}
-						class="tw-grid tw-grid-cols-1 tw-items-start tw-gap-x-[clamp(2rem,4vw,4.5rem)] tw-gap-y-[var(--spacing-6)] tw-border-0 tw-border-t tw-border-solid tw-border-border tw-pt-[var(--spacing-10)] first:tw-border-t-0 first:tw-pt-0 min-[60rem]:tw-grid-cols-[minmax(0,0.55fr)_minmax(0,1.45fr)]"
+						class="grid grid-cols-1 items-start gap-x-[clamp(2rem,4vw,4.5rem)] gap-y-6 border-0 border-t border-solid border-border pt-10 first:border-t-0 first:pt-0 min-[60rem]:grid-cols-[minmax(0,0.55fr)_minmax(0,1.45fr)]"
 						aria-labelledby={`faq-topic-heading-${group.topic}`}
 					>
-						<div class="tw-grid tw-gap-[var(--spacing-2)] tw-pt-[var(--spacing-1)] min-[60rem]:tw-sticky min-[60rem]:tw-top-[calc(var(--header-height,var(--nav-height))+var(--spacing-6))]">
-							<p class="mtc-mono tw-m-0 tw-inline-flex tw-items-center tw-gap-[var(--spacing-2)] tw-text-muted">
-								<span class="tw-font-semibold tw-text-brand">{group.code}</span>
-								<span class="tw-text-border-strong" aria-hidden="true">/</span>
-								<span class="tw-text-muted">
+						<div class="grid gap-2 pt-1 min-[60rem]:sticky min-[60rem]:top-[calc(var(--header-height,var(--nav-height))+var(--spacing-6))]">
+							<p class="font-mono text-xs uppercase tracking-wider tabular-nums m-0 inline-flex items-center gap-2 text-muted">
+								<span class="font-semibold text-brand">{group.code}</span>
+								<span class="text-border-strong" aria-hidden="true">/</span>
+								<span class="text-muted">
 									{ui.contact.faqQuestionCount(group.items.length)}
 								</span>
 							</p>
 							<h3
 								id={`faq-topic-heading-${group.topic}`}
-								class="mtc-heading mtc-h3 tw-max-w-[24ch] tw-text-ink"
+								class="break-words text-balance font-heading font-title text-h3 leading-[1.22] tracking-[-0.02em] max-w-[24ch] text-ink"
 							>
 								{group.label}
 							</h3>
@@ -345,7 +345,7 @@ const groupedFaqs = activeTopics
 				))}
 			</div>
 		) : (
-			<p class="tw-border-0 tw-border-t tw-border-solid tw-border-border tw-py-[var(--spacing-6)] tw-text-ink-secondary">
+			<p class="border-0 border-t border-solid border-border py-6 text-ink-secondary">
 				{ui.contact.faqEmpty}
 			</p>
 		)

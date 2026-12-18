@@ -68,19 +68,19 @@ const resolvedButtons: CmsButtonItem[] = (() => {
 ---
 
 <Band id={id} surface="charcoal" labelledBy={headingId}>
-	<div class="tw-flex tw-flex-col tw-items-stretch tw-gap-[var(--spacing-6)] md:tw-flex-row md:tw-items-center md:tw-justify-between md:tw-gap-[var(--spacing-8)]">
-		<div class="tw-grid tw-max-w-[40rem] tw-gap-[var(--spacing-3)]" data-reveal>
-			{resolvedEyebrow && <p class="mtc-kicker">{resolvedEyebrow}</p>}
-			<h2 id={headingId} class="mtc-heading mtc-h2">
+	<div class="flex flex-col items-stretch gap-6 md:flex-row md:items-center md:justify-between md:gap-8">
+		<div class="grid max-w-[40rem] gap-3" data-reveal>
+			{resolvedEyebrow && <p class="inline-flex items-center font-body text-label font-semibold uppercase tracking-[0.14em] text-brand [.bg-surface-charcoal_&]:text-[color:var(--on-charcoal-link)]">{resolvedEyebrow}</p>}
+			<h2 id={headingId} class="break-words text-balance font-heading font-title text-h2 leading-[1.12] tracking-[-0.02em]">
 				{resolvedHeading}
 			</h2>
-			{resolvedLead && <p class="mtc-lead">{resolvedLead}</p>}
+			{resolvedLead && <p class="max-w-[58ch] text-lead leading-[1.65] text-ink-secondary [.bg-surface-charcoal_&]:text-on-charcoal-muted">{resolvedLead}</p>}
 		</div>
 
 		{
 			resolvedButtons.length > 0 && (
 				<div
-					class="cta-banner__actions tw-flex tw-w-full tw-items-center md:tw-w-auto"
+					class="[&_:is(a,button):focus-visible]:outline [&_:is(a,button):focus-visible]:outline-[0.125rem] [&_:is(a,button):focus-visible]:outline-on-charcoal [&_:is(a,button):focus-visible]:outline-offset-[0.2rem] flex w-full items-center md:w-auto"
 					data-reveal
 				>
 					<ButtonGroup
@@ -96,12 +96,3 @@ const resolvedButtons: CmsButtonItem[] = (() => {
 		}
 	</div>
 </Band>
-
-<style>
-	/* High-contrast focus ring on charcoal surface for child ButtonGroup controls */
-	.cta-banner__actions :global(a:focus-visible),
-	.cta-banner__actions :global(button:focus-visible) {
-		outline: 0.125rem solid var(--on-charcoal);
-		outline-offset: 0.2rem;
-	}
-</style>

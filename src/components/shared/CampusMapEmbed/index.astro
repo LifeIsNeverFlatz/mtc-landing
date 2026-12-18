@@ -63,24 +63,33 @@ const { lat, lng } = parseCoordinates(embedUrl, directionsUrl);
 
 <div
 	class:list={[
-		"tw-grid tw-grid-cols-[minmax(0,1fr)] tw-grid-rows-[minmax(0,1fr)] tw-w-full tw-h-full tw-border tw-border-solid tw-border-surface-mist-border tw-bg-surface tw-shadow-card tw-overflow-clip",
+		"grid grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)] w-full h-full border border-solid border-surface-mist-border bg-surface shadow-card overflow-clip",
 		variant === "framed"
-			? "tw-p-2 tw-rounded-xl tw-min-h-[20rem] min-[60rem]:tw-min-h-[25rem]"
-			: "tw-min-h-[20rem] min-[60rem]:tw-min-h-[clamp(20rem,30vw,24rem)]",
+			? "p-2 rounded-xl min-h-[20rem] min-[60rem]:min-h-[25rem]"
+			: "min-h-[20rem] min-[60rem]:min-h-[clamp(20rem,30vw,24rem)]",
 	]}
 >
 	<div
 		class:list={[
-			"tw-relative tw-w-full tw-h-full tw-bg-fill tw-overflow-clip",
+			"relative w-full h-full bg-fill overflow-clip",
 			variant === "framed"
-				? "tw-min-h-[20rem] min-[60rem]:tw-min-h-[24rem] tw-rounded-lg"
-				: "tw-min-h-[20rem] min-[60rem]:tw-min-h-[clamp(20rem,30vw,24rem)]",
+				? "min-h-[20rem] min-[60rem]:min-h-[24rem] rounded-lg"
+				: "min-h-[20rem] min-[60rem]:min-h-[clamp(20rem,30vw,24rem)]",
 		]}
 		role="region"
 		aria-label={title}
 	>
 		<div
-			class="mtc-map-box__canvas tw-absolute tw-inset-0 tw-w-full tw-h-full tw-z-[1] tw-font-body"
+			class:list={[
+				"[&_.leaflet-tile]:max-w-none [&_.leaflet-tile]:max-h-none",
+				"[&_.leaflet-pane_img]:max-w-none [&_.leaflet-pane_img]:max-h-none",
+				"[&_.leaflet-bar]:border [&_.leaflet-bar]:border-solid [&_.leaflet-bar]:border-surface-mist-border [&_.leaflet-bar]:rounded-sharp [&_.leaflet-bar]:shadow-card",
+				"[&_.leaflet-bar_a]:bg-surface [&_.leaflet-bar_a]:text-ink [&_.leaflet-bar_a]:border-b-border",
+				"[&_.leaflet-bar_a:hover]:bg-surface-mist [&_.leaflet-bar_a:hover]:text-brand",
+				"[&_.leaflet-popup-content-wrapper]:rounded-sm [&_.leaflet-popup-content-wrapper]:border [&_.leaflet-popup-content-wrapper]:border-solid [&_.leaflet-popup-content-wrapper]:border-surface-mist-border [&_.leaflet-popup-content-wrapper]:shadow-card-hover [&_.leaflet-popup-content-wrapper]:bg-surface [&_.leaflet-popup-content-wrapper]:text-ink",
+				"[&_.leaflet-popup-tip]:bg-surface",
+				"bg-fill absolute inset-0 w-full h-full z-[1] font-body",
+			]}
 			data-mtc-map
 			data-lat={String(lat)}
 			data-lng={String(lng)}
@@ -91,11 +100,11 @@ const { lat, lng } = parseCoordinates(embedUrl, directionsUrl);
 			data-directions-label={directionsLabel ?? ""}
 		>
 			<noscript>
-				<div class="tw-absolute tw-inset-0 tw-grid tw-place-content-center tw-gap-2 tw-p-6 tw-text-center tw-text-ink-secondary tw-bg-surface">
-					<p class="tw-m-0 tw-font-body tw-text-[length:var(--font-size-sm)] tw-font-semibold tw-text-ink">
+				<div class="absolute inset-0 grid place-content-center gap-2 p-6 text-center text-ink-secondary bg-surface">
+					<p class="m-0 font-body text-sm font-semibold text-ink">
 						{fallbackLabel}
 					</p>
-					<p class="tw-m-0 tw-text-[length:var(--font-size-sm)] tw-leading-[var(--leading-relaxed)]">
+					<p class="m-0 text-sm leading-[var(--leading-relaxed)]">
 						{address}
 					</p>
 				</div>
@@ -116,11 +125,11 @@ const { lat, lng } = parseCoordinates(embedUrl, directionsUrl);
 
 	function buildMarkerIcon(): L.DivIcon {
 		return L.divIcon({
-			className: "mtc-map-pin-icon",
+			className: "border-0 bg-transparent",
 			iconSize: [34, 42],
 			iconAnchor: [17, 42],
 			popupAnchor: [0, -38],
-			html: `<span class="mtc-map-pin" aria-hidden="true">
+			html: `<span class="block text-brand drop-shadow-[0_0.2rem_0.38rem_var(--color-shadow-strong)]" aria-hidden="true">
 				<svg viewBox="0 0 34 42" width="34" height="42" fill="none" xmlns="http://www.w3.org/2000/svg">
 					<path d="M17 1C8.716 1 2 7.716 2 16c0 10.6 13.1 23.4 14.3 24.5a1 1 0 0 0 1.4 0C18.9 39.4 32 26.6 32 16 32 7.716 25.284 1 17 1Z" fill="currentColor" stroke="white" stroke-width="2"/>
 					<circle cx="17" cy="16" r="5.5" fill="white"/>
@@ -136,21 +145,21 @@ const { lat, lng } = parseCoordinates(embedUrl, directionsUrl);
 		directionsLabel: string,
 	): HTMLElement {
 		const wrap = document.createElement("div");
-		wrap.className = "mtc-map-popup";
+		wrap.className = "grid gap-1 font-body";
 
 		const titleEl = document.createElement("p");
-		titleEl.className = "mtc-map-popup__title";
+		titleEl.className = "m-0 text-xs font-bold text-ink";
 		titleEl.textContent = label;
 		wrap.appendChild(titleEl);
 
 		const addrEl = document.createElement("p");
-		addrEl.className = "mtc-map-popup__address";
+		addrEl.className = "m-0 text-xs leading-[var(--leading-normal)] text-ink-secondary";
 		addrEl.textContent = address;
 		wrap.appendChild(addrEl);
 
 		if (directionsUrl && /^https?:\/\//i.test(directionsUrl)) {
 			const link = document.createElement("a");
-			link.className = "mtc-map-popup__link";
+			link.className = "mt-1 inline-block text-xs font-semibold text-brand underline underline-offset-[0.2em]";
 			link.href = directionsUrl;
 			link.target = "_blank";
 			link.rel = "noopener noreferrer";
@@ -232,88 +241,3 @@ const { lat, lng } = parseCoordinates(embedUrl, directionsUrl);
 	}
 	initMaps();
 </script>
-
-<style>
-	.mtc-map-box__canvas :global(.leaflet-container) {
-		inline-size: 100%;
-		block-size: 100%;
-		font-family: var(--font-body);
-		background: var(--color-fill);
-	}
-
-	.mtc-map-box__canvas :global(.leaflet-tile),
-	.mtc-map-box__canvas :global(.leaflet-pane img) {
-		max-width: none;
-		max-height: none;
-	}
-
-	.mtc-map-box__canvas :global(.mtc-map-pin-icon) {
-		background: transparent;
-		border: 0;
-	}
-
-	.mtc-map-box__canvas :global(.mtc-map-pin) {
-		display: block;
-		color: var(--color-brand);
-		filter: drop-shadow(0 0.2rem 0.38rem var(--color-shadow-strong));
-	}
-
-	.mtc-map-box__canvas :global(.leaflet-bar) {
-		border: 1px solid var(--surface-mist-border);
-		border-radius: var(--radius-sharp);
-		box-shadow: var(--shadow-card);
-	}
-
-	.mtc-map-box__canvas :global(.leaflet-bar a) {
-		background: var(--color-surface);
-		color: var(--color-text);
-		border-bottom-color: var(--color-border);
-	}
-
-	.mtc-map-box__canvas :global(.leaflet-bar a:hover) {
-		background: var(--surface-mist);
-		color: var(--color-brand);
-	}
-
-	.mtc-map-box__canvas :global(.leaflet-popup-content-wrapper) {
-		border-radius: var(--radius-sm);
-		border: 1px solid var(--surface-mist-border);
-		box-shadow: var(--shadow-card-hover);
-		background: var(--color-surface);
-		color: var(--color-text);
-	}
-
-	.mtc-map-box__canvas :global(.leaflet-popup-tip) {
-		background: var(--color-surface);
-	}
-
-	.mtc-map-box__canvas :global(.mtc-map-popup) {
-		display: grid;
-		gap: var(--spacing-1);
-		font-family: var(--font-body);
-	}
-
-	.mtc-map-box__canvas :global(.mtc-map-popup__title) {
-		margin: 0;
-		font-size: var(--font-size-xs);
-		font-weight: 700;
-		color: var(--color-text);
-	}
-
-	.mtc-map-box__canvas :global(.mtc-map-popup__address) {
-		margin: 0;
-		font-size: var(--font-size-xs);
-		line-height: var(--leading-normal);
-		color: var(--color-text-secondary);
-	}
-
-	.mtc-map-box__canvas :global(.mtc-map-popup__link) {
-		display: inline-block;
-		margin-top: var(--spacing-1);
-		font-size: var(--font-size-xs);
-		font-weight: 600;
-		color: var(--color-brand);
-		text-decoration: underline;
-		text-underline-offset: 0.2em;
-	}
-</style>

@@ -1,7 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 export default {
 	content: { relative: true, files: ["./src/**/*.{astro,html,js,jsx,ts,tsx}"] },
-	prefix: "tw-",
 	corePlugins: { preflight: false },
 	theme: {
 		screens: {
@@ -13,6 +12,36 @@ export default {
 			"2xl": "96rem",
 		},
 		extend: {
+			keyframes: {
+				enter: {
+					from: { opacity: "0", transform: "translate3d(0,var(--enter-distance,1rem),0)" },
+					to: { opacity: "1", transform: "translate3d(0,0,0)" },
+				},
+				fade: { from: { opacity: "0" }, to: { opacity: "1" } },
+				marquee: {
+					from: { transform: "translate3d(0,0,0)" },
+					to: { transform: "translate3d(-50%,0,0)" },
+				},
+			},
+			animation: {
+				hero: "enter 560ms cubic-bezier(0.22,1,0.36,1) var(--delay,0ms) both",
+				editorial: "enter 520ms cubic-bezier(0.22,1,0.36,1) var(--delay,0ms) both",
+				facts: "fade 480ms cubic-bezier(0.22,1,0.36,1) 300ms both",
+				marquee: "marquee var(--marquee-duration,42s) linear infinite",
+			},
+			fontSize: {
+				...Object.fromEntries(
+					["label", "xs", "sm", "base", "lg", "xl", "2xl", "3xl", "4xl", "5xl", "display"]
+						.map(size => [size, `var(--font-size-${size})`]),
+				),
+				h1: "clamp(2.35rem, 1.65rem + 2.8vw, 4.25rem)",
+				h2: "clamp(1.85rem, 1.35rem + 1.7vw, 2.75rem)",
+				h3: "clamp(1.25rem, 1.08rem + 0.5vw, 1.5rem)",
+				lead: "clamp(1rem, 0.95rem + 0.3vw, 1.125rem)",
+			},
+			fontWeight: { title: "var(--font-weight-heading)" },
+			width: { frame: "min(100% - 2 * clamp(1.25rem, 4vw, 3rem), 1260px)" },
+			spacing: { section: "clamp(3.5rem, 2.4rem + 3.2vw, 5.5rem)" },
 			colors: {
 				brand: "var(--color-brand)",
 				"brand-hover": "var(--color-brand-hover)",

@@ -1,10 +1,9 @@
 ---
 import { localizePath, normalizeLocale } from "@/i18n/index";
+import { buttonVariants, type ButtonVariants } from "./buttonVariants";
 
-interface Props {
+interface Props extends ButtonVariants {
 	href?: string;
-	variant?: "primary" | "outline" | "outline-light";
-	size?: "md" | "sm";
 	type?: "button" | "submit" | "reset";
 	external?: boolean;
 	arrow?: boolean;
@@ -13,8 +12,8 @@ interface Props {
 
 const {
 	href,
-	variant = "primary",
-	size = "md",
+	variant,
+	size,
 	type = "button",
 	external = false,
 	arrow = false,
@@ -23,13 +22,7 @@ const {
 
 const locale = normalizeLocale(Astro.currentLocale);
 const resolvedHref = href ? localizePath(href, locale) : undefined;
-const classes = [
-	"mtc-btn",
-	variant === "outline" && "mtc-btn--outline",
-	variant === "outline-light" && "mtc-btn--outline-light",
-	size === "sm" && "mtc-btn--sm",
-	className,
-];
+const classes = buttonVariants({ variant, size, className });
 ---
 
 {
@@ -38,7 +31,7 @@ const classes = [
 			href={resolvedHref}
 			target={external ? "_blank" : undefined}
 			rel={external ? "noopener noreferrer" : undefined}
-			class:list={classes}
+			class={classes}
 		>
 			<slot />
 			{arrow && (
@@ -57,7 +50,7 @@ const classes = [
 			)}
 		</a>
 	) : (
-		<button type={type} class:list={classes}>
+		<button type={type} class={classes}>
 			<slot />
 			{arrow && (
 				<svg

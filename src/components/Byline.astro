@@ -7,6 +7,7 @@ interface Props {
 	layout?: "inline" | "list";
 	/** How many names the inline layout spells out before collapsing the rest into "+N" */
 	max?: number;
+	wrap?: boolean;
 	size?: "xs" | "sm" | "md" | "lg";
 	class?: string;
 }
@@ -15,9 +16,26 @@ const {
 	bylines,
 	layout = "inline",
 	max = 1,
+	wrap = false,
 	size = layout === "list" ? "lg" : "xs",
 	class: className,
 } = Astro.props;
+
+const avatarSize = {
+	xs: "[--avatar-size:var(--avatar-size-xs)]",
+	sm: "[--avatar-size:var(--avatar-size-sm)]",
+	md: "[--avatar-size:var(--avatar-size-md)]",
+	lg: "[--avatar-size:var(--avatar-size-lg)]",
+}[size];
+
+const avatarClass = [
+	"size-[var(--avatar-size)] shrink-0 rounded-full bg-fill object-cover outline outline-1 -outline-offset-1 outline-[color:var(--color-media-outline)]",
+	layout === "list"
+		? "shadow-none"
+		: "shadow-[0_0_0_0.125rem_var(--avatar-ring,var(--color-surface))] [&:not(:first-child)]:ms-[calc(var(--avatar-size)*-0.3)]",
+];
+const initialsClass =
+	"grid place-items-center text-[length:calc(var(--avatar-size)*0.38)] font-semibold leading-none tracking-normal text-ink-secondary";
 
 const WHITESPACE = /\s+/;
 
@@ -43,36 +61,35 @@ const hidden = people.slice(max).map((person) => person.name);
 	people.length > 0 && layout === "list" && (
 		<ul
 			class:list={[
-				"byline-list",
-				`byline--${size}`,
-				"tw-grid tw-gap-[var(--spacing-3)] tw-list-none tw-p-0",
+				avatarSize,
+				"grid gap-3 list-none p-0",
 				className,
 			]}
 		>
 			{people.map((person) => (
-				<li class="tw-flex tw-items-center tw-gap-[var(--spacing-3)] tw-min-w-0">
+				<li class="flex items-center gap-3 min-w-0">
 					{person.src ? (
 						<img
 							src={person.src}
 							alt=""
-							class="byline__avatar tw-shadow-none"
+							class:list={avatarClass}
 							loading="lazy"
 							decoding="async"
 						/>
 					) : (
 						<span
-							class="byline__avatar byline__avatar--initials tw-shadow-none"
+							class:list={[avatarClass, initialsClass]}
 							aria-hidden="true"
 						>
 							{person.initials}
 						</span>
 					)}
-					<span class="tw-grid tw-min-w-0">
-						<span class="tw-text-[length:var(--font-size-sm)] tw-font-medium tw-leading-[var(--leading-snug)] tw-text-ink">
+					<span class="grid min-w-0">
+						<span class="text-sm font-medium leading-[var(--leading-snug)] text-ink">
 							{person.name}
 						</span>
 						{person.role && (
-							<span class="tw-text-[length:var(--font-size-xs)] tw-leading-[var(--leading-snug)] tw-text-muted">
+							<span class="text-xs leading-[var(--leading-snug)] text-muted">
 								{person.role}
 							</span>
 						)}
@@ -86,14 +103,13 @@ const hidden = people.slice(max).map((person) => person.name);
 	people.length > 0 && layout === "inline" && (
 		<span
 			class:list={[
-				"byline",
-				`byline--${size}`,
-				"tw-inline-flex tw-items-center tw-min-w-0 tw-text-[length:var(--font-size-sm)] tw-font-medium",
-				size !== "md" && "tw-gap-[var(--spacing-2)] tw-text-ink-secondary",
+				avatarSize,
+				"inline-flex items-center min-w-0 text-sm font-medium",
+				size === "md" ? "gap-3 text-ink [.bg-surface-charcoal_&]:text-on-charcoal" : "gap-2 text-ink-secondary",
 				className,
 			]}
 		>
-			<span class="tw-inline-flex tw-shrink-0" aria-hidden="true">
+			<span class="inline-flex shrink-0" aria-hidden="true">
 				{people
 					.slice(0, 3)
 					.map((person) =>
@@ -101,18 +117,18 @@ const hidden = people.slice(max).map((person) => person.name);
 							<img
 								src={person.src}
 								alt=""
-								class="byline__avatar"
+								class:list={avatarClass}
 								loading="lazy"
 								decoding="async"
 							/>
 						) : (
-							<span class="byline__avatar byline__avatar--initials">
+							<span class:list={[avatarClass, initialsClass]}>
 								{person.initials}
 							</span>
 						),
 					)}
 			</span>
-			<span class="byline__names tw-overflow-hidden tw-text-ellipsis tw-whitespace-nowrap">
+			<span class:list={{ truncate: !wrap }}>
 				{shown.map((name, index) => (
 					<>
 						{index > 0 &&
@@ -125,7 +141,7 @@ const hidden = people.slice(max).map((person) => person.name);
 				{hidden.length > 0 && (
 					<>
 						<span
-							class="tw-ms-[var(--spacing-1)] tw-text-muted"
+							class="ms-1 text-muted"
 							aria-hidden="true"
 							title={hidden.join(", ")}
 						>
@@ -138,50 +154,3 @@ const hidden = people.slice(max).map((person) => person.name);
 		</span>
 	)
 }
-
-<style>
-	.byline,
-	.byline-list {
-		--avatar-size: var(--avatar-size-xs);
-	}
-
-	.byline--sm {
-		--avatar-size: var(--avatar-size-sm);
-	}
-
-	.byline--md {
-		--avatar-size: var(--avatar-size-md);
-		gap: var(--spacing-3);
-		color: var(--color-text);
-	}
-
-	.byline--lg {
-		--avatar-size: var(--avatar-size-lg);
-	}
-
-	.byline__avatar {
-		flex-shrink: 0;
-		width: var(--avatar-size);
-		height: var(--avatar-size);
-		border-radius: var(--radius-full);
-		object-fit: cover;
-		background: var(--color-fill);
-		box-shadow: 0 0 0 0.125rem var(--avatar-ring, var(--color-surface));
-		outline: 1px solid var(--color-media-outline);
-		outline-offset: -1px;
-	}
-
-	.byline__avatar + .byline__avatar {
-		margin-inline-start: calc(var(--avatar-size) * -0.3);
-	}
-
-	.byline__avatar--initials {
-		display: grid;
-		place-items: center;
-		font-size: calc(var(--avatar-size) * 0.38);
-		font-weight: 600;
-		letter-spacing: 0;
-		line-height: 1;
-		color: var(--color-text-secondary);
-	}
-</style>

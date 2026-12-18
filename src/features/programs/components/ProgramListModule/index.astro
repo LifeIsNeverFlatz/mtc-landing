@@ -1,4 +1,6 @@
 ---
+import { cardClass, cardGrid, fiveCardGrid } from "@/components/ui/cardStyles";
+import { textLinkClass } from "@/components/ui/buttonVariants";
 import type { ContentEntry, ImageValue, InferCollectionData } from "emdash";
 import type {
 	PageSectionsCtaBannerBlock,
@@ -66,7 +68,7 @@ const pathwaySteps = pathwayBlock?.steps ?? [];
 
 	{
 		programs.length > 0 ? (
-			<div class={programs.length === 5 ? "mtc-bento-5" : "mtc-grid-3"}>
+			<div class={programs.length === 5 ? fiveCardGrid : cardGrid}>
 				{programs.map((program, idx) => (
 					<ProgramCard
 						locale={locale}
@@ -78,7 +80,7 @@ const pathwaySteps = pathwayBlock?.steps ?? [];
 				))}
 			</div>
 		) : (
-			<div class="mtc-card tw-p-[var(--spacing-6)] tw-text-ink-secondary">
+			<div class:list={[cardClass, "p-6 text-ink-secondary"]}>
 				<p>{ui.program.emptyList}</p>
 			</div>
 		)
@@ -96,36 +98,36 @@ const pathwaySteps = pathwayBlock?.steps ?? [];
 	{
 		programs.length > 0 ? (
 			<div
-				class="tw-w-full tw-max-w-full tw-overflow-x-auto tw-rounded-xl tw-border tw-border-solid tw-border-border tw-bg-surface tw-shadow-card focus-visible:tw-outline focus-visible:tw-outline-2 focus-visible:tw-outline-offset-2 focus-visible:tw-outline-brand"
+				class="w-full max-w-full overflow-x-auto rounded-xl border border-solid border-border bg-surface shadow-card focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
 				role="region"
 				aria-labelledby="programs-comparison-heading"
 				tabindex="0"
 			>
-				<table class="tw-w-full tw-min-w-[54rem] tw-border-collapse tw-text-start tw-text-[length:var(--font-size-sm)] tw-tabular-nums">
+				<table class="w-full min-w-[54rem] border-collapse text-start text-sm tabular-nums">
 					<caption class="sr-only">
 						{ui.program.comparisonCaption}
 					</caption>
 					<thead>
 						<tr>
-							<th scope="col" class="tw-whitespace-nowrap tw-border-0 tw-border-b tw-border-solid tw-border-surface-mist-border tw-bg-surface-mist tw-px-[var(--spacing-4)] tw-py-[var(--spacing-3)] tw-font-body tw-text-[length:var(--font-size-xs)] tw-font-semibold tw-tracking-[0.01em] tw-text-brand">
+							<th scope="col" class="whitespace-nowrap border-0 border-b border-solid border-surface-mist-border bg-surface-mist px-4 py-3 font-body text-xs font-semibold tracking-[0.01em] text-brand">
 								{ui.program.colProgram}
 							</th>
-							<th scope="col" class="tw-whitespace-nowrap tw-border-0 tw-border-b tw-border-solid tw-border-surface-mist-border tw-bg-surface-mist tw-px-[var(--spacing-4)] tw-py-[var(--spacing-3)] tw-font-body tw-text-[length:var(--font-size-xs)] tw-font-semibold tw-tracking-[0.01em] tw-text-brand">
+							<th scope="col" class="whitespace-nowrap border-0 border-b border-solid border-surface-mist-border bg-surface-mist px-4 py-3 font-body text-xs font-semibold tracking-[0.01em] text-brand">
 								{ui.program.colDuration}
 							</th>
-							<th scope="col" class="tw-whitespace-nowrap tw-border-0 tw-border-b tw-border-solid tw-border-surface-mist-border tw-bg-surface-mist tw-px-[var(--spacing-4)] tw-py-[var(--spacing-3)] tw-font-body tw-text-[length:var(--font-size-xs)] tw-font-semibold tw-tracking-[0.01em] tw-text-brand">
+							<th scope="col" class="whitespace-nowrap border-0 border-b border-solid border-surface-mist-border bg-surface-mist px-4 py-3 font-body text-xs font-semibold tracking-[0.01em] text-brand">
 								{ui.program.colLearningMode}
 							</th>
-							<th scope="col" class="tw-whitespace-nowrap tw-border-0 tw-border-b tw-border-solid tw-border-surface-mist-border tw-bg-surface-mist tw-px-[var(--spacing-4)] tw-py-[var(--spacing-3)] tw-font-body tw-text-[length:var(--font-size-xs)] tw-font-semibold tw-tracking-[0.01em] tw-text-brand">
+							<th scope="col" class="whitespace-nowrap border-0 border-b border-solid border-surface-mist-border bg-surface-mist px-4 py-3 font-body text-xs font-semibold tracking-[0.01em] text-brand">
 								{ui.program.colCertification}
 							</th>
-							<th scope="col" class="tw-whitespace-nowrap tw-border-0 tw-border-b tw-border-solid tw-border-surface-mist-border tw-bg-surface-mist tw-px-[var(--spacing-4)] tw-py-[var(--spacing-3)] tw-font-body tw-text-[length:var(--font-size-xs)] tw-font-semibold tw-tracking-[0.01em] tw-text-brand">
+							<th scope="col" class="whitespace-nowrap border-0 border-b border-solid border-surface-mist-border bg-surface-mist px-4 py-3 font-body text-xs font-semibold tracking-[0.01em] text-brand">
 								{ui.program.colDestinations}
 							</th>
-							<th scope="col" class="tw-whitespace-nowrap tw-border-0 tw-border-b tw-border-solid tw-border-surface-mist-border tw-bg-surface-mist tw-px-[var(--spacing-4)] tw-py-[var(--spacing-3)] tw-font-body tw-text-[length:var(--font-size-xs)] tw-font-semibold tw-tracking-[0.01em] tw-text-brand">
+							<th scope="col" class="whitespace-nowrap border-0 border-b border-solid border-surface-mist-border bg-surface-mist px-4 py-3 font-body text-xs font-semibold tracking-[0.01em] text-brand">
 								{ui.program.colProspects}
 							</th>
-							<th scope="col" class="tw-whitespace-nowrap tw-border-0 tw-border-b tw-border-solid tw-border-surface-mist-border tw-bg-surface-mist tw-px-[var(--spacing-4)] tw-py-[var(--spacing-3)] tw-font-body tw-text-[length:var(--font-size-xs)] tw-font-semibold tw-tracking-[0.01em] tw-text-brand">
+							<th scope="col" class="whitespace-nowrap border-0 border-b border-solid border-surface-mist-border bg-surface-mist px-4 py-3 font-body text-xs font-semibold tracking-[0.01em] text-brand">
 								<span class="sr-only">{ui.program.colSyllabusSr}</span>
 							</th>
 						</tr>
@@ -138,38 +140,38 @@ const pathwaySteps = pathwayBlock?.steps ?? [];
 								.join(", ");
 							const programHref = localizePath(`/programs/${program.id}`, locale);
 							return (
-								<tr class="programs-table__row tw-border-0 tw-border-b tw-border-solid tw-border-border tw-transition-colors tw-duration-200 tw-ease-out last:tw-border-b-0 motion-reduce:tw-transition-none">
-									<th scope="row" class="tw-p-[var(--spacing-4)] tw-align-middle tw-font-semibold tw-leading-[var(--leading-normal)] tw-text-ink">
+								<tr class="hover:bg-[color-mix(in_srgb,var(--surface-mist)_55%,transparent)] border-0 border-b border-solid border-border transition-colors duration-200 ease-out last:border-b-0 motion-reduce:transition-none">
+									<th scope="row" class="p-4 align-middle font-semibold leading-[var(--leading-normal)] text-ink">
 										<a
 											href={programHref}
-											class="tw-font-heading tw-text-[length:var(--font-size-base)] tw-font-semibold tw-text-ink tw-no-underline tw-transition-colors tw-duration-200 hover:tw-text-brand hover:tw-underline hover:tw-underline-offset-[0.2em] motion-reduce:tw-transition-none"
+											class="font-heading text-base font-semibold text-ink no-underline transition-colors duration-200 hover:text-brand hover:underline hover:underline-offset-[0.2em] motion-reduce:transition-none"
 										>
 											{program.data.title}
 										</a>
 									</th>
-									<td class="tw-whitespace-nowrap tw-p-[var(--spacing-4)] tw-align-middle tw-leading-[var(--leading-normal)] tw-text-ink-secondary">
+									<td class="whitespace-nowrap p-4 align-middle leading-[var(--leading-normal)] text-ink-secondary">
 										{program.data.duration ? (
-											<span class="tw-text-[length:var(--font-size-sm)] tw-font-medium tw-tabular-nums tw-text-ink">
+											<span class="text-sm font-medium tabular-nums text-ink">
 												{program.data.duration}
 											</span>
 										) : (
 											"—"
 										)}
 									</td>
-									<td class="tw-p-[var(--spacing-4)] tw-align-middle tw-leading-[var(--leading-normal)] tw-text-ink-secondary">
+									<td class="p-4 align-middle leading-[var(--leading-normal)] text-ink-secondary">
 										{program.data.learning_mode || "—"}
 									</td>
-									<td class="tw-p-[var(--spacing-4)] tw-align-middle tw-leading-[var(--leading-normal)] tw-text-ink-secondary">
+									<td class="p-4 align-middle leading-[var(--leading-normal)] text-ink-secondary">
 										{program.data.certification || "—"}
 									</td>
-									<td class="tw-p-[var(--spacing-4)] tw-align-middle tw-leading-[var(--leading-normal)] tw-text-ink-secondary">
+									<td class="p-4 align-middle leading-[var(--leading-normal)] text-ink-secondary">
 										{program.data.target_destinations || "—"}
 									</td>
-									<td class="tw-p-[var(--spacing-4)] tw-align-middle tw-leading-[var(--leading-normal)] tw-text-ink-secondary">
+									<td class="p-4 align-middle leading-[var(--leading-normal)] text-ink-secondary">
 										{prospects || "—"}
 									</td>
-									<td class="tw-whitespace-nowrap tw-p-[var(--spacing-4)] tw-text-end tw-align-middle tw-leading-[var(--leading-normal)] tw-text-ink-secondary">
-										<a href={programHref} class="mtc-text-link">
+									<td class="whitespace-nowrap p-4 text-end align-middle leading-[var(--leading-normal)] text-ink-secondary">
+										<a href={programHref} class={textLinkClass}>
 											{ui.program.viewDetail}
 											<svg
 												viewBox="0 0 24 24"
@@ -192,7 +194,7 @@ const pathwaySteps = pathwayBlock?.steps ?? [];
 				</table>
 			</div>
 		) : (
-			<div class="mtc-card tw-p-[var(--spacing-6)] tw-text-ink-secondary">
+			<div class:list={[cardClass, "p-6 text-ink-secondary"]}>
 				<p>{ui.program.comparisonEmpty}</p>
 			</div>
 		)
@@ -202,16 +204,16 @@ const pathwaySteps = pathwayBlock?.steps ?? [];
 {
 	pathwayBlock && (
 		<Band id="jalur-eropa" surface="mist" labelledBy="programs-pathway-heading">
-			<div class="tw-grid tw-grid-cols-1 tw-items-center tw-gap-[clamp(2rem,4vw,4rem)] min-[60rem]:tw-grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
-				<div class="tw-grid tw-min-w-0 tw-gap-[var(--spacing-4)]">
-					{pathwayBlock.eyebrow && <p class="mtc-kicker">{pathwayBlock.eyebrow}</p>}
-					<h2 id="programs-pathway-heading" class="mtc-heading mtc-h2">
+			<div class="grid grid-cols-1 items-center gap-[clamp(2rem,4vw,4rem)] min-[60rem]:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
+				<div class="grid min-w-0 gap-4">
+					{pathwayBlock.eyebrow && <p class="inline-flex items-center font-body text-label font-semibold uppercase tracking-[0.14em] text-brand [.bg-surface-charcoal_&]:text-[color:var(--on-charcoal-link)]">{pathwayBlock.eyebrow}</p>}
+					<h2 id="programs-pathway-heading" class="break-words text-balance font-heading font-title text-h2 leading-[1.12] tracking-[-0.02em]">
 						{pathwayBlock.heading}
 					</h2>
-					{pathwayBlock.lead && <p class="mtc-lead">{pathwayBlock.lead}</p>}
+					{pathwayBlock.lead && <p class="max-w-[58ch] text-lead leading-[1.65] text-ink-secondary [.bg-surface-charcoal_&]:text-on-charcoal-muted">{pathwayBlock.lead}</p>}
 
 					{pathwayBlock.buttons && pathwayBlock.buttons.length > 0 && (
-						<div class="tw-pt-[var(--spacing-1)]">
+						<div class="pt-1">
 							<ButtonGroup
 								buttons={pathwayBlock.buttons}
 								registrationUrl={siteConfig.registrationUrl}
@@ -223,27 +225,27 @@ const pathwaySteps = pathwayBlock?.steps ?? [];
 				</div>
 
 				{pathwaySteps.length > 0 && (
-					<ol class="tw-m-0 tw-grid tw-list-none tw-gap-[var(--spacing-4)] tw-p-0">
+					<ol class="m-0 grid list-none gap-4 p-0">
 						{pathwaySteps.map((step, index) => {
 							const stepNum =
 								step.step_number || String(index + 1).padStart(2, "0");
 							const isLast = index === pathwaySteps.length - 1;
 							return (
-								<li class="tw-group tw-grid tw-grid-cols-[2.35rem_minmax(0,1fr)] tw-items-stretch tw-gap-[var(--spacing-3)] xs:tw-grid-cols-[2.65rem_minmax(0,1fr)] xs:tw-gap-[var(--spacing-4)]">
-									<div class="tw-flex tw-flex-col tw-items-center" aria-hidden="true">
-										<span class="mtc-mono tw-inline-flex tw-h-[2.35rem] tw-w-[2.35rem] xs:tw-h-[2.65rem] xs:tw-w-[2.65rem] tw-shrink-0 tw-items-center tw-justify-center tw-rounded-full tw-border tw-border-solid tw-border-surface-mist-border tw-bg-surface tw-font-semibold tw-text-brand tw-shadow-card tw-transition-[background-color,color,border-color,transform] tw-duration-[220ms] tw-ease-out group-hover:tw-scale-[1.06] group-hover:tw-border-brand group-hover:tw-bg-brand group-hover:tw-text-on-brand motion-reduce:tw-transition-none motion-reduce:group-hover:tw-transform-none">
+								<li class="group grid grid-cols-[2.35rem_minmax(0,1fr)] items-stretch gap-3 xs:grid-cols-[2.65rem_minmax(0,1fr)] xs:gap-4">
+									<div class="flex flex-col items-center" aria-hidden="true">
+										<span class="font-mono text-xs uppercase tracking-wider tabular-nums inline-flex h-[2.35rem] w-[2.35rem] xs:h-[2.65rem] xs:w-[2.65rem] shrink-0 items-center justify-center rounded-full border border-solid border-surface-mist-border bg-surface font-semibold text-brand shadow-card transition-[background-color,color,border-color,transform] duration-[220ms] ease-out group-hover:scale-[1.06] group-hover:border-brand group-hover:bg-brand group-hover:text-on-brand motion-reduce:transition-none motion-reduce:group-hover:transform-none">
 											{stepNum}
 										</span>
 										{!isLast && (
-											<span class="pathway-track-step__line tw-mt-[var(--spacing-2)] tw-w-px tw-flex-1" />
+											<span class="bg-[linear-gradient(180deg,var(--surface-mist-border),color-mix(in_srgb,var(--color-brand)_30%,transparent))] mt-2 w-px flex-1" />
 										)}
 									</div>
-									<article class="tw-grid tw-content-start tw-gap-[var(--spacing-3)] tw-rounded-xl tw-border tw-border-solid tw-border-surface-mist-border tw-bg-surface tw-p-[var(--spacing-6)] tw-shadow-card tw-transition-[transform,box-shadow,border-color] tw-duration-[240ms] tw-ease-out group-hover:tw--translate-y-0.5 group-hover:tw-border-brand group-hover:tw-shadow-card-hover motion-reduce:tw-transition-none motion-reduce:group-hover:tw-transform-none">
-										<h3 class="mtc-heading mtc-h3 tw-m-0 tw-text-ink tw-transition-colors tw-duration-[220ms] tw-ease-out group-hover:tw-text-brand motion-reduce:tw-transition-none">
+									<article class="grid content-start gap-3 rounded-xl border border-solid border-surface-mist-border bg-surface p-6 shadow-card transition-[transform,box-shadow,border-color] duration-[240ms] ease-out group-hover:-translate-y-0.5 group-hover:border-brand group-hover:shadow-card-hover motion-reduce:transition-none motion-reduce:group-hover:transform-none">
+										<h3 class="break-words text-balance font-heading font-title text-h3 leading-[1.22] tracking-[-0.02em] m-0 text-ink transition-colors duration-[220ms] ease-out group-hover:text-brand motion-reduce:transition-none">
 											{step.title}
 										</h3>
 										{step.description && (
-											<p class="tw-m-0 tw-text-[length:var(--font-size-sm)] tw-leading-[var(--leading-relaxed)] tw-text-ink-secondary">
+											<p class="m-0 text-sm leading-[var(--leading-relaxed)] text-ink-secondary">
 												{step.description}
 											</p>
 										)}
@@ -269,18 +271,3 @@ const pathwaySteps = pathwayBlock?.steps ?? [];
 		/>
 	)
 }
-
-<style>
-	/* Custom color-mix() table row hover wash & vertical pathway connector gradient */
-	.programs-table__row:hover {
-		background: color-mix(in srgb, var(--surface-mist) 55%, transparent);
-	}
-
-	.pathway-track-step__line {
-		background: linear-gradient(
-			180deg,
-			var(--surface-mist-border) 0%,
-			color-mix(in srgb, var(--color-brand) 30%, transparent) 100%
-		);
-	}
-</style>

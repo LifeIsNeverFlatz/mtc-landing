@@ -14,49 +14,49 @@ const missionItems = block.mission_items ?? [];
 ---
 
 <Band id="visi-misi" surface="grey" labelledBy="vision-mission-heading">
-	<div class="tw-grid tw-gap-[var(--spacing-6)]">
-		{block.eyebrow && <p class="mtc-kicker">{block.eyebrow}</p>}
-		<div class="tw-grid tw-grid-cols-1 tw-items-stretch tw-gap-[clamp(2rem,4vw,3.5rem)] min-[60rem]:tw-grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)]">
-			<article class="vm-vision tw-relative tw-flex tw-h-full tw-flex-col tw-justify-between tw-gap-[var(--spacing-6)] tw-overflow-hidden tw-rounded-xl tw-border tw-border-solid tw-border-border tw-bg-surface tw-p-[clamp(1.75rem,3vw,2.5rem)] tw-shadow-card">
-				<div class="tw-grid tw-gap-[var(--spacing-4)]">
-					<div class="tw-grid tw-gap-[var(--spacing-2)]">
+	<div class="grid gap-6">
+		{block.eyebrow && <p class="inline-flex items-center font-body text-label font-semibold uppercase tracking-[0.14em] text-brand [.bg-surface-charcoal_&]:text-[color:var(--on-charcoal-link)]">{block.eyebrow}</p>}
+		<div class="grid grid-cols-1 items-stretch gap-[clamp(2rem,4vw,3.5rem)] min-[60rem]:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)]">
+			<article class="before:absolute before:start-0 before:w-1 before:rounded-e-full before:bg-brand before:content-[''] before:inset-y-6 relative flex h-full flex-col justify-between gap-6 overflow-hidden rounded-xl border border-solid border-border bg-surface p-[clamp(1.75rem,3vw,2.5rem)] shadow-card">
+				<div class="grid gap-4">
+					<div class="grid gap-2">
 						<h2
 							id="vision-mission-heading"
-							class="mtc-heading mtc-h2 tw-m-0 tw-text-ink"
+							class="break-words text-balance font-heading font-title text-h2 leading-[1.12] tracking-[-0.02em] m-0 text-ink"
 						>
 							{block.vision_heading}
 						</h2>
 					</div>
-					<blockquote class="tw-m-0 tw-border-0 tw-bg-transparent tw-p-0 tw-font-heading tw-text-[clamp(1.1rem,0.98rem+0.5vw,1.38rem)] tw-leading-[1.58] tw-text-ink">
+					<blockquote class="m-0 border-0 bg-transparent p-0 font-heading text-[clamp(1.1rem,0.98rem+0.5vw,1.38rem)] leading-[1.58] text-ink">
 						<svg
-							class="tw-mb-[var(--spacing-3)] tw-block tw-h-[1.35rem] tw-w-[1.35rem] tw-text-brand tw-opacity-35"
+							class="mb-3 block h-[1.35rem] w-[1.35rem] text-brand opacity-35"
 							viewBox="0 0 24 24"
 							fill="currentColor"
 							aria-hidden="true"
 						>
 							<path d="M9.983 3v7.391c0 5.704-3.731 9.57-8.983 10.609l-.995-2.151c2.432-.917 3.995-3.638 3.995-5.849h-4v-10h9.983zm14.017 0v7.391c0 5.704-3.748 9.571-9 10.609l-.996-2.151c2.433-.917 3.996-3.638 3.996-5.849h-3.983v-10h9.983z" />
 						</svg>
-						<p class="tw-m-0">{block.vision_text}</p>
+						<p class="m-0">{block.vision_text}</p>
 					</blockquote>
 				</div>
 			</article>
 
-			<div class="tw-flex tw-h-full tw-flex-col tw-gap-[var(--spacing-4)]">
-				<div class="tw-grid tw-gap-[var(--spacing-2)]">
-					<h2 class="mtc-heading mtc-h2 tw-m-0 tw-text-ink">
+			<div class="flex h-full flex-col gap-4">
+				<div class="grid gap-2">
+					<h2 class="break-words text-balance font-heading font-title text-h2 leading-[1.12] tracking-[-0.02em] m-0 text-ink">
 						{block.mission_heading}
 					</h2>
 				</div>
 
 				{
 					missionItems.length > 0 && (
-						<ol class="tw-m-0 tw-flex-1 tw-list-none tw-overflow-hidden tw-rounded-xl tw-border tw-border-solid tw-border-border tw-bg-surface tw-p-0 tw-shadow-card [&>li+li]:tw-border-0 [&>li+li]:tw-border-t [&>li+li]:tw-border-solid [&>li+li]:tw-border-border">
+						<ol class="m-0 flex-1 list-none overflow-hidden rounded-xl border border-solid border-border bg-surface p-0 shadow-card [&>li+li]:border-0 [&>li+li]:border-t [&>li+li]:border-solid [&>li+li]:border-border">
 							{missionItems.map((item, index) => (
-								<li class="tw-grid tw-grid-cols-[2rem_minmax(0,1fr)] tw-items-start tw-gap-[var(--spacing-4)] tw-p-[clamp(1.15rem,2vw,1.5rem)] tw-transition-colors tw-duration-200 hover:tw-bg-surface-mist/40 motion-reduce:tw-transition-none">
-									<span class="mtc-mono tw-inline-flex tw-h-8 tw-w-8 tw-items-center tw-justify-center tw-rounded-lg tw-border tw-border-solid tw-border-surface-mist-border tw-bg-surface-mist tw-font-semibold tw-tabular-nums tw-text-brand">
+								<li class="grid grid-cols-[2rem_minmax(0,1fr)] items-start gap-4 p-[clamp(1.15rem,2vw,1.5rem)] transition-colors duration-200 hover:bg-[color-mix(in_srgb,var(--surface-mist)_40%,transparent)] motion-reduce:transition-none">
+									<span class="font-mono text-xs uppercase tracking-wider tabular-nums inline-flex h-8 w-8 items-center justify-center rounded-lg border border-solid border-surface-mist-border bg-surface-mist font-semibold text-brand">
 										{String(index + 1).padStart(2, "0")}
 									</span>
-									<p class="tw-m-0 tw-text-[length:var(--font-size-base)] tw-leading-[var(--leading-relaxed)] tw-text-ink-secondary">
+									<p class="m-0 text-base leading-[var(--leading-relaxed)] text-ink-secondary">
 										{item.text}
 									</p>
 								</li>
@@ -68,18 +68,3 @@ const missionItems = block.mission_items ?? [];
 		</div>
 	</div>
 </Band>
-
-<style>
-	/* Custom vertical brand pill accent bar on the Vision card */
-	.vm-vision::before {
-		content: "";
-		position: absolute;
-		inset-inline-start: 0;
-		top: var(--spacing-6);
-		bottom: var(--spacing-6);
-		width: 0.25rem;
-		border-start-end-radius: var(--radius-full);
-		border-end-end-radius: var(--radius-full);
-		background: var(--color-brand);
-	}
-</style>

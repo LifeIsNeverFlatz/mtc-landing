@@ -1,4 +1,5 @@
 ---
+import { buttonVariants } from "@/components/ui/buttonVariants";
 import {
 	getEmDashEntry,
 	getSeoMeta,
@@ -97,23 +98,23 @@ const extraContent = notFoundPage?.data.content ?? [];
 		? { collection: "pages", id: notFoundPage.data.id, slug: "not-found" }
 		: undefined}
 >
-	<section class="band tw-pt-[calc(var(--header-height,5rem)+clamp(3rem,2rem+4vw,5.5rem))] tw-pb-[clamp(4rem,2.5rem+6vw,7.5rem)]">
-		<div class="not-found__backdrop tw-pointer-events-none tw-absolute tw-inset-0" aria-hidden="true"></div>
-		<div class="frame tw-relative tw-flex tw-flex-col tw-items-center tw-text-center">
+	<section class="band pt-[calc(var(--header-height,5rem)+clamp(3rem,2rem+4vw,5.5rem))] pb-[clamp(4rem,2.5rem+6vw,7.5rem)]">
+		<div class="not-found__backdrop pointer-events-none absolute inset-0" aria-hidden="true"></div>
+		<div class="mx-auto w-frame relative flex flex-col items-center text-center">
 			<p
-				class="tw-m-0 tw-mb-[var(--spacing-3)] tw-font-heading tw-text-[clamp(4.5rem,3rem+6vw,8rem)] tw-font-medium tw-leading-[0.95] tw-tracking-[-0.04em] tw-tabular-nums tw-text-brand"
+				class="m-0 mb-3 font-heading text-[clamp(4.5rem,3rem+6vw,8rem)] font-medium leading-[0.95] tracking-[-0.04em] tabular-nums text-brand"
 				aria-hidden="true"
 			>
 				404
 			</p>
-			<p class="eyebrow not-found__code tw-mb-[var(--spacing-4)] tw-inline-flex tw-min-h-[1.75rem] tw-items-center tw-gap-[var(--spacing-2)] tw-rounded-sharp tw-border tw-border-solid tw-border-border tw-bg-surface tw-px-[0.75rem] tw-py-[0.125rem] tw-text-ink-secondary">
+			<p class="font-mono text-label font-medium uppercase leading-[var(--leading-snug)] tracking-[var(--tracking-wider)] not-found__code mb-4 inline-flex min-h-[1.75rem] items-center gap-2 rounded-sharp border border-solid border-border bg-surface px-[0.75rem] py-[0.125rem] text-ink-secondary">
 				{eyebrow}
 			</p>
-			<h1 class="intro__title" {...notFoundPage?.edit.title}>
+			<h1 class="mt-4 max-w-[22ch] text-display leading-[1.05]" {...notFoundPage?.edit.title}>
 				{heading}
 			</h1>
 			<p
-				class="intro__lead tw-max-w-[44ch] [text-wrap:balance]"
+				class="mt-5 break-words text-lg leading-[var(--leading-normal)] text-ink-secondary max-w-[44ch] [text-wrap:balance]"
 				{...notFoundPage?.edit.subtitle}
 			>
 				{lead}
@@ -121,7 +122,7 @@ const extraContent = notFoundPage?.data.content ?? [];
 			{
 				extraContent.length > 0 && (
 					<div
-						class="tw-mt-[var(--spacing-3)] tw-max-w-[48ch] tw-text-[length:var(--font-size-sm)] tw-leading-[var(--leading-relaxed)] tw-text-ink-secondary"
+						class="mt-3 max-w-[48ch] text-sm leading-[var(--leading-relaxed)] text-ink-secondary"
 						{...notFoundPage?.edit.content}
 					>
 						<PortableText value={extraContent} />
@@ -135,10 +136,10 @@ const extraContent = notFoundPage?.data.content ?? [];
 						registrationUrl={siteConfig.registrationUrl}
 						whatsappNumber={siteConfig.whatsappNumber}
 						whatsappMessage={whatsappMessage}
-						class="tw-mt-[var(--spacing-8)] tw-flex tw-flex-wrap tw-justify-center tw-gap-[var(--spacing-3)]"
+						class="mt-8 flex flex-wrap justify-center gap-3"
 					/>
 				) : (
-					<div class="tw-mt-[var(--spacing-8)] tw-flex tw-flex-wrap tw-justify-center tw-gap-[var(--spacing-3)]">
+					<div class="mt-8 flex flex-wrap justify-center gap-3">
 						<Button href={localizePath("/", locale)} arrow>{ui.notFound.backHome}</Button>
 						<Button href={localizePath("/programs", locale)} variant="outline">
 							{ui.program.explorePrograms}
@@ -158,13 +159,13 @@ const extraContent = notFoundPage?.data.content ?? [];
 				action={localizePath("/search", locale)}
 				role="search"
 				aria-label={ui.notFound.searchLabel}
-				class="tw-relative tw-mt-[var(--spacing-6)] tw-w-[min(100%,23.75rem)]"
+				class="relative mt-6 w-[min(100%,23.75rem)]"
 			>
 				<label for="not-found-query" class="sr-only">
 					{ui.notFound.searchLabel}
 				</label>
 				<svg
-					class="tw-pointer-events-none tw-absolute tw-start-[1rem] tw-top-1/2 tw-h-[1rem] tw-w-[1rem] -tw-translate-y-1/2 tw-text-muted"
+					class="pointer-events-none absolute start-[1rem] top-1/2 h-[1rem] w-[1rem] -translate-y-1/2 text-muted"
 					viewBox="0 0 24 24"
 					fill="none"
 					stroke="currentColor"
@@ -178,14 +179,14 @@ const extraContent = notFoundPage?.data.content ?? [];
 				</svg>
 				<input
 					id="not-found-query"
-					class="not-found__search-input tw-block tw-h-[2.875rem] tw-w-full tw-appearance-none tw-rounded-sharp tw-border tw-border-solid tw-border-border-strong tw-bg-surface tw-py-0 tw-ps-[2.625rem] tw-pe-[3.25rem] [font:inherit] tw-text-[length:var(--font-size-base)] tw-text-ink tw-transition-[border-color,box-shadow] tw-duration-150 placeholder:tw-text-muted hover:tw-border-ink-secondary focus:tw-border-brand focus:tw-outline focus:tw-outline-2 focus:tw-outline-transparent"
+					class="not-found__search-input block h-[2.875rem] w-full appearance-none rounded-sharp border border-solid border-border-strong bg-surface py-0 ps-[2.625rem] pe-[3.25rem] [font:inherit] text-base text-ink transition-[border-color,box-shadow] duration-150 placeholder:text-muted hover:border-ink-secondary focus:border-brand focus:outline focus:outline-2 focus:outline-transparent"
 					type="search"
 					name="q"
 					placeholder={ui.notFound.searchPlaceholder}
 				/>
 				<button
 					type="submit"
-					class="mtc-btn not-found__search-submit tw-absolute tw-end-[0.375rem] tw-top-[0.375rem] tw-h-[2.125rem] tw-min-h-0 tw-w-[2.125rem] tw-p-0"
+					class={buttonVariants({ size: "icon", className: "not-found__search-submit absolute end-[0.375rem] top-[0.375rem]" })}
 					aria-label={ui.notFound.searchSubmit}
 				>
 					<svg

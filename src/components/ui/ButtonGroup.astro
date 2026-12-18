@@ -1,4 +1,5 @@
 ---
+import { groupButtonVariants } from "./buttonVariants";
 import { localizePath, normalizeLocale, type AppLocale } from "@/i18n/index";
 import {
 	isExternalHref,
@@ -39,10 +40,10 @@ const items = (buttons ?? []).filter((btn) => btn?.label?.trim() && btn?.to?.tri
 	items.length > 0 && (
 		<div
 			class:list={[
-				"tw-flex tw-gap-[var(--spacing-3)]",
+				"flex gap-3",
 				stackOnMobile
-					? "tw-w-full tw-flex-col tw-items-stretch sm:tw-w-auto sm:tw-flex-row sm:tw-flex-wrap sm:tw-items-center"
-					: "tw-flex-wrap tw-items-center",
+					? "w-full flex-col items-stretch sm:w-auto sm:flex-row sm:flex-wrap sm:items-center"
+					: "flex-wrap items-center",
 				className,
 			]}
 		>
@@ -57,32 +58,16 @@ const items = (buttons ?? []).filter((btn) => btn?.label?.trim() && btn?.to?.tri
 				const icon: CmsButtonIcon = btn.icon ?? defaultIcon;
 				const openNewTab =
 					btn.new_tab === true || (btn.new_tab !== false && isExternalHref(href));
-				const colorClasses =
-					color === "brand"
-						? "tw-bg-brand tw-text-on-brand tw-border tw-border-solid tw-border-brand hover:tw-bg-brand-hover hover:tw-border-brand-hover hover:tw-text-on-brand hover:tw-no-underline"
-						: color === "dark"
-							? "tw-bg-surface-charcoal-deep tw-text-on-charcoal tw-border tw-border-solid tw-border-surface-charcoal hover:tw-bg-surface-charcoal hover:tw-text-on-charcoal hover:tw-no-underline"
-							: color === "outline"
-								? "tw-bg-surface tw-text-ink tw-border tw-border-solid tw-border-border-strong hover:tw-border-brand hover:tw-text-brand hover:tw-no-underline"
-								: color === "outline-light"
-									? "cms-btn--outline-light tw-border tw-border-solid focus-visible:tw-outline-on-charcoal"
-									: "tw-min-h-0 tw-py-1 tw-px-0 tw-border-0 tw-rounded-none tw-border-b tw-border-solid tw-border-border-strong tw-bg-transparent tw-text-ink hover:tw-text-brand hover:tw-border-brand hover:tw-no-underline";
-
 				return (
 					<a
 						href={href}
 						target={openNewTab ? "_blank" : undefined}
 						rel={openNewTab ? "noopener noreferrer" : undefined}
-						class:list={[
-							"tw-group tw-inline-flex tw-items-center tw-justify-center tw-gap-[var(--spacing-2)] tw-font-body tw-text-[length:var(--font-size-sm)] tw-font-semibold tw-leading-none tw-no-underline tw-whitespace-nowrap tw-transition-[background-color,border-color,color,transform] tw-duration-200 tw-ease-out focus-visible:tw-outline focus-visible:tw-outline-2 focus-visible:tw-outline-offset-[0.125rem] focus-visible:tw-outline-brand motion-reduce:tw-transition-none",
-							color !== "link" && "tw-min-h-[2.75rem] tw-px-[1.4rem] tw-py-[0.6rem] tw-rounded-full",
-							stackOnMobile && color !== "link" && "tw-w-full sm:tw-w-auto",
-							colorClasses,
-						]}
+						class={groupButtonVariants({ color, stack: stackOnMobile && color !== "link" })}
 					>
 						{icon === "whatsapp" && (
 							<svg
-								class="tw-h-4 tw-w-4 tw-shrink-0 tw-transition-transform tw-duration-200 tw-ease-out motion-reduce:tw-transition-none"
+								class="size-4 shrink-0 transition-transform duration-200 ease-out motion-reduce:transition-none"
 								viewBox="0 0 24 24"
 								fill="none"
 								stroke="currentColor"
@@ -97,7 +82,7 @@ const items = (buttons ?? []).filter((btn) => btn?.label?.trim() && btn?.to?.tri
 						<span>{btn.label}</span>
 						{icon === "arrow" && (
 							<svg
-								class="tw-h-4 tw-w-4 tw-shrink-0 tw-transition-transform tw-duration-200 tw-ease-out group-hover:tw-translate-x-[0.125rem] motion-reduce:tw-transition-none motion-reduce:group-hover:tw-transform-none"
+								class="size-4 shrink-0 transition-transform duration-200 ease-out group-hover:translate-x-[0.125rem] motion-reduce:transition-none motion-reduce:group-hover:transform-none"
 								viewBox="0 0 24 24"
 								fill="none"
 								stroke="currentColor"
@@ -112,7 +97,7 @@ const items = (buttons ?? []).filter((btn) => btn?.label?.trim() && btn?.to?.tri
 						)}
 						{icon === "external" && (
 							<svg
-								class="tw-h-4 tw-w-4 tw-shrink-0 tw-transition-transform tw-duration-200 tw-ease-out group-hover:tw-translate-x-[0.125rem] group-hover:tw--translate-y-[0.125rem] motion-reduce:tw-transition-none motion-reduce:group-hover:tw-transform-none"
+								class="size-4 shrink-0 transition-transform duration-200 ease-out group-hover:translate-x-[0.125rem] group-hover:-translate-y-[0.125rem] motion-reduce:transition-none motion-reduce:group-hover:transform-none"
 								viewBox="0 0 24 24"
 								fill="none"
 								stroke="currentColor"
@@ -131,19 +116,3 @@ const items = (buttons ?? []).filter((btn) => btn?.label?.trim() && btn?.to?.tri
 		</div>
 	)
 }
-
-<style>
-	/* Color: outline-light (dark / charcoal surface) */
-	.cms-btn--outline-light {
-		background: color-mix(in srgb, var(--on-charcoal) 6%, transparent);
-		color: var(--on-charcoal);
-		border-color: color-mix(in srgb, var(--on-charcoal) 38%, transparent);
-	}
-
-	.cms-btn--outline-light:hover {
-		background: color-mix(in srgb, var(--on-charcoal) 15%, transparent);
-		border-color: var(--on-charcoal);
-		color: var(--on-charcoal);
-		text-decoration: none;
-	}
-</style>

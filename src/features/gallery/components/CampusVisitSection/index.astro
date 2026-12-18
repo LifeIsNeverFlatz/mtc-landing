@@ -1,4 +1,5 @@
 ---
+import { textLinkClass } from "@/components/ui/buttonVariants";
 /**
  * Unified Visit Campus section owned by the gallery feature and reused as an
  * explicit cross-feature entrypoint by the home landing gallery band.
@@ -41,36 +42,36 @@ const Heading = headingTag;
 
 <Wrapper
 	class:list={[
-		"tw-grid tw-grid-cols-1 min-[60rem]:tw-grid-cols-[minmax(0,0.92fr)_minmax(0,1.18fr)] tw-items-stretch tw-gap-[clamp(1.5rem,3vw,3rem)]",
+		"grid grid-cols-1 min-[60rem]:grid-cols-[minmax(0,0.92fr)_minmax(0,1.18fr)] items-stretch gap-[clamp(1.5rem,3vw,3rem)]",
 		isPanel &&
-			"tw-mt-[clamp(2.5rem,4vw,4rem)] tw-p-[clamp(1.5rem,3vw,2.75rem)] tw-bg-surface-mist tw-border tw-border-solid tw-border-surface-mist-border",
+			"mt-[clamp(2.5rem,4vw,4rem)] p-[clamp(1.5rem,3vw,2.75rem)] bg-surface-mist border border-solid border-surface-mist-border",
 	]}
 	aria-labelledby={isPanel ? headingId : undefined}
 >
-	<div class="tw-grid tw-gap-4 tw-content-start">
-		<p class="mtc-kicker">{ui.gallery.visitCampusKicker}</p>
+	<div class="grid gap-4 content-start">
+		<p class="inline-flex items-center font-body text-label font-semibold uppercase tracking-[0.14em] text-brand [.bg-surface-charcoal_&]:text-[color:var(--on-charcoal-link)]">{ui.gallery.visitCampusKicker}</p>
 		<Heading
 			id={headingId}
-			class="mtc-heading mtc-h2 tw-text-[clamp(1.45rem,1.15rem+1vw,2rem)]"
+			class="break-words text-balance font-heading font-title leading-[1.12] tracking-[-0.02em] text-[clamp(1.45rem,1.15rem+1vw,2rem)]"
 		>
 			{siteConfig.institutionName}
 		</Heading>
-		<dl class="tw-grid tw-gap-4 tw-mt-2 tw-mb-0 tw-pt-4 tw-border-0 tw-border-t tw-border-solid tw-border-surface-mist-border">
-			<div class="tw-grid tw-gap-1">
-				<dt class="tw-font-body tw-text-[length:var(--font-size-xs)] tw-font-semibold tw-leading-[1.3] tw-text-brand">
+		<dl class="grid gap-4 mt-2 mb-0 pt-4 border-0 border-t border-solid border-surface-mist-border">
+			<div class="grid gap-1">
+				<dt class="font-body text-xs font-semibold leading-[1.3] text-brand">
 					{ui.contact.addressLabel}
 				</dt>
-				<dd class="tw-m-0 tw-text-[length:var(--font-size-sm)] tw-leading-[var(--leading-relaxed)] tw-text-ink">
-					<address class="tw-not-italic">{siteConfig.address}</address>
+				<dd class="m-0 text-sm leading-[var(--leading-relaxed)] text-ink">
+					<address class="not-italic">{siteConfig.address}</address>
 				</dd>
 			</div>
 			{
 				siteConfig.officeHours && (
-					<div class="tw-grid tw-gap-1">
-						<dt class="tw-font-body tw-text-[length:var(--font-size-xs)] tw-font-semibold tw-leading-[1.3] tw-text-brand">
+					<div class="grid gap-1">
+						<dt class="font-body text-xs font-semibold leading-[1.3] text-brand">
 							{ui.contact.officeHoursLabel}
 						</dt>
-						<dd class="tw-m-0 tw-text-[length:var(--font-size-sm)] tw-leading-[var(--leading-relaxed)] tw-text-ink">
+						<dd class="m-0 text-sm leading-[var(--leading-relaxed)] text-ink">
 							{siteConfig.officeHours}
 						</dd>
 					</div>
@@ -78,16 +79,16 @@ const Heading = headingTag;
 			}
 			{
 				siteConfig.phoneDisplay && (
-					<div class="tw-grid tw-gap-1">
-						<dt class="tw-font-body tw-text-[length:var(--font-size-xs)] tw-font-semibold tw-leading-[1.3] tw-text-brand">
+					<div class="grid gap-1">
+						<dt class="font-body text-xs font-semibold leading-[1.3] text-brand">
 							{ui.contact.whatsappPhoneLabel}
 						</dt>
-						<dd class="tw-m-0 tw-text-[length:var(--font-size-sm)] tw-leading-[var(--leading-relaxed)] tw-text-ink">
+						<dd class="m-0 text-sm leading-[var(--leading-relaxed)] text-ink">
 							<a
 								href={whatsappHref}
 								target={isExternalHref(whatsappHref) ? "_blank" : undefined}
 								rel={isExternalHref(whatsappHref) ? "noopener noreferrer" : undefined}
-								class="tw-tabular-nums"
+								class="tabular-nums"
 							>
 								{siteConfig.phoneDisplay}
 							</a>
@@ -96,7 +97,7 @@ const Heading = headingTag;
 				)
 			}
 		</dl>
-		<div class="tw-flex tw-flex-wrap tw-items-center tw-gap-5 tw-pt-2">
+		<div class="flex flex-wrap items-center gap-5 pt-2">
 			{
 				siteConfig.mapsDirectionsUrl && (
 					<Button
@@ -108,7 +109,7 @@ const Heading = headingTag;
 					</Button>
 				)
 			}
-			<a href={localizePath("/contact-us", locale)} class="mtc-text-link">
+			<a href={localizePath("/contact-us", locale)} class={textLinkClass}>
 				{ui.gallery.scheduleVisitBtn}
 				<svg
 					viewBox="0 0 24 24"
@@ -126,7 +127,7 @@ const Heading = headingTag;
 		</div>
 	</div>
 
-	<div class="tw-min-w-0 tw-min-h-full tw-grid">
+	<div class="min-w-0 min-h-full grid">
 		<CampusMapEmbed
 			embedUrl={siteConfig.mapsEmbedUrl}
 			directionsUrl={siteConfig.mapsDirectionsUrl}

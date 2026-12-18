@@ -29,11 +29,11 @@ const whatsappHref = waDigits ? buildWhatsappHref(whatsappNumber, message) : "";
 			href={whatsappHref}
 			target="_blank"
 			rel="noopener noreferrer"
-			class="floating-wa"
+			class="border border-solid border-[color-mix(in_srgb,var(--color-on-whatsapp)_22%,transparent)] transition-[transform,background-color,box-shadow] duration-200 motion-safe:hover:-translate-y-0.5 motion-safe:hover:scale-[1.04] motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-[color:var(--color-whatsapp-focus)] focus-visible:outline-offset-[3px] hover:bg-[color:var(--color-whatsapp-hover)] hover:text-[color:var(--color-on-whatsapp)] fixed bottom-[clamp(1.1rem,_2.5vw,_1.75rem)] end-[clamp(1.1rem,_2.5vw,_1.75rem)] z-[45] size-[3.35rem] [@media(max-width:640px)]:size-[3.15rem] p-0 inline-flex items-center justify-center rounded-full bg-[color:var(--color-whatsapp)] text-[color:var(--color-on-whatsapp)] shadow-card-hover no-underline"
 			title={ui.whatsapp.floatingTitle}
 			aria-label={ui.whatsapp.floatingAriaLabel}
 		>
-			<span class="floating-wa__icon" aria-hidden="true">
+			<span class="size-[1.55rem] [@media(max-width:640px)]:size-[1.45rem] [&_svg]:size-full inline-flex items-center justify-center shrink-0" aria-hidden="true">
 				<svg
 					viewBox="0 0 24 24"
 					fill="none"
@@ -49,75 +49,3 @@ const whatsappHref = waDigits ? buildWhatsappHref(whatsappNumber, message) : "";
 		</a>
 	)
 }
-
-<style>
-	.floating-wa {
-		position: fixed;
-		inset-block-end: clamp(1.1rem, 2.5vw, 1.75rem);
-		inset-inline-end: clamp(1.1rem, 2.5vw, 1.75rem);
-		z-index: 45;
-		width: 3.35rem;
-		height: 3.35rem;
-		padding: 0;
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		border-radius: var(--radius-full);
-		background: var(--color-whatsapp);
-		color: var(--color-on-whatsapp);
-		border: 1px solid color-mix(in srgb, var(--color-on-whatsapp) 22%, transparent);
-		box-shadow: var(--shadow-card-hover);
-		text-decoration: none;
-		transition:
-			transform 200ms ease,
-			background-color 200ms ease,
-			box-shadow 200ms ease;
-	}
-
-	.floating-wa:hover {
-		background: var(--color-whatsapp-hover);
-		transform: translateY(-2px) scale(1.04);
-		color: var(--color-on-whatsapp);
-	}
-
-	.floating-wa:focus-visible {
-		outline: 2px solid var(--color-whatsapp-focus);
-		outline-offset: 3px;
-	}
-
-	.floating-wa__icon {
-		width: 1.55rem;
-		height: 1.55rem;
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		flex-shrink: 0;
-	}
-
-	.floating-wa__icon svg {
-		width: 100%;
-		height: 100%;
-	}
-
-	@media (max-width: 640px) {
-		.floating-wa {
-			width: 3.15rem;
-			height: 3.15rem;
-		}
-
-		.floating-wa__icon {
-			width: 1.45rem;
-			height: 1.45rem;
-		}
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.floating-wa {
-			transition: none;
-		}
-
-		.floating-wa:hover {
-			transform: none;
-		}
-	}
-</style>

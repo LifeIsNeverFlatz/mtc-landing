@@ -16,7 +16,7 @@ export const commonEn: CommonCopy = {
 	},
 	footer: {
 		ctaKicker: "Start Your Global Career",
-		ctaHeading: "Ready to work in 5-star hotels & international cruise lines?",
+		ctaHeading: "Ready to work in five-star international hotels?",
 		ctaLead:
 			"Consult our upcoming intake schedules, requirements, and official overseas placement pathways with the MTC Internasional team.",
 		ctaWhatsapp: "WhatsApp Consultation",

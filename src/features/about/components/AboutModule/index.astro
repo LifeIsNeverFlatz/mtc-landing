@@ -8,7 +8,6 @@ import type {
 } from "emdash";
 import { PortableText } from "emdash/ui";
 import type { PageSectionsBlock } from "@emdash-env";
-import CtaBanner from "@/components/shared/CtaBanner/index.astro";
 import EditorialPageHeader from "@/components/shared/EditorialPageHeader/index.astro";
 import ProgramCard from "@/components/shared/ProgramCard/index.astro";
 import TestimonialShowcase from "@/components/shared/TestimonialShowcase/index.astro";
@@ -195,16 +194,6 @@ function getVisibleTestimonials(
 					</Band>
 				);
 			}
-
-			case "cta_banner":
-				return (
-					<CtaBanner
-						block={block}
-						whatsappNumber={siteConfig.whatsappNumber}
-						whatsappMessage={siteConfig.whatsappDefaultMessage}
-						registrationUrl={siteConfig.registrationUrl}
-					/>
-				);
 
 			case "rich_text_section":
 				return (

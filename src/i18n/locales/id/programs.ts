@@ -18,7 +18,7 @@ export const programsId: ProgramsCopy = {
 	competencyKicker: "Fokus Materi & Praktik",
 	competencyHeading: "Kompetensi Inti yang Dipelajari",
 	competencyLead:
-		"Kurikulum disusun langsung dari standar operasional industri perhotelan bintang lima, resort, dan kapal pesiar.",
+		"Kurikulum disusun langsung dari standar operasional industri perhotelan bintang lima dan pendidikan hospitality internasional.",
 	careerKicker: "Peluang Karir Global",
 	careerHeading: "Prospek Jabatan Lulusan",
 	positionPrefix: "Posisi",

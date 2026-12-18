@@ -16,7 +16,7 @@ export const commonId: CommonCopy = {
 	},
 	footer: {
 		ctaKicker: "Mulai Langkah Karir Global",
-		ctaHeading: "Siap berkarir di hotel bintang lima & kapal pesiar?",
+		ctaHeading: "Siap berkarir di jaringan perhotelan bintang lima?",
 		ctaLead:
 			"Konsultasikan jadwal gelombang terdekat, persyaratan, dan alur penempatan luar negeri resmi bersama tim MTC Internasional.",
 		ctaWhatsapp: "Konsultasi WhatsApp",

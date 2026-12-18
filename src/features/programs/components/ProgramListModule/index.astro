@@ -3,12 +3,10 @@ import { cardClass, cardGrid, fiveCardGrid } from "@/components/ui/cardStyles";
 import { textLinkClass } from "@/components/ui/buttonVariants";
 import type { ContentEntry, ImageValue, InferCollectionData } from "emdash";
 import type {
-	PageSectionsCtaBannerBlock,
 	PageSectionsPageHeaderBlock,
 	PageSectionsPathwaySpotlightBlock,
 	PageSectionsProgramShowcaseBlock,
 } from "@emdash-env";
-import CtaBanner from "@/components/shared/CtaBanner/index.astro";
 import EditorialPageHeader from "@/components/shared/EditorialPageHeader/index.astro";
 import Band from "@/components/ui/Band.astro";
 import ButtonGroup from "@/components/ui/ButtonGroup.astro";
@@ -26,7 +24,6 @@ interface Props {
 	headerBlock?: PageSectionsPageHeaderBlock | null;
 	programShowcaseBlock?: PageSectionsProgramShowcaseBlock | null;
 	pathwayBlock?: PageSectionsPathwaySpotlightBlock | null;
-	ctaBlock?: PageSectionsCtaBannerBlock | null;
 	bannerImage?: ImageValue | null;
 }
 
@@ -37,7 +34,6 @@ const {
 	headerBlock = null,
 	programShowcaseBlock = null,
 	pathwayBlock = null,
-	ctaBlock = null,
 	bannerImage = null,
 } = Astro.props;
 
@@ -257,17 +253,5 @@ const pathwaySteps = pathwayBlock?.steps ?? [];
 				)}
 			</div>
 		</Band>
-	)
-}
-
-{
-	ctaBlock && (
-		<CtaBanner
-			id="konsultasi-jurusan"
-			block={ctaBlock}
-			whatsappNumber={siteConfig.whatsappNumber}
-			whatsappMessage={siteConfig.whatsappDefaultMessage}
-			registrationUrl={siteConfig.registrationUrl}
-		/>
 	)
 }

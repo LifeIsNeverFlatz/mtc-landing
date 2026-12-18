@@ -317,7 +317,7 @@ export interface Partner {
   slug: string | null;
   status: string;
   name: string;
-  partner_type: "education" | "employer" | "p3mi" | "industry";
+  partner_type?: "education" | "employer" | "p3mi" | "industry";
   country?: string;
   logo?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
   summary?: string;
@@ -356,7 +356,7 @@ export interface Event {
   slug: string | null;
   status: string;
   title: string;
-  event_type: "training" | "recruitment" | "visit" | "campus";
+  event_type?: "training" | "recruitment" | "visit" | "campus";
   event_date: string;
   time_label?: string;
   location: string;
@@ -395,7 +395,7 @@ export interface Faq {
   status: string;
   question: string;
   answer: PortableTextBlock[];
-  topic: "pendaftaran" | "program" | "penempatan-luar-negeri" | "biaya-durasi" | "legalitas";
+  topic?: "pendaftaran" | "program" | "penempatan-luar-negeri" | "biaya-durasi" | "legalitas";
   display_order?: number;
   is_featured?: boolean;
   createdAt: Date;

@@ -1,5 +1,10 @@
 ---
-import type { ContentEntry, ImageValue, InferCollectionData } from "emdash";
+import type {
+	ContentEntry,
+	ImageValue,
+	InferCollectionData,
+	TaxonomyTerm,
+} from "emdash";
 import type {
 	PageSectionsBlock,
 	PageSectionsContactSectionBlock,
@@ -21,12 +26,13 @@ import FaqAccordion from "@/features/home/components/FaqAccordion/index.astro";
 
 type ProgramEntry = ContentEntry<InferCollectionData<"programs">>;
 type FaqEntry = ContentEntry<InferCollectionData<"faqs">>;
-type FaqTopic = FaqEntry["data"]["topic"];
 
 interface Props {
 	sections: PageSectionsBlock[];
 	programs?: ProgramEntry[];
 	faqs: FaqEntry[];
+	faqTopics?: TaxonomyTerm[];
+	faqTermsByEntry?: Map<string, TaxonomyTerm[]>;
 	siteConfig: SiteConfigData;
 	fallbackBackgroundImage?: ImageValue | null;
 }
@@ -34,6 +40,8 @@ interface Props {
 const {
 	sections,
 	faqs,
+	faqTopics = [],
+	faqTermsByEntry = new Map<string, TaxonomyTerm[]>(),
 	siteConfig,
 	fallbackBackgroundImage = null,
 } = Astro.props;
@@ -56,41 +64,46 @@ const whatsappHref = buildWhatsappHref(
 const locale = normalizeLocale(Astro.currentLocale);
 const ui = getUiCopy(locale);
 
-const FAQ_TOPICS: Array<{ topic: FaqTopic; code: string; label: string }> = [
-	{
-		topic: "pendaftaran",
-		code: "01",
-		label: ui.contact.faqTopics.pendaftaran,
-	},
-	{
-		topic: "program",
-		code: "02",
-		label: ui.contact.faqTopics.program,
-	},
-	{
-		topic: "penempatan-luar-negeri",
-		code: "03",
-		label: ui.contact.faqTopics["penempatan-luar-negeri"],
-	},
-	{
-		topic: "biaya-durasi",
-		code: "04",
-		label: ui.contact.faqTopics["biaya-durasi"],
-	},
-	{
-		topic: "legalitas",
-		code: "05",
-		label: ui.contact.faqTopics.legalitas,
-	},
-];
+function getFaqTopicSlugs(faq: FaqEntry): string[] {
+	const assignedTerms = faqTermsByEntry.get(faq.data.id) ?? [];
+	if (assignedTerms.length > 0) {
+		return assignedTerms.map((term) => term.slug);
+	}
+	const legacyTopic =
+		typeof faq.data.topic === "string" ? faq.data.topic.trim() : "";
+	return legacyTopic ? [legacyTopic] : [];
+}
+
+const dynamicTopics: Array<{ topic: string; label: string }> = faqTopics.map(
+	(term) => ({
+		topic: term.slug,
+		label: term.label,
+	}),
+);
+const seenTopicSlugs = new Set(dynamicTopics.map((item) => item.topic));
+
+for (const faq of faqs) {
+	for (const slug of getFaqTopicSlugs(faq)) {
+		if (!seenTopicSlugs.has(slug)) {
+			seenTopicSlugs.add(slug);
+			const assignedLabel = faqTermsByEntry
+				.get(faq.data.id)
+				?.find((term) => term.slug === slug)?.label;
+			dynamicTopics.push({
+				topic: slug,
+				label: assignedLabel ?? ui.contact.faqTopics[slug] ?? slug,
+			});
+		}
+	}
+}
 
 const showDirectContacts = contactBlock?.show_direct_contacts !== false;
 
-const topicFilter = faqBlock?.topic_filter;
+const topicFilter = faqBlock?.topic_filter?.trim();
 const activeTopics =
 	topicFilter && topicFilter !== "all"
-		? FAQ_TOPICS.filter((item) => item.topic === topicFilter)
-		: FAQ_TOPICS;
+		? dynamicTopics.filter((item) => item.topic === topicFilter)
+		: dynamicTopics;
 
 const faqLimit = faqBlock?.limit && faqBlock.limit > 0 ? faqBlock.limit : null;
 const limitedFaqs = faqLimit ? faqs.slice(0, faqLimit) : faqs;
@@ -98,7 +111,9 @@ const limitedFaqs = faqLimit ? faqs.slice(0, faqLimit) : faqs;
 const groupedFaqs = activeTopics
 	.map((group) => ({
 		...group,
-		items: limitedFaqs.filter((faq) => faq.data.topic === group.topic),
+		items: limitedFaqs.filter((faq) =>
+			getFaqTopicSlugs(faq).includes(group.topic),
+		),
 	}))
 	.filter((group) => group.items.length > 0);
 ---
@@ -322,7 +337,7 @@ const groupedFaqs = activeTopics
 					>
 						<div class="grid gap-2 pt-1 min-[60rem]:sticky min-[60rem]:top-[calc(var(--header-height,var(--nav-height))+var(--spacing-6))]">
 							<p class="font-mono text-xs uppercase tracking-wider tabular-nums m-0 inline-flex items-center gap-2 text-muted">
-								<span class="font-semibold text-brand">{group.code}</span>
+								<span class="font-semibold text-brand">{String(groupIndex + 1).padStart(2, "0")}</span>
 								<span class="text-border-strong" aria-hidden="true">/</span>
 								<span class="text-muted">
 									{ui.contact.faqQuestionCount(group.items.length)}

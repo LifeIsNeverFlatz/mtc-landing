@@ -13,11 +13,16 @@ type EventEntry = ContentEntry<InferCollectionData<"events">>;
 
 interface Props {
 	events: EventEntry[];
+	eventTypeLabelsByEntry?: Record<string, string>;
 	siteConfig: SiteConfigData;
 	fallbackBackgroundImage?: ImageValue | null;
 }
 
-const { events, fallbackBackgroundImage = null } = Astro.props;
+const {
+	events,
+	eventTypeLabelsByEntry = {},
+	fallbackBackgroundImage = null,
+} = Astro.props;
 const locale = normalizeLocale(Astro.currentLocale);
 const ui = getUiCopy(locale);
 ---
@@ -43,7 +48,10 @@ const ui = getUiCopy(locale);
 				{events.map((event) => {
 					const dateParts = formatEventDateParts(event.data.event_date, locale);
 					const typeLabel =
-						ui.events.typeLabels[event.data.event_type] ?? event.data.event_type;
+						eventTypeLabelsByEntry[event.data.id] ??
+						(event.data.event_type
+							? (ui.events.typeLabels[event.data.event_type] ?? event.data.event_type)
+							: ui.events.navLabel);
 					const detailHref = localizePath(`/events/${event.id}`, locale);
 					return (
 						<li

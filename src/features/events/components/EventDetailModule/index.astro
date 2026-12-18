@@ -20,6 +20,7 @@ type EventEntry = ContentEntry<InferCollectionData<"events">>;
 interface Props {
 	event: EventEntry;
 	otherEvents: EventEntry[];
+	eventTypeLabelsByEntry?: Record<string, string>;
 	siteConfig: SiteConfigData;
 	fallbackBackgroundImage?: ImageValue | null;
 }
@@ -27,6 +28,7 @@ interface Props {
 const {
 	event,
 	otherEvents,
+	eventTypeLabelsByEntry = {},
 	siteConfig,
 	fallbackBackgroundImage = null,
 } = Astro.props;
@@ -36,7 +38,10 @@ const ui = getUiCopy(locale);
 
 const dateParts = formatEventDateParts(event.data.event_date, locale);
 const typeLabel =
-	ui.events.typeLabels[event.data.event_type] ?? event.data.event_type;
+	eventTypeLabelsByEntry[event.data.id] ??
+	(event.data.event_type
+		? (ui.events.typeLabels[event.data.event_type] ?? event.data.event_type)
+		: ui.events.navLabel);
 const whatsappMessage = ui.events.whatsappInquiry(
 	event.data.title,
 	dateParts.fullDate,
@@ -208,7 +213,10 @@ const isRsvpExternal = isExternalHref(rsvpHref);
 				{otherEvents.map((other) => {
 					const otherDate = formatEventDateParts(other.data.event_date, locale);
 					const otherType =
-						ui.events.typeLabels[other.data.event_type] ?? other.data.event_type;
+						eventTypeLabelsByEntry[other.data.id] ??
+						(other.data.event_type
+							? (ui.events.typeLabels[other.data.event_type] ?? other.data.event_type)
+							: ui.events.navLabel);
 					return (
 						<article class="grid content-start gap-2 rounded-xl border border-solid border-border bg-surface p-5 shadow-card transition-[transform,border-color,box-shadow] duration-200 ease-out hover:-translate-y-[0.125rem] hover:border-surface-mist-border hover:shadow-card-hover motion-reduce:transition-none motion-reduce:hover:transform-none">
 							<span class="font-mono text-xs uppercase tracking-wider tabular-nums font-semibold text-brand">

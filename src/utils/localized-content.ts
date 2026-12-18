@@ -195,3 +195,35 @@ export async function getLocalizedTaxonomyTerms(
 		cacheHint: mergeCacheHints(primary.cacheHint, fallback.cacheHint),
 	};
 }
+
+/**
+ * Resolve a localized display label per entry ID from assigned taxonomy terms,
+ * matching against `localizedTerms` by translationGroup or slug so labels
+ * always render in the active locale even if linked to a default-locale term.
+ */
+export function buildEntryTaxonomyLabelMap(
+	localizedTerms: TaxonomyTerm[],
+	termsByEntry: Map<string, TaxonomyTerm[]>,
+): Record<string, string> {
+	const labelByGroup = new Map<string, string>();
+	const labelBySlug = new Map<string, string>();
+
+	for (const term of localizedTerms) {
+		if (term.translationGroup) {
+			labelByGroup.set(term.translationGroup, term.label);
+		}
+		labelBySlug.set(term.slug, term.label);
+	}
+
+	const result: Record<string, string> = {};
+	for (const [entryId, assigned] of termsByEntry.entries()) {
+		const first = assigned[0];
+		if (!first) continue;
+		result[entryId] =
+			(first.translationGroup ? labelByGroup.get(first.translationGroup) : undefined) ??
+			labelBySlug.get(first.slug) ??
+			first.label;
+	}
+
+	return result;
+}

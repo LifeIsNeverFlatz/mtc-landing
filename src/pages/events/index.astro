@@ -2,33 +2,54 @@
 import {
 	getEmDashEntry,
 	getSiteSettingsWithCacheHint,
+	getTermsForEntries,
 } from "emdash";
 import Base from "@/layouts/Base.astro";
 import EventListModule from "@/features/events/components/EventListModule/index.astro";
 import { getUiCopy, normalizeLocale } from "@/i18n/index";
-import { getLocalizedCollection } from "@/utils/localized-content";
+import {
+	buildEntryTaxonomyLabelMap,
+	getLocalizedCollection,
+	getLocalizedTaxonomyTerms,
+} from "@/utils/localized-content";
 import { resolveSiteConfig } from "@/utils/site-config";
 import { resolveBlogSiteIdentity } from "@/utils/site-identity";
 
 const locale = normalizeLocale(Astro.currentLocale);
 const ui = getUiCopy(locale);
 
-const [eventsResult, homePageResult, siteConfigResult, siteSettingsResult] =
-	await Promise.all([
-		getLocalizedCollection("events", {
-			locale,
-			orderBy: { event_date: "desc" },
-		}),
-		getEmDashEntry("pages", "home", { locale }),
-		getEmDashEntry("site_config", "main", { locale }),
-		getSiteSettingsWithCacheHint(),
-	]);
+const [
+	eventsResult,
+	eventTypesResult,
+	homePageResult,
+	siteConfigResult,
+	siteSettingsResult,
+] = await Promise.all([
+	getLocalizedCollection("events", {
+		locale,
+		orderBy: { event_date: "desc" },
+	}),
+	getLocalizedTaxonomyTerms("event_type", { locale, includeCounts: false }),
+	getEmDashEntry("pages", "home", { locale }),
+	getEmDashEntry("site_config", "main", { locale }),
+	getSiteSettingsWithCacheHint(),
+]);
 
 const resolvedEvents = eventsResult.entries;
+const eventIds = resolvedEvents.map((event) => event.data.id);
+const eventTermsByEntry =
+	eventIds.length > 0
+		? await getTermsForEntries("events", eventIds, "event_type")
+		: new Map();
+const eventTypeLabelsByEntry = buildEntryTaxonomyLabelMap(
+	eventTypesResult.data,
+	eventTermsByEntry,
+);
 
 if (Astro.cache?.enabled) {
 	const cacheHints = [
 		eventsResult.cacheHint,
+		eventTypesResult.cacheHint,
 		homePageResult.cacheHint,
 		siteConfigResult.cacheHint,
 		siteSettingsResult.cacheHint,
@@ -56,6 +77,7 @@ const { siteTitle } = resolveBlogSiteIdentity(siteSettingsResult.data);
 >
 	<EventListModule
 		events={resolvedEvents}
+		eventTypeLabelsByEntry={eventTypeLabelsByEntry}
 		siteConfig={siteConfig}
 		fallbackBackgroundImage={fallbackBannerImage}
 	/>

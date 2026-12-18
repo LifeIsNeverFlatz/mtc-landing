@@ -1,5 +1,6 @@
 ---
 import { cardClass } from "@/components/ui/cardStyles";
+import type { TaxonomyTerm } from "emdash";
 import { Image } from "emdash/ui";
 import type { PageSectionsPartnerShowcaseBlock } from "@emdash-env";
 import Band from "@/components/ui/Band.astro";
@@ -12,34 +13,97 @@ import type { PartnerEntry } from "@/features/home/types";
 interface Props {
 	block: PageSectionsPartnerShowcaseBlock;
 	partners: PartnerEntry[];
+	partnerTypeTerms?: TaxonomyTerm[];
+	partnerTermsByEntry?: Map<string, TaxonomyTerm[]>;
 	siteConfig?: SiteConfigData;
 	surface?: "white" | "grey" | "mist";
 }
 
-const { block, partners, siteConfig, surface = "white" } = Astro.props;
+const {
+	block,
+	partners,
+	partnerTypeTerms = [],
+	partnerTermsByEntry = new Map<string, TaxonomyTerm[]>(),
+	siteConfig,
+	surface = "white",
+} = Astro.props;
 const ui = getUiCopy(normalizeLocale(Astro.currentLocale));
 
 const mode = block.mode ?? "accreditation";
 
-const PARTNER_TYPE_LABELS = ui.partners.typeLabels;
+const termLabelByGroup = new Map<string, string>();
+const termLabelBySlug = new Map<string, string>();
+for (const term of partnerTypeTerms) {
+	if (term.translationGroup) {
+		termLabelByGroup.set(term.translationGroup, term.label);
+	}
+	termLabelBySlug.set(term.slug, term.label);
+}
 
-const GROUPED_CATEGORIES: Array<{
-	type: PartnerEntry["data"]["partner_type"];
-	code: string;
-	title: string;
-}> = [
-	{ type: "education", code: "01", title: ui.partners.groupedTitles.education },
-	{ type: "employer", code: "02", title: ui.partners.groupedTitles.employer },
-	{ type: "p3mi", code: "03", title: ui.partners.groupedTitles.p3mi },
-	{ type: "industry", code: "04", title: ui.partners.groupedTitles.industry },
-];
+function getPartnerTypeSlugs(partner: PartnerEntry): string[] {
+	const assigned = partnerTermsByEntry.get(partner.data.id) ?? [];
+	if (assigned.length > 0) {
+		return assigned.map((t) => t.slug);
+	}
+	const legacy =
+		typeof partner.data.partner_type === "string"
+			? partner.data.partner_type.trim()
+			: "";
+	return legacy ? [legacy] : [];
+}
+
+function getPartnerTypeLabel(partner: PartnerEntry): string {
+	const assigned = partnerTermsByEntry.get(partner.data.id) ?? [];
+	const first = assigned[0];
+	if (first) {
+		return (
+			(first.translationGroup
+				? termLabelByGroup.get(first.translationGroup)
+				: undefined) ??
+			termLabelBySlug.get(first.slug) ??
+			first.label
+		);
+	}
+	const legacy = partner.data.partner_type;
+	return (
+		(legacy ? ui.partners.typeLabels[legacy] : undefined) ??
+		legacy ??
+		ui.partners.partnerFallback
+	);
+}
+
+const dynamicCategories: Array<{ type: string; title: string }> =
+	partnerTypeTerms.map((term) => ({
+		type: term.slug,
+		title: term.label,
+	}));
+const seenCategoryTypes = new Set(dynamicCategories.map((c) => c.type));
+
+for (const partner of partners) {
+	for (const slug of getPartnerTypeSlugs(partner)) {
+		if (!seenCategoryTypes.has(slug)) {
+			seenCategoryTypes.add(slug);
+			const assignedLabel = partnerTermsByEntry
+				.get(partner.data.id)
+				?.find((t) => t.slug === slug)?.label;
+			dynamicCategories.push({
+				type: slug,
+				title:
+					assignedLabel ??
+					ui.partners.groupedTitles[slug] ??
+					ui.partners.typeLabels[slug] ??
+					slug,
+			});
+		}
+	}
+}
 
 const primaryPartners = partners
-	.filter((p) => p.data.partner_type !== "industry")
+	.filter((p) => !getPartnerTypeSlugs(p).includes("industry"))
 	.slice(0, 4);
 
-const industryPartners = partners.filter(
-	(p) => p.data.partner_type === "industry",
+const industryPartners = partners.filter((p) =>
+	getPartnerTypeSlugs(p).includes("industry"),
 );
 
 const marqueeRepeatCount =
@@ -55,10 +119,18 @@ const marqueeTrackItems = Array.from(
 
 const marqueeDurationSeconds = Math.max(30, marqueeTrackItems.length * 3);
 
-const groupedPartners = GROUPED_CATEGORIES.map((category) => ({
-	...category,
-	items: partners.filter((p) => p.data.partner_type === category.type),
-})).filter((group) => group.items.length > 0);
+const groupedPartners = dynamicCategories
+	.map((category) => ({
+		...category,
+		items: partners.filter((p) =>
+			getPartnerTypeSlugs(p).includes(category.type),
+		),
+	}))
+	.filter((group) => group.items.length > 0)
+	.map((group, idx) => ({
+		...group,
+		code: String(idx + 1).padStart(2, "0"),
+	}));
 const isGroupedMode = mode === "grouped";
 const sectionSurfaceClass =
 	surface === "grey"
@@ -189,7 +261,7 @@ const sectionSurfaceClass =
 													)}
 													<p class="relative z-[1] m-0 flex flex-wrap items-center gap-x-[0.4rem] gap-y-[0.15rem] text-xs leading-[1.4]">
 														<span class="font-semibold uppercase tracking-[0.04em] text-brand">
-															{PARTNER_TYPE_LABELS[partner.data.partner_type]}
+															{getPartnerTypeLabel(partner)}
 														</span>
 														{partner.data.country && (
 															<>
@@ -289,8 +361,7 @@ const sectionSurfaceClass =
 							primaryPartners.length > 0 ? (
 								<div class="grid grid-cols-2 gap-6 [@media(max-width:680px)]:grid-cols-1">
 									{primaryPartners.map((partner) => {
-										const typeLabel =
-											PARTNER_TYPE_LABELS[partner.data.partner_type] ?? ui.partners.partnerFallback;
+										const typeLabel = getPartnerTypeLabel(partner);
 										return (
 											<article
 												class:list={[

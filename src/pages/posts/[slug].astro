@@ -122,8 +122,13 @@ const publishDate = publishedAt ? formatDate(publishedAt, "long", locale) : null
 
 // The script below builds the table of contents and has the final say; this
 // guess keeps the sidebar from shifting when the page loads.
-const hasHeadings = (post.data.content ?? []).some(
+const contentBlocks = Array.isArray(post.data.content)
+	? post.data.content
+	: [];
+const hasHeadings = contentBlocks.some(
 	(block) =>
+		block &&
+		typeof block === "object" &&
 		block._type === "block" &&
 		"style" in block &&
 		(block.style === "h2" || block.style === "h3"),
@@ -356,7 +361,7 @@ const featuredImageSizes = "(min-width: 1356px) 1260px, 92vw";
 
 				<div class="mx-auto w-full max-w-content min-[68.75rem]:max-w-none">
 					<div class="prose" data-post-content>
-						<PortableText value={post.data.content} />
+						<PortableText value={contentBlocks} />
 					</div>
 				</div>
 

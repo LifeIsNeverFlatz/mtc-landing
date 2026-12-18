@@ -3,11 +3,15 @@ import {
 	getEmDashEntry,
 	getSeoMeta,
 	getSiteSettingsWithCacheHint,
+	getTermsForEntries,
 } from "emdash";
 import Base from "@/layouts/Base.astro";
 import AboutModule from "@/features/about/components/AboutModule/index.astro";
 import { localizePath, normalizeLocale } from "@/i18n/index";
-import { getLocalizedCollection } from "@/utils/localized-content";
+import {
+	getLocalizedCollection,
+	getLocalizedTaxonomyTerms,
+} from "@/utils/localized-content";
 import { resolveSiteConfig } from "@/utils/site-config";
 import { resolveOgImageUrl } from "@/utils/og-image";
 import { resolveBlogSiteIdentity } from "@/utils/site-identity";
@@ -20,6 +24,7 @@ const [
 	siteConfigResult,
 	programsResult,
 	partnersResult,
+	partnerTypesResult,
 	testimonialsResult,
 	siteSettingsResult,
 ] = await Promise.all([
@@ -28,9 +33,16 @@ const [
 	getEmDashEntry("site_config", "main", { locale }),
 	getLocalizedCollection("programs", { locale, orderBy: { display_order: "asc" } }),
 	getLocalizedCollection("partners", { locale, orderBy: { display_order: "asc" } }),
+	getLocalizedTaxonomyTerms("partner_type", { locale, includeCounts: false }),
 	getLocalizedCollection("testimonials", { locale, orderBy: { display_order: "asc" } }),
 	getSiteSettingsWithCacheHint(),
 ]);
+
+const partnerIds = partnersResult.entries.map((entry) => entry.data.id);
+const partnerTermsByEntry =
+	partnerIds.length > 0
+		? await getTermsForEntries("partners", partnerIds, "partner_type")
+		: new Map();
 
 if (Astro.cache?.enabled) {
 	const cacheHints = [
@@ -39,6 +51,7 @@ if (Astro.cache?.enabled) {
 		siteConfigResult.cacheHint,
 		programsResult.cacheHint,
 		partnersResult.cacheHint,
+		partnerTypesResult.cacheHint,
 		testimonialsResult.cacheHint,
 		siteSettingsResult.cacheHint,
 	];
@@ -101,6 +114,8 @@ const seo = aboutPage
 		siteConfig={siteConfig}
 		programs={programsResult.entries}
 		partners={partnersResult.entries}
+		partnerTypeTerms={partnerTypesResult.data}
+		partnerTermsByEntry={partnerTermsByEntry}
 		testimonials={testimonialsResult.entries}
 		fallbackBackgroundImage={homeHeroImage}
 	/>

@@ -14,6 +14,7 @@ import type {
 } from "@/features/home/types";
 import { localizePath, normalizeLocale } from "@/i18n/index";
 import {
+	buildEntryTaxonomyLabelMap,
 	getLocalizedCollection,
 	getLocalizedTaxonomyTerms,
 } from "@/utils/localized-content";
@@ -34,6 +35,8 @@ const [
 	galleryResult,
 	faqsResult,
 	galleryAlbumsResult,
+	eventTypesResult,
+	partnerTypesResult,
 	siteSettingsResult,
 ] = await Promise.all([
 	getEmDashEntry("pages", "home", { locale }),
@@ -46,6 +49,8 @@ const [
 	getLocalizedCollection("gallery_items", { locale, orderBy: { display_order: "asc" } }),
 	getLocalizedCollection("faqs", { locale, orderBy: { display_order: "asc" } }),
 	getLocalizedTaxonomyTerms("gallery_album", { locale, includeCounts: false }),
+	getLocalizedTaxonomyTerms("event_type", { locale, includeCounts: false }),
+	getLocalizedTaxonomyTerms("partner_type", { locale, includeCounts: false }),
 	getSiteSettingsWithCacheHint(),
 ]);
 
@@ -53,15 +58,28 @@ const resolvedEvents = eventsResult.entries;
 
 const galleryIds = galleryResult.entries.map((item) => item.data.id);
 const postIds = postsResult.entries.map((post) => post.data.id);
+const eventIds = resolvedEvents.map((event) => event.data.id);
+const partnerIds = partnersResult.entries.map((partner) => partner.data.id);
 
-const [galleryTermsByEntry, postTagsByEntry] = await Promise.all([
+const [galleryTermsByEntry, postTagsByEntry, eventTermsByEntry, partnerTermsByEntry] = await Promise.all([
 	galleryIds.length > 0
 		? getTermsForEntries("gallery_items", galleryIds, "gallery_album")
 		: Promise.resolve(new Map<string, TaxonomyTerm[]>()),
 	postIds.length > 0
 		? getTermsForEntries("posts", postIds, "tag")
 		: Promise.resolve(new Map<string, TaxonomyTerm[]>()),
+	eventIds.length > 0
+		? getTermsForEntries("events", eventIds, "event_type")
+		: Promise.resolve(new Map<string, TaxonomyTerm[]>()),
+	partnerIds.length > 0
+		? getTermsForEntries("partners", partnerIds, "partner_type")
+		: Promise.resolve(new Map<string, TaxonomyTerm[]>()),
 ]);
+
+const eventTypeLabelsByEntry = buildEntryTaxonomyLabelMap(
+	eventTypesResult.data,
+	eventTermsByEntry,
+);
 
 if (Astro.cache?.enabled) {
 	const cacheHints = [
@@ -75,6 +93,8 @@ if (Astro.cache?.enabled) {
 		galleryResult.cacheHint,
 		faqsResult.cacheHint,
 		galleryAlbumsResult.cacheHint,
+		eventTypesResult.cacheHint,
+		partnerTypesResult.cacheHint,
 		siteSettingsResult.cacheHint,
 	];
 	for (const hint of cacheHints) {
@@ -148,9 +168,12 @@ const baseTitle =
 		siteConfig={siteConfig}
 		programs={programsResult.entries}
 		partners={partnersResult.entries}
+		partnerTypeTerms={partnerTypesResult.data}
+		partnerTermsByEntry={partnerTermsByEntry}
 		testimonials={testimonialsResult.entries}
 		posts={postsWithTags}
 		events={resolvedEvents}
+		eventTypeLabelsByEntry={eventTypeLabelsByEntry}
 		galleryItems={galleryItems}
 		galleryAlbumTerms={galleryAlbumsResult.data}
 		faqs={faqsResult.entries}

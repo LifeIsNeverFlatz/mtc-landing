@@ -1,6 +1,11 @@
 ---
 import { cardClass, cardGrid, fiveCardGrid } from "@/components/ui/cardStyles";
-import type { ContentEntry, ImageValue, InferCollectionData } from "emdash";
+import type {
+	ContentEntry,
+	ImageValue,
+	InferCollectionData,
+	TaxonomyTerm,
+} from "emdash";
 import { PortableText } from "emdash/ui";
 import type { PageSectionsBlock } from "@emdash-env";
 import CtaBanner from "@/components/shared/CtaBanner/index.astro";
@@ -25,6 +30,8 @@ interface Props {
 	siteConfig: SiteConfigData;
 	programs: ProgramEntry[];
 	partners: PartnerEntry[];
+	partnerTypeTerms?: TaxonomyTerm[];
+	partnerTermsByEntry?: Map<string, TaxonomyTerm[]>;
 	testimonials: TestimonialEntry[];
 	fallbackBackgroundImage?: ImageValue | null;
 }
@@ -34,6 +41,8 @@ const {
 	siteConfig,
 	programs,
 	partners,
+	partnerTypeTerms = [],
+	partnerTermsByEntry = new Map<string, TaxonomyTerm[]>(),
 	testimonials,
 	fallbackBackgroundImage = null,
 } = Astro.props;
@@ -96,6 +105,8 @@ function getVisibleTestimonials(
 					<PartnerGrid
 						block={{ ...block, mode: block.mode ?? "grouped" }}
 						partners={partners}
+						partnerTypeTerms={partnerTypeTerms}
+						partnerTermsByEntry={partnerTermsByEntry}
 						siteConfig={siteConfig}
 						surface="white"
 					/>

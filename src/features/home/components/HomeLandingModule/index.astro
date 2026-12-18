@@ -39,9 +39,12 @@ interface Props {
 	siteConfig: SiteConfigData;
 	programs: ProgramEntry[];
 	partners: PartnerEntry[];
+	partnerTypeTerms?: TaxonomyTerm[];
+	partnerTermsByEntry?: Map<string, TaxonomyTerm[]>;
 	testimonials: TestimonialEntry[];
 	posts: HomePostItem[];
 	events: EventEntry[];
+	eventTypeLabelsByEntry?: Record<string, string>;
 	galleryItems: HomeGalleryItem[];
 	galleryAlbumTerms: TaxonomyTerm[];
 	faqs: FaqEntry[];
@@ -52,9 +55,12 @@ const {
 	siteConfig,
 	programs,
 	partners,
+	partnerTypeTerms = [],
+	partnerTermsByEntry = new Map<string, TaxonomyTerm[]>(),
 	testimonials,
 	posts,
 	events,
+	eventTypeLabelsByEntry = {},
 	galleryItems,
 	galleryAlbumTerms,
 	faqs,
@@ -191,6 +197,7 @@ function getVisibleFaqs(
 					eventBlock={item.eventBlock}
 					posts={posts}
 					events={events}
+					eventTypeLabelsByEntry={eventTypeLabelsByEntry}
 					siteConfig={siteConfig}
 				/>
 			);
@@ -214,6 +221,8 @@ function getVisibleFaqs(
 					<PartnerGrid
 						block={block}
 						partners={partners}
+						partnerTypeTerms={partnerTypeTerms}
+						partnerTermsByEntry={partnerTermsByEntry}
 						siteConfig={siteConfig}
 						surface="grey"
 					/>

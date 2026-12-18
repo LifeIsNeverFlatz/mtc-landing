@@ -3,11 +3,15 @@ import {
 	getEmDashEntry,
 	getSeoMeta,
 	getSiteSettingsWithCacheHint,
+	getTermsForEntries,
 } from "emdash";
 import Base from "@/layouts/Base.astro";
 import ContactModule from "@/features/contact/components/ContactModule/index.astro";
 import { localizePath, normalizeLocale } from "@/i18n/index";
-import { getLocalizedCollection } from "@/utils/localized-content";
+import {
+	getLocalizedCollection,
+	getLocalizedTaxonomyTerms,
+} from "@/utils/localized-content";
 import { resolveSiteConfig } from "@/utils/site-config";
 import { resolveBlogSiteIdentity } from "@/utils/site-identity";
 
@@ -19,6 +23,7 @@ const [
 	siteConfigResult,
 	programsResult,
 	faqsResult,
+	faqTopicsResult,
 	siteSettingsResult,
 ] = await Promise.all([
 	getEmDashEntry("pages", "contact-us", { locale }),
@@ -26,8 +31,15 @@ const [
 	getEmDashEntry("site_config", "main", { locale }),
 	getLocalizedCollection("programs", { locale, orderBy: { display_order: "asc" } }),
 	getLocalizedCollection("faqs", { locale, orderBy: { display_order: "asc" } }),
+	getLocalizedTaxonomyTerms("faq_topic", { locale, includeCounts: false }),
 	getSiteSettingsWithCacheHint(),
 ]);
+
+const faqIds = faqsResult.entries.map((entry) => entry.data.id);
+const faqTermsByEntry =
+	faqIds.length > 0
+		? await getTermsForEntries("faqs", faqIds, "faq_topic")
+		: new Map();
 
 if (Astro.cache?.enabled) {
 	const cacheHints = [
@@ -36,6 +48,7 @@ if (Astro.cache?.enabled) {
 		siteConfigResult.cacheHint,
 		programsResult.cacheHint,
 		faqsResult.cacheHint,
+		faqTopicsResult.cacheHint,
 		siteSettingsResult.cacheHint,
 	];
 	for (const hint of cacheHints) {
@@ -89,6 +102,8 @@ const seo = contactPage
 		sections={contactPage?.data.sections ?? []}
 		programs={programsResult.entries}
 		faqs={faqsResult.entries}
+		faqTopics={faqTopicsResult.data}
+		faqTermsByEntry={faqTermsByEntry}
 		siteConfig={siteConfig}
 		fallbackBackgroundImage={fallbackBannerImage}
 	/>

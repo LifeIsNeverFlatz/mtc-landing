@@ -11,11 +11,10 @@ import type {
 	PageSectionsFaqShowcaseBlock,
 	PageSectionsPageHeaderBlock,
 } from "@emdash-env";
-import CampusMapEmbed from "@/components/shared/CampusMapEmbed/index.astro";
+import CampusVisitSection from "@/components/shared/CampusVisitSection/index.astro";
 import EditorialPageHeader from "@/components/shared/EditorialPageHeader/index.astro";
 import Band from "@/components/ui/Band.astro";
-import Button from "@/components/ui/Button.astro";
-import SectionHeader from "@/components/ui/SectionHeader.astro";
+import { textLinkClass } from "@/components/ui/buttonVariants";
 import { getUiCopy, localizePath, normalizeLocale } from "@/i18n/index";
 import {
 	buildWhatsappHref,
@@ -40,7 +39,6 @@ interface Props {
 const {
 	sections,
 	faqs,
-	faqTopics = [],
 	faqTermsByEntry = new Map<string, TaxonomyTerm[]>(),
 	siteConfig,
 	fallbackBackgroundImage = null,
@@ -74,48 +72,16 @@ function getFaqTopicSlugs(faq: FaqEntry): string[] {
 	return legacyTopic ? [legacyTopic] : [];
 }
 
-const dynamicTopics: Array<{ topic: string; label: string }> = faqTopics.map(
-	(term) => ({
-		topic: term.slug,
-		label: term.label,
-	}),
-);
-const seenTopicSlugs = new Set(dynamicTopics.map((item) => item.topic));
-
-for (const faq of faqs) {
-	for (const slug of getFaqTopicSlugs(faq)) {
-		if (!seenTopicSlugs.has(slug)) {
-			seenTopicSlugs.add(slug);
-			const assignedLabel = faqTermsByEntry
-				.get(faq.data.id)
-				?.find((term) => term.slug === slug)?.label;
-			dynamicTopics.push({
-				topic: slug,
-				label: assignedLabel ?? ui.contact.faqTopics[slug] ?? slug,
-			});
-		}
-	}
-}
-
 const showDirectContacts = contactBlock?.show_direct_contacts !== false;
 
 const topicFilter = faqBlock?.topic_filter?.trim();
-const activeTopics =
+const filteredFaqs =
 	topicFilter && topicFilter !== "all"
-		? dynamicTopics.filter((item) => item.topic === topicFilter)
-		: dynamicTopics;
+		? faqs.filter((faq) => getFaqTopicSlugs(faq).includes(topicFilter))
+		: faqs;
 
 const faqLimit = faqBlock?.limit && faqBlock.limit > 0 ? faqBlock.limit : null;
-const limitedFaqs = faqLimit ? faqs.slice(0, faqLimit) : faqs;
-
-const groupedFaqs = activeTopics
-	.map((group) => ({
-		...group,
-		items: limitedFaqs.filter((faq) =>
-			getFaqTopicSlugs(faq).includes(group.topic),
-		),
-	}))
-	.filter((group) => group.items.length > 0);
+const visibleFaqs = faqLimit ? filteredFaqs.slice(0, faqLimit) : filteredFaqs;
 ---
 
 <EditorialPageHeader
@@ -286,85 +252,75 @@ const groupedFaqs = activeTopics
 	)
 }
 
-<Band id="lokasi-kampus" surface="mist" labelledBy="campus-map-heading">
-	<SectionHeader
-		kicker={ui.contact.campusMapKicker}
-		title={ui.contact.campusMapHeading}
-		lead={siteConfig.address}
-		titleId="campus-map-heading"
-	>
-		{
-			siteConfig.mapsDirectionsUrl && (
-				<Button
-					slot="actions"
-					href={siteConfig.mapsDirectionsUrl}
-					external={isExternalHref(siteConfig.mapsDirectionsUrl)}
-					arrow
-				>
-					{ui.contact.mapsDirectionsBtn}
-				</Button>
-			)
-		}
-	</SectionHeader>
-
-	<CampusMapEmbed
-		embedUrl={siteConfig.mapsEmbedUrl}
-		directionsUrl={siteConfig.mapsDirectionsUrl}
-		directionsLabel={ui.contact.mapsDirectionsBtn}
-		title={ui.contact.mapIframeTitle}
-		fallbackLabel={siteConfig.institutionName}
-		address={siteConfig.address}
-		variant="framed"
-	/>
-</Band>
+<CampusVisitSection
+	id="lokasi-kampus"
+	siteConfig={siteConfig}
+	headingId="campus-map-heading"
+	mapTitle={ui.contact.mapIframeTitle}
+	showScheduleLink={false}
+/>
 
 <Band id="faq" surface="grey" labelledBy="faq-heading">
-	<SectionHeader
-		kicker={faqBlock?.eyebrow || ui.contact.faqKickerFallback}
-		title={faqBlock?.heading || ui.contact.faqHeadingFallback}
-		lead={faqBlock?.intro || null}
-		titleId="faq-heading"
-	/>
-
-	{
-		groupedFaqs.length > 0 ? (
-			<div class="grid gap-12" data-faq-topics>
-				{groupedFaqs.map((group, groupIndex) => (
-					<section
-						id={`faq-topic-${group.topic}`}
-						class="grid grid-cols-1 items-start gap-x-[clamp(2rem,4vw,4.5rem)] gap-y-6 border-0 border-t border-solid border-border pt-10 first:border-t-0 first:pt-0 min-[60rem]:grid-cols-[minmax(0,0.55fr)_minmax(0,1.45fr)]"
-						aria-labelledby={`faq-topic-heading-${group.topic}`}
-					>
-						<div class="grid gap-2 pt-1 min-[60rem]:sticky min-[60rem]:top-[calc(var(--header-height,var(--nav-height))+var(--spacing-6))]">
-							<p class="font-mono text-xs uppercase tracking-wider tabular-nums m-0 inline-flex items-center gap-2 text-muted">
-								<span class="font-semibold text-brand">{String(groupIndex + 1).padStart(2, "0")}</span>
-								<span class="text-border-strong" aria-hidden="true">/</span>
-								<span class="text-muted">
-									{ui.contact.faqQuestionCount(group.items.length)}
-								</span>
-							</p>
-							<h3
-								id={`faq-topic-heading-${group.topic}`}
-								class="break-words text-balance font-heading font-title text-h3 leading-[1.22] tracking-[-0.02em] max-w-[24ch] text-ink"
-							>
-								{group.label}
-							</h3>
-						</div>
-
-						<FaqAccordion
-							faqs={group.items}
-							openFirst={groupIndex === 0}
-							enableItemAnchors
-						/>
-					</section>
-				))}
+	<div class="grid grid-cols-1 items-start gap-6 min-[60rem]:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] min-[60rem]:gap-[clamp(2rem,4.5vw,4.5rem)]">
+		<div
+			class="grid gap-5 min-[60rem]:sticky min-[60rem]:top-[calc(var(--header-height,5rem)+var(--spacing-6))]"
+			data-reveal
+		>
+			<div class="grid gap-3">
+				<p class="inline-flex items-center font-body text-label font-semibold uppercase tracking-[0.14em] text-brand [.bg-surface-charcoal_&]:text-[color:var(--on-charcoal-link)]">
+					{faqBlock?.eyebrow || ui.contact.faqKickerFallback}
+				</p>
+				<h2
+					id="faq-heading"
+					class="break-words text-balance font-heading font-title text-h2 leading-[1.12] tracking-[-0.02em]"
+				>
+					{faqBlock?.heading || ui.contact.faqHeadingFallback}
+				</h2>
+				{
+					faqBlock?.intro && (
+						<p class="max-w-[58ch] text-lead leading-[1.65] text-ink-secondary [.bg-surface-charcoal_&]:text-on-charcoal-muted">
+							{faqBlock.intro}
+						</p>
+					)
+				}
 			</div>
-		) : (
-			<p class="border-0 border-t border-solid border-border py-6 text-ink-secondary">
-				{ui.contact.faqEmpty}
-			</p>
-		)
-	}
+
+			<div class="flex items-center pt-1">
+				<a
+					href={whatsappHref}
+					target={isExternalHref(whatsappHref) ? "_blank" : undefined}
+					rel={isExternalHref(whatsappHref) ? "noopener noreferrer" : undefined}
+					class={textLinkClass}
+				>
+					{ui.whatsapp.chatWhatsapp}
+					<svg
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						aria-hidden="true"
+					>
+						<path d="M5 12h14" />
+						<path d="m12 5 7 7-7 7" />
+					</svg>
+				</a>
+			</div>
+		</div>
+
+		<div data-reveal>
+			{
+				visibleFaqs.length > 0 ? (
+					<FaqAccordion faqs={visibleFaqs} enableItemAnchors />
+				) : (
+					<p class="border-0 border-t border-solid border-border py-4 text-ink-secondary">
+						{ui.contact.faqEmpty}
+					</p>
+				)
+			}
+		</div>
+	</div>
 </Band>
 
 <script>

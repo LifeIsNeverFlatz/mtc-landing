@@ -5,14 +5,12 @@ import { PortableText } from "emdash/ui";
 import type {
 	PageSectionsBlock,
 	PageSectionsInstitutionIntroBlock,
-	PageSectionsStatsCtaBlock,
 	PageSectionsNewsShowcaseBlock,
 	PageSectionsEventShowcaseBlock,
 } from "@emdash-env";
 import Band from "@/components/ui/Band.astro";
 import ButtonGroup from "@/components/ui/ButtonGroup.astro";
 import SectionHeader from "@/components/ui/SectionHeader.astro";
-import CtaBanner from "@/components/shared/CtaBanner/index.astro";
 import ProgramCard from "@/components/shared/ProgramCard/index.astro";
 import TestimonialShowcase from "@/components/shared/TestimonialShowcase/index.astro";
 import FaqAccordion from "@/features/home/components/FaqAccordion/index.astro";
@@ -72,7 +70,6 @@ type RenderItem =
 	| { kind: "single"; block: PageSectionsBlock }
 	| {
 			kind: "stats_leadership";
-			statsBlock: PageSectionsStatsCtaBlock | null;
 			introBlock: PageSectionsInstitutionIntroBlock | null;
 	  }
 	| {
@@ -88,27 +85,12 @@ for (let i = 0; i < activeSections.length; i += 1) {
 	const next = activeSections[i + 1];
 
 	if (current._type === "stats_cta") {
-		if (next?._type === "institution_intro") {
-			renderQueue.push({
-				kind: "stats_leadership",
-				statsBlock: current,
-				introBlock: next,
-			});
-			i += 1;
-		} else {
-			renderQueue.push({
-				kind: "stats_leadership",
-				statsBlock: current,
-				introBlock: null,
-			});
-		}
 		continue;
 	}
 
 	if (current._type === "institution_intro") {
 		renderQueue.push({
 			kind: "stats_leadership",
-			statsBlock: null,
 			introBlock: current,
 		});
 		continue;
@@ -183,7 +165,6 @@ function getVisibleFaqs(
 		if (item.kind === "stats_leadership") {
 			return (
 				<StatsLeadershipSection
-					statsBlock={item.statsBlock}
 					introBlock={item.introBlock}
 					siteConfig={siteConfig}
 				/>
@@ -282,16 +263,6 @@ function getVisibleFaqs(
 
 			case "pathway_spotlight":
 				return <PathwaySpotlightSection block={block} siteConfig={siteConfig} />;
-
-			case "cta_banner":
-				return (
-					<CtaBanner
-						block={block}
-						whatsappNumber={siteConfig.whatsappNumber}
-						whatsappMessage={siteConfig.whatsappDefaultMessage}
-						registrationUrl={siteConfig.registrationUrl}
-					/>
-				);
 
 			case "gallery_showcase":
 				return (

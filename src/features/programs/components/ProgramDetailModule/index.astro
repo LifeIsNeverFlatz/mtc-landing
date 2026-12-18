@@ -4,7 +4,6 @@ import { textLinkClass } from "@/components/ui/buttonVariants";
 import type { ContentEntry, InferCollectionData } from "emdash";
 import { Image, PortableText } from "emdash/ui";
 import Breadcrumbs from "@/components/shared/Breadcrumbs/index.astro";
-import CtaBanner from "@/components/shared/CtaBanner/index.astro";
 import ProgramCard from "@/components/shared/ProgramCard/index.astro";
 import TestimonialShowcase from "@/components/shared/TestimonialShowcase/index.astro";
 import Band from "@/components/ui/Band.astro";
@@ -633,16 +632,3 @@ const featuredImageSizes = "(min-width: 85rem) 580px, (min-width: 60rem) 42vw, 9
 		</Band>
 	)
 }
-
-<CtaBanner
-	id="daftar-program-ini"
-	eyebrow={ui.program.ctaEyebrow}
-	heading={ui.program.ctaHeading(program.data.title)}
-	lead={ui.program.ctaLead}
-	primaryCtaLabel={siteConfig.registrationCtaLabel || ui.cta.registerOnlineNow}
-	primaryCtaUrl={registerHref}
-	showWhatsappCta={true}
-	whatsappNumber={siteConfig.whatsappNumber}
-	registrationUrl={siteConfig.registrationUrl}
-	whatsappMessage={whatsappMessage}
-/>

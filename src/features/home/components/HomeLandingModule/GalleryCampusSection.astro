@@ -10,7 +10,7 @@ import ButtonGroup from "@/components/ui/ButtonGroup.astro";
 import SectionHeader from "@/components/ui/SectionHeader.astro";
 import { getUiCopy, normalizeLocale } from "@/i18n/index";
 import type { SiteConfigData } from "@/utils/site-config";
-import CampusVisitSection from "@/features/gallery/components/CampusVisitSection/index.astro";
+import CampusVisitSection from "@/components/shared/CampusVisitSection/index.astro";
 import type { HomeGalleryItem } from "@/features/home/types";
 
 interface Props {
@@ -312,18 +312,17 @@ const showVisitCampus = Boolean(block.show_visit_campus ?? true);
 		)
 	}
 
-	{
-		showVisitCampus && (
-			<CampusVisitSection
-				siteConfig={siteConfig}
-				headingId="visit-campus-heading"
-				headingTag="h3"
-				surfaceVariant="panel"
-				mapTitle={ui.contact.mapIframeTitle}
-			/>
-		)
-	}
 </Band>
+
+{
+	showVisitCampus && (
+		<CampusVisitSection
+			siteConfig={siteConfig}
+			headingId="visit-campus-heading"
+			mapTitle={ui.contact.mapIframeTitle}
+		/>
+	)
+}
 
 <script>
 	import { resolveBentoSpan } from "./galleryLayout";

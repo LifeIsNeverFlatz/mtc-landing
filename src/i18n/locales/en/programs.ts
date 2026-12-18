@@ -18,7 +18,7 @@ export const programsEn: ProgramsCopy = {
 	competencyKicker: "Core Curriculum & Practice",
 	competencyHeading: "Core Competencies You Will Master",
 	competencyLead:
-		"Our curriculum is built directly around five-star hotel, luxury resort, and international cruise line operational standards.",
+		"Our curriculum is built directly around five-star hotel and international hospitality education standards.",
 	careerKicker: "Global Career Pathways",
 	careerHeading: "Graduate Career Prospects",
 	positionPrefix: "Role",

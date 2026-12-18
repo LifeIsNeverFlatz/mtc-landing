@@ -13,7 +13,7 @@ import Band from "@/components/ui/Band.astro";
 import Button from "@/components/ui/Button.astro";
 import { getUiCopy, localizePath, normalizeLocale } from "@/i18n/index";
 import type { SiteConfigData } from "@/utils/site-config";
-import CampusVisitSection from "@/features/gallery/components/CampusVisitSection/index.astro";
+import CampusVisitSection from "@/components/shared/CampusVisitSection/index.astro";
 
 type GalleryItemEntry = ContentEntry<InferCollectionData<"gallery_items">>;
 
@@ -373,15 +373,11 @@ function getBentoSpanClasses(spanType: BentoSpanType): string {
 
 {
 	showVisitBand && (
-		<Band id="kunjungi-kampus" surface="mist" labelledBy="gallery-visit-heading">
-			<CampusVisitSection
-				siteConfig={siteConfig}
-				headingId="gallery-visit-heading"
-				headingTag="h2"
-				surfaceVariant="band"
-				mapTitle={ui.gallery.mapIframeTitle(siteConfig.institutionName)}
-			/>
-		</Band>
+		<CampusVisitSection
+			siteConfig={siteConfig}
+			headingId="gallery-visit-heading"
+			mapTitle={ui.gallery.mapIframeTitle(siteConfig.institutionName)}
+		/>
 	)
 }
 

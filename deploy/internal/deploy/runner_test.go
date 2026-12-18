@@ -128,6 +128,7 @@ func setupGitFixture(t *testing.T) (checkoutDir, newCommit string) {
 
 func TestDeployEndToEndSuccessAndEnvScrubbing(t *testing.T) {
 	t.Setenv("DEPLOY_WEBHOOK_SECRET", "super-secret-must-not-leak-to-script")
+	t.Setenv("DISCORD_WEBHOOK_URL", "https://example.invalid/private")
 
 	checkoutDir, newCommit := setupGitFixture(t)
 	scriptPath := filepath.Join(t.TempDir(), "deploy.sh")
@@ -135,6 +136,7 @@ func TestDeployEndToEndSuccessAndEnvScrubbing(t *testing.T) {
 
 	script := `#!/usr/bin/env bash
 set -euo pipefail
+[[ -z "${DISCORD_WEBHOOK_URL:-}" ]] || exit 1
 echo "::step::jalankan deploy"
 printf 'arg=%s\nmanaged=%s\ncommit=%s\nbranch=%s\nrepo=%s\ndir=%s\nproject_root=%s\nsecret=%s\n' \
   "$1" "${DEPLOYD_MANAGED:-}" "${DEPLOY_COMMIT:-}" "${DEPLOY_BRANCH:-}" "${DEPLOY_REPOSITORY:-}" "${DEPLOY_DIRECTORY:-}" "${PROJECT_ROOT:-}" "${DEPLOY_WEBHOOK_SECRET:-}" \

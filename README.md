@@ -108,14 +108,16 @@ The [webhook receiver and installer](deploy/) live in this repository. Install G
 | mtc-emdash-production | main | 127.0.0.1:4321 | [production](deploy/production.env.example) |
 
 1. Clone the matching branch into `/srv/<instance>` on the host. The script skips the checkout’s root `.env` and passes the external app file to Compose. For existing installations, preserve the Compose project name and volume.
-2. From the root of this checkout, install the receiver for the Linux user who owns the checkout and runs rootless Podman. Replace `deploy` with that username. For production use `--env production`.
+2. From the root of this checkout, install the receiver for the Linux user who owns the checkout and runs rootless Podman. Replace `deploy` with that username. Set `DEPLOY_WEBHOOK_SECRET` (at least 32 bytes) in the private copy before installation. For production replace `staging` with `production` and use a separate secret. Skip the copy step if the private file already exists.
 
    ```sh
-   sudo ./deploy/scripts/install.sh --user deploy --env staging --no-start
+   install -m 600 ./deploy/staging.env.example "$HOME/mtc-staging.env"
+   nano "$HOME/mtc-staging.env"
+   sudo ./deploy/scripts/install.sh --user deploy --env staging --no-start --env-file "$HOME/mtc-staging.env"
    ```
 
 3. Create `/etc/mtc-deployd/mtc-emdash-staging.app.env` from [.env.example](.env.example) owned by the deploy user with mode 600. Set the HTTPS site URL, stable encryption key, `STORAGE_DRIVER=s3` and [SILO settings](docs/ENVIRONMENT-AND-SEED.md#silo-dan-docker). Keep these separate from the generated `/etc/mtc-deployd/mtc-emdash-staging.env` containing the webhook secret. The script uses the app file for both Compose interpolation and runtime. Only the storage driver goes into the image build.
-4. Start the instance with `sudo systemctl enable --now mtc-deployd@mtc-emdash-staging`. Route the webhook hostname to the installer’s listen port and configure GitHub to send JSON push events to `/webhook` with the generated secret. Point the site tunnel to the site port in the table. For production substitute `mtc-emdash-production` and run the manual script with `production` on port 4321.
+4. Start the instance with `sudo systemctl enable --now mtc-deployd@mtc-emdash-staging`. Route the webhook hostname to the installer’s listen port and configure GitHub to send JSON push events to `/webhook` with the same webhook secret. Point the site tunnel to the site port in the table. For production substitute `mtc-emdash-production` and run the manual script with `production` on port 4321.
 5. For a first release without a push, run these commands from the staging checkout as the deploy user. Use the same provider as deployd.
 
    ```sh

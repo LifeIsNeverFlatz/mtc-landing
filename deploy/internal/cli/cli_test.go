@@ -43,6 +43,7 @@ func setupTestRepo(t *testing.T) string {
 }
 
 func TestRunInitAndCheckEndToEnd(t *testing.T) {
+	t.Setenv("DEPLOY_WEBHOOK_SECRET", strings.Repeat("x", 32))
 	checkoutDir := setupTestRepo(t)
 	scriptPath := filepath.Join(t.TempDir(), "deploy.sh")
 	if err := os.WriteFile(scriptPath, []byte("#!/usr/bin/env bash\necho ok\n"), 0o755); err != nil {
@@ -107,6 +108,10 @@ func TestRunInitAndCheckEndToEnd(t *testing.T) {
 }
 
 func TestRunInitInteractive(t *testing.T) {
+	const webhook = "https://example.invalid/private"
+	t.Setenv("DISCORD_WEBHOOK_URL", webhook)
+	secret := strings.Repeat("a", 40)
+	t.Setenv("DEPLOY_WEBHOOK_SECRET", secret)
 	envPath := filepath.Join(t.TempDir(), "interactive.env")
 	input := strings.Join([]string{
 		envPath,
@@ -133,7 +138,25 @@ func TestRunInitInteractive(t *testing.T) {
 	if parsed["DEPLOY_REPOSITORY"] != "owner/demo" || parsed["DEPLOY_BRANCH"] != "staging" || parsed["DEPLOY_LISTEN"] != "127.0.0.1:9085" {
 		t.Fatalf("unexpected parsed interactive env: %+v", parsed)
 	}
-	if len(parsed["DEPLOY_WEBHOOK_SECRET"]) != 64 {
-		t.Fatalf("expected 64-char hex secret, got len=%d", len(parsed["DEPLOY_WEBHOOK_SECRET"]))
+	if parsed["DISCORD_WEBHOOK_URL"] != webhook || strings.Contains(stdout.String(), webhook) {
+		t.Fatal("expected Discord webhook in receiver file only")
+	}
+	if parsed["DEPLOY_WEBHOOK_SECRET"] != secret || strings.Contains(stdout.String(), secret) {
+		t.Fatal("expected configured secret in receiver file only")
+	}
+}
+
+func TestRunInitRejectsInvalidWebhookSecret(t *testing.T) {
+	for _, secret := range []string{"", strings.Repeat("x", 31)} {
+		t.Setenv("DEPLOY_WEBHOOK_SECRET", secret)
+		path := filepath.Join(t.TempDir(), "receiver.env")
+		var stdout, stderr bytes.Buffer
+		code := RunInit([]string{"-out", path, "-repo", "owner/demo", "-branch", "main", "-dir", "/srv/demo", "-script", "/srv/demo/deploy.sh", "-env", "production"}, nil, &stdout, &stderr, false)
+		if code == 0 || !strings.Contains(stderr.String(), "DEPLOY_WEBHOOK_SECRET") {
+			t.Fatalf("expected secret validation error, got %s", stderr.String())
+		}
+		if _, err := os.Stat(path); !os.IsNotExist(err) {
+			t.Fatal("invalid secret must not create a receiver file")
+		}
 	}
 }

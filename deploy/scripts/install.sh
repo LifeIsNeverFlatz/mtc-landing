@@ -32,8 +32,8 @@ APP_NAME=""
 PROJECT_DIR=""
 SCRIPT_PATH=""
 PORT=""
-WEBHOOK_SECRET=""
-DISCORD_URL=""
+WEBHOOK_SECRET="${DEPLOY_WEBHOOK_SECRET:-}"
+DISCORD_URL="${DISCORD_WEBHOOK_URL:-}"
 TIMEOUT_VAL=""
 GRACE_VAL=""
 
@@ -57,7 +57,7 @@ Opsi:
   --dir ABS_PATH          Path absolut direktori checkout Git di server
   --script ABS_PATH       Path absolut script deploy (default: /etc/mtc-deployd/scripts/podman.sh)
   --port PORT             Port lokal 127.0.0.1:PORT (default: dari .env atau cari port bebas mulai 9080)
-  --secret VALUE          Webhook secret minimal 32 byte (default: dari .env / secret lama / acak)
+  --secret VALUE          Webhook secret minimal 32 byte (default: DEPLOY_WEBHOOK_SECRET dari proses atau --env-file)
   --discord URL           URL Discord webhook (opsional)
   --no-start              Buat & validasi env tanpa langsung systemctl enable & restart
   --force                 Timpa file env instance jika sudah ada
@@ -288,44 +288,47 @@ if ! id "$DEPLOY_USER" >/dev/null 2>&1; then
 fi
 DEPLOY_GROUP="$(id -gn "$DEPLOY_USER")"
 
-info "Membangun binary deployd dari ${REPO_ROOT}..."
-TMP_BIN="$(mktemp "${TMPDIR:-/tmp}/deployd-build.XXXXXX")"
-trap 'rm -f "$TMP_BIN"' EXIT
-(
-  cd "$REPO_ROOT"
-  "$GO_BIN" build -o "$TMP_BIN" ./cmd/deployd
-)
-install -m 0755 "$TMP_BIN" "$BIN_PATH"
-ok "Binary terpasang di ${BIN_PATH}"
+install_runtime() {
+  info "Membangun binary deployd dari ${REPO_ROOT}..."
+  TMP_BIN="$(mktemp "${TMPDIR:-/tmp}/deployd-build.XXXXXX")"
+  trap 'rm -f "$TMP_BIN"' EXIT
+  (
+    cd "$REPO_ROOT"
+    "$GO_BIN" build -o "$TMP_BIN" ./cmd/deployd
+  )
+  install -m 0755 "$TMP_BIN" "$BIN_PATH"
+  ok "Binary terpasang di ${BIN_PATH}"
 
-mkdir -p "$ENV_DIR" "$SHARED_SCRIPTS_DIR"
-chmod 0750 "$ENV_DIR"
-chown "root:${DEPLOY_GROUP}" "$ENV_DIR"
-chmod 0755 "$SHARED_SCRIPTS_DIR"
-chown "root:${DEPLOY_GROUP}" "$SHARED_SCRIPTS_DIR"
+  mkdir -p "$ENV_DIR" "$SHARED_SCRIPTS_DIR"
+  chmod 0750 "$ENV_DIR"
+  chown "root:${DEPLOY_GROUP}" "$ENV_DIR"
+  chmod 0755 "$SHARED_SCRIPTS_DIR"
+  chown "root:${DEPLOY_GROUP}" "$SHARED_SCRIPTS_DIR"
 
-if [[ -f "${REPO_ROOT}/scripts/podman.sh" ]]; then
-  install -m 0755 -o root -g "$DEPLOY_GROUP" "${REPO_ROOT}/scripts/podman.sh" "$PODMAN_SCRIPT_PATH"
-  ok "Script Podman terpusat terpasang di ${PODMAN_SCRIPT_PATH}"
-fi
-
-UNIT_TEMPLATE="${REPO_ROOT}/systemd/mtc-deployd@.service"
-if [[ -f "$UNIT_TEMPLATE" ]]; then
-  sed \
-    -e "s/^User=.*/User=${DEPLOY_USER}/" \
-    -e "s/^Group=.*/Group=${DEPLOY_GROUP}/" \
-    "$UNIT_TEMPLATE" >"$UNIT_PATH"
-  chmod 0644 "$UNIT_PATH"
-  ok "Template systemd terpasang di ${UNIT_PATH} (User=${DEPLOY_USER}, Group=${DEPLOY_GROUP})"
-  if command -v systemctl >/dev/null 2>&1 && [[ -d /run/systemd/system ]]; then
-    systemctl daemon-reload
-    ok "systemd daemon-reload selesai"
+  if [[ -f "${REPO_ROOT}/scripts/podman.sh" ]]; then
+    install -m 0755 -o root -g "$DEPLOY_GROUP" "${REPO_ROOT}/scripts/podman.sh" "$PODMAN_SCRIPT_PATH"
+    ok "Script Podman terpusat terpasang di ${PODMAN_SCRIPT_PATH}"
   fi
-else
-  die "Template ${UNIT_TEMPLATE} tidak ditemukan."
-fi
+
+  UNIT_TEMPLATE="${REPO_ROOT}/systemd/mtc-deployd@.service"
+  if [[ -f "$UNIT_TEMPLATE" ]]; then
+    sed \
+      -e "s/^User=.*/User=${DEPLOY_USER}/" \
+      -e "s/^Group=.*/Group=${DEPLOY_GROUP}/" \
+      "$UNIT_TEMPLATE" >"$UNIT_PATH"
+    chmod 0644 "$UNIT_PATH"
+    ok "Template systemd terpasang di ${UNIT_PATH} (User=${DEPLOY_USER}, Group=${DEPLOY_GROUP})"
+    if command -v systemctl >/dev/null 2>&1 && [[ -d /run/systemd/system ]]; then
+      systemctl daemon-reload
+      ok "systemd daemon-reload selesai"
+    fi
+  else
+    die "Template ${UNIT_TEMPLATE} tidak ditemukan."
+  fi
+}
 
 if (( BINARY_ONLY )); then
+  install_runtime
   printf '\nSelesai! Tambah instance proyek kapan saja dengan:\n'
   printf '  sudo ./deploy/scripts/install.sh --env staging --no-start\n'
   exit 0
@@ -419,12 +422,6 @@ if (( IS_INTERACTIVE )); then
 
   APP_NAME="$(prompt_default 'Nama aplikasi (di log & Discord)' "${APP_NAME:-$REPO}")"
   PORT="$(prompt_default 'Port lokal (127.0.0.1:<port>)' "$SUGGESTED_PORT")"
-  if [[ -n "$WEBHOOK_SECRET" ]]; then
-    SECRET_INPUT="$(prompt_default 'Webhook Secret (Enter untuk pakai yang sudah ada)' '')"
-    [[ -n "$SECRET_INPUT" ]] && WEBHOOK_SECRET="$SECRET_INPUT"
-  else
-    WEBHOOK_SECRET="$(prompt_default 'Webhook Secret (min 32 byte, Enter untuk generate acak)' '')"
-  fi
   if [[ -z "$DISCORD_URL" ]]; then
     DISCORD_URL="$(prompt_default 'Discord Webhook URL (opsional, Enter untuk lewati)' '')"
   fi
@@ -451,6 +448,9 @@ if (( FORCE )) && [[ -z "$WEBHOOK_SECRET" && -f "$ENV_FILE" ]]; then
   fi
 fi
 
+[[ "$(printf '%s' "$WEBHOOK_SECRET" | wc -c)" -ge 32 ]] || die "DEPLOY_WEBHOOK_SECRET wajib diisi minimal 32 byte melalui environment atau --env-file."
+
+install_runtime
 INIT_ARGS=(
   init
   -out "$ENV_FILE"
@@ -462,14 +462,12 @@ INIT_ARGS=(
   -app "$APP_NAME"
   -listen "127.0.0.1:${PORT}"
 )
-[[ -n "$WEBHOOK_SECRET" ]] && INIT_ARGS+=(-secret "$WEBHOOK_SECRET")
-[[ -n "$DISCORD_URL" ]] && INIT_ARGS+=(-discord "$DISCORD_URL")
 [[ -n "$TIMEOUT_VAL" ]] && INIT_ARGS+=(-timeout "$TIMEOUT_VAL")
 [[ -n "$GRACE_VAL" ]] && INIT_ARGS+=(-shutdown-grace "$GRACE_VAL")
 (( FORCE )) && INIT_ARGS+=(-force)
 
 info "Membuat konfigurasi ${ENV_FILE}..."
-"$BIN_PATH" "${INIT_ARGS[@]}"
+DEPLOY_WEBHOOK_SECRET="$WEBHOOK_SECRET" DISCORD_WEBHOOK_URL="$DISCORD_URL" "$BIN_PATH" "${INIT_ARGS[@]}"
 if [[ -n "$ACTIVE_SOURCE_ENV" ]]; then
   merge_extra_env_keys "$ACTIVE_SOURCE_ENV" "$ENV_FILE"
 fi
@@ -498,7 +496,6 @@ if (( CHECK_OK && ! NO_START )) && command -v systemctl >/dev/null 2>&1 && [[ -d
   fi
 fi
 
-SECRET_VAL="$(read_env_value "$ENV_FILE" "DEPLOY_WEBHOOK_SECRET" || true)"
 
 cat <<EOF
 
@@ -507,7 +504,6 @@ cat <<EOF
   Script deploy  : ${SCRIPT_PATH}
   Listen lokal   : http://127.0.0.1:${PORT}
   Healthcheck    : http://127.0.0.1:${PORT}/healthz
-  Webhook Secret : ${SECRET_VAL}
   Log live       : journalctl -u mtc-deployd@${INSTANCE} -f
 
 Cloudflare Tunnel:

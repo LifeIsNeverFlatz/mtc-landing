@@ -80,13 +80,19 @@ Pastikan branch aktif `staging`, checkout bersih dan installer tersedia. Jika in
 
 ## 3. Pasang receiver tanpa menyalakan webhook
 
-Kembali sebagai **admin VPS**. Installer membangun Go dan memasang file sistem dengan sudo. Periksa kode dari branch tepercaya sebelum menjalankannya.
+Kembali sebagai **admin VPS**. Installer membangun Go dan memasang file sistem dengan sudo. Periksa kode dari branch tepercaya sebelum menjalankannya. Isi `DEPLOY_WEBHOOK_SECRET` minimal 32 byte di salinan privat saat membuka editor. Lewati perintah salin jika file privat sudah ada.
 
 ```bash
-sudo /srv/mtc-emdash-staging/deploy/scripts/install.sh --user deploy --env staging --no-start
+install -m 600 /srv/mtc-emdash-staging/deploy/staging.env.example "$HOME/mtc-staging.env"
+nano "$HOME/mtc-staging.env"
+sudo /srv/mtc-emdash-staging/deploy/scripts/install.sh --user deploy --env staging --no-start --env-file "$HOME/mtc-staging.env"
 ```
 
-Simpan webhook secret dari ringkasan di pengelola password. Hindari membagikan output terminal. Periksa hasil instalasi berikut.
+Untuk mengaktifkan **notifikasi Discord**, isi `DISCORD_WEBHOOK_URL` di salinan privat sebelum instalasi staging atau production. URL kosong menonaktifkan pengiriman. Simpan URL di konfigurasi receiver saja. Untuk instance yang sudah berjalan, edit file receiver di `/etc/mtc-deployd/` lalu restart unit terkait, misalnya `sudo systemctl restart mtc-deployd@mtc-emdash-staging` saat tidak ada deploy aktif.
+
+Kedua template mengaktifkan laporan sukses (`DEPLOY_NOTIFY_SUCCESS=true`) dan membatasi notifikasi kegagalan yang sama selama dua menit (`DEPLOY_ALERT_COOLDOWN=2m`). Ubah `DISCORD_SUCCESS_GIF` dan `DISCORD_FAILURE_GIF` untuk mengganti GIF masing-masing laporan.
+
+Installer tidak membuat atau menampilkan secret. Jika `DEPLOY_WEBHOOK_SECRET` tersedia di environment proses installer, nilainya didahulukan dari file. Saat instal ulang dengan `--force` tanpa secret baru, installer mempertahankan secret instance lama. Periksa hasil instalasi berikut.
 
 | Lokasi | Fungsi |
 | --- | --- |
@@ -265,12 +271,14 @@ curl -fsS -o /dev/null -w '%{http_code}\n' http://127.0.0.1:4322/_emdash/api/hea
 
 ## 10. Tambahkan production
 
-Setelah staging lolos, gunakan akun deploy dan tunnel yang sama di VPS ini. Pastikan `main` sudah berisi versi deploy yang disetujui. Installer memperbarui binary, skrip dan template systemd bersama untuk kedua environment.
+Setelah staging lolos, gunakan akun deploy dan tunnel yang sama di VPS ini. Pastikan `main` sudah berisi versi deploy yang disetujui. Isi `DEPLOY_WEBHOOK_SECRET` khusus production di salinan privat. Lewati perintah salin jika file privat sudah ada. Installer memperbarui binary, skrip dan template systemd bersama untuk kedua environment.
 
 ```bash
 sudo install -d -m 0750 -o deploy -g deploy /srv/mtc-emdash-production
 sudo -u deploy -H git clone --branch main git@github.com:LifeIsNeverFlatz/mtc-landing.git /srv/mtc-emdash-production
-sudo /srv/mtc-emdash-production/deploy/scripts/install.sh --user deploy --env production --no-start
+install -m 600 /srv/mtc-emdash-production/deploy/production.env.example "$HOME/mtc-production.env"
+nano "$HOME/mtc-production.env"
+sudo /srv/mtc-emdash-production/deploy/scripts/install.sh --user deploy --env production --no-start --env-file "$HOME/mtc-production.env"
 sudo grep '^DEPLOY_LISTEN=' /etc/mtc-deployd/mtc-emdash-production.env
 ```
 

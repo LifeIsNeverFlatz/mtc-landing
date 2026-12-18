@@ -286,7 +286,7 @@ func ClearStaleLock(dir string) {
 func sanitizedEnv(extraEnv []string) []string {
 	env := make([]string, 0, len(os.Environ())+len(extraEnv))
 	for _, value := range os.Environ() {
-		if strings.HasPrefix(value, "DEPLOY_WEBHOOK_SECRET=") {
+		if strings.HasPrefix(value, "DEPLOY_WEBHOOK_SECRET=") || strings.HasPrefix(value, "DISCORD_WEBHOOK_URL=") {
 			continue
 		}
 		env = append(env, value)

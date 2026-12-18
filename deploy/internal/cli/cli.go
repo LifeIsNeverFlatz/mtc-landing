@@ -3,8 +3,6 @@ package cli
 import (
 	"bufio"
 	"context"
-	"crypto/rand"
-	"encoding/hex"
 	"errors"
 	"flag"
 	"fmt"
@@ -57,7 +55,7 @@ func PrintUsage(w io.Writer) {
 
 Usage:
   deployd [serve] [-env-file PATH]       Jalankan HTTP webhook receiver (default)
-  deployd init [flags]                   Generate file env instance baru + secret acak
+  deployd init [flags]                   Buat file env instance dengan DEPLOY_WEBHOOK_SECRET
   deployd check [-env-file PATH]         Validasi config, checkout git, branch, dan script
   deployd help                           Tampilkan bantuan ini
 
@@ -188,14 +186,6 @@ func RunServe(args []string) int {
 	return 0
 }
 
-func generateRandomSecret(numBytes int) (string, error) {
-	buf := make([]byte, numBytes)
-	if _, err := rand.Read(buf); err != nil {
-		return "", err
-	}
-	return hex.EncodeToString(buf), nil
-}
-
 func formatEnvLine(key, val string) string {
 	if strings.ContainsAny(val, " \t#\"'") {
 		escaped := strings.ReplaceAll(val, `\`, `\\`)
@@ -233,7 +223,7 @@ func isTerminal(f *os.File) bool {
 	return info.Mode()&os.ModeCharDevice != 0
 }
 
-// RunInit generates a new instance env file with a 32-byte random secret.
+// RunInit generates a new instance env file using the configured webhook secret.
 func RunInit(args []string, stdin io.Reader, stdout, stderr io.Writer, interactive bool) int {
 	fs := flag.NewFlagSet("init", flag.ContinueOnError)
 	fs.SetOutput(stderr)
@@ -246,7 +236,7 @@ func RunInit(args []string, stdin io.Reader, stdout, stderr io.Writer, interacti
 	envName := fs.String("env", "production", "Nama environment (mis. production, staging)")
 	appName := fs.String("app", "", "Nama aplikasi di log/Discord (opsional, default repository)")
 	listen := fs.String("listen", "127.0.0.1:9080", "Alamat bind HTTP server")
-	secret := fs.String("secret", "", "Webhook secret (opsional, otomatis generate 32 byte acak jika kosong)")
+	secret := fs.String("secret", "", "Webhook secret minimal 32 byte (default: DEPLOY_WEBHOOK_SECRET)")
 	discordURL := fs.String("discord", "", "URL Discord webhook (opsional)")
 	timeout := fs.String("timeout", "30m", "Batas waktu deploy (durasi Go)")
 	grace := fs.String("shutdown-grace", "2m", "Waktu tunggu graceful shutdown (durasi Go)")
@@ -257,6 +247,10 @@ func RunInit(args []string, stdin io.Reader, stdout, stderr io.Writer, interacti
 			return 0
 		}
 		return 2
+	}
+
+	if *discordURL == "" {
+		*discordURL = os.Getenv("DISCORD_WEBHOOK_URL")
 	}
 
 	if interactive && stdin != nil {
@@ -342,12 +336,7 @@ func RunInit(args []string, stdin io.Reader, stdout, stderr io.Writer, interacti
 
 	finalSecret := strings.TrimSpace(*secret)
 	if finalSecret == "" {
-		var err error
-		finalSecret, err = generateRandomSecret(32)
-		if err != nil {
-			fmt.Fprintf(stderr, "error: gagal generate secret: %v\n", err)
-			return 1
-		}
+		finalSecret = strings.TrimSpace(os.Getenv("DEPLOY_WEBHOOK_SECRET"))
 	}
 
 	finalApp := strings.TrimSpace(*appName)
@@ -411,7 +400,6 @@ func RunInit(args []string, stdin io.Reader, stdout, stderr io.Writer, interacti
 	}
 
 	fmt.Fprintf(stdout, "✔ Config tersimpan di %s (chmod 600)\n", *outPath)
-	fmt.Fprintf(stdout, "  Webhook Secret : %s\n", finalSecret)
 	fmt.Fprintf(stdout, "  Listen Address : %s\n", envMap["DEPLOY_LISTEN"])
 	fmt.Fprintf(stdout, "  Validasi       : deployd check -env-file %s\n", *outPath)
 	return 0

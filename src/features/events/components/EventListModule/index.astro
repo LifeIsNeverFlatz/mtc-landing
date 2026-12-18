@@ -39,64 +39,90 @@ const ui = getUiCopy(locale);
 
 	{
 		events.length > 0 ? (
-			<ol class="events-archive">
+			<ol class="tw-m-0 tw-grid tw-list-none tw-gap-[var(--spacing-5)] tw-p-0">
 				{events.map((event) => {
 					const dateParts = formatEventDateParts(event.data.event_date, locale);
 					const typeLabel =
 						ui.events.typeLabels[event.data.event_type] ?? event.data.event_type;
 					const detailHref = localizePath(`/events/${event.id}`, locale);
 					return (
-						<li class="event-card" data-reveal>
-							<div class="event-card__date">
-								<time datetime={dateParts.isoAttr} class="event-card__date-box">
-									<span class="event-card__day">{dateParts.day}</span>
-									<span class="mtc-mono event-card__month">
+						<li
+							class="tw-grid tw-grid-cols-1 tw-items-center tw-gap-[var(--spacing-4)] tw-rounded-xl tw-border tw-border-solid tw-border-border tw-bg-surface tw-p-[var(--spacing-6)] tw-shadow-card tw-transition-[transform,box-shadow,border-color] tw-duration-[220ms] tw-ease-out hover:tw--translate-y-0.5 hover:tw-border-surface-mist-border hover:tw-shadow-card-hover min-[54rem]:tw-grid-cols-[7.5rem_minmax(0,1fr)_auto] min-[54rem]:tw-gap-[var(--spacing-6)] motion-reduce:tw-transition-none motion-reduce:hover:tw-transform-none"
+							data-reveal
+						>
+							<div class="tw-inline-flex tw-w-fit tw-items-center tw-justify-items-center tw-gap-[var(--spacing-3)] tw-rounded-lg tw-border tw-border-solid tw-border-surface-mist-border tw-bg-surface-mist tw-px-[var(--spacing-4)] tw-py-[var(--spacing-2)] tw-text-left min-[54rem]:tw-grid min-[54rem]:tw-w-full min-[54rem]:tw-gap-[var(--spacing-2)] min-[54rem]:tw-px-[var(--spacing-3)] min-[54rem]:tw-py-[var(--spacing-4)] min-[54rem]:tw-text-center">
+								<time
+									datetime={dateParts.isoAttr}
+									class="tw-grid tw-gap-[0.15rem]"
+								>
+									<span class="tw-font-heading tw-text-[clamp(1.75rem,2.5vw,2.25rem)] tw-font-medium tw-leading-none tw-text-brand">
+										{dateParts.day}
+									</span>
+									<span class="mtc-mono tw-font-semibold tw-text-ink-secondary">
 										{dateParts.monthYear}
 									</span>
 								</time>
 								{event.data.time_label && (
-									<span class="mtc-mono event-card__time" {...event.edit.time_label}>
+									<span
+										class="mtc-mono tw-text-muted"
+										{...event.edit.time_label}
+									>
 										{event.data.time_label}
 									</span>
 								)}
 							</div>
 
-							<div class="event-card__body">
-								<div class="event-card__meta">
-									<span class="mtc-mono event-card__type">{typeLabel}</span>
+							<div class="tw-grid tw-min-w-0 tw-gap-[var(--spacing-2)]">
+								<div class="tw-flex tw-flex-wrap tw-items-center tw-gap-[0.45rem] tw-text-[length:var(--font-size-xs)] tw-text-ink-secondary">
+									<span class="mtc-mono tw-font-semibold tw-text-brand">
+										{typeLabel}
+									</span>
 									{event.data.location && (
 										<>
-											<span class="event-card__sep" aria-hidden="true">·</span>
-											<span class="event-card__location" {...event.edit.location}>
+											<span class="tw-text-muted" aria-hidden="true">·</span>
+											<span {...event.edit.location}>
 												{event.data.location}
 											</span>
 										</>
 									)}
 								</div>
 
-								<h3 class="mtc-heading mtc-h3 event-card__title">
-									<a href={detailHref} class="event-card__link" {...event.edit.title}>
+								<h3 class="mtc-heading mtc-h3 tw-m-0">
+									<a
+										href={detailHref}
+										class="tw-text-ink tw-no-underline tw-transition-colors tw-duration-[180ms] tw-ease-out hover:tw-text-brand motion-reduce:tw-transition-none"
+										{...event.edit.title}
+									>
 										{event.data.title}
 									</a>
 								</h3>
 
 								{event.data.summary && (
-									<p class="event-card__summary" {...event.edit.summary}>
+									<p
+										class="tw-m-0 tw-max-w-[62ch] tw-text-[length:var(--font-size-sm)] tw-leading-[var(--leading-relaxed)] tw-text-ink-secondary"
+										{...event.edit.summary}
+									>
 										{event.data.summary}
 									</p>
 								)}
 							</div>
 
-							<div class="event-card__aside">
+							<div class="tw-grid tw-items-center tw-justify-items-start tw-gap-[var(--spacing-3)] min-[54rem]:tw-justify-items-end">
 								{event.data.image && (
-									<div class="event-card__thumb" {...event.edit.image}>
+									<div
+										class="event-card__thumb tw-aspect-[16/10] tw-w-full tw-max-w-[22rem] tw-overflow-hidden tw-rounded-lg tw-border tw-border-solid tw-border-border min-[54rem]:tw-w-[9.5rem]"
+										{...event.edit.image}
+									>
 										<Image
 											image={event.data.image}
 											sizes="(min-width: 860px) 160px, 100vw"
 										/>
 									</div>
 								)}
-								<a href={detailHref} class="event-card__btn">
+								<a
+									href={detailHref}
+									class="tw-inline-flex tw-items-center tw-gap-[var(--spacing-2)] tw-whitespace-nowrap tw-rounded-full tw-border tw-border-solid tw-border-border tw-bg-surface tw-px-[1.05rem] tw-py-[0.55rem] tw-text-[length:var(--font-size-xs)] tw-font-semibold tw-text-ink tw-no-underline tw-transition-[background-color,border-color,color] tw-duration-[180ms] tw-ease-out hover:tw-border-brand hover:tw-bg-brand hover:tw-text-on-brand motion-reduce:tw-transition-none"
+								>
 									<span>{ui.events.viewDetail}</span>
 									<svg
 										viewBox="0 0 24 24"
@@ -106,6 +132,7 @@ const ui = getUiCopy(locale);
 										stroke-linecap="round"
 										stroke-linejoin="round"
 										aria-hidden="true"
+										class="tw-h-[0.875rem] tw-w-[0.875rem]"
 									>
 										<path d="M5 12h14" />
 										<path d="m12 5 7 7-7 7" />
@@ -117,7 +144,7 @@ const ui = getUiCopy(locale);
 				})}
 			</ol>
 		) : (
-			<div class="events-empty">
+			<div class="tw-rounded-xl tw-border tw-border-solid tw-border-border tw-bg-surface-grey tw-p-[var(--spacing-8)] tw-text-center tw-text-ink-secondary">
 				<p>{ui.events.empty}</p>
 			</div>
 		)
@@ -125,211 +152,11 @@ const ui = getUiCopy(locale);
 </Band>
 
 <style>
-	.events-archive {
-		list-style: none;
-		margin: 0;
-		padding: 0;
-		display: grid;
-		gap: var(--spacing-5);
-	}
-
-	.event-card {
-		display: grid;
-		grid-template-columns: 7.5rem minmax(0, 1fr) auto;
-		align-items: center;
-		gap: var(--spacing-6);
-		padding: var(--spacing-6);
-		border-radius: var(--radius-xl);
-		background: var(--color-surface);
-		border: 1px solid var(--color-border);
-		box-shadow: var(--shadow-card);
-		transition:
-			transform 220ms ease,
-			box-shadow 220ms ease,
-			border-color 220ms ease;
-	}
-
-	.event-card:hover {
-		transform: translateY(-2px);
-		box-shadow: var(--shadow-card-hover);
-		border-color: var(--surface-mist-border);
-	}
-
-	.event-card__date {
-		display: grid;
-		gap: var(--spacing-2);
-		justify-items: center;
-		text-align: center;
-		padding: var(--spacing-4) var(--spacing-3);
-		border-radius: var(--radius-lg);
-		background: var(--surface-mist);
-		border: 1px solid var(--surface-mist-border);
-	}
-
-	.event-card__date-box {
-		display: grid;
-		gap: 0.15rem;
-	}
-
-	.event-card__day {
-		font-family: var(--font-heading);
-		font-size: clamp(1.75rem, 2.5vw, 2.25rem);
-		font-weight: 500;
-		line-height: 1;
-		color: var(--color-brand);
-	}
-
-	.event-card__month {
-		color: var(--color-text-secondary);
-		font-weight: 600;
-	}
-
-	.event-card__time {
-		color: var(--color-muted);
-	}
-
-	.event-card__body {
-		display: grid;
-		gap: var(--spacing-2);
-		min-width: 0;
-	}
-
-	.event-card__meta {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: 0.45rem;
-		font-size: var(--font-size-xs);
-		color: var(--color-text-secondary);
-	}
-
-	.event-card__type {
-		color: var(--color-brand);
-		font-weight: 600;
-	}
-
-	.event-card__sep {
-		color: var(--color-muted);
-	}
-
-	.event-card__title {
-		margin: 0;
-	}
-
-	.event-card__link {
-		color: var(--color-text);
-		text-decoration: none;
-		transition: color 180ms ease;
-	}
-
-	.event-card__link:hover {
-		color: var(--color-brand);
-	}
-
-	.event-card__summary {
-		margin: 0;
-		font-size: var(--font-size-sm);
-		line-height: var(--leading-relaxed);
-		color: var(--color-text-secondary);
-		max-width: 62ch;
-	}
-
-	.event-card__aside {
-		display: grid;
-		gap: var(--spacing-3);
-		justify-items: end;
-		align-items: center;
-	}
-
-	.event-card__thumb {
-		width: 9.5rem;
-		aspect-ratio: 16 / 10;
-		border-radius: var(--radius-lg);
-		overflow: hidden;
-		border: 1px solid var(--color-border);
-	}
-
 	.event-card__thumb :global(picture),
 	.event-card__thumb :global(img) {
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
 		display: block;
-	}
-
-	.event-card__btn {
-		display: inline-flex;
-		align-items: center;
-		gap: var(--spacing-2);
-		padding: 0.55rem 1.05rem;
-		border-radius: var(--radius-full);
-		border: 1px solid var(--color-border);
-		background: var(--color-surface);
-		color: var(--color-text);
-		font-size: var(--font-size-xs);
-		font-weight: 600;
-		text-decoration: none;
-		white-space: nowrap;
-		transition:
-			background-color 180ms ease,
-			border-color 180ms ease,
-			color 180ms ease;
-	}
-
-	.event-card__btn:hover {
-		background: var(--color-brand);
-		border-color: var(--color-brand);
-		color: var(--color-on-brand);
-	}
-
-	.event-card__btn svg {
-		width: 14px;
-		height: 14px;
-	}
-
-	.events-empty {
-		padding: var(--spacing-8);
-		border-radius: var(--radius-xl);
-		border: 1px solid var(--color-border);
-		background: var(--surface-grey);
-		color: var(--color-text-secondary);
-		text-align: center;
-	}
-
-	@media (max-width: 860px) {
-		.event-card {
-			grid-template-columns: minmax(0, 1fr);
-			gap: var(--spacing-4);
-		}
-
-		.event-card__date {
-			width: fit-content;
-			display: inline-flex;
-			align-items: center;
-			gap: var(--spacing-3);
-			text-align: left;
-			padding: var(--spacing-2) var(--spacing-4);
-		}
-
-		.event-card__aside {
-			justify-items: start;
-		}
-
-		.event-card__thumb {
-			width: 100%;
-			max-width: 22rem;
-		}
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.event-card,
-		.event-card__link,
-		.event-card__btn {
-			transition: none;
-		}
-
-		.event-card:hover {
-			transform: none;
-		}
 	}
 </style>

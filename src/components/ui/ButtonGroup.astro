@@ -16,6 +16,7 @@ interface Props {
 	whatsappMessage?: string;
 	defaultColor?: CmsButtonColor;
 	defaultIcon?: CmsButtonIcon;
+	stackOnMobile?: boolean;
 	class?: string;
 }
 
@@ -27,6 +28,7 @@ const {
 	whatsappMessage,
 	defaultColor = "brand",
 	defaultIcon = "arrow",
+	stackOnMobile = false,
 	class: className,
 } = Astro.props;
 
@@ -35,7 +37,15 @@ const items = (buttons ?? []).filter((btn) => btn?.label?.trim() && btn?.to?.tri
 
 {
 	items.length > 0 && (
-		<div class:list={["cms-btn-group", className]}>
+		<div
+			class:list={[
+				"tw-flex tw-gap-[var(--spacing-3)]",
+				stackOnMobile
+					? "tw-w-full tw-flex-col tw-items-stretch sm:tw-w-auto sm:tw-flex-row sm:tw-flex-wrap sm:tw-items-center"
+					: "tw-flex-wrap tw-items-center",
+				className,
+			]}
+		>
 			{items.map((btn) => {
 				const rawHref = resolveCmsButtonHref(btn.to, {
 					registrationUrl,
@@ -47,17 +57,32 @@ const items = (buttons ?? []).filter((btn) => btn?.label?.trim() && btn?.to?.tri
 				const icon: CmsButtonIcon = btn.icon ?? defaultIcon;
 				const openNewTab =
 					btn.new_tab === true || (btn.new_tab !== false && isExternalHref(href));
+				const colorClasses =
+					color === "brand"
+						? "tw-bg-brand tw-text-on-brand tw-border tw-border-solid tw-border-brand hover:tw-bg-brand-hover hover:tw-border-brand-hover hover:tw-text-on-brand hover:tw-no-underline"
+						: color === "dark"
+							? "tw-bg-surface-charcoal-deep tw-text-on-charcoal tw-border tw-border-solid tw-border-surface-charcoal hover:tw-bg-surface-charcoal hover:tw-text-on-charcoal hover:tw-no-underline"
+							: color === "outline"
+								? "tw-bg-surface tw-text-ink tw-border tw-border-solid tw-border-border-strong hover:tw-border-brand hover:tw-text-brand hover:tw-no-underline"
+								: color === "outline-light"
+									? "cms-btn--outline-light tw-border tw-border-solid focus-visible:tw-outline-on-charcoal"
+									: "tw-min-h-0 tw-py-1 tw-px-0 tw-border-0 tw-rounded-none tw-border-b tw-border-solid tw-border-border-strong tw-bg-transparent tw-text-ink hover:tw-text-brand hover:tw-border-brand hover:tw-no-underline";
 
 				return (
 					<a
 						href={href}
 						target={openNewTab ? "_blank" : undefined}
 						rel={openNewTab ? "noopener noreferrer" : undefined}
-						class:list={["cms-btn", `cms-btn--${color}`]}
+						class:list={[
+							"tw-group tw-inline-flex tw-items-center tw-justify-center tw-gap-[var(--spacing-2)] tw-font-body tw-text-[length:var(--font-size-sm)] tw-font-semibold tw-leading-none tw-no-underline tw-whitespace-nowrap tw-transition-[background-color,border-color,color,transform] tw-duration-200 tw-ease-out focus-visible:tw-outline focus-visible:tw-outline-2 focus-visible:tw-outline-offset-[0.125rem] focus-visible:tw-outline-brand motion-reduce:tw-transition-none",
+							color !== "link" && "tw-min-h-[2.75rem] tw-px-[1.4rem] tw-py-[0.6rem] tw-rounded-full",
+							stackOnMobile && color !== "link" && "tw-w-full sm:tw-w-auto",
+							colorClasses,
+						]}
 					>
 						{icon === "whatsapp" && (
 							<svg
-								class="cms-btn__icon cms-btn__icon--lead"
+								class="tw-h-4 tw-w-4 tw-shrink-0 tw-transition-transform tw-duration-200 tw-ease-out motion-reduce:tw-transition-none"
 								viewBox="0 0 24 24"
 								fill="none"
 								stroke="currentColor"
@@ -72,7 +97,7 @@ const items = (buttons ?? []).filter((btn) => btn?.label?.trim() && btn?.to?.tri
 						<span>{btn.label}</span>
 						{icon === "arrow" && (
 							<svg
-								class="cms-btn__icon cms-btn__icon--trail"
+								class="tw-h-4 tw-w-4 tw-shrink-0 tw-transition-transform tw-duration-200 tw-ease-out group-hover:tw-translate-x-[0.125rem] motion-reduce:tw-transition-none motion-reduce:group-hover:tw-transform-none"
 								viewBox="0 0 24 24"
 								fill="none"
 								stroke="currentColor"
@@ -87,7 +112,7 @@ const items = (buttons ?? []).filter((btn) => btn?.label?.trim() && btn?.to?.tri
 						)}
 						{icon === "external" && (
 							<svg
-								class="cms-btn__icon cms-btn__icon--ext"
+								class="tw-h-4 tw-w-4 tw-shrink-0 tw-transition-transform tw-duration-200 tw-ease-out group-hover:tw-translate-x-[0.125rem] group-hover:tw--translate-y-[0.125rem] motion-reduce:tw-transition-none motion-reduce:group-hover:tw-transform-none"
 								viewBox="0 0 24 24"
 								fill="none"
 								stroke="currentColor"
@@ -108,95 +133,6 @@ const items = (buttons ?? []).filter((btn) => btn?.label?.trim() && btn?.to?.tri
 }
 
 <style>
-	.cms-btn-group {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: var(--spacing-3);
-	}
-
-	.cms-btn {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		gap: var(--spacing-2);
-		min-height: 2.75rem;
-		padding: 0.6rem 1.4rem;
-		border-radius: var(--radius-full);
-		font-family: var(--font-body);
-		font-size: var(--font-size-sm);
-		font-weight: 600;
-		line-height: 1;
-		text-decoration: none;
-		white-space: nowrap;
-		border: 1px solid transparent;
-		transition:
-			background-color 200ms ease,
-			border-color 200ms ease,
-			color 200ms ease,
-			transform 200ms ease;
-	}
-
-	.cms-btn:focus-visible {
-		outline: 2px solid var(--color-brand);
-		outline-offset: 2px;
-	}
-
-	.cms-btn__icon {
-		width: 1rem;
-		height: 1rem;
-		flex-shrink: 0;
-		transition: transform 200ms ease;
-	}
-
-	.cms-btn:hover .cms-btn__icon--trail {
-		transform: translateX(2px);
-	}
-
-	.cms-btn:hover .cms-btn__icon--ext {
-		transform: translate(2px, -2px);
-	}
-
-	/* Color: brand */
-	.cms-btn--brand {
-		background: var(--color-brand);
-		color: var(--color-on-brand);
-		border-color: var(--color-brand);
-	}
-
-	.cms-btn--brand:hover {
-		background: var(--color-brand-hover);
-		border-color: var(--color-brand-hover);
-		color: var(--color-on-brand);
-		text-decoration: none;
-	}
-
-	/* Color: dark */
-	.cms-btn--dark {
-		background: var(--surface-charcoal-deep);
-		color: var(--on-charcoal);
-		border-color: var(--surface-charcoal);
-	}
-
-	.cms-btn--dark:hover {
-		background: var(--surface-charcoal);
-		color: var(--on-charcoal);
-		text-decoration: none;
-	}
-
-	/* Color: outline (light surface) */
-	.cms-btn--outline {
-		background: var(--color-surface);
-		color: var(--color-text);
-		border-color: var(--color-border-strong);
-	}
-
-	.cms-btn--outline:hover {
-		border-color: var(--color-brand);
-		color: var(--color-brand);
-		text-decoration: none;
-	}
-
 	/* Color: outline-light (dark / charcoal surface) */
 	.cms-btn--outline-light {
 		background: color-mix(in srgb, var(--on-charcoal) 6%, transparent);
@@ -209,38 +145,5 @@ const items = (buttons ?? []).filter((btn) => btn?.label?.trim() && btn?.to?.tri
 		border-color: var(--on-charcoal);
 		color: var(--on-charcoal);
 		text-decoration: none;
-	}
-
-	.cms-btn--outline-light:focus-visible {
-		outline-color: var(--on-charcoal);
-	}
-
-	/* Color: link (editorial text action) */
-	.cms-btn--link {
-		min-height: auto;
-		padding: 0.25rem 0;
-		border: 0;
-		border-radius: 0;
-		border-bottom: 1px solid var(--color-border-strong);
-		background: transparent;
-		color: var(--color-text);
-	}
-
-	.cms-btn--link:hover {
-		color: var(--color-brand);
-		border-bottom-color: var(--color-brand);
-		text-decoration: none;
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.cms-btn,
-		.cms-btn__icon {
-			transition: none;
-		}
-
-		.cms-btn:hover .cms-btn__icon--trail,
-		.cms-btn:hover .cms-btn__icon--ext {
-			transform: none;
-		}
 	}
 </style>

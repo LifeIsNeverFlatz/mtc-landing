@@ -258,7 +258,7 @@ function getVisibleFaqs(
 								))}
 							</div>
 						) : (
-							<div class="mtc-card home-empty-card">
+							<div class="mtc-card tw-p-[var(--spacing-6)] tw-text-ink-secondary">
 								<p>
 									Daftar program pelatihan belum tersedia. Tambahkan entri pada
 									koleksi Programs di admin EmDash.
@@ -315,7 +315,7 @@ function getVisibleFaqs(
 								idPrefix="home-testimonial"
 							/>
 						) : (
-							<div class="mtc-card home-empty-card">
+							<div class="mtc-card tw-p-[var(--spacing-6)] tw-text-ink-secondary">
 								<p>
 									Testimoni alumni akan tampil di sini setelah ditambahkan
 									melalui admin EmDash.
@@ -361,7 +361,10 @@ function getVisibleFaqs(
 								titleId={`rt-${block._key}`}
 							/>
 						)}
-						<div class="home-rich-text" data-reveal>
+						<div
+							class="tw-grid tw-max-w-content tw-gap-[var(--spacing-4)] tw-leading-[var(--leading-relaxed)] tw-text-ink-secondary"
+							data-reveal
+						>
 							<PortableText value={block.body} />
 						</div>
 					</Band>
@@ -372,18 +375,3 @@ function getVisibleFaqs(
 		}
 	})
 }
-
-<style>
-	.home-empty-card {
-		padding: var(--spacing-6);
-		color: var(--color-text-secondary);
-	}
-
-	.home-rich-text {
-		max-width: var(--content-width);
-		display: grid;
-		gap: var(--spacing-4);
-		line-height: var(--leading-relaxed);
-		color: var(--color-text-secondary);
-	}
-</style>

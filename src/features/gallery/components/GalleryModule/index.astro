@@ -67,22 +67,37 @@ const visibleAlbumTerms = albumTerms.filter(
 const count = items.length;
 const gridModifier =
 	count === 1
-		? "bento-grid--single"
+		? "tw-grid-cols-1 tw-auto-rows-[17.5rem] tw-justify-center sm:tw-grid-cols-[minmax(0,52rem)] sm:tw-auto-rows-[clamp(20rem,34vw,28rem)]"
 		: count === 2
-			? "bento-grid--pair"
+			? "tw-grid-cols-1 tw-auto-rows-[17.5rem] sm:tw-grid-cols-2 sm:tw-auto-rows-[clamp(18rem,26vw,24rem)]"
 			: count === 3
-				? "bento-grid--trio"
-				: "bento-grid--full";
+				? "tw-grid-cols-1 tw-auto-rows-[17.5rem] sm:tw-grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] sm:tw-auto-rows-[clamp(14rem,18vw,17rem)]"
+				: "tw-grid-cols-1 tw-auto-rows-[17.5rem] tw-grid-flow-dense sm:tw-grid-cols-2 sm:tw-auto-rows-[15rem] lg:tw-grid-cols-4 lg:tw-auto-rows-[clamp(13.5rem,17vw,16rem)]";
 
-function resolveBentoSpan(index: number, totalItems: number): string {
+type BentoSpanType = "hero" | "wide" | "trio-lead" | "none";
+
+function resolveBentoSpanType(index: number, totalItems: number): BentoSpanType {
 	if (totalItems === 3) {
-		return index === 0 ? "bento-card--trio-lead" : "";
+		return index === 0 ? "trio-lead" : "none";
 	}
-	if (totalItems < 4) return "";
+	if (totalItems < 4) return "none";
 	const slot = index % 8;
-	if (slot === 0 || slot === 6) return "bento-card--hero";
-	if (slot === 3 || slot === 7) return "bento-card--wide";
-	return "";
+	if (slot === 0 || slot === 6) return "hero";
+	if (slot === 3 || slot === 7) return "wide";
+	return "none";
+}
+
+function getBentoSpanClasses(spanType: BentoSpanType): string {
+	switch (spanType) {
+		case "hero":
+			return "sm:tw-col-span-2 lg:tw-row-span-2";
+		case "wide":
+			return "sm:tw-col-span-2";
+		case "trio-lead":
+			return "sm:tw-row-span-2";
+		default:
+			return "";
+	}
 }
 ---
 
@@ -100,7 +115,7 @@ function resolveBentoSpan(index: number, totalItems: number): string {
 >
 	{
 		showFilterNav && visibleAlbumTerms.length > 0 && (
-			<nav class="gallery-filter-nav" aria-label={ui.gallery.filterAriaLabel}>
+			<nav class="tw-grid tw-gap-3" aria-label={ui.gallery.filterAriaLabel}>
 				<div class="mtc-filter-bar">
 					<a
 						href={localizePath("/gallery", locale)}
@@ -121,7 +136,7 @@ function resolveBentoSpan(index: number, totalItems: number): string {
 						</a>
 					))}
 				</div>
-				<p class="mtc-mono gallery-filter-status">
+				<p class="mtc-mono gallery-filter-status tw-m-0 tw-text-on-charcoal-muted">
 					{activeAlbum
 						? ui.gallery.showingAlbum(items.length, activeAlbum.label)
 						: ui.gallery.showingDocs(items.length)}
@@ -140,35 +155,40 @@ function resolveBentoSpan(index: number, totalItems: number): string {
 
 	{
 		items.length > 0 ? (
-			<div class="gallery-page-root" data-gallery-page-root>
-				<div class:list={["bento-grid", gridModifier]}>
+			<div data-gallery-page-root>
+				<div class:list={["tw-grid tw-gap-4", gridModifier]}>
 					{items.map(({ entry, albums }, index) => {
 						const albumLabels = albums.map((a) => a.label).join(" • ");
 						const altText = entry.data.image?.alt || entry.data.title;
-						const spanClass = resolveBentoSpan(index, items.length);
-						const isHero =
-							spanClass === "bento-card--hero" ||
-							spanClass === "bento-card--trio-lead";
+						const spanType = resolveBentoSpanType(index, items.length);
+						const spanClass = getBentoSpanClasses(spanType);
+						const isHero = spanType === "hero" || spanType === "trio-lead";
 						const sizesAttr = isHero
-							? "(min-width: 1024px) 620px, 94vw"
-							: "(min-width: 1024px) 320px, 94vw";
+							? "(min-width: 64rem) 38.75rem, 94vw"
+							: "(min-width: 64rem) 20rem, 94vw";
 
 						return (
 							<figure
-								class:list={["bento-card", spanClass]}
+								class:list={[
+									"tw-relative tw-m-0 tw-min-w-0 tw-h-full tw-rounded-xl tw-overflow-hidden tw-bg-surface-charcoal tw-border tw-border-solid tw-border-ring tw-shadow-card tw-transition-[transform,box-shadow] tw-duration-[360ms] tw-ease-[cubic-bezier(0.22,1,0.36,1)] hover:tw--translate-y-0.5 hover:tw-shadow-card-hover focus-within:tw--translate-y-0.5 focus-within:tw-shadow-card-hover motion-reduce:tw-transition-none motion-reduce:hover:tw-translate-y-0 motion-reduce:focus-within:tw-translate-y-0",
+									spanClass,
+								]}
 								data-reveal
 								data-gallery-card
 							>
 								<button
 									type="button"
-									class="bento-trigger"
+									class="bento-trigger tw-relative tw-block tw-w-full tw-h-full tw-p-0 tw-border-0 tw-bg-transparent tw-text-on-charcoal [font:inherit] tw-text-start tw-cursor-pointer focus-visible:tw-outline focus-visible:tw-outline-2 focus-visible:tw-outline-brand focus-visible:tw-outline-offset-[-0.125rem] focus-visible:tw-rounded-xl"
 									data-gallery-trigger
 									data-title={entry.data.title}
 									data-caption={entry.data.caption || ""}
 									data-album={albumLabels}
 									aria-label={`Perbesar foto: ${entry.data.title}`}
 								>
-									<span class="bento-media" {...entry.edit.image}>
+									<span
+										class="bento-media tw-absolute tw-inset-0 tw-block tw-w-full tw-h-full"
+										{...entry.edit.image}
+									>
 										<Image
 											image={entry.data.image}
 											alt={altText}
@@ -176,10 +196,16 @@ function resolveBentoSpan(index: number, totalItems: number): string {
 										/>
 									</span>
 
-									<span class="bento-scrim" aria-hidden="true" />
+									<span
+										class="bento-scrim tw-absolute tw-inset-0 tw-z-[1] tw-pointer-events-none"
+										aria-hidden="true"
+									/>
 
-									<span class="bento-top">
-										<span class="bento-expand" aria-hidden="true">
+									<span class="tw-absolute tw-top-4 tw-inset-x-4 tw-z-[2] tw-flex tw-items-center tw-justify-end tw-gap-2 tw-pointer-events-none">
+										<span
+											class="bento-expand tw-ms-auto tw-grid tw-place-items-center tw-w-[2.1rem] tw-h-[2.1rem] tw-rounded-full tw-text-on-charcoal"
+											aria-hidden="true"
+										>
 											<svg
 												viewBox="0 0 24 24"
 												fill="none"
@@ -187,6 +213,7 @@ function resolveBentoSpan(index: number, totalItems: number): string {
 												stroke-width="2"
 												stroke-linecap="round"
 												stroke-linejoin="round"
+												class="tw-w-[0.875rem] tw-h-[0.875rem]"
 											>
 												<path d="M15 3h6v6" />
 												<path d="M10 14 21 3" />
@@ -195,13 +222,27 @@ function resolveBentoSpan(index: number, totalItems: number): string {
 										</span>
 									</span>
 
-									<span class="bento-overlay">
-										{albumLabels && <span class="bento-album">{albumLabels}</span>}
-										<span class="mtc-heading bento-title" {...entry.edit.title}>
+									<span class="tw-absolute tw-inset-x-0 tw-bottom-0 tw-z-[2] tw-grid tw-gap-[0.3rem] tw-p-5 tw-pointer-events-none">
+										{albumLabels && (
+											<span class="tw-text-[length:var(--font-size-xs)] tw-font-semibold tw-tracking-[0.04em] tw-uppercase tw-text-on-charcoal-secondary">
+												{albumLabels}
+											</span>
+										)}
+										<span
+											class:list={[
+												"mtc-heading tw-font-medium tw-leading-[1.25] tw-text-on-charcoal",
+												isHero
+													? "tw-text-[clamp(1.3rem,1.1rem+0.85vw,1.75rem)]"
+													: "tw-text-[clamp(1rem,0.95rem+0.35vw,1.2rem)]",
+											]}
+											{...entry.edit.title}
+										>
 											{entry.data.title}
 										</span>
 										{entry.data.caption && (
-											<span class="bento-caption">{entry.data.caption}</span>
+											<span class="tw-text-[length:var(--font-size-xs)] tw-leading-[var(--leading-snug)] tw-text-on-charcoal-secondary tw-line-clamp-2 tw-max-w-[48ch] tw-opacity-[0.88]">
+												{entry.data.caption}
+											</span>
 										)}
 									</span>
 								</button>
@@ -211,23 +252,26 @@ function resolveBentoSpan(index: number, totalItems: number): string {
 				</div>
 
 				<dialog
-					class="gallery-lightbox"
+					class="gallery-lightbox tw-w-[min(92vw,56rem)] tw-max-w-none tw-max-h-[90dvh] tw-m-auto tw-p-0 tw-border tw-border-solid tw-border-border-strong tw-rounded-xl tw-overflow-hidden tw-bg-surface tw-text-ink tw-shadow-lg"
 					closedby="any"
 					aria-labelledby="gallery-page-lightbox-title"
 					data-gallery-lightbox
 				>
-					<div class="gallery-lightbox__frame">
-						<header class="gallery-lightbox__header">
-							<div class="gallery-lightbox__meta">
-								<div class="gallery-lightbox__kicker-row">
-									<span class="mtc-mono gallery-lightbox__counter" data-lightbox-counter>
+					<div class="tw-grid tw-grid-rows-[auto_minmax(0,1fr)_auto]">
+						<header class="tw-flex tw-items-start tw-justify-between tw-gap-4 tw-px-5 tw-py-4 tw-border-0 tw-border-b tw-border-solid tw-border-border">
+							<div class="tw-grid tw-gap-1">
+								<div class="tw-flex tw-flex-wrap tw-items-center tw-gap-2">
+									<span
+										class="mtc-mono tw-text-muted tw-tabular-nums"
+										data-lightbox-counter
+									>
 										01 / {String(items.length).padStart(2, "0")}
 									</span>
-									<p class="mtc-mono gallery-lightbox__album" data-lightbox-album />
+									<p class="mtc-mono tw-text-brand" data-lightbox-album />
 								</div>
 								<h3
 									id="gallery-page-lightbox-title"
-									class="mtc-heading mtc-h3 gallery-lightbox__title"
+									class="mtc-heading mtc-h3 tw-text-[length:var(--font-size-lg)]"
 									data-lightbox-title
 								>
 									{ui.gallery.lightboxFallbackTitle}
@@ -236,7 +280,7 @@ function resolveBentoSpan(index: number, totalItems: number): string {
 							<form method="dialog">
 								<button
 									type="submit"
-									class="gallery-lightbox__close"
+									class="tw-grid tw-place-items-center tw-w-10 tw-h-10 tw-p-0 tw-border tw-border-solid tw-border-border-strong tw-rounded-sharp tw-bg-bg tw-text-ink tw-cursor-pointer hover:tw-bg-fill"
 									aria-label={ui.gallery.closeLightbox}
 									autofocus
 								>
@@ -248,6 +292,7 @@ function resolveBentoSpan(index: number, totalItems: number): string {
 										stroke-linecap="round"
 										stroke-linejoin="round"
 										aria-hidden="true"
+										class="tw-w-[1.125rem] tw-h-[1.125rem]"
 									>
 										<path d="M18 6 6 18" />
 										<path d="m6 6 12 12" />
@@ -256,10 +301,10 @@ function resolveBentoSpan(index: number, totalItems: number): string {
 							</form>
 						</header>
 
-						<div class="gallery-lightbox__stage">
+						<div class="tw-grid tw-place-items-center tw-p-4 tw-bg-surface-grey tw-max-h-[62dvh] tw-overflow-hidden">
 							<img
 								alt=""
-								class="gallery-lightbox__img"
+								class="tw-w-auto tw-max-w-full tw-h-auto tw-max-h-[58dvh] tw-object-contain"
 								decoding="async"
 								fetchpriority="low"
 								hidden
@@ -267,9 +312,12 @@ function resolveBentoSpan(index: number, totalItems: number): string {
 							/>
 						</div>
 
-						<footer class="gallery-lightbox__footer">
-							<p class="gallery-lightbox__caption" data-lightbox-caption />
-							<div class="gallery-lightbox__nav">
+						<footer class="tw-flex tw-flex-wrap tw-items-center tw-justify-between tw-gap-4 tw-px-5 tw-py-4 tw-border-0 tw-border-t tw-border-solid tw-border-border">
+							<p
+								class="tw-m-0 tw-text-[length:var(--font-size-sm)] tw-leading-[var(--leading-normal)] tw-text-ink-secondary tw-max-w-[56ch]"
+								data-lightbox-caption
+							/>
+							<div class="tw-flex tw-gap-2 tw-ms-auto">
 								<button
 									type="button"
 									class="mtc-btn mtc-btn--outline mtc-btn--sm"
@@ -292,15 +340,17 @@ function resolveBentoSpan(index: number, totalItems: number): string {
 				</dialog>
 			</div>
 		) : (
-			<div class="mtc-card gallery-empty">
-				<div class="gallery-empty__copy">
-					<p class="mtc-mono gallery-empty__kicker">{ui.gallery.emptyAlbumKicker}</p>
+			<div class="mtc-card tw-p-[clamp(1.75rem,3vw,2.75rem)] tw-gap-5 tw-items-start">
+				<div class="tw-grid tw-gap-2 tw-max-w-[40rem]">
+					<p class="mtc-mono tw-text-brand tw-font-semibold">
+						{ui.gallery.emptyAlbumKicker}
+					</p>
 					<h3 class="mtc-heading mtc-h3">
 						{activeAlbum
 							? ui.gallery.emptyAlbumHeading(activeAlbum.label)
 							: ui.gallery.emptyAllHeading}
 					</h3>
-					<p class="gallery-empty__text">
+					<p class="tw-text-[length:var(--font-size-sm)] tw-leading-[var(--leading-relaxed)] tw-text-ink-secondary">
 						{activeAlbum
 							? ui.gallery.emptyAlbumBody
 							: ui.gallery.emptyAllBody}
@@ -469,108 +519,8 @@ function resolveBentoSpan(index: number, totalItems: number): string {
 </script>
 
 <style>
-	.gallery-filter-nav {
-		display: grid;
-		gap: var(--spacing-3);
-	}
-
-	.gallery-filter-status {
-		margin: 0;
-		color: var(--on-charcoal-muted);
-	}
-
 	:global(.editorial-header--bordered) .gallery-filter-status {
 		color: var(--color-text-secondary);
-	}
-
-	/* Interactive Bento Gallery (21st.dev Asymmetric Full-Bleed Layout) */
-	.bento-grid {
-		display: grid;
-		gap: var(--spacing-4);
-	}
-
-	.bento-grid--full {
-		grid-template-columns: repeat(4, minmax(0, 1fr));
-		grid-auto-rows: clamp(13.5rem, 17vw, 16rem);
-		grid-auto-flow: dense;
-	}
-
-	.bento-grid--single {
-		grid-template-columns: minmax(0, 52rem);
-		justify-content: center;
-		grid-auto-rows: clamp(20rem, 34vw, 28rem);
-	}
-
-	.bento-grid--pair {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		grid-auto-rows: clamp(18rem, 26vw, 24rem);
-	}
-
-	.bento-grid--trio {
-		grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-		grid-auto-rows: clamp(14rem, 18vw, 17rem);
-	}
-
-	.bento-card {
-		position: relative;
-		margin: 0;
-		min-width: 0;
-		height: 100%;
-		border-radius: var(--radius-xl);
-		overflow: hidden;
-		background: var(--surface-charcoal);
-		border: 1px solid var(--color-ring);
-		box-shadow: var(--shadow-card);
-		transition:
-			transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
-			box-shadow 360ms cubic-bezier(0.22, 1, 0.36, 1);
-	}
-
-	.bento-card--hero {
-		grid-column: span 2;
-		grid-row: span 2;
-	}
-
-	.bento-card--wide {
-		grid-column: span 2;
-	}
-
-	.bento-card--trio-lead {
-		grid-row: span 2;
-	}
-
-	.bento-card:hover,
-	.bento-card:focus-within {
-		transform: translate3d(0, -3px, 0);
-		box-shadow: var(--shadow-card-hover);
-	}
-
-	.bento-trigger {
-		position: relative;
-		display: block;
-		width: 100%;
-		height: 100%;
-		padding: 0;
-		border: 0;
-		background: transparent;
-		color: var(--on-charcoal);
-		font: inherit;
-		text-align: start;
-		cursor: pointer;
-	}
-
-	.bento-trigger:focus-visible {
-		outline: 2px solid var(--color-brand);
-		outline-offset: -2px;
-		border-radius: var(--radius-xl);
-	}
-
-	.bento-media {
-		position: absolute;
-		inset: 0;
-		display: block;
-		width: 100%;
-		height: 100%;
 	}
 
 	.bento-media :global(picture),
@@ -591,9 +541,6 @@ function resolveBentoSpan(index: number, totalItems: number): string {
 	}
 
 	.bento-scrim {
-		position: absolute;
-		inset: 0;
-		z-index: 1;
 		background: linear-gradient(
 			180deg,
 			rgb(16 15 20 / 0.22) 0%,
@@ -602,52 +549,19 @@ function resolveBentoSpan(index: number, totalItems: number): string {
 			rgb(16 15 20 / 0.88) 100%
 		);
 		transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1);
-		pointer-events: none;
-	}
-
-	.bento-top {
-		position: absolute;
-		top: var(--spacing-4);
-		inset-inline: var(--spacing-4);
-		z-index: 2;
-		display: flex;
-		align-items: center;
-		justify-content: flex-end;
-		gap: var(--spacing-2);
-		pointer-events: none;
-	}
-
-	.bento-album {
-		font-size: var(--font-size-xs);
-		font-weight: 600;
-		letter-spacing: 0.04em;
-		text-transform: uppercase;
-		color: var(--on-charcoal-secondary);
 	}
 
 	.bento-expand {
-		margin-inline-start: auto;
-		display: grid;
-		place-items: center;
-		width: 2.1rem;
-		height: 2.1rem;
-		border-radius: var(--radius-full);
 		background: rgb(20 19 24 / 0.72);
 		border: 1px solid rgb(255 255 255 / 0.26);
 		backdrop-filter: blur(8px);
 		-webkit-backdrop-filter: blur(8px);
-		color: var(--on-charcoal);
 		opacity: 0;
-		transform: translate3d(0, 4px, 0) scale(0.92);
+		transform: translate3d(0, 0.25rem, 0) scale(0.92);
 		transition:
 			opacity 260ms cubic-bezier(0.22, 1, 0.36, 1),
 			transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
 			background-color var(--transition-fast);
-	}
-
-	.bento-expand svg {
-		width: 14px;
-		height: 14px;
 	}
 
 	.bento-trigger:hover .bento-expand,
@@ -658,41 +572,6 @@ function resolveBentoSpan(index: number, totalItems: number): string {
 		border-color: var(--on-charcoal-accent-border-soft);
 	}
 
-	.bento-overlay {
-		position: absolute;
-		inset-block-end: 0;
-		inset-inline: 0;
-		z-index: 2;
-		display: grid;
-		gap: 0.3rem;
-		padding: var(--spacing-5);
-		pointer-events: none;
-	}
-
-	.bento-title {
-		font-size: clamp(1rem, 0.95rem + 0.35vw, 1.2rem);
-		font-weight: 500;
-		line-height: 1.25;
-		color: var(--on-charcoal);
-	}
-
-	.bento-card--hero .bento-title,
-	.bento-card--trio-lead .bento-title {
-		font-size: clamp(1.3rem, 1.1rem + 0.85vw, 1.75rem);
-	}
-
-	.bento-caption {
-		font-size: var(--font-size-xs);
-		line-height: var(--leading-snug);
-		color: var(--on-charcoal-secondary);
-		display: -webkit-box;
-		-webkit-line-clamp: 2;
-		-webkit-box-orient: vertical;
-		overflow: hidden;
-		max-width: 48ch;
-		opacity: 0.88;
-	}
-
 	@media (hover: none) {
 		.bento-expand {
 			opacity: 0.9;
@@ -701,7 +580,6 @@ function resolveBentoSpan(index: number, totalItems: number): string {
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.bento-card,
 		.bento-media :global(img),
 		.bento-expand {
 			transition: none !important;
@@ -709,44 +587,7 @@ function resolveBentoSpan(index: number, totalItems: number): string {
 		}
 	}
 
-	.gallery-empty {
-		padding: clamp(1.75rem, 3vw, 2.75rem);
-		gap: var(--spacing-5);
-		align-items: flex-start;
-	}
-
-	.gallery-empty__copy {
-		display: grid;
-		gap: var(--spacing-2);
-		max-width: 40rem;
-	}
-
-	.gallery-empty__kicker {
-		color: var(--color-brand);
-		font-weight: 600;
-	}
-
-	.gallery-empty__text {
-		font-size: var(--font-size-sm);
-		line-height: var(--leading-relaxed);
-		color: var(--color-text-secondary);
-	}
-
 	/* Native Lightbox Dialog */
-	.gallery-lightbox {
-		width: min(92vw, 56rem);
-		max-width: none;
-		max-height: 90dvh;
-		margin: auto;
-		padding: 0;
-		border: 1px solid var(--color-border-strong);
-		border-radius: var(--radius-xl);
-		overflow: hidden;
-		background: var(--color-surface);
-		color: var(--color-text);
-		box-shadow: var(--shadow-lg);
-	}
-
 	.gallery-lightbox[open] {
 		display: grid;
 	}
@@ -760,139 +601,5 @@ function resolveBentoSpan(index: number, totalItems: number): string {
 		overscroll-behavior: contain;
 		background: rgb(16 15 20 / 0.82);
 		backdrop-filter: blur(4px);
-	}
-
-	.gallery-lightbox__frame {
-		display: grid;
-		grid-template-rows: auto minmax(0, 1fr) auto;
-	}
-
-	.gallery-lightbox__header {
-		display: flex;
-		align-items: flex-start;
-		justify-content: space-between;
-		gap: var(--spacing-4);
-		padding: var(--spacing-4) var(--spacing-5);
-		border-bottom: 1px solid var(--color-border);
-	}
-
-	.gallery-lightbox__meta {
-		display: grid;
-		gap: 0.25rem;
-	}
-
-	.gallery-lightbox__kicker-row {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: var(--spacing-2);
-	}
-
-	.gallery-lightbox__counter {
-		color: var(--color-muted);
-		font-variant-numeric: tabular-nums;
-	}
-
-	.gallery-lightbox__album {
-		color: var(--color-brand);
-	}
-
-	.gallery-lightbox__title {
-		font-size: var(--font-size-lg);
-	}
-
-	.gallery-lightbox__close {
-		display: grid;
-		place-items: center;
-		width: 2.5rem;
-		height: 2.5rem;
-		padding: 0;
-		border: 1px solid var(--color-border-strong);
-		border-radius: var(--radius-sharp);
-		background: var(--color-bg);
-		color: var(--color-text);
-		cursor: pointer;
-	}
-
-	.gallery-lightbox__close:hover {
-		background: var(--color-fill);
-	}
-
-	.gallery-lightbox__close svg {
-		width: 18px;
-		height: 18px;
-	}
-
-	.gallery-lightbox__stage {
-		display: grid;
-		place-items: center;
-		padding: var(--spacing-4);
-		background: var(--surface-grey);
-		max-height: 62dvh;
-		overflow: hidden;
-	}
-
-	.gallery-lightbox__img {
-		width: auto;
-		max-width: 100%;
-		height: auto;
-		max-height: 58dvh;
-		object-fit: contain;
-	}
-
-	.gallery-lightbox__footer {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		justify-content: space-between;
-		gap: var(--spacing-4);
-		padding: var(--spacing-4) var(--spacing-5);
-		border-top: 1px solid var(--color-border);
-	}
-
-	.gallery-lightbox__caption {
-		margin: 0;
-		font-size: var(--font-size-sm);
-		line-height: var(--leading-normal);
-		color: var(--color-text-secondary);
-		max-width: 56ch;
-	}
-
-	.gallery-lightbox__nav {
-		display: flex;
-		gap: var(--spacing-2);
-		margin-inline-start: auto;
-	}
-
-	@media (max-width: 1024px) {
-		.bento-grid--full {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-			grid-auto-rows: 15rem;
-		}
-
-		.bento-card--hero {
-			grid-column: span 2;
-			grid-row: span 1;
-		}
-
-		.bento-card--wide {
-			grid-column: span 2;
-		}
-	}
-
-	@media (max-width: 640px) {
-		.bento-grid--full,
-		.bento-grid--pair,
-		.bento-grid--trio {
-			grid-template-columns: minmax(0, 1fr);
-			grid-auto-rows: 17.5rem;
-		}
-
-		.bento-card--hero,
-		.bento-card--wide,
-		.bento-card--trio-lead {
-			grid-column: span 1;
-			grid-row: span 1;
-		}
 	}
 </style>

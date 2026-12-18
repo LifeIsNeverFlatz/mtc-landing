@@ -60,11 +60,14 @@ const isRsvpExternal = isExternalHref(rsvpHref);
 />
 
 <Band id="detail-agenda" surface="white" labelledBy="event-detail-heading">
-	<div class="event-detail-split">
-		<div class="event-detail-main">
+	<div class="tw-grid tw-grid-cols-1 tw-items-start tw-gap-[clamp(2rem,4vw,4rem)] min-[60rem]:tw-grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)]">
+		<div class="tw-grid tw-gap-[var(--spacing-6)]">
 			{
 				event.data.image && (
-					<div class="event-detail-media" {...event.edit.image}>
+					<div
+						class="event-detail-media tw-aspect-[16/10] tw-overflow-hidden tw-rounded-xl tw-border tw-border-solid tw-border-border tw-shadow-card"
+						{...event.edit.image}
+					>
 						<Image
 							image={event.data.image}
 							priority
@@ -74,48 +77,66 @@ const isRsvpExternal = isExternalHref(rsvpHref);
 				)
 			}
 
-			<div class="event-detail-copy">
+			<div class="tw-grid tw-gap-[var(--spacing-3)]">
 				<h2 id="event-detail-heading" class="mtc-heading mtc-h2">
 					{ui.events.summaryHeading}
 				</h2>
-				<p class="event-detail-summary" {...event.edit.summary}>
+				<p
+					class="tw-m-0 tw-max-w-[65ch] tw-text-[length:var(--font-size-base)] tw-leading-[var(--leading-relaxed)] tw-text-ink-secondary"
+					{...event.edit.summary}
+				>
 					{event.data.summary}
 				</p>
 			</div>
 		</div>
 
-		<aside class="event-detail-aside" aria-label={ui.events.kicker}>
-			<div class="event-info-card">
-				<dl class="event-info-list">
-					<div class="event-info-row">
-						<dt class="mtc-mono">{ui.events.dateLabel}</dt>
-						<dd>
+		<aside
+			class="min-[60rem]:tw-sticky min-[60rem]:tw-top-[calc(var(--header-height,5rem)+var(--spacing-6))]"
+			aria-label={ui.events.kicker}
+		>
+			<div class="tw-grid tw-gap-[var(--spacing-5)] tw-rounded-xl tw-border tw-border-solid tw-border-border tw-bg-surface tw-p-[var(--spacing-6)] tw-shadow-card">
+				<dl class="tw-m-0 tw-grid tw-gap-[var(--spacing-4)]">
+					<div class="tw-grid tw-gap-1 tw-border-0 tw-border-b tw-border-solid tw-border-border tw-pb-[var(--spacing-3)] last:tw-border-b-0 last:tw-pb-0">
+						<dt class="mtc-mono tw-text-muted">{ui.events.dateLabel}</dt>
+						<dd class="tw-m-0 tw-text-[length:var(--font-size-sm)] tw-font-medium tw-text-ink">
 							<time datetime={dateParts.isoAttr}>{dateParts.fullDate}</time>
 						</dd>
 					</div>
 					{
 						event.data.time_label && (
-							<div class="event-info-row">
-								<dt class="mtc-mono">{ui.events.timeLabel}</dt>
-								<dd {...event.edit.time_label}>{event.data.time_label}</dd>
+							<div class="tw-grid tw-gap-1 tw-border-0 tw-border-b tw-border-solid tw-border-border tw-pb-[var(--spacing-3)] last:tw-border-b-0 last:tw-pb-0">
+								<dt class="mtc-mono tw-text-muted">{ui.events.timeLabel}</dt>
+								<dd
+									class="tw-m-0 tw-text-[length:var(--font-size-sm)] tw-font-medium tw-text-ink"
+									{...event.edit.time_label}
+								>
+									{event.data.time_label}
+								</dd>
 							</div>
 						)
 					}
 					{
 						event.data.location && (
-							<div class="event-info-row">
-								<dt class="mtc-mono">{ui.events.locationLabel}</dt>
-								<dd {...event.edit.location}>{event.data.location}</dd>
+							<div class="tw-grid tw-gap-1 tw-border-0 tw-border-b tw-border-solid tw-border-border tw-pb-[var(--spacing-3)] last:tw-border-b-0 last:tw-pb-0">
+								<dt class="mtc-mono tw-text-muted">{ui.events.locationLabel}</dt>
+								<dd
+									class="tw-m-0 tw-text-[length:var(--font-size-sm)] tw-font-medium tw-text-ink"
+									{...event.edit.location}
+								>
+									{event.data.location}
+								</dd>
 							</div>
 						)
 					}
-					<div class="event-info-row">
-						<dt class="mtc-mono">{ui.events.categoryLabel}</dt>
-						<dd>{typeLabel}</dd>
+					<div class="tw-grid tw-gap-1 tw-border-0 tw-border-b tw-border-solid tw-border-border tw-pb-[var(--spacing-3)] last:tw-border-b-0 last:tw-pb-0">
+						<dt class="mtc-mono tw-text-muted">{ui.events.categoryLabel}</dt>
+						<dd class="tw-m-0 tw-text-[length:var(--font-size-sm)] tw-font-medium tw-text-ink">
+							{typeLabel}
+						</dd>
 					</div>
 				</dl>
 
-				<div class="event-info-actions">
+				<div class="tw-grid tw-gap-[var(--spacing-2)]">
 					{
 						event.data.registration_url ? (
 							<>
@@ -123,7 +144,7 @@ const isRsvpExternal = isExternalHref(rsvpHref);
 									href={rsvpHref}
 									external={isRsvpExternal}
 									arrow
-									class="event-info-btn"
+									class="tw-w-full"
 								>
 									{ui.events.registerEvent}
 								</Button>
@@ -131,7 +152,7 @@ const isRsvpExternal = isExternalHref(rsvpHref);
 									href={whatsappHref}
 									variant="outline"
 									external={isExternalHref(whatsappHref)}
-									class="event-info-btn"
+									class="tw-w-full"
 								>
 									{ui.events.askSchedule}
 								</Button>
@@ -141,7 +162,7 @@ const isRsvpExternal = isExternalHref(rsvpHref);
 								href={whatsappHref}
 								external={isExternalHref(whatsappHref)}
 								arrow
-								class="event-info-btn"
+								class="tw-w-full"
 							>
 								{ui.events.askSchedule}
 							</Button>
@@ -149,7 +170,7 @@ const isRsvpExternal = isExternalHref(rsvpHref);
 					}
 				</div>
 
-				<div class="event-info-footer">
+				<div class="tw-pt-[var(--spacing-1)]">
 					<a href={localizePath("/events", locale)} class="mtc-text-link">
 						{ui.events.backToEvents}
 						<svg
@@ -188,20 +209,22 @@ const isRsvpExternal = isExternalHref(rsvpHref);
 					const otherType =
 						ui.events.typeLabels[other.data.event_type] ?? other.data.event_type;
 					return (
-						<article class="other-event-card">
-							<span class="mtc-mono other-event-card__meta">
+						<article class="tw-grid tw-content-start tw-gap-[var(--spacing-2)] tw-rounded-xl tw-border tw-border-solid tw-border-border tw-bg-surface tw-p-[var(--spacing-5)] tw-shadow-card tw-transition-[transform,border-color,box-shadow] tw-duration-200 tw-ease-out hover:tw--translate-y-[0.125rem] hover:tw-border-surface-mist-border hover:tw-shadow-card-hover motion-reduce:tw-transition-none motion-reduce:hover:tw-transform-none">
+							<span class="mtc-mono tw-font-semibold tw-text-brand">
 								{otherType} · {otherDate.fullDate}
 							</span>
-							<h3 class="mtc-heading mtc-h3 other-event-card__title">
+							<h3 class="mtc-heading mtc-h3 tw-m-0">
 								<a
 									href={localizePath(`/events/${other.id}`, locale)}
-									class="other-event-card__link"
+									class="tw-text-ink tw-no-underline hover:tw-text-brand"
 								>
 									{other.data.title}
 								</a>
 							</h3>
 							{other.data.location && (
-								<p class="other-event-card__loc">{other.data.location}</p>
+								<p class="tw-m-0 tw-text-[length:var(--font-size-xs)] tw-text-ink-secondary">
+									{other.data.location}
+								</p>
 							)}
 						</article>
 					);
@@ -212,166 +235,11 @@ const isRsvpExternal = isExternalHref(rsvpHref);
 }
 
 <style>
-	.event-detail-split {
-		display: grid;
-		grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
-		align-items: start;
-		gap: clamp(2rem, 4vw, 4rem);
-	}
-
-	.event-detail-main {
-		display: grid;
-		gap: var(--spacing-6);
-	}
-
-	.event-detail-media {
-		border-radius: var(--radius-xl);
-		overflow: hidden;
-		border: 1px solid var(--color-border);
-		box-shadow: var(--shadow-card);
-		aspect-ratio: 16 / 10;
-	}
-
 	.event-detail-media :global(picture),
 	.event-detail-media :global(img) {
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
 		display: block;
-	}
-
-	.event-detail-copy {
-		display: grid;
-		gap: var(--spacing-3);
-	}
-
-	.event-detail-summary {
-		margin: 0;
-		font-size: var(--font-size-base);
-		line-height: var(--leading-relaxed);
-		color: var(--color-text-secondary);
-		max-width: 65ch;
-	}
-
-	.event-detail-aside {
-		position: sticky;
-		top: calc(var(--header-height, 5rem) + var(--spacing-6));
-	}
-
-	.event-info-card {
-		display: grid;
-		gap: var(--spacing-5);
-		padding: var(--spacing-6);
-		border-radius: var(--radius-xl);
-		background: var(--color-surface);
-		border: 1px solid var(--color-border);
-		box-shadow: var(--shadow-card);
-	}
-
-	.event-info-list {
-		display: grid;
-		gap: var(--spacing-4);
-		margin: 0;
-	}
-
-	.event-info-row {
-		display: grid;
-		gap: 0.25rem;
-		padding-bottom: var(--spacing-3);
-		border-bottom: 1px solid var(--color-border);
-	}
-
-	.event-info-row:last-child {
-		padding-bottom: 0;
-		border-bottom: 0;
-	}
-
-	.event-info-row dt {
-		color: var(--color-muted);
-	}
-
-	.event-info-row dd {
-		margin: 0;
-		font-size: var(--font-size-sm);
-		font-weight: 500;
-		color: var(--color-text);
-	}
-
-	.event-info-actions {
-		display: grid;
-		gap: var(--spacing-2);
-	}
-
-	.event-info-actions :global(.event-info-btn) {
-		width: 100%;
-	}
-
-	.event-info-footer {
-		padding-top: var(--spacing-1);
-	}
-
-	.other-event-card {
-		display: grid;
-		align-content: start;
-		gap: var(--spacing-2);
-		padding: var(--spacing-5);
-		border-radius: var(--radius-xl);
-		background: var(--color-surface);
-		border: 1px solid var(--color-border);
-		box-shadow: var(--shadow-card);
-		transition:
-			transform 200ms ease,
-			border-color 200ms ease,
-			box-shadow 200ms ease;
-	}
-
-	.other-event-card:hover {
-		transform: translateY(-2px);
-		border-color: var(--surface-mist-border);
-		box-shadow: var(--shadow-card-hover);
-	}
-
-	.other-event-card__meta {
-		color: var(--color-brand);
-		font-weight: 600;
-	}
-
-	.other-event-card__title {
-		margin: 0;
-	}
-
-	.other-event-card__link {
-		color: var(--color-text);
-		text-decoration: none;
-	}
-
-	.other-event-card__link:hover {
-		color: var(--color-brand);
-	}
-
-	.other-event-card__loc {
-		margin: 0;
-		font-size: var(--font-size-xs);
-		color: var(--color-text-secondary);
-	}
-
-	@media (max-width: 960px) {
-		.event-detail-split {
-			grid-template-columns: minmax(0, 1fr);
-		}
-
-		.event-detail-aside {
-			position: static;
-		}
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.other-event-card {
-			transition: none;
-		}
-
-		.other-event-card:hover {
-			transform: none;
-		}
 	}
 </style>

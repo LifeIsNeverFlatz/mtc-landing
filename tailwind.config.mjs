@@ -4,11 +4,20 @@ export default {
 	prefix: "tw-",
 	corePlugins: { preflight: false },
 	theme: {
+		screens: {
+			xs: "35rem",
+			sm: "40rem",
+			md: "48rem",
+			lg: "64rem",
+			xl: "80rem",
+			"2xl": "96rem",
+		},
 		extend: {
 			colors: {
 				brand: "var(--color-brand)",
 				"brand-hover": "var(--color-brand-hover)",
 				"on-brand": "var(--color-on-brand)",
+				"brand-fixed": "var(--brand-fixed)",
 				bg: "var(--color-bg)",
 				surface: "var(--color-surface)",
 				"surface-grey": "var(--surface-grey)",
@@ -17,7 +26,12 @@ export default {
 				"surface-charcoal": "var(--surface-charcoal)",
 				"surface-charcoal-deep": "var(--surface-charcoal-deep)",
 				"on-charcoal": "var(--on-charcoal)",
+				"on-charcoal-secondary": "var(--on-charcoal-secondary)",
 				"on-charcoal-muted": "var(--on-charcoal-muted)",
+				"on-charcoal-accent": "var(--on-charcoal-accent)",
+				"on-charcoal-accent-soft": "var(--on-charcoal-accent-soft)",
+				"logo-plate": "var(--surface-logo-plate)",
+				"on-logo-plate": "var(--on-logo-plate)",
 				fill: "var(--color-fill)",
 				"fill-strong": "var(--color-fill-strong)",
 				ink: "var(--color-text)",
@@ -26,6 +40,8 @@ export default {
 				border: "var(--color-border)",
 				"border-subtle": "var(--color-border-subtle)",
 				"border-strong": "var(--color-border-strong)",
+				ring: "var(--color-ring)",
+				rating: "var(--color-rating)",
 			},
 			fontFamily: {
 				heading: ["var(--font-heading)", "Georgia", "serif"],
@@ -33,6 +49,7 @@ export default {
 				mono: ["var(--font-mono)", "ui-monospace", "monospace"],
 			},
 			borderRadius: {
+				sharp: "var(--radius-sharp)",
 				sm: "var(--radius-sm)",
 				DEFAULT: "var(--radius)",
 				lg: "var(--radius-lg)",

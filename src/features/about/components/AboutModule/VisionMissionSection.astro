@@ -1,53 +1,64 @@
 ---
 import type { PageSectionsVisionMissionBlock } from "@emdash-env";
 import Band from "@/components/ui/Band.astro";
+import { normalizeLocale } from "@/i18n/index";
 
 interface Props {
 	block: PageSectionsVisionMissionBlock;
 }
 
 const { block } = Astro.props;
+const locale = normalizeLocale(Astro.currentLocale);
+const isEn = locale === "en";
 const missionItems = block.mission_items ?? [];
 ---
 
 <Band id="visi-misi" surface="grey" labelledBy="vision-mission-heading">
-	<div class="vm-wrap">
+	<div class="tw-grid tw-gap-[var(--spacing-6)]">
 		{block.eyebrow && <p class="mtc-kicker">{block.eyebrow}</p>}
-
-		<div class="vm-grid">
-			<article class="vm-vision">
-				<span class="vm-label">Arah Lembaga</span>
-				<h2 id="vision-mission-heading" class="mtc-heading mtc-h2 vm-title">
-					{block.vision_heading}
-				</h2>
-				<blockquote class="vm-vision__quote">
-					<svg
-						class="vm-vision__mark"
-						viewBox="0 0 24 24"
-						fill="currentColor"
-						aria-hidden="true"
-					>
-						<path d="M9.983 3v7.391c0 5.704-3.731 9.57-8.983 10.609l-.995-2.151c2.432-.917 3.995-3.638 3.995-5.849h-4v-10h9.983zm14.017 0v7.391c0 5.704-3.748 9.571-9 10.609l-.996-2.151c2.433-.917 3.996-3.638 3.996-5.849h-3.983v-10h9.983z" />
-					</svg>
-					<p>{block.vision_text}</p>
-				</blockquote>
+		<div class="tw-grid tw-grid-cols-1 tw-items-stretch tw-gap-[clamp(2rem,4vw,3.5rem)] min-[60rem]:tw-grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)]">
+			<article class="vm-vision tw-relative tw-flex tw-h-full tw-flex-col tw-justify-between tw-gap-[var(--spacing-6)] tw-overflow-hidden tw-rounded-xl tw-border tw-border-solid tw-border-border tw-bg-surface tw-p-[clamp(1.75rem,3vw,2.5rem)] tw-shadow-card">
+				<div class="tw-grid tw-gap-[var(--spacing-4)]">
+					<div class="tw-grid tw-gap-[var(--spacing-2)]">
+						<h2
+							id="vision-mission-heading"
+							class="mtc-heading mtc-h2 tw-m-0 tw-text-ink"
+						>
+							{block.vision_heading}
+						</h2>
+					</div>
+					<blockquote class="tw-m-0 tw-border-0 tw-bg-transparent tw-p-0 tw-font-heading tw-text-[clamp(1.1rem,0.98rem+0.5vw,1.38rem)] tw-leading-[1.58] tw-text-ink">
+						<svg
+							class="tw-mb-[var(--spacing-3)] tw-block tw-h-[1.35rem] tw-w-[1.35rem] tw-text-brand tw-opacity-35"
+							viewBox="0 0 24 24"
+							fill="currentColor"
+							aria-hidden="true"
+						>
+							<path d="M9.983 3v7.391c0 5.704-3.731 9.57-8.983 10.609l-.995-2.151c2.432-.917 3.995-3.638 3.995-5.849h-4v-10h9.983zm14.017 0v7.391c0 5.704-3.748 9.571-9 10.609l-.996-2.151c2.433-.917 3.996-3.638 3.996-5.849h-3.983v-10h9.983z" />
+						</svg>
+						<p class="tw-m-0">{block.vision_text}</p>
+					</blockquote>
+				</div>
 			</article>
 
-			<div class="vm-mission">
-				<div class="vm-mission__head">
-					<span class="vm-label">Komitmen Nyata</span>
-					<h2 class="mtc-heading mtc-h2 vm-title">{block.mission_heading}</h2>
+			<div class="tw-flex tw-h-full tw-flex-col tw-gap-[var(--spacing-4)]">
+				<div class="tw-grid tw-gap-[var(--spacing-2)]">
+					<h2 class="mtc-heading mtc-h2 tw-m-0 tw-text-ink">
+						{block.mission_heading}
+					</h2>
 				</div>
 
 				{
 					missionItems.length > 0 && (
-						<ol class="vm-mission__list">
+						<ol class="tw-m-0 tw-flex-1 tw-list-none tw-overflow-hidden tw-rounded-xl tw-border tw-border-solid tw-border-border tw-bg-surface tw-p-0 tw-shadow-card [&>li+li]:tw-border-0 [&>li+li]:tw-border-t [&>li+li]:tw-border-solid [&>li+li]:tw-border-border">
 							{missionItems.map((item, index) => (
-								<li class="vm-mission__item">
-									<span class="vm-mission__num">
+								<li class="tw-grid tw-grid-cols-[2rem_minmax(0,1fr)] tw-items-start tw-gap-[var(--spacing-4)] tw-p-[clamp(1.15rem,2vw,1.5rem)] tw-transition-colors tw-duration-200 hover:tw-bg-surface-mist/40 motion-reduce:tw-transition-none">
+									<span class="mtc-mono tw-inline-flex tw-h-8 tw-w-8 tw-items-center tw-justify-center tw-rounded-lg tw-border tw-border-solid tw-border-surface-mist-border tw-bg-surface-mist tw-font-semibold tw-tabular-nums tw-text-brand">
 										{String(index + 1).padStart(2, "0")}
 									</span>
-									<p class="vm-mission__text">{item.text}</p>
+									<p class="tw-m-0 tw-text-[length:var(--font-size-base)] tw-leading-[var(--leading-relaxed)] tw-text-ink-secondary">
+										{item.text}
+									</p>
 								</li>
 							))}
 						</ol>
@@ -59,30 +70,7 @@ const missionItems = block.mission_items ?? [];
 </Band>
 
 <style>
-	.vm-wrap {
-		display: grid;
-		gap: var(--spacing-6);
-	}
-
-	.vm-grid {
-		display: grid;
-		grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr);
-		align-items: start;
-		gap: clamp(2rem, 4vw, 4rem);
-	}
-
-	.vm-vision {
-		position: relative;
-		overflow: hidden;
-		display: grid;
-		gap: var(--spacing-4);
-		padding: clamp(1.75rem, 3vw, 2.5rem);
-		border-radius: var(--radius-xl);
-		background: var(--color-surface);
-		border: 1px solid var(--color-border);
-		box-shadow: var(--shadow-card);
-	}
-
+	/* Custom vertical brand pill accent bar on the Vision card */
 	.vm-vision::before {
 		content: "";
 		position: absolute;
@@ -93,114 +81,5 @@ const missionItems = block.mission_items ?? [];
 		border-start-end-radius: var(--radius-full);
 		border-end-end-radius: var(--radius-full);
 		background: var(--color-brand);
-	}
-
-	.vm-label {
-		font-size: var(--font-size-xs);
-		font-weight: 600;
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
-		color: var(--color-brand);
-	}
-
-	.vm-title {
-		margin: 0;
-		color: var(--color-text);
-	}
-
-	.vm-vision__quote {
-		margin: 0;
-		padding: 0;
-		border: 0;
-		background: transparent;
-		font-family: var(--font-heading);
-		font-size: clamp(1.1rem, 0.98rem + 0.5vw, 1.38rem);
-		line-height: 1.55;
-		color: var(--color-text);
-	}
-
-	.vm-vision__mark {
-		width: 1.3rem;
-		height: 1.3rem;
-		color: var(--color-brand);
-		opacity: 0.35;
-		margin-bottom: var(--spacing-2);
-		display: block;
-	}
-
-	.vm-vision__quote p {
-		margin: 0;
-	}
-
-	.vm-mission {
-		display: grid;
-		gap: var(--spacing-5);
-	}
-
-	.vm-mission__head {
-		display: grid;
-		gap: var(--spacing-3);
-	}
-
-	.vm-mission__list {
-		list-style: none;
-		margin: 0;
-		padding: 0;
-		display: grid;
-		gap: var(--spacing-3);
-	}
-
-	.vm-mission__item {
-		display: grid;
-		grid-template-columns: 1.75rem minmax(0, 1fr);
-		gap: var(--spacing-3);
-		padding: var(--spacing-5);
-		border-radius: var(--radius-xl);
-		background: var(--color-surface);
-		border: 1px solid var(--color-border);
-		box-shadow: var(--shadow-card);
-		align-items: start;
-		transition:
-			transform 220ms ease,
-			box-shadow 220ms ease,
-			border-color 220ms ease;
-	}
-
-	.vm-mission__item:hover {
-		transform: translateY(-2px);
-		box-shadow: var(--shadow-card-hover);
-		border-color: var(--surface-mist-border);
-	}
-
-	.vm-mission__num {
-		font-size: var(--font-size-sm);
-		font-weight: 600;
-		font-variant-numeric: tabular-nums;
-		line-height: var(--leading-relaxed);
-		color: var(--color-brand);
-	}
-
-	.vm-mission__text {
-		margin: 0;
-		font-size: var(--font-size-base);
-		line-height: var(--leading-relaxed);
-		color: var(--color-text-secondary);
-	}
-
-	@media (max-width: 960px) {
-		.vm-grid {
-			grid-template-columns: minmax(0, 1fr);
-		}
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.vm-mission__item,
-		.vm-mission__num {
-			transition: none;
-		}
-
-		.vm-mission__item:hover {
-			transform: none;
-		}
 	}
 </style>

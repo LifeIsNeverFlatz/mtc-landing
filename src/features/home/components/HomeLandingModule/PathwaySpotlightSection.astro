@@ -17,9 +17,9 @@ const mediaCaption = block.image?.caption || block.image?.alt || null;
 ---
 
 <Band id="pathway" surface="mist" labelledBy="pathway-heading">
-	<div class="pathway-grid">
-		<div class="pathway-content">
-			<div class="pathway-head" data-reveal>
+	<div class="tw-grid tw-grid-cols-1 tw-items-center tw-gap-[clamp(2rem,4vw,4rem)] min-[60rem]:tw-grid-cols-[minmax(0,1.12fr)_minmax(0,0.88fr)]">
+		<div class="tw-grid tw-gap-[var(--spacing-6)]">
+			<div class="tw-grid tw-gap-[var(--spacing-3)]" data-reveal>
 				{block.eyebrow && <p class="mtc-kicker">{block.eyebrow}</p>}
 				<h2 id="pathway-heading" class="mtc-heading mtc-h2">
 					{block.heading}
@@ -29,22 +29,31 @@ const mediaCaption = block.image?.caption || block.image?.alt || null;
 
 			{
 				steps.length > 0 && (
-					<ol class="pathway-steps">
+					<ol class="tw-m-0 tw-grid tw-list-none tw-gap-[var(--spacing-4)] tw-p-0">
 						{steps.map((step, index) => {
 							const stepNum =
 								step.step_number || String(index + 1).padStart(2, "0");
 							const isLast = index === steps.length - 1;
 							return (
-								<li class="pathway-step" data-reveal>
-									<div class="pathway-step__track" aria-hidden="true">
-										<span class="mtc-mono pathway-step__node">{stepNum}</span>
-										{!isLast && <span class="pathway-step__line" />}
+								<li
+									class="tw-group tw-grid tw-grid-cols-[2.35rem_minmax(0,1fr)] tw-items-stretch tw-gap-[var(--spacing-3)] xs:tw-grid-cols-[2.65rem_minmax(0,1fr)] xs:tw-gap-[var(--spacing-4)]"
+									data-reveal
+								>
+									<div class="tw-flex tw-flex-col tw-items-center" aria-hidden="true">
+										<span class="mtc-mono tw-inline-flex tw-h-[2.35rem] tw-w-[2.35rem] xs:tw-h-[2.65rem] xs:tw-w-[2.65rem] tw-shrink-0 tw-items-center tw-justify-center tw-rounded-full tw-border tw-border-solid tw-border-surface-mist-border tw-bg-surface tw-font-semibold tw-tabular-nums tw-text-brand tw-shadow-card tw-transition-[background-color,color,border-color,transform] tw-duration-[220ms] tw-ease-out group-hover:tw-scale-[1.06] group-hover:tw-border-brand group-hover:tw-bg-brand group-hover:tw-text-on-brand motion-reduce:tw-transition-none motion-reduce:group-hover:tw-transform-none">
+											{stepNum}
+										</span>
+										{!isLast && (
+											<span class="pathway-step__line tw-mt-[var(--spacing-2)] tw-w-px tw-flex-1" />
+										)}
 									</div>
-									<div class="pathway-step__card">
-										<h3 class="mtc-heading mtc-h3 pathway-step__title">
+									<div class="tw-grid tw-content-start tw-gap-[var(--spacing-2)] tw-rounded-xl tw-border tw-border-solid tw-border-surface-mist-border tw-bg-surface tw-p-[var(--spacing-5)] tw-shadow-card tw-transition-[transform,box-shadow,border-color] tw-duration-[240ms] tw-ease-out group-hover:tw--translate-y-[0.125rem] group-hover:tw-border-brand group-hover:tw-shadow-card-hover motion-reduce:tw-transition-none motion-reduce:group-hover:tw-transform-none">
+										<h3 class="mtc-heading mtc-h3 tw-m-0 tw-text-[length:var(--font-size-lg)] tw-text-ink tw-transition-colors tw-duration-[220ms] tw-ease-out group-hover:tw-text-brand motion-reduce:tw-transition-none">
 											{step.title}
 										</h3>
-										<p class="pathway-step__desc">{step.description}</p>
+										<p class="tw-m-0 tw-text-[length:var(--font-size-sm)] tw-leading-[var(--leading-relaxed)] tw-text-ink-secondary">
+											{step.description}
+										</p>
 									</div>
 								</li>
 							);
@@ -55,7 +64,7 @@ const mediaCaption = block.image?.caption || block.image?.alt || null;
 
 			{
 				buttons.length > 0 && (
-					<div class="pathway-actions" data-reveal>
+					<div class="tw-pt-[var(--spacing-1)]" data-reveal>
 						<ButtonGroup
 							buttons={buttons}
 							registrationUrl={siteConfig?.registrationUrl}
@@ -67,8 +76,11 @@ const mediaCaption = block.image?.caption || block.image?.alt || null;
 			}
 		</div>
 
-		<figure class="pathway-visual" data-reveal>
-			<div class="mtc-media mtc-media--4x3 pathway-media">
+		<figure
+			class="tw-m-0 tw-grid tw-gap-0 tw-rounded-xl tw-border tw-border-solid tw-border-surface-mist-border tw-bg-surface tw-p-[var(--spacing-2)] tw-shadow-card"
+			data-reveal
+		>
+			<div class="mtc-media mtc-media--4x3 tw-relative tw-overflow-hidden tw-rounded-lg tw-border-0">
 				{
 					block.image && (
 						<Image
@@ -79,12 +91,14 @@ const mediaCaption = block.image?.caption || block.image?.alt || null;
 				}
 			</div>
 			{(mediaCaption || block.eyebrow) && (
-				<figcaption class="pathway-route">
+				<figcaption class="tw-grid tw-gap-[var(--spacing-2)] tw-px-[var(--spacing-3)] tw-pt-[var(--spacing-4)] tw-pb-[var(--spacing-2)]">
 					{mediaCaption && (
-						<span class="pathway-route__city">{mediaCaption}</span>
+						<span class="tw-font-heading tw-text-[length:var(--font-size-base)] tw-font-semibold tw-text-ink">
+							{mediaCaption}
+						</span>
 					)}
 					{block.eyebrow && (
-						<span class="mtc-mono pathway-caption">{block.eyebrow}</span>
+						<span class="mtc-mono tw-text-muted">{block.eyebrow}</span>
 					)}
 				</figcaption>
 			)}
@@ -93,209 +107,12 @@ const mediaCaption = block.image?.caption || block.image?.alt || null;
 </Band>
 
 <style>
-	.pathway-grid {
-		display: grid;
-		grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
-		align-items: center;
-		gap: clamp(2rem, 4vw, 4rem);
-	}
-
-	.pathway-content {
-		display: grid;
-		gap: var(--spacing-6);
-	}
-
-	.pathway-head {
-		display: grid;
-		gap: var(--spacing-3);
-	}
-
-	/* Connected Vertical Stepper (21st.dev Feature Steps) */
-	.pathway-steps {
-		display: grid;
-		gap: var(--spacing-4);
-		list-style: none;
-		margin: 0;
-		padding: 0;
-	}
-
-	.pathway-step {
-		display: grid;
-		grid-template-columns: 2.65rem minmax(0, 1fr);
-		gap: var(--spacing-4);
-		align-items: stretch;
-	}
-
-	.pathway-step__track {
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-	}
-
-	.pathway-step__node {
-		width: 2.65rem;
-		height: 2.65rem;
-		flex-shrink: 0;
-		border-radius: var(--radius-full);
-		background: var(--color-surface);
-		border: 1px solid var(--surface-mist-border);
-		color: var(--color-brand);
-		font-weight: 600;
-		font-variant-numeric: tabular-nums;
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		box-shadow: var(--shadow-card);
-		transition:
-			background-color 220ms ease,
-			color 220ms ease,
-			border-color 220ms ease,
-			transform 220ms ease;
-	}
-
+	/* Custom gradient connector line using color-mix() */
 	.pathway-step__line {
-		width: 1px;
-		flex: 1;
-		margin-top: var(--spacing-2);
 		background: linear-gradient(
 			180deg,
 			var(--surface-mist-border) 0%,
 			color-mix(in srgb, var(--color-brand) 30%, transparent) 100%
 		);
-	}
-
-	.pathway-step__card {
-		display: grid;
-		align-content: start;
-		gap: var(--spacing-2);
-		padding: var(--spacing-5);
-		border-radius: var(--radius-xl);
-		background: var(--color-surface);
-		border: 1px solid var(--surface-mist-border);
-		box-shadow: var(--shadow-card);
-		transition:
-			transform 240ms ease,
-			box-shadow 240ms ease,
-			border-color 240ms ease;
-	}
-
-	.pathway-step:hover .pathway-step__node {
-		background: var(--color-brand);
-		color: var(--color-on-brand);
-		border-color: var(--color-brand);
-		transform: scale(1.06);
-	}
-
-	.pathway-step:hover .pathway-step__card {
-		transform: translateY(-2px);
-		box-shadow: var(--shadow-card-hover);
-		border-color: var(--color-brand);
-	}
-
-	.pathway-step__title {
-		margin: 0;
-		font-size: var(--font-size-lg);
-		color: var(--color-text);
-		transition: color 220ms ease;
-	}
-
-	.pathway-step:hover .pathway-step__title {
-		color: var(--color-brand);
-	}
-
-	.pathway-step__desc {
-		margin: 0;
-		font-size: var(--font-size-sm);
-		line-height: var(--leading-relaxed);
-		color: var(--color-text-secondary);
-	}
-
-	.pathway-actions {
-		padding-top: var(--spacing-1);
-	}
-
-	/* Concentric Visual Frame + Route Plate */
-	.pathway-visual {
-		display: grid;
-		gap: 0;
-		margin: 0;
-		padding: var(--spacing-2);
-		border-radius: var(--radius-xl);
-		background: var(--color-surface);
-		border: 1px solid var(--surface-mist-border);
-		box-shadow: var(--shadow-card);
-	}
-
-	.pathway-media {
-		position: relative;
-		border: 0;
-		border-radius: var(--radius-lg);
-		overflow: hidden;
-	}
-
-	.pathway-route {
-		display: grid;
-		gap: var(--spacing-2);
-		padding: var(--spacing-4) var(--spacing-3) var(--spacing-2);
-	}
-
-	.pathway-route__stops {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: var(--spacing-2);
-	}
-
-	.pathway-route__city {
-		font-family: var(--font-heading);
-		font-size: var(--font-size-base);
-		font-weight: 600;
-		color: var(--color-text);
-	}
-
-	.pathway-route__city--dest {
-		color: var(--color-brand);
-	}
-
-	.pathway-route__arrow {
-		width: 1.05rem;
-		height: 1.05rem;
-		color: var(--color-brand);
-		flex-shrink: 0;
-	}
-
-	.pathway-caption {
-		color: var(--color-muted);
-	}
-
-	@media (max-width: 960px) {
-		.pathway-grid {
-			grid-template-columns: minmax(0, 1fr);
-		}
-	}
-
-	@media (max-width: 560px) {
-		.pathway-step {
-			grid-template-columns: 2.35rem minmax(0, 1fr);
-			gap: var(--spacing-3);
-		}
-
-		.pathway-step__node {
-			width: 2.35rem;
-			height: 2.35rem;
-		}
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.pathway-step__node,
-		.pathway-step__card,
-		.pathway-step__title {
-			transition: none;
-		}
-
-		.pathway-step:hover .pathway-step__node,
-		.pathway-step:hover .pathway-step__card {
-			transform: none;
-		}
 	}
 </style>

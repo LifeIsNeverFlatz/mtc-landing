@@ -28,9 +28,12 @@ const fallbackWaHref = buildWhatsappHref(
 ---
 
 <Band id="konsultasi" surface="grey" labelledBy="faq-heading">
-	<div class="faq-split">
-		<div class="faq-intro" data-reveal>
-			<div class="faq-intro__head">
+	<div class="tw-grid tw-grid-cols-1 tw-items-start tw-gap-[var(--spacing-6)] min-[60rem]:tw-grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] min-[60rem]:tw-gap-[clamp(2rem,4.5vw,4.5rem)]">
+		<div
+			class="tw-grid tw-gap-[var(--spacing-5)] min-[60rem]:tw-sticky min-[60rem]:tw-top-[calc(var(--header-height,5rem)+var(--spacing-6))]"
+			data-reveal
+		>
+			<div class="tw-grid tw-gap-[var(--spacing-3)]">
 				<p class="mtc-kicker">{ui.home.faqKicker}</p>
 				<h2 id="faq-heading" class="mtc-heading mtc-h2">
 					{ui.home.faqHeading}
@@ -41,13 +44,13 @@ const fallbackWaHref = buildWhatsappHref(
 			</div>
 
 			{showDirectContacts && (
-				<div class="faq-intro__direct">
+				<div class="tw-flex tw-flex-wrap tw-gap-x-[var(--spacing-4)] tw-gap-y-[var(--spacing-2)] tw-pt-[var(--spacing-1)]">
 					{siteConfig.phoneDisplay && (
 						<a
 							href={fallbackWaHref}
 							target={isExternalHref(fallbackWaHref) ? "_blank" : undefined}
 							rel={isExternalHref(fallbackWaHref) ? "noopener noreferrer" : undefined}
-							class="mtc-mono faq-intro__direct-item"
+							class="mtc-mono tw-text-ink-secondary tw-no-underline hover:tw-text-brand hover:tw-underline"
 						>
 							WA: {siteConfig.phoneDisplay}
 						</a>
@@ -55,7 +58,7 @@ const fallbackWaHref = buildWhatsappHref(
 					{siteConfig.email && (
 						<a
 							href={`mailto:${siteConfig.email}`}
-							class="mtc-mono faq-intro__direct-item"
+							class="mtc-mono tw-text-ink-secondary tw-no-underline hover:tw-text-brand hover:tw-underline"
 						>
 							{siteConfig.email}
 						</a>
@@ -63,7 +66,7 @@ const fallbackWaHref = buildWhatsappHref(
 				</div>
 			)}
 
-			<div class="faq-intro__link">
+			<div class="tw-flex tw-items-center tw-pt-[var(--spacing-1)]">
 				<a href={localizePath("/contact-us#faq", locale)} class="mtc-text-link">
 					{ui.home.faqViewAll}
 					<svg
@@ -82,75 +85,14 @@ const fallbackWaHref = buildWhatsappHref(
 			</div>
 		</div>
 
-		<div class="faq-list" data-reveal>
+		<div data-reveal>
 			{visibleFaqs.length > 0 ? (
 				<FaqAccordion faqs={visibleFaqs} openFirst />
 			) : (
-				<p class="faq-list__empty">
+				<p class="tw-border-0 tw-border-t tw-border-solid tw-border-border tw-py-[var(--spacing-4)] tw-text-ink-secondary">
 					{ui.home.faqEmpty}
 				</p>
 			)}
 		</div>
 	</div>
 </Band>
-
-<style>
-	.faq-split {
-		display: grid;
-		grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-		align-items: start;
-		gap: clamp(2rem, 4.5vw, 4.5rem);
-	}
-
-	.faq-intro {
-		display: grid;
-		gap: var(--spacing-5);
-		position: sticky;
-		top: calc(var(--header-height, 5rem) + var(--spacing-6));
-	}
-
-	.faq-intro__head {
-		display: grid;
-		gap: var(--spacing-3);
-	}
-
-	.faq-intro__direct {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--spacing-2) var(--spacing-4);
-		padding-top: var(--spacing-1);
-	}
-
-	.faq-intro__direct-item {
-		color: var(--color-text-secondary);
-		text-decoration: none;
-	}
-
-	.faq-intro__direct-item:hover {
-		color: var(--color-brand);
-		text-decoration: underline;
-	}
-
-	.faq-intro__link {
-		display: flex;
-		align-items: center;
-		padding-top: var(--spacing-1);
-	}
-
-	.faq-list__empty {
-		padding-block: var(--spacing-4);
-		border-top: 1px solid var(--color-border);
-		color: var(--color-text-secondary);
-	}
-
-	@media (max-width: 960px) {
-		.faq-split {
-			grid-template-columns: minmax(0, 1fr);
-			gap: var(--spacing-6);
-		}
-
-		.faq-intro {
-			position: static;
-		}
-	}
-</style>

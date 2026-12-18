@@ -78,7 +78,7 @@ const pathwaySteps = pathwayBlock?.steps ?? [];
 				))}
 			</div>
 		) : (
-			<div class="mtc-card programs-empty">
+			<div class="mtc-card tw-p-[var(--spacing-6)] tw-text-ink-secondary">
 				<p>{ui.program.emptyList}</p>
 			</div>
 		)
@@ -96,24 +96,36 @@ const pathwaySteps = pathwayBlock?.steps ?? [];
 	{
 		programs.length > 0 ? (
 			<div
-				class="programs-table-wrap"
+				class="tw-w-full tw-max-w-full tw-overflow-x-auto tw-rounded-xl tw-border tw-border-solid tw-border-border tw-bg-surface tw-shadow-card focus-visible:tw-outline focus-visible:tw-outline-2 focus-visible:tw-outline-offset-2 focus-visible:tw-outline-brand"
 				role="region"
 				aria-labelledby="programs-comparison-heading"
 				tabindex="0"
 			>
-				<table class="programs-table">
+				<table class="tw-w-full tw-min-w-[54rem] tw-border-collapse tw-text-start tw-text-[length:var(--font-size-sm)] tw-tabular-nums">
 					<caption class="sr-only">
 						{ui.program.comparisonCaption}
 					</caption>
 					<thead>
 						<tr>
-							<th scope="col">{ui.program.colProgram}</th>
-							<th scope="col">{ui.program.colDuration}</th>
-							<th scope="col">{ui.program.colLearningMode}</th>
-							<th scope="col">{ui.program.colCertification}</th>
-							<th scope="col">{ui.program.colDestinations}</th>
-							<th scope="col">{ui.program.colProspects}</th>
-							<th scope="col">
+							<th scope="col" class="tw-whitespace-nowrap tw-border-0 tw-border-b tw-border-solid tw-border-surface-mist-border tw-bg-surface-mist tw-px-[var(--spacing-4)] tw-py-[var(--spacing-3)] tw-font-body tw-text-[length:var(--font-size-xs)] tw-font-semibold tw-tracking-[0.01em] tw-text-brand">
+								{ui.program.colProgram}
+							</th>
+							<th scope="col" class="tw-whitespace-nowrap tw-border-0 tw-border-b tw-border-solid tw-border-surface-mist-border tw-bg-surface-mist tw-px-[var(--spacing-4)] tw-py-[var(--spacing-3)] tw-font-body tw-text-[length:var(--font-size-xs)] tw-font-semibold tw-tracking-[0.01em] tw-text-brand">
+								{ui.program.colDuration}
+							</th>
+							<th scope="col" class="tw-whitespace-nowrap tw-border-0 tw-border-b tw-border-solid tw-border-surface-mist-border tw-bg-surface-mist tw-px-[var(--spacing-4)] tw-py-[var(--spacing-3)] tw-font-body tw-text-[length:var(--font-size-xs)] tw-font-semibold tw-tracking-[0.01em] tw-text-brand">
+								{ui.program.colLearningMode}
+							</th>
+							<th scope="col" class="tw-whitespace-nowrap tw-border-0 tw-border-b tw-border-solid tw-border-surface-mist-border tw-bg-surface-mist tw-px-[var(--spacing-4)] tw-py-[var(--spacing-3)] tw-font-body tw-text-[length:var(--font-size-xs)] tw-font-semibold tw-tracking-[0.01em] tw-text-brand">
+								{ui.program.colCertification}
+							</th>
+							<th scope="col" class="tw-whitespace-nowrap tw-border-0 tw-border-b tw-border-solid tw-border-surface-mist-border tw-bg-surface-mist tw-px-[var(--spacing-4)] tw-py-[var(--spacing-3)] tw-font-body tw-text-[length:var(--font-size-xs)] tw-font-semibold tw-tracking-[0.01em] tw-text-brand">
+								{ui.program.colDestinations}
+							</th>
+							<th scope="col" class="tw-whitespace-nowrap tw-border-0 tw-border-b tw-border-solid tw-border-surface-mist-border tw-bg-surface-mist tw-px-[var(--spacing-4)] tw-py-[var(--spacing-3)] tw-font-body tw-text-[length:var(--font-size-xs)] tw-font-semibold tw-tracking-[0.01em] tw-text-brand">
+								{ui.program.colProspects}
+							</th>
+							<th scope="col" class="tw-whitespace-nowrap tw-border-0 tw-border-b tw-border-solid tw-border-surface-mist-border tw-bg-surface-mist tw-px-[var(--spacing-4)] tw-py-[var(--spacing-3)] tw-font-body tw-text-[length:var(--font-size-xs)] tw-font-semibold tw-tracking-[0.01em] tw-text-brand">
 								<span class="sr-only">{ui.program.colSyllabusSr}</span>
 							</th>
 						</tr>
@@ -126,26 +138,37 @@ const pathwaySteps = pathwayBlock?.steps ?? [];
 								.join(", ");
 							const programHref = localizePath(`/programs/${program.id}`, locale);
 							return (
-								<tr>
-									<th scope="row">
-										<a href={programHref} class="programs-table__name">
+								<tr class="programs-table__row tw-border-0 tw-border-b tw-border-solid tw-border-border tw-transition-colors tw-duration-200 tw-ease-out last:tw-border-b-0 motion-reduce:tw-transition-none">
+									<th scope="row" class="tw-p-[var(--spacing-4)] tw-align-middle tw-font-semibold tw-leading-[var(--leading-normal)] tw-text-ink">
+										<a
+											href={programHref}
+											class="tw-font-heading tw-text-[length:var(--font-size-base)] tw-font-semibold tw-text-ink tw-no-underline tw-transition-colors tw-duration-200 hover:tw-text-brand hover:tw-underline hover:tw-underline-offset-[0.2em] motion-reduce:tw-transition-none"
+										>
 											{program.data.title}
 										</a>
 									</th>
-									<td class="programs-table__nowrap">
+									<td class="tw-whitespace-nowrap tw-p-[var(--spacing-4)] tw-align-middle tw-leading-[var(--leading-normal)] tw-text-ink-secondary">
 										{program.data.duration ? (
-											<span class="programs-table__duration">
+											<span class="tw-text-[length:var(--font-size-sm)] tw-font-medium tw-tabular-nums tw-text-ink">
 												{program.data.duration}
 											</span>
 										) : (
 											"—"
 										)}
 									</td>
-									<td>{program.data.learning_mode || "—"}</td>
-									<td>{program.data.certification || "—"}</td>
-									<td>{program.data.target_destinations || "—"}</td>
-									<td>{prospects || "—"}</td>
-									<td class="programs-table__action">
+									<td class="tw-p-[var(--spacing-4)] tw-align-middle tw-leading-[var(--leading-normal)] tw-text-ink-secondary">
+										{program.data.learning_mode || "—"}
+									</td>
+									<td class="tw-p-[var(--spacing-4)] tw-align-middle tw-leading-[var(--leading-normal)] tw-text-ink-secondary">
+										{program.data.certification || "—"}
+									</td>
+									<td class="tw-p-[var(--spacing-4)] tw-align-middle tw-leading-[var(--leading-normal)] tw-text-ink-secondary">
+										{program.data.target_destinations || "—"}
+									</td>
+									<td class="tw-p-[var(--spacing-4)] tw-align-middle tw-leading-[var(--leading-normal)] tw-text-ink-secondary">
+										{prospects || "—"}
+									</td>
+									<td class="tw-whitespace-nowrap tw-p-[var(--spacing-4)] tw-text-end tw-align-middle tw-leading-[var(--leading-normal)] tw-text-ink-secondary">
 										<a href={programHref} class="mtc-text-link">
 											{ui.program.viewDetail}
 											<svg
@@ -169,7 +192,7 @@ const pathwaySteps = pathwayBlock?.steps ?? [];
 				</table>
 			</div>
 		) : (
-			<div class="mtc-card programs-empty">
+			<div class="mtc-card tw-p-[var(--spacing-6)] tw-text-ink-secondary">
 				<p>{ui.program.comparisonEmpty}</p>
 			</div>
 		)
@@ -179,8 +202,8 @@ const pathwaySteps = pathwayBlock?.steps ?? [];
 {
 	pathwayBlock && (
 		<Band id="jalur-eropa" surface="mist" labelledBy="programs-pathway-heading">
-			<div class="pathway-panel">
-				<div class="pathway-panel__intro">
+			<div class="tw-grid tw-grid-cols-1 tw-items-center tw-gap-[clamp(2rem,4vw,4rem)] min-[60rem]:tw-grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
+				<div class="tw-grid tw-min-w-0 tw-gap-[var(--spacing-4)]">
 					{pathwayBlock.eyebrow && <p class="mtc-kicker">{pathwayBlock.eyebrow}</p>}
 					<h2 id="programs-pathway-heading" class="mtc-heading mtc-h2">
 						{pathwayBlock.heading}
@@ -188,7 +211,7 @@ const pathwaySteps = pathwayBlock?.steps ?? [];
 					{pathwayBlock.lead && <p class="mtc-lead">{pathwayBlock.lead}</p>}
 
 					{pathwayBlock.buttons && pathwayBlock.buttons.length > 0 && (
-						<div class="pathway-panel__actions">
+						<div class="tw-pt-[var(--spacing-1)]">
 							<ButtonGroup
 								buttons={pathwayBlock.buttons}
 								registrationUrl={siteConfig.registrationUrl}
@@ -200,25 +223,29 @@ const pathwaySteps = pathwayBlock?.steps ?? [];
 				</div>
 
 				{pathwaySteps.length > 0 && (
-					<ol class="pathway-panel__tracks">
+					<ol class="tw-m-0 tw-grid tw-list-none tw-gap-[var(--spacing-4)] tw-p-0">
 						{pathwaySteps.map((step, index) => {
 							const stepNum =
 								step.step_number || String(index + 1).padStart(2, "0");
 							const isLast = index === pathwaySteps.length - 1;
 							return (
-								<li class="pathway-track-step">
-									<div class="pathway-track-step__rail" aria-hidden="true">
-										<span class="mtc-mono pathway-track-step__node">
+								<li class="tw-group tw-grid tw-grid-cols-[2.35rem_minmax(0,1fr)] tw-items-stretch tw-gap-[var(--spacing-3)] xs:tw-grid-cols-[2.65rem_minmax(0,1fr)] xs:tw-gap-[var(--spacing-4)]">
+									<div class="tw-flex tw-flex-col tw-items-center" aria-hidden="true">
+										<span class="mtc-mono tw-inline-flex tw-h-[2.35rem] tw-w-[2.35rem] xs:tw-h-[2.65rem] xs:tw-w-[2.65rem] tw-shrink-0 tw-items-center tw-justify-center tw-rounded-full tw-border tw-border-solid tw-border-surface-mist-border tw-bg-surface tw-font-semibold tw-text-brand tw-shadow-card tw-transition-[background-color,color,border-color,transform] tw-duration-[220ms] tw-ease-out group-hover:tw-scale-[1.06] group-hover:tw-border-brand group-hover:tw-bg-brand group-hover:tw-text-on-brand motion-reduce:tw-transition-none motion-reduce:group-hover:tw-transform-none">
 											{stepNum}
 										</span>
-										{!isLast && <span class="pathway-track-step__line" />}
+										{!isLast && (
+											<span class="pathway-track-step__line tw-mt-[var(--spacing-2)] tw-w-px tw-flex-1" />
+										)}
 									</div>
-									<article class="pathway-track">
-										<h3 class="mtc-heading mtc-h3 pathway-track__title">
+									<article class="tw-grid tw-content-start tw-gap-[var(--spacing-3)] tw-rounded-xl tw-border tw-border-solid tw-border-surface-mist-border tw-bg-surface tw-p-[var(--spacing-6)] tw-shadow-card tw-transition-[transform,box-shadow,border-color] tw-duration-[240ms] tw-ease-out group-hover:tw--translate-y-0.5 group-hover:tw-border-brand group-hover:tw-shadow-card-hover motion-reduce:tw-transition-none motion-reduce:group-hover:tw-transform-none">
+										<h3 class="mtc-heading mtc-h3 tw-m-0 tw-text-ink tw-transition-colors tw-duration-[220ms] tw-ease-out group-hover:tw-text-brand motion-reduce:tw-transition-none">
 											{step.title}
 										</h3>
 										{step.description && (
-											<p class="pathway-track__desc">{step.description}</p>
+											<p class="tw-m-0 tw-text-[length:var(--font-size-sm)] tw-leading-[var(--leading-relaxed)] tw-text-ink-secondary">
+												{step.description}
+											</p>
 										)}
 									</article>
 								</li>
@@ -244,305 +271,16 @@ const pathwaySteps = pathwayBlock?.steps ?? [];
 }
 
 <style>
-	.programs-empty {
-		padding: var(--spacing-6);
-		color: var(--color-text-secondary);
-	}
-
-	/* Accessible Comparison Table (21st.dev Rounded Comparison Card) */
-	.programs-table-wrap {
-		overflow-x: auto;
-		border: 1px solid var(--color-border);
-		border-radius: var(--radius-xl);
-		background: var(--color-surface);
-		box-shadow: var(--shadow-card);
-	}
-
-	.programs-table-wrap:focus-visible {
-		outline: 2px solid var(--color-brand);
-		outline-offset: 2px;
-	}
-
-	.programs-table {
-		width: 100%;
-		min-width: 54rem;
-		border-collapse: collapse;
-		text-align: start;
-		font-size: var(--font-size-sm);
-		font-variant-numeric: tabular-nums;
-	}
-
-	.programs-table thead th {
-		padding: var(--spacing-3) var(--spacing-4);
-		border-bottom: 1px solid var(--surface-mist-border);
-		background: var(--surface-mist);
-		font-family: var(--font-body);
-		font-size: var(--font-size-xs);
-		font-weight: 600;
-		letter-spacing: 0.01em;
-		color: var(--color-brand);
-		white-space: nowrap;
-	}
-
-	.programs-table tbody tr {
-		border-bottom: 1px solid var(--color-border);
-		transition: background-color 200ms ease;
-	}
-
-	.programs-table tbody tr:last-child {
-		border-bottom: 0;
-	}
-
-	.programs-table tbody tr:hover {
+	/* Custom color-mix() table row hover wash & vertical pathway connector gradient */
+	.programs-table__row:hover {
 		background: color-mix(in srgb, var(--surface-mist) 55%, transparent);
 	}
 
-	.programs-table tbody th,
-	.programs-table tbody td {
-		padding: var(--spacing-4);
-		vertical-align: middle;
-		line-height: var(--leading-normal);
-		color: var(--color-text-secondary);
-	}
-
-	.programs-table tbody th {
-		font-weight: 600;
-		color: var(--color-text);
-	}
-
-	.programs-table__name {
-		font-family: var(--font-heading);
-		font-size: var(--font-size-base);
-		font-weight: 600;
-		color: var(--color-text);
-		text-decoration: none;
-		transition: color 200ms ease;
-	}
-
-	.programs-table__name:hover {
-		color: var(--color-brand);
-		text-decoration: underline;
-		text-underline-offset: 0.2em;
-	}
-
-	.programs-table__nowrap {
-		white-space: nowrap;
-	}
-
-	.programs-table__duration {
-		font-size: var(--font-size-sm);
-		font-weight: 500;
-		font-variant-numeric: tabular-nums;
-		color: var(--color-text);
-	}
-
-	.programs-table__action {
-		white-space: nowrap;
-		text-align: end;
-	}
-
-	/* Casa College Mist Panel — Connected Vertical Pathway Tracks */
-	.pathway-panel {
-		display: grid;
-		grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-		align-items: center;
-		gap: clamp(2rem, 4vw, 4rem);
-	}
-
-	.pathway-panel__intro {
-		display: grid;
-		gap: var(--spacing-4);
-	}
-
-	.pathway-panel__route {
-		display: inline-flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: var(--spacing-2);
-		width: fit-content;
-		padding: 0.45rem 0.9rem;
-		border-radius: var(--radius-full);
-		background: var(--color-surface);
-		border: 1px solid var(--surface-mist-border);
-		box-shadow: var(--shadow-card);
-	}
-
-	.pathway-panel__route-city {
-		font-weight: 600;
-		color: var(--color-text);
-	}
-
-	.pathway-panel__route-city--dest {
-		color: var(--color-brand);
-	}
-
-	.pathway-panel__route-arrow {
-		width: 1rem;
-		height: 1rem;
-		color: var(--color-brand);
-		flex-shrink: 0;
-	}
-
-	.pathway-panel__actions {
-		padding-top: var(--spacing-1);
-	}
-
-	.pathway-panel__notice {
-		margin: 0;
-		font-size: var(--font-size-xs);
-		line-height: var(--leading-relaxed);
-		color: var(--color-text-secondary);
-		max-width: 58ch;
-		padding-top: var(--spacing-3);
-		border-top: 1px solid var(--surface-mist-border);
-	}
-
-	.pathway-panel__tracks {
-		list-style: none;
-		margin: 0;
-		padding: 0;
-		display: grid;
-		gap: var(--spacing-4);
-	}
-
-	.pathway-track-step {
-		display: grid;
-		grid-template-columns: 2.65rem minmax(0, 1fr);
-		gap: var(--spacing-4);
-		align-items: stretch;
-	}
-
-	.pathway-track-step__rail {
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-	}
-
-	.pathway-track-step__node {
-		width: 2.65rem;
-		height: 2.65rem;
-		flex-shrink: 0;
-		border-radius: var(--radius-full);
-		background: var(--color-surface);
-		border: 1px solid var(--surface-mist-border);
-		color: var(--color-brand);
-		font-weight: 600;
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		box-shadow: var(--shadow-card);
-		transition:
-			background-color 220ms ease,
-			color 220ms ease,
-			border-color 220ms ease,
-			transform 220ms ease;
-	}
-
 	.pathway-track-step__line {
-		width: 1px;
-		flex: 1;
-		margin-top: var(--spacing-2);
 		background: linear-gradient(
 			180deg,
 			var(--surface-mist-border) 0%,
 			color-mix(in srgb, var(--color-brand) 30%, transparent) 100%
 		);
-	}
-
-	.pathway-track {
-		display: grid;
-		align-content: start;
-		gap: var(--spacing-3);
-		padding: var(--spacing-6);
-		border-radius: var(--radius-xl);
-		background: var(--color-surface);
-		border: 1px solid var(--surface-mist-border);
-		box-shadow: var(--shadow-card);
-		transition:
-			transform 240ms ease,
-			box-shadow 240ms ease,
-			border-color 240ms ease;
-	}
-
-	.pathway-track-step:hover .pathway-track-step__node {
-		background: var(--color-brand);
-		color: var(--color-on-brand);
-		border-color: var(--color-brand);
-		transform: scale(1.06);
-	}
-
-	.pathway-track-step:hover .pathway-track {
-		transform: translateY(-3px);
-		box-shadow: var(--shadow-card-hover);
-		border-color: var(--color-brand);
-	}
-
-	.pathway-track__head {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: var(--spacing-3);
-	}
-
-	.pathway-track__ects {
-		padding: 0.25rem 0.7rem;
-		border-radius: var(--radius-full);
-		background: var(--surface-mist);
-		border: 1px solid var(--surface-mist-border);
-		color: var(--color-brand);
-		font-weight: 600;
-	}
-
-	.pathway-track__dur {
-		color: var(--color-muted);
-		font-weight: 600;
-	}
-
-	.pathway-track__title {
-		margin: 0;
-		color: var(--color-text);
-		transition: color 220ms ease;
-	}
-
-	.pathway-track-step:hover .pathway-track__title {
-		color: var(--color-brand);
-	}
-
-	.pathway-track__desc {
-		margin: 0;
-		font-size: var(--font-size-sm);
-		line-height: var(--leading-relaxed);
-		color: var(--color-text-secondary);
-	}
-
-	@media (max-width: 960px) {
-		.pathway-panel {
-			grid-template-columns: minmax(0, 1fr);
-		}
-	}
-
-	@media (max-width: 560px) {
-		.pathway-track-step {
-			grid-template-columns: 2.35rem minmax(0, 1fr);
-			gap: var(--spacing-3);
-		}
-
-		.pathway-track-step__node {
-			width: 2.35rem;
-			height: 2.35rem;
-		}
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.pathway-track-step__node,
-		.pathway-track,
-		.pathway-track__title {
-			transition: none;
-		}
-
-		.pathway-track-step:hover .pathway-track-step__node,
-		.pathway-track-step:hover .pathway-track {
-			transform: none;
-		}
 	}
 </style>

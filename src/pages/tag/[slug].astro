@@ -71,8 +71,8 @@ const filteredPosts = posts.map((post) => ({
 		ui.posts.tagDescriptionFallback(term.label, siteTitle)}
 >
 	<header class="band intro">
-		<div class="frame archive-intro">
-			<div class="archive-intro__text">
+		<div class="frame tw-flex tw-flex-wrap tw-items-end [align-items:last_baseline] tw-justify-between tw-gap-x-[var(--spacing-10)] tw-gap-y-[var(--spacing-5)]">
+			<div class="tw-min-w-0">
 				<Breadcrumbs
 					items={[
 						{ label: ui.nav.home, href: "/" },
@@ -80,14 +80,14 @@ const filteredPosts = posts.map((post) => ({
 						{ label: ui.posts.tagLabel },
 					]}
 					tone="light"
-					class="archive-breadcrumbs"
+					class="tw-mb-[var(--spacing-4)]"
 				/>
 				<p class="eyebrow">{ui.posts.tagLabel}</p>
 				<h1 class="intro__title">{term.label}</h1>
 				<p class="intro__lead">
 					{term.description || ui.posts.tagLeadFallback(term.label)}
 				</p>
-				<p class="archive-count">
+				<p class="tw-mt-[var(--spacing-3)] tw-font-mono tw-text-[length:var(--font-size-label)] tw-tracking-[0.06em] tw-uppercase tw-text-muted tw-tabular-nums">
 					{ui.posts.articlesShown(filteredPosts.length)}
 				</p>
 			</div>
@@ -153,32 +153,3 @@ const filteredPosts = posts.map((post) => ({
 		</div>
 	</section>
 </Base>
-
-<style>
-	.archive-intro {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: flex-end;
-		align-items: last baseline;
-		justify-content: space-between;
-		gap: var(--spacing-5) var(--spacing-10);
-	}
-
-	.archive-intro__text {
-		min-width: 0;
-	}
-
-	.archive-breadcrumbs {
-		margin-bottom: var(--spacing-4);
-	}
-
-	.archive-count {
-		margin-top: var(--spacing-3);
-		font-family: var(--font-mono);
-		font-size: var(--font-size-label);
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
-		color: var(--color-muted);
-		font-variant-numeric: tabular-nums;
-	}
-</style>

@@ -58,12 +58,18 @@ const groupedPartners = GROUPED_CATEGORIES.map((category) => ({
 	...category,
 	items: partners.filter((p) => p.data.partner_type === category.type),
 })).filter((group) => group.items.length > 0);
+const isGroupedMode = mode === "grouped";
+const sectionSurfaceClass =
+	surface === "grey"
+		? "mtc-section--grey"
+		: surface === "mist"
+			? "mtc-section--mist"
+			: "";
 ---
 
-<Band id="kemitraan" surface={surface} labelledBy="partners-heading" class="partners-band">
-	{
-		mode === "grouped" ? (
-			<>
+{
+	isGroupedMode ? (
+		<Band id="kemitraan" surface={surface} labelledBy="partners-heading" class="tw-overflow-x-clip">
 				<SectionHeader
 					kicker={block.eyebrow}
 					title={block.heading}
@@ -84,31 +90,37 @@ const groupedPartners = GROUPED_CATEGORIES.map((category) => ({
 				</SectionHeader>
 
 				{groupedPartners.length > 0 ? (
-					<div class="partner-groups">
+					<div class="tw-grid tw-gap-[var(--spacing-10)]">
 						{groupedPartners.map((group) => (
 							<section
-								class="partner-group"
+								class="tw-grid tw-gap-[var(--spacing-5)] tw-border-0 tw-border-t tw-border-solid tw-border-border tw-pt-[var(--spacing-6)] first:tw-border-t-0 first:tw-pt-0"
 								aria-labelledby={`partner-group-${group.type}`}
 							>
-								<div class="partner-group__head" data-reveal>
+								<div
+									class="tw-flex tw-flex-wrap tw-items-baseline tw-gap-[var(--spacing-3)]"
+									data-reveal
+								>
 									<h3
 										id={`partner-group-${group.type}`}
-										class="mtc-heading mtc-h3 partner-group__title"
+										class="mtc-heading mtc-h3 tw-m-0 tw-text-ink"
 									>
 										{group.title}
 									</h3>
-									<span class="partner-group__count">
+									<span class="tw-ms-auto tw-text-[length:var(--font-size-xs)] tw-font-medium tw-tabular-nums tw-text-muted">
 										{ui.partners.countLabel(group.items.length)}
 									</span>
 								</div>
 
 								{group.type === "industry" ? (
-									<ul class="mtc-grid-4 industry-group-grid">
+									<ul class="mtc-grid-4 tw-m-0 tw-list-none tw-p-0">
 										{group.items.map((partner) => (
-											<li class="industry-group-card" data-reveal>
+											<li
+												class="tw-grid tw-content-between tw-gap-[var(--spacing-3)] tw-rounded-xl tw-border tw-border-solid tw-border-border tw-bg-surface tw-p-[var(--spacing-4)] tw-shadow-card tw-transition-[transform,box-shadow,border-color] tw-duration-[220ms] tw-ease-out hover:tw--translate-y-[0.125rem] hover:tw-border-surface-mist-border hover:tw-shadow-card-hover motion-reduce:tw-transition-none motion-reduce:hover:tw-transform-none"
+												data-reveal
+											>
 												{partner.data.logo ? (
 													<div
-														class="industry-group-card__logo"
+														class="industry-group-card__logo tw-flex tw-h-[3.75rem] tw-items-center tw-justify-center tw-rounded-lg tw-border tw-border-solid tw-border-border-subtle tw-bg-logo-plate tw-px-[var(--spacing-3)] tw-py-[var(--spacing-2)]"
 														{...partner.edit.logo}
 													>
 														<Image
@@ -117,21 +129,21 @@ const groupedPartners = GROUPED_CATEGORIES.map((category) => ({
 														/>
 													</div>
 												) : (
-													<div class="industry-group-card__logo industry-group-card__logo--empty">
+													<div class="tw-flex tw-h-[3.75rem] tw-items-center tw-justify-center tw-rounded-lg tw-border tw-border-solid tw-border-border-subtle tw-bg-surface-mist tw-px-[var(--spacing-3)] tw-py-[var(--spacing-2)]">
 														<span class="mtc-mono">
 															{partner.data.name.slice(0, 3)}
 														</span>
 													</div>
 												)}
-												<div class="industry-group-card__meta">
+												<div class="tw-grid tw-gap-[0.2rem]">
 													<span
-														class="industry-group-card__name"
+														class="tw-text-[length:var(--font-size-sm)] tw-font-semibold tw-text-ink"
 														{...partner.edit.name}
 													>
 														{partner.data.name}
 													</span>
 													{partner.data.country && (
-														<span class="mtc-mono industry-group-card__country">
+														<span class="mtc-mono tw-text-[0.68rem] tw-text-muted">
 															{partner.data.country}
 														</span>
 													)}
@@ -140,13 +152,16 @@ const groupedPartners = GROUPED_CATEGORIES.map((category) => ({
 										))}
 									</ul>
 								) : (
-									<div class="mtc-grid-2 partners-grid">
+									<div class="mtc-grid-2">
 										{group.items.map((partner) => (
-											<article class="partner-card" data-reveal>
-												<div class="partner-card__head">
+											<article
+												class="partner-card tw-group tw-relative tw-grid tw-content-start tw-gap-[var(--spacing-3)] tw-overflow-hidden tw-rounded-xl tw-border tw-border-solid tw-border-border tw-bg-surface tw-p-[var(--spacing-6)] tw-shadow-card tw-transition-[transform,box-shadow,border-color] tw-duration-[240ms] tw-ease-out hover:tw--translate-y-0.5 hover:tw-border-surface-mist-border hover:tw-shadow-card-hover motion-reduce:tw-transition-none motion-reduce:hover:tw-transform-none"
+												data-reveal
+											>
+												<div class="tw-relative tw-z-[1] tw-grid tw-justify-items-start tw-gap-[var(--spacing-3)]">
 													{partner.data.logo ? (
 														<div
-															class="partner-card__logo"
+															class="partner-card__logo tw-flex tw-h-[3.5rem] tw-w-[6rem] tw-shrink-0 tw-items-center tw-justify-center tw-overflow-hidden tw-rounded-lg tw-border tw-border-solid tw-border-border tw-bg-logo-plate tw-px-[0.75rem] tw-py-[0.45rem] tw-transition-colors tw-duration-[220ms] tw-ease-out group-hover:tw-border-surface-mist-border motion-reduce:tw-transition-none"
 															{...partner.edit.logo}
 														>
 															<Image
@@ -155,20 +170,20 @@ const groupedPartners = GROUPED_CATEGORIES.map((category) => ({
 															/>
 														</div>
 													) : (
-														<div class="partner-card__logo partner-card__logo--empty">
+														<div class="tw-flex tw-h-[3.5rem] tw-w-[6rem] tw-shrink-0 tw-items-center tw-justify-center tw-overflow-hidden tw-rounded-lg tw-border tw-border-solid tw-border-border tw-bg-surface-mist tw-px-[0.75rem] tw-py-[0.45rem] tw-text-brand tw-transition-colors tw-duration-[220ms] tw-ease-out group-hover:tw-border-surface-mist-border motion-reduce:tw-transition-none">
 															<span class="mtc-mono">
 																{partner.data.name.slice(0, 3)}
 															</span>
 														</div>
 													)}
-													<p class="partner-card__meta">
-														<span class="partner-card__type">
+													<p class="tw-relative tw-z-[1] tw-m-0 tw-flex tw-flex-wrap tw-items-center tw-gap-x-[0.4rem] tw-gap-y-[0.15rem] tw-text-[length:var(--font-size-xs)] tw-leading-[1.4]">
+														<span class="tw-font-semibold tw-uppercase tw-tracking-[0.04em] tw-text-brand">
 															{PARTNER_TYPE_LABELS[partner.data.partner_type]}
 														</span>
 														{partner.data.country && (
 															<>
-																<span class="partner-card__meta-sep" aria-hidden="true">·</span>
-																<span class="partner-card__country">
+																<span class="tw-text-border-strong" aria-hidden="true">·</span>
+																<span class="tw-font-medium tw-text-muted">
 																	{partner.data.country}
 																</span>
 															</>
@@ -177,7 +192,7 @@ const groupedPartners = GROUPED_CATEGORIES.map((category) => ({
 												</div>
 
 												<h4
-													class="mtc-heading mtc-h3 partner-card__name"
+													class="mtc-heading mtc-h3 tw-relative tw-z-[1] tw-m-0 tw-text-[length:var(--font-size-lg)] tw-text-ink tw-transition-colors tw-duration-[220ms] tw-ease-out group-hover:tw-text-brand motion-reduce:tw-transition-none"
 													{...partner.edit.name}
 												>
 													{partner.data.website_url ? (
@@ -185,11 +200,11 @@ const groupedPartners = GROUPED_CATEGORIES.map((category) => ({
 															href={partner.data.website_url}
 															target="_blank"
 															rel="noopener noreferrer"
-															class="partner-card__link"
+															class="tw-inline-flex tw-items-center tw-gap-[0.35rem] tw-text-inherit tw-no-underline hover:tw-text-brand"
 														>
 															<span>{partner.data.name}</span>
 															<svg
-																class="partner-card__ext"
+																class="tw-h-[0.95rem] tw-w-[0.95rem] tw-shrink-0 tw-text-muted tw-transition-[transform,color] tw-duration-200 tw-ease-out group-hover:tw-translate-x-[0.125rem] group-hover:tw--translate-y-[0.125rem] group-hover:tw-text-brand motion-reduce:tw-transition-none motion-reduce:group-hover:tw-transform-none"
 																viewBox="0 0 24 24"
 																fill="none"
 																stroke="currentColor"
@@ -209,7 +224,7 @@ const groupedPartners = GROUPED_CATEGORIES.map((category) => ({
 
 												{partner.data.summary && (
 													<p
-														class="partner-card__summary"
+														class="tw-relative tw-z-[1] tw-m-0 tw-text-[length:var(--font-size-sm)] tw-leading-[var(--leading-relaxed)] tw-text-ink-secondary"
 														{...partner.edit.summary}
 													>
 														{partner.data.summary}
@@ -223,17 +238,22 @@ const groupedPartners = GROUPED_CATEGORIES.map((category) => ({
 						))}
 					</div>
 				) : (
-					<div class="mtc-card partner-empty">
-						<p class="partner-card__summary">
+					<div class="mtc-card tw-rounded-xl tw-p-[var(--spacing-6)]">
+						<p class="tw-m-0 tw-text-[length:var(--font-size-sm)] tw-leading-[var(--leading-relaxed)] tw-text-ink-secondary">
 							{ui.partners.empty}
 						</p>
 					</div>
 				)}
-			</>
-		) : (
-			<>
-				<div class="partners-split">
-					<div class="partners-intro" data-reveal>
+		</Band>
+	) : (
+		<section
+			id="kemitraan"
+			aria-labelledby="partners-heading"
+			class:list={["mtc-section", sectionSurfaceClass, "tw-overflow-x-clip"]}
+		>
+			<div class="mtc-wrap">
+				<div class="tw-grid tw-grid-cols-1 tw-items-start tw-gap-[clamp(2rem,4vw,4rem)] min-[60rem]:tw-grid-cols-[minmax(0,0.9fr)_minmax(0,1.35fr)]">
+					<div class="tw-grid tw-gap-[var(--spacing-4)]" data-reveal>
 						{block.eyebrow && <p class="mtc-kicker">{block.eyebrow}</p>}
 						<h2 id="partners-heading" class="mtc-heading mtc-h2">
 							{block.heading}
@@ -241,7 +261,7 @@ const groupedPartners = GROUPED_CATEGORIES.map((category) => ({
 						{block.intro && <p class="mtc-lead">{block.intro}</p>}
 						{
 							block.buttons && block.buttons.length > 0 && (
-								<div class="partners-intro__action">
+								<div class="tw-pt-[var(--spacing-2)]">
 									<ButtonGroup
 										buttons={block.buttons}
 										registrationUrl={siteConfig?.registrationUrl}
@@ -253,36 +273,42 @@ const groupedPartners = GROUPED_CATEGORIES.map((category) => ({
 						}
 					</div>
 
-					<div class="partners-main">
+					<div>
 						{
 							primaryPartners.length > 0 ? (
-								<div class="mtc-grid-2 partners-grid">
+								<div class="mtc-grid-2">
 									{primaryPartners.map((partner) => {
 										const typeLabel =
 											PARTNER_TYPE_LABELS[partner.data.partner_type] ?? ui.partners.partnerFallback;
 										return (
-											<article class="partner-card" data-reveal>
-												<div class="partner-card__head">
+											<article
+												class="partner-card tw-group tw-relative tw-grid tw-content-start tw-gap-[var(--spacing-3)] tw-overflow-hidden tw-rounded-xl tw-border tw-border-solid tw-border-border tw-bg-surface tw-p-[var(--spacing-6)] tw-shadow-card tw-transition-[transform,box-shadow,border-color] tw-duration-[240ms] tw-ease-out hover:tw--translate-y-0.5 hover:tw-border-surface-mist-border hover:tw-shadow-card-hover motion-reduce:tw-transition-none motion-reduce:hover:tw-transform-none"
+												data-reveal
+											>
+												<div class="tw-relative tw-z-[1] tw-grid tw-justify-items-start tw-gap-[var(--spacing-3)]">
 													{partner.data.logo ? (
-														<div class="partner-card__logo" {...partner.edit.logo}>
+														<div
+															class="partner-card__logo tw-flex tw-h-[3.5rem] tw-w-[6rem] tw-shrink-0 tw-items-center tw-justify-center tw-overflow-hidden tw-rounded-lg tw-border tw-border-solid tw-border-border tw-bg-logo-plate tw-px-[0.75rem] tw-py-[0.45rem] tw-transition-colors tw-duration-[220ms] tw-ease-out group-hover:tw-border-surface-mist-border motion-reduce:tw-transition-none"
+															{...partner.edit.logo}
+														>
 															<Image
 																image={partner.data.logo}
 																sizes="120px"
 															/>
 														</div>
 													) : (
-														<div class="partner-card__logo partner-card__logo--empty">
+														<div class="tw-flex tw-h-[3.5rem] tw-w-[6rem] tw-shrink-0 tw-items-center tw-justify-center tw-overflow-hidden tw-rounded-lg tw-border tw-border-solid tw-border-border tw-bg-surface-mist tw-px-[0.75rem] tw-py-[0.45rem] tw-text-brand tw-transition-colors tw-duration-[220ms] tw-ease-out group-hover:tw-border-surface-mist-border motion-reduce:tw-transition-none">
 															<span class="mtc-mono">{partner.data.name.slice(0, 3)}</span>
 														</div>
 													)}
-													<p class="partner-card__meta">
-														<span class="partner-card__type">
+													<p class="tw-relative tw-z-[1] tw-m-0 tw-flex tw-flex-wrap tw-items-center tw-gap-x-[0.4rem] tw-gap-y-[0.15rem] tw-text-[length:var(--font-size-xs)] tw-leading-[1.4]">
+														<span class="tw-font-semibold tw-uppercase tw-tracking-[0.04em] tw-text-brand">
 															{typeLabel}
 														</span>
 														{partner.data.country && (
 															<>
-																<span class="partner-card__meta-sep" aria-hidden="true">·</span>
-																<span class="partner-card__country">
+																<span class="tw-text-border-strong" aria-hidden="true">·</span>
+																<span class="tw-font-medium tw-text-muted">
 																	{partner.data.country}
 																</span>
 															</>
@@ -291,7 +317,7 @@ const groupedPartners = GROUPED_CATEGORIES.map((category) => ({
 												</div>
 
 												<h3
-													class="mtc-heading mtc-h3 partner-card__name"
+													class="mtc-heading mtc-h3 tw-relative tw-z-[1] tw-m-0 tw-text-[length:var(--font-size-lg)] tw-text-ink tw-transition-colors tw-duration-[220ms] tw-ease-out group-hover:tw-text-brand motion-reduce:tw-transition-none"
 													{...partner.edit.name}
 												>
 													{partner.data.website_url ? (
@@ -299,11 +325,11 @@ const groupedPartners = GROUPED_CATEGORIES.map((category) => ({
 															href={partner.data.website_url}
 															target="_blank"
 															rel="noopener noreferrer"
-															class="partner-card__link"
+															class="tw-inline-flex tw-items-center tw-gap-[0.35rem] tw-text-inherit tw-no-underline hover:tw-text-brand"
 														>
 															<span>{partner.data.name}</span>
 															<svg
-																class="partner-card__ext"
+																class="tw-h-[0.95rem] tw-w-[0.95rem] tw-shrink-0 tw-text-muted tw-transition-[transform,color] tw-duration-200 tw-ease-out group-hover:tw-translate-x-[0.125rem] group-hover:tw--translate-y-[0.125rem] group-hover:tw-text-brand motion-reduce:tw-transition-none motion-reduce:group-hover:tw-transform-none"
 																viewBox="0 0 24 24"
 																fill="none"
 																stroke="currentColor"
@@ -322,7 +348,10 @@ const groupedPartners = GROUPED_CATEGORIES.map((category) => ({
 												</h3>
 
 												{partner.data.summary && (
-													<p class="partner-card__summary" {...partner.edit.summary}>
+													<p
+														class="tw-relative tw-z-[1] tw-m-0 tw-text-[length:var(--font-size-sm)] tw-leading-[var(--leading-relaxed)] tw-text-ink-secondary"
+														{...partner.edit.summary}
+													>
 														{partner.data.summary}
 													</p>
 												)}
@@ -331,8 +360,8 @@ const groupedPartners = GROUPED_CATEGORIES.map((category) => ({
 									})}
 								</div>
 							) : (
-								<div class="mtc-card partner-empty">
-									<p class="partner-card__summary">
+								<div class="mtc-card tw-rounded-xl tw-p-[var(--spacing-6)]">
+									<p class="tw-m-0 tw-text-[length:var(--font-size-sm)] tw-leading-[var(--leading-relaxed)] tw-text-ink-secondary">
 										{ui.partners.empty}
 									</p>
 								</div>
@@ -343,216 +372,94 @@ const groupedPartners = GROUPED_CATEGORIES.map((category) => ({
 
 				{
 					industryPartners.length > 0 && (
-						<div
-							class="industry-strip"
-							aria-label={ui.partners.industryAriaLabel}
-							data-reveal
-							style={`--marquee-duration: ${marqueeDurationSeconds}s;`}
-						>
-							<p class="mtc-mono industry-strip__label">
+						<div class="tw-mt-[clamp(2.5rem,4vw,3.5rem)] tw-border-0 tw-border-t tw-border-solid tw-border-border tw-pt-[var(--spacing-8)]">
+							<p class="mtc-mono tw-m-0">
 								{ui.partners.industryStripLabel}
 							</p>
-							<div class="industry-strip__viewport">
-								<div class="industry-strip__track">
-									<ul class="industry-strip__list">
-										{marqueeTrackItems.map(({ partner, cycleIdx }) => (
-											<li
-												class:list={[
-													"industry-strip__item",
-													cycleIdx > 0 && "industry-strip__item--repeat",
-												]}
-												aria-hidden={cycleIdx > 0 ? "true" : undefined}
-												{...(cycleIdx === 0 ? partner.edit.name : {})}
-											>
-												{partner.data.logo ? (
-													<div class="industry-strip__logo">
-														<Image
-															image={partner.data.logo}
-															alt={
-																cycleIdx === 0
-																	? partner.data.logo.alt || partner.data.name
-																	: ""
-															}
-															sizes="160px"
-														/>
-													</div>
-												) : (
-													<span class="industry-strip__text">{partner.data.name}</span>
-												)}
-											</li>
-										))}
-									</ul>
-									<ul
-										class="industry-strip__list industry-strip__list--clone"
-										aria-hidden="true"
-									>
-										{marqueeTrackItems.map(({ partner }) => (
-											<li class="industry-strip__item">
-												{partner.data.logo ? (
-													<div class="industry-strip__logo">
-														<Image
-															image={partner.data.logo}
-															alt=""
-															sizes="160px"
-														/>
-													</div>
-												) : (
-													<span class="industry-strip__text">{partner.data.name}</span>
-												)}
-											</li>
-										))}
-									</ul>
-								</div>
-							</div>
 						</div>
 					)
 				}
-			</>
-		)
-	}
-</Band>
+			</div>
+
+			{
+				industryPartners.length > 0 && (
+					<div
+						class="tw-mt-[var(--spacing-5)] tw-w-full"
+						aria-label={ui.partners.industryAriaLabel}
+						data-reveal
+						style={`--marquee-duration: ${marqueeDurationSeconds}s;`}
+					>
+						<div class="industry-strip__viewport">
+							<div class="industry-strip__track">
+								<ul class="industry-strip__list">
+									{marqueeTrackItems.map(({ partner, cycleIdx }) => (
+										<li
+											class:list={[
+												"tw-flex tw-min-h-[4.75rem] tw-flex-[0_0_clamp(10rem,15vw,12.5rem)] tw-items-center tw-justify-center tw-rounded-xl tw-border tw-border-solid tw-border-border tw-bg-logo-plate tw-px-[var(--spacing-4)] tw-py-[var(--spacing-3)] tw-shadow-card tw-transition-[border-color,box-shadow,transform] tw-duration-[220ms] tw-ease-out hover:tw--translate-y-[0.125rem] hover:tw-border-surface-mist-border hover:tw-shadow-card-hover motion-reduce:tw-transition-none motion-reduce:hover:tw-transform-none",
+												cycleIdx > 0 && "industry-strip__item--repeat",
+											]}
+											aria-hidden={cycleIdx > 0 ? "true" : undefined}
+											{...(cycleIdx === 0 ? partner.edit.name : {})}
+										>
+											{partner.data.logo ? (
+												<div class="industry-strip__logo tw-flex tw-h-[2.75rem] tw-w-full tw-items-center tw-justify-center">
+													<Image
+														image={partner.data.logo}
+														alt={
+															cycleIdx === 0
+																? partner.data.logo.alt || partner.data.name
+																: ""
+														}
+														sizes="160px"
+													/>
+												</div>
+											) : (
+												<span class="tw-text-center tw-text-[length:var(--font-size-xs)] tw-font-semibold tw-text-on-logo-plate">
+													{partner.data.name}
+												</span>
+											)}
+										</li>
+									))}
+								</ul>
+								<ul
+									class="industry-strip__list industry-strip__list--clone"
+									aria-hidden="true"
+								>
+									{marqueeTrackItems.map(({ partner }) => (
+										<li class="tw-flex tw-min-h-[4.75rem] tw-flex-[0_0_clamp(10rem,15vw,12.5rem)] tw-items-center tw-justify-center tw-rounded-xl tw-border tw-border-solid tw-border-border tw-bg-logo-plate tw-px-[var(--spacing-4)] tw-py-[var(--spacing-3)] tw-shadow-card tw-transition-[border-color,box-shadow,transform] tw-duration-[220ms] tw-ease-out hover:tw--translate-y-[0.125rem] hover:tw-border-surface-mist-border hover:tw-shadow-card-hover motion-reduce:tw-transition-none motion-reduce:hover:tw-transform-none">
+											{partner.data.logo ? (
+												<div class="industry-strip__logo tw-flex tw-h-[2.75rem] tw-w-full tw-items-center tw-justify-center">
+													<Image
+														image={partner.data.logo}
+														alt=""
+														sizes="160px"
+													/>
+												</div>
+											) : (
+												<span class="tw-text-center tw-text-[length:var(--font-size-xs)] tw-font-semibold tw-text-on-logo-plate">
+													{partner.data.name}
+												</span>
+											)}
+										</li>
+									))}
+								</ul>
+							</div>
+						</div>
+					</div>
+				)
+			}
+		</section>
+	)
+}
 
 <style>
-	:global(.partners-band) {
-		overflow-x: clip;
-	}
-
-	.partners-split {
-		display: grid;
-		grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.35fr);
-		align-items: start;
-		gap: clamp(2rem, 4vw, 4rem);
-	}
-
-	.partners-intro {
-		display: grid;
-		gap: var(--spacing-4);
-	}
-
-	.partners-intro__action {
-		padding-top: var(--spacing-2);
-	}
-
-	/* Grouped mode styles */
-	.partner-groups {
-		display: grid;
-		gap: var(--spacing-10);
-	}
-
-	.partner-group {
-		display: grid;
-		gap: var(--spacing-5);
-		padding-top: var(--spacing-6);
-		border-top: 1px solid var(--color-border);
-	}
-
-	.partner-group:first-child {
-		padding-top: 0;
-		border-top: 0;
-	}
-
-	.partner-group__head {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: baseline;
-		gap: var(--spacing-3);
-	}
-
-	.partner-group__title {
-		margin: 0;
-		color: var(--color-text);
-	}
-
-	.partner-group__count {
-		margin-inline-start: auto;
-		font-size: var(--font-size-xs);
-		font-weight: 500;
-		font-variant-numeric: tabular-nums;
-		color: var(--color-muted);
-	}
-
-	.industry-group-grid {
-		list-style: none;
-		margin: 0;
-		padding: 0;
-	}
-
-	.industry-group-card {
-		display: grid;
-		align-content: space-between;
-		gap: var(--spacing-3);
-		padding: var(--spacing-4);
-		border-radius: var(--radius-xl);
-		background: var(--color-surface);
-		border: 1px solid var(--color-border);
-		box-shadow: var(--shadow-card);
-		transition:
-			transform 220ms ease,
-			box-shadow 220ms ease,
-			border-color 220ms ease;
-	}
-
-	.industry-group-card:hover {
-		transform: translateY(-2px);
-		box-shadow: var(--shadow-card-hover);
-		border-color: var(--surface-mist-border);
-	}
-
-	.industry-group-card__logo {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		height: 3.75rem;
-		padding: var(--spacing-2) var(--spacing-3);
-		background: var(--surface-logo-plate);
-		border: 1px solid var(--color-border-subtle);
-		border-radius: var(--radius-lg);
-	}
-
+	/* ::before gradient wash, EmDash <Image /> contain sizing & infinite logo marquee */
 	.industry-group-card__logo :global(img) {
 		width: auto;
 		height: 100%;
 		max-width: 100%;
 		max-height: 2.75rem;
 		object-fit: contain;
-	}
-
-	.industry-group-card__logo--empty {
-		background: var(--surface-mist);
-	}
-
-	.industry-group-card__meta {
-		display: grid;
-		gap: 0.2rem;
-	}
-
-	.industry-group-card__name {
-		font-size: var(--font-size-sm);
-		font-weight: 600;
-		color: var(--color-text);
-	}
-
-	.industry-group-card__country {
-		font-size: 0.68rem;
-		color: var(--color-muted);
-	}
-
-	/* Primary Partner Cards (21st.dev Logo Cloud / Hairline Cards) */
-	.partner-card {
-		position: relative;
-		overflow: hidden;
-		display: grid;
-		align-content: start;
-		gap: var(--spacing-3);
-		padding: var(--spacing-6);
-		border-radius: var(--radius-xl);
-		background: var(--color-surface);
-		border: 1px solid var(--color-border);
-		box-shadow: var(--shadow-card);
-		transition:
-			transform 240ms ease,
-			box-shadow 240ms ease,
-			border-color 240ms ease;
 	}
 
 	.partner-card::before {
@@ -565,41 +472,8 @@ const groupedPartners = GROUPED_CATEGORIES.map((category) => ({
 		transition: opacity 240ms ease;
 	}
 
-	.partner-card:hover {
-		transform: translateY(-3px);
-		box-shadow: var(--shadow-card-hover);
-		border-color: var(--surface-mist-border);
-	}
-
 	.partner-card:hover::before {
 		opacity: 1;
-	}
-
-	.partner-card__head {
-		position: relative;
-		z-index: 1;
-		display: grid;
-		justify-items: start;
-		gap: var(--spacing-3);
-	}
-
-	.partner-card__logo {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		width: 6rem;
-		height: 3.5rem;
-		padding: 0.45rem 0.75rem;
-		background: var(--surface-logo-plate);
-		border: 1px solid var(--color-border);
-		border-radius: var(--radius-lg);
-		overflow: hidden;
-		flex-shrink: 0;
-		transition: border-color 220ms ease;
-	}
-
-	.partner-card:hover .partner-card__logo {
-		border-color: var(--surface-mist-border);
 	}
 
 	.partner-card__logo :global(img) {
@@ -610,123 +484,24 @@ const groupedPartners = GROUPED_CATEGORIES.map((category) => ({
 		object-fit: contain;
 	}
 
-	.partner-card__logo--empty {
-		background: var(--surface-mist);
-		color: var(--color-brand);
-	}
-
-	.partner-card__meta {
-		position: relative;
-		z-index: 1;
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		column-gap: 0.4rem;
-		row-gap: 0.15rem;
-		margin: 0;
-		font-size: var(--font-size-xs);
-		line-height: 1.4;
-	}
-
-	.partner-card__type {
-		color: var(--color-brand);
-		font-weight: 600;
-		letter-spacing: 0.04em;
-		text-transform: uppercase;
-	}
-
-	.partner-card__meta-sep {
-		color: var(--color-border-strong);
-	}
-
-	.partner-card__country {
-		color: var(--color-muted);
-		font-weight: 500;
-	}
-
-	.partner-card__name {
-		position: relative;
-		z-index: 1;
-		margin: 0;
-		font-size: var(--font-size-lg);
-		color: var(--color-text);
-		transition: color 220ms ease;
-	}
-
-	.partner-card:hover .partner-card__name {
-		color: var(--color-brand);
-	}
-
-	.partner-card__link {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.35rem;
-		color: inherit;
-		text-decoration: none;
-	}
-
-	.partner-card__link:hover {
-		color: var(--color-brand);
-	}
-
-	.partner-card__ext {
-		width: 0.95rem;
-		height: 0.95rem;
-		color: var(--color-muted);
-		flex-shrink: 0;
-		transition:
-			transform 200ms ease,
-			color 200ms ease;
-	}
-
-	.partner-card__link:hover .partner-card__ext,
-	.partner-card:hover .partner-card__ext {
-		color: var(--color-brand);
-		transform: translate(2px, -2px);
-	}
-
-	.partner-card__summary {
-		position: relative;
-		z-index: 1;
-		margin: 0;
-		font-size: var(--font-size-sm);
-		line-height: var(--leading-relaxed);
-		color: var(--color-text-secondary);
-	}
-
-	.partner-empty {
-		padding: var(--spacing-6);
-		border-radius: var(--radius-xl);
-	}
-
-	/* Industry Logo Marquee Strip */
-	.industry-strip {
-		margin-top: clamp(2.5rem, 4vw, 3.5rem);
-		padding-top: var(--spacing-8);
-		border-top: 1px solid var(--color-border);
-		display: grid;
-		gap: var(--spacing-5);
-		min-width: 0;
-	}
-
 	.industry-strip__viewport {
 		position: relative;
-		width: 100vw;
-		margin-inline: calc(50% - 50vw);
+		width: 100%;
+		max-width: 100%;
 		padding-block: var(--spacing-2);
 		overflow: hidden;
 		mask-image: linear-gradient(
 			to right,
 			transparent 0%,
-			#000 3%,
-			#000 97%,
+			#000 5%,
+			#000 95%,
 			transparent 100%
 		);
 		-webkit-mask-image: linear-gradient(
 			to right,
 			transparent 0%,
-			#000 3%,
-			#000 97%,
+			#000 5%,
+			#000 95%,
 			transparent 100%
 		);
 	}
@@ -762,37 +537,6 @@ const groupedPartners = GROUPED_CATEGORIES.map((category) => ({
 		list-style: none;
 	}
 
-	.industry-strip__item {
-		flex: 0 0 clamp(10rem, 15vw, 12.5rem);
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		min-height: 4.75rem;
-		padding: var(--spacing-3) var(--spacing-4);
-		background: var(--surface-logo-plate);
-		border: 1px solid var(--color-border);
-		border-radius: var(--radius-xl);
-		box-shadow: var(--shadow-card);
-		transition:
-			border-color 220ms ease,
-			box-shadow 220ms ease,
-			transform 220ms ease;
-	}
-
-	.industry-strip__item:hover {
-		border-color: var(--surface-mist-border);
-		box-shadow: var(--shadow-card-hover);
-		transform: translateY(-2px);
-	}
-
-	.industry-strip__logo {
-		width: 100%;
-		height: 2.75rem;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-	}
-
 	.industry-strip__logo :global(img) {
 		width: auto;
 		height: 100%;
@@ -801,29 +545,9 @@ const groupedPartners = GROUPED_CATEGORIES.map((category) => ({
 		object-fit: contain;
 	}
 
-	.industry-strip__text {
-		font-size: var(--font-size-xs);
-		font-weight: 600;
-		color: var(--on-logo-plate);
-		text-align: center;
-	}
-
 	@media (prefers-reduced-motion: reduce) {
-		.partner-card,
-		.partner-card::before,
-		.partner-card__logo,
-		.partner-card__name,
-		.partner-card__ext,
-		.industry-group-card,
-		.industry-strip__item {
+		.partner-card::before {
 			transition: none;
-		}
-
-		.partner-card:hover,
-		.partner-card:hover .partner-card__ext,
-		.industry-group-card:hover,
-		.industry-strip__item:hover {
-			transform: none;
 		}
 
 		.industry-strip__list--clone,
@@ -848,12 +572,6 @@ const groupedPartners = GROUPED_CATEGORIES.map((category) => ({
 		.industry-strip__list {
 			flex-wrap: wrap;
 			padding-inline-end: 0;
-		}
-	}
-
-	@media (max-width: 960px) {
-		.partners-split {
-			grid-template-columns: minmax(0, 1fr);
 		}
 	}
 </style>

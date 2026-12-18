@@ -35,7 +35,7 @@ Gunakan environment yang sama saat build dan start. Astro memilih adapter saat b
 
 Isi `S3_ENDPOINT`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`, `S3_BUCKET_NAME`, dan `S3_REGION` sesuai konfigurasi SILO. Gunakan bucket dan akses terpisah. Jika ada, `S3_BUCKET` didahulukan dari `S3_BUCKET_NAME`. Adapter EmDash 1.7.1 memakai path style secara langsung. Media dengan key ULID disimpan di `assets/YYYY/MM/DD/<key>` berdasarkan tanggal WITA. Database menyimpan key asli.
 
-Untuk [deploy melalui webhook](../README.md#deploy-with-podman-and-deployd), `podman.sh` mengekspor `APP_ENV` sesuai instance dan menggunakan `COMPOSE_ENV_FILE` untuk build dan runtime. File aplikasi berada di `/etc/deployd/mtc-emdash-<environment>.app.env`. Jangan simpan secret webhook di file ini. Deploy tidak menjalankan seed.
+Untuk [deploy melalui webhook](../README.md#deploy-with-podman-and-deployd), `podman.sh` mengekspor `APP_ENV` sesuai instance dan menggunakan `COMPOSE_ENV_FILE` untuk build dan runtime. File aplikasi berada di `/etc/mtc-deployd/mtc-emdash-<environment>.app.env`. Jangan simpan secret webhook di file ini. Deploy tidak menjalankan seed.
 
 Untuk Compose manual, `COMPOSE_ENV_FILE` lebih diprioritaskan daripada `MTC_RUNTIME_ENV_FILE`. Compose membaca argumen build dari shell atau `--env-file`. `MTC_RUNTIME_ENV_FILE` menentukan file untuk proses di dalam container. Berikan file yang sama ke keduanya. Hanya driver yang diteruskan sebagai argumen build storage.
 

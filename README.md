@@ -98,31 +98,32 @@ Set `APP_ENV=development`, `APP_ENV=staging`, or `APP_ENV=production` in the pro
 
 ## Deploy with Podman and deployd
 
-Use the shared `webhook-deploy/scripts/podman.sh` with Podman, `catatonit` (for `init: true`) and `podman-compose` 1.5 or newer. Both templates build, recreate and health-check only `web`. They disable the default Redis, API, worker and migration steps and leave unrelated dangling images alone.
+See the [VPS setup and GitHub webhook guide (Bahasa Indonesia)](docs/DEPLOY-VPS.md) for a fresh server, Cloudflare Tunnel, first deployment and troubleshooting.
+
+The [webhook receiver and installer](deploy/) live in this repository. Install Go 1.22+, Git, Podman, `catatonit` and `podman-compose` 1.5+ on the systemd host. The installer uses a dedicated `mtc-deployd` binary and systemd template. Each push builds and replaces only `web`, then waits for its health check.
 
 | Instance / Compose project | Branch | Site on host | Installer input |
 | --- | --- | --- | --- |
 | mtc-emdash-staging | staging | 127.0.0.1:4322 | [staging](deploy/staging.env.example) |
 | mtc-emdash-production | main | 127.0.0.1:4321 | [production](deploy/production.env.example) |
 
-1. Clone the matching branch into `/srv/<instance>` on the host. Use a clean checkout without a root `.env` because the shared script sources it and can override instance settings. For existing installations, preserve the Compose project name and volume.
-2. From the **webhook-deploy** checkout, install the desired instance with its existing Linux deploy user. For example, to prepare staging before accepting pushes, run
+1. Clone the matching branch into `/srv/<instance>` on the host. The script skips the checkout’s root `.env` and passes the external app file to Compose. For existing installations, preserve the Compose project name and volume.
+2. From the root of this checkout, install the receiver for the Linux user who owns the checkout and runs rootless Podman. Replace `deploy` with that username. For production use `--env production`.
 
    ```sh
-   sudo ./scripts/install.sh --no-start --instance mtc-emdash-staging \
-     --env-file /srv/mtc-emdash-staging/deploy/staging.env.example
+   sudo ./deploy/scripts/install.sh --user deploy --env staging --no-start
    ```
 
-3. Create `/etc/deployd/mtc-emdash-staging.app.env` from [.env.example](.env.example) owned by the deploy user with mode 600. Set the HTTPS site URL, stable encryption key, `STORAGE_DRIVER=s3` and [SILO settings](docs/ENVIRONMENT-AND-SEED.md#silo-dan-docker). Keep these separate from the generated `/etc/deployd/mtc-emdash-staging.env` containing the webhook secret. The template uses the app file for both Compose interpolation and runtime. Only the storage driver goes into the image build.
-4. Start the instance with `sudo systemctl enable --now deployd@mtc-emdash-staging`. Route the webhook hostname to the installer’s listen port and configure GitHub to send JSON push events to `/webhook` with the generated secret. Point the site tunnel to the site port in the table. For production substitute `mtc-emdash-production` and `production.env.example` throughout.
+3. Create `/etc/mtc-deployd/mtc-emdash-staging.app.env` from [.env.example](.env.example) owned by the deploy user with mode 600. Set the HTTPS site URL, stable encryption key, `STORAGE_DRIVER=s3` and [SILO settings](docs/ENVIRONMENT-AND-SEED.md#silo-dan-docker). Keep these separate from the generated `/etc/mtc-deployd/mtc-emdash-staging.env` containing the webhook secret. The script uses the app file for both Compose interpolation and runtime. Only the storage driver goes into the image build.
+4. Start the instance with `sudo systemctl enable --now mtc-deployd@mtc-emdash-staging`. Route the webhook hostname to the installer’s listen port and configure GitHub to send JSON push events to `/webhook` with the generated secret. Point the site tunnel to the site port in the table. For production substitute `mtc-emdash-production` and run the manual script with `production` on port 4321.
 5. For a first release without a push, run these commands from the staging checkout as the deploy user. Use the same provider as deployd.
 
    ```sh
-   export APP_ENV=staging MTC_PORT=4322
-   export COMPOSE_ENV_FILE=/etc/deployd/mtc-emdash-staging.app.env
-   podman compose --env-file "$COMPOSE_ENV_FILE" -p mtc-emdash-staging up -d --build web
+   /etc/mtc-deployd/scripts/podman.sh staging
    curl -fsS http://127.0.0.1:4322/_emdash/api/health
    ```
+
+After changing the receiver, unit or deploy script, run `sudo ./deploy/scripts/install.sh --binary-only` and restart the affected systemd instances. This preserves instance settings.
 
 For a new installation, restrict site access until the first admin account exists. To import the bundled content and media, follow the [one-time seed instructions](docs/ENVIRONMENT-AND-SEED.md#menjalankan-seed-di-volume-docker) with the same project name and app file. Complete setup at `/_emdash/admin` and verify a CMS page and an image before opening public access.
 

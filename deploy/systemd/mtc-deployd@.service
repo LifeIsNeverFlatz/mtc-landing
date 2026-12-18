@@ -1,0 +1,39 @@
+# Template systemd unit untuk menjalankan banyak instance deployd di 1 server.
+#
+# Cara pakai:
+#   1. Salin file ini ke /etc/systemd/system/mtc-deployd@.service
+#   2. Buat file env di luar checkout, misal: /etc/mtc-deployd/mtc-emdash-production.env (chmod 600)
+#   3. Aktifkan service:
+#        sudo systemctl daemon-reload
+#        sudo systemctl enable --now mtc-deployd@mtc-emdash-production
+#   4. Lihat log live:
+#        journalctl -u mtc-deployd@mtc-emdash-production -f
+
+[Unit]
+Description=deployd GitHub webhook receiver (%i)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Ganti dengan user dedicated yang punya akses ke checkout & Podman/Docker proyek.
+User=deploy
+Group=deploy
+EnvironmentFile=/etc/mtc-deployd/%i.env
+ExecStart=/usr/local/bin/mtc-deployd
+
+Restart=on-failure
+RestartSec=5s
+
+# Beri ruang sedikit lebih panjang dari DEPLOY_SHUTDOWN_GRACE (default 2m)
+# agar deploy yang sedang berjalan selesai bersih saat restart/upgrade deployd.
+# KillMode=process agar restart deployd tidak ikut mematikan container rootless Podman.
+# NoNewPrivileges=false diperlukan agar rootless Podman dapat menjalankan setuid newuidmap/newgidmap.
+TimeoutStopSec=150s
+KillMode=process
+
+NoNewPrivileges=false
+PrivateTmp=false
+
+[Install]
+WantedBy=multi-user.target

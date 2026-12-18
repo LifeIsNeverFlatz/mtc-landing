@@ -89,7 +89,7 @@ export const DEFAULT_SITE_CONFIG_DATA: SiteConfigData = {
 		{
 			value: "120+",
 			label: "Alumni Terlatih",
-			footnote: "Terserap di hotel, resort & spa internasional",
+			footnote: "Terserap di hotel bintang 5 internasional",
 		},
 		{
 			value: "3 Bln",

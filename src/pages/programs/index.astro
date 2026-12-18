@@ -71,12 +71,6 @@ const pathwayBlock =
 		? pathwaySection
 		: null;
 
-const ctaSection =
-	programsPageSections.find((s) => s._type === "cta_banner") ??
-	homeSections.find((s) => s._type === "cta_banner");
-const ctaBlock =
-	ctaSection && ctaSection._type === "cta_banner" ? ctaSection : null;
-
 const homeHeroSection = homeSections.find((s) => s._type === "hero_banner");
 const homeHeroImage =
 	homeHeroSection && homeHeroSection._type === "hero_banner"
@@ -111,7 +105,6 @@ const pageDescription =
 		headerBlock={headerBlock}
 		programShowcaseBlock={programShowcaseBlock}
 		pathwayBlock={pathwayBlock}
-		ctaBlock={ctaBlock}
 		bannerImage={bannerImage}
 	/>
 </Base>

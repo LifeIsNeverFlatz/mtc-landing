@@ -2578,7 +2578,7 @@
             {
               "value": "120+",
               "label": "Alumni Terlatih",
-              "footnote": "Terserap di hotel, resort & spa internasional"
+              "footnote": "Terserap di hotel bintang 5 internasional"
             },
             {
               "value": "3 Bln",
@@ -2608,7 +2608,7 @@
         "data": {
           "title": "Food & Beverage Production (COOKERY)",
           "eyebrow": "Program 01 • Tata Boga & Dapur",
-          "short_description": "Ubah bahan mentah menjadi mahakarya kuliner berstandar dapur profesional global melalui praktik tata boga yang terstruktur.",
+          "short_description": "Ubah bahan mentah menjadi mahakarya kuliner dengan standar dapur profesional global.",
           "description": [
             {
               "_type": "block",
@@ -2645,7 +2645,7 @@
           "duration": "3 Bulan Intensif",
           "learning_mode": "Praktik Dapur Profesional & Food Presentation",
           "certification": "Sertifikat Kompetensi LPK MTC Internasional",
-          "target_destinations": "Hotel Bintang 5, Fine Dining, Katering & Kapal Pesiar",
+          "target_destinations": "Hotel Bintang 5, Fine Dining, Katering & Restoran Internasional",
           "curriculum_highlights": [
             {
               "topic": "Basic Knife Skills & Cooking Methods",
@@ -2682,7 +2682,7 @@
               "summary": "Jenjang karir memimpin satu seksi dapur profesional."
             }
           ],
-          "career_summary": "Karir kuliner kamu dapat berkembang di hotel, restoran, kafe, katering profesional, kapal pesiar, hingga berbagai institusi kuliner internasional.",
+          "career_summary": "Karir kuliner kamu dapat berkembang di hotel bintang lima, restoran, kafe, katering profesional, hingga berbagai institusi kuliner internasional.",
           "requirements": [
             {
               "item": "Lulusan SMA/SMK/Sederajat dengan minat kuat di bidang kuliner"
@@ -2727,7 +2727,7 @@
         "data": {
           "title": "Food & Beverage Service (WAITING)",
           "eyebrow": "Program 02 • Layanan Restoran",
-          "short_description": "Bentuk kepribadian prima, penguasaan table service, serta keahlian penyajian makanan dan minuman berstandar restoran global.",
+          "short_description": "Jadi pelayan restoran dengan keahlian penyajian makanan & minuman profesional.",
           "description": [
             {
               "_type": "block",
@@ -2749,7 +2749,7 @@
                 {
                   "_type": "span",
                   "_key": "fb1s",
-                  "text": "Kami membekali kamu dengan pemahaman mendalam mengenai menu knowledge, table set-up, sequence of service, dan keterampilan komunikasi tamu sehingga kamu siap berkontribusi secara profesional di hotel, fine dining restaurant, kafe, hingga kapal pesiar."
+                  "text": "Kami membekali kamu dengan pemahaman mendalam mengenai menu knowledge, table set-up, sequence of service, dan keterampilan komunikasi tamu sehingga kamu siap berkontribusi secara profesional di hotel bintang lima, fine dining restaurant, dan kafe internasional."
                 }
               ]
             }
@@ -2764,7 +2764,7 @@
           "duration": "3 Bulan Intensif",
           "learning_mode": "Simulasi Restoran & Table Service Praktis",
           "certification": "Sertifikat Kompetensi LPK MTC Internasional",
-          "target_destinations": "Hotel Bintang 5, Fine Dining, Resort, Kapal Pesiar & Eropa",
+          "target_destinations": "Hotel Bintang 5, Fine Dining, Turki & Kampus Eropa",
           "curriculum_highlights": [
             {
               "topic": "Table Set-Up & Sequence of Service",
@@ -2786,7 +2786,7 @@
           "career_prospects": [
             {
               "role": "Waiter / Waitress",
-              "summary": "Layanan utama penyajian makanan dan minuman di restoran hotel & kapal pesiar."
+              "summary": "Layanan utama penyajian makanan dan minuman di restoran hotel bintang lima."
             },
             {
               "role": "Banquet Server",
@@ -2801,7 +2801,7 @@
               "summary": "Jenjang karir koordinasi tim pelayanan di outlet F&B."
             }
           ],
-          "career_summary": "Lulusan F&B Service dibutuhkan di seluruh lini industri hospitality—mulai dari hotel bintang lima, resort, restoran fine dining, kafe modern, hingga kapal pesiar internasional.",
+          "career_summary": "Lulusan F&B Service dibutuhkan di seluruh lini industri hospitality—mulai dari hotel bintang lima, restoran fine dining, hingga kafe modern bertaraf internasional.",
           "requirements": [
             {
               "item": "Lulusan SMA/SMK/Sederajat dengan penampilan rapi dan komunikatif"
@@ -2846,7 +2846,7 @@
         "data": {
           "title": "Housekeeping",
           "eyebrow": "Program 03 • Tata Graha",
-          "short_description": "Kuasai standar tata graha, estetika kamar, dan perawatan area publik untuk hotel bintang lima, resort mewah, villa, hingga kapal pesiar.",
+          "short_description": "Kuasai seni tata graha untuk memastikan kebersihan dan kenyamanan hotel bintang lima.",
           "description": [
             {
               "_type": "block",
@@ -2868,7 +2868,7 @@
                 {
                   "_type": "span",
                   "_key": "hk1s",
-                  "text": "Melalui kombinasi teori terstruktur dan praktik langsung di laboratorium kamar kampus, kamu dipersiapkan secara optimal untuk terjun ke dunia kerja profesional di hotel bintang lima, resort, villa, serviced apartment, maupun kapal pesiar internasional."
+                  "text": "Melalui kombinasi teori terstruktur dan praktik langsung di laboratorium kamar kampus, kamu dipersiapkan secara optimal untuk terjun ke dunia kerja profesional di jaringan hotel bintang lima internasional."
                 }
               ]
             }
@@ -2883,7 +2883,7 @@
           "duration": "3 Bulan Intensif",
           "learning_mode": "Praktik Laboratorium Kamar & Simulasi Hotel",
           "certification": "Sertifikat Kompetensi LPK MTC Internasional",
-          "target_destinations": "Hotel Bintang 5, Resort, Villa, Kapal Pesiar, Turki & Eropa",
+          "target_destinations": "Hotel Bintang 5, Turki, Montenegro & Kampus Eropa",
           "curriculum_highlights": [
             {
               "topic": "Room Making & Bed Styling",
@@ -2913,10 +2913,10 @@
             },
             {
               "role": "Housekeeping Supervisor / Assistant Manager",
-              "summary": "Jenjang karir pengawasan operasional tata graha di hotel & resort."
+              "summary": "Jenjang karir pengawasan operasional tata graha di hotel bintang lima."
             }
           ],
-          "career_summary": "Peluang karir terbuka luas di hotel bintang lima, resort, villa, apartemen servis, kapal pesiar internasional, hingga perusahaan layanan tata graha profesional.",
+          "career_summary": "Peluang karir terbuka luas di hotel bintang lima bertaraf internasional hingga perusahaan layanan tata graha profesional.",
           "requirements": [
             {
               "item": "Lulusan SMA/SMK/Sederajat atau berusia minimal 18 tahun"
@@ -3985,7 +3985,7 @@
               "_key": "home-hero",
               "eyebrow": "Kuliah Singkat, Cepat Kerja • Denpasar, Bali",
               "heading": "Gerbang Karir Global",
-              "heading_accent": "Perhotelan & Spa",
+              "heading_accent": "Perhotelan & Kuliner",
               "description": "MTC Internasional membentuk kamu menjadi tenaga profesional siap kerja melalui pelatihan vokasi praktik intensif, penguasaan bahasa asing, dan penempatan luar negeri yang resmi serta terverifikasi.",
               "hero_image": {
                 "$media": {
@@ -4001,7 +4001,7 @@
                 },
                 {
                   "value": "120+ Alumni",
-                  "label": "Terserap di hotel bintang 5 & spa internasional"
+                  "label": "Terserap di hotel bintang 5 internasional"
                 },
                 {
                   "value": "4 Negara",
@@ -4060,12 +4060,12 @@
                 {
                   "code": "02",
                   "title": "Mitra Industri Luas",
-                  "description": "Terhubung ke hotel bintang lima, kapal pesiar, dan kampus Eropa."
+                  "description": "Terhubung ke hotel bintang lima dan kampus Eropa."
                 },
                 {
                   "code": "03",
                   "title": "Penempatan Kerja",
-                  "description": "Jalur penempatan kerja resmi ke hotel bintang lima dan kapal pesiar internasional."
+                  "description": "Jalur penempatan kerja resmi ke hotel bintang lima internasional."
                 },
                 {
                   "code": "04",
@@ -4099,7 +4099,7 @@
               "_key": "home-programs",
               "eyebrow": "Program Kami",
               "heading": "Tiga Program Pelatihan Vokasi Siap Kerja",
-              "intro": "Dirancang dengan porsi praktik laboratorium intensif, pembiasaan bahasa asing, dan standar pelayanan hotel bintang lima maupun kapal pesiar.",
+              "intro": "Dirancang dengan porsi praktik laboratorium intensif, pembiasaan bahasa asing, dan standar pelayanan hotel bintang lima internasional.",
               "only_featured": true,
               "limit": 5,
               "buttons": [
@@ -4133,7 +4133,7 @@
                 {
                   "step_number": "03",
                   "title": "Global Industry Exposure",
-                  "description": "Magang industri & paparan karier ke hotel bintang lima, fine dining, serta jaringan kapal pesiar internasional."
+                  "description": "Magang industri & paparan karier ke grup hotel bintang lima dan jaringan hospitality Eropa."
                 }
               ],
               "image": {
@@ -4150,38 +4150,6 @@
                   "color": "brand",
                   "icon": "arrow",
                   "new_tab": false
-                }
-              ]
-            },
-            {
-              "_type": "stats_cta",
-              "_version": 1,
-              "_key": "home-stats",
-              "eyebrow": "Biarkan Data yang Berbicara",
-              "heading": "Standar Kualitas & Segitiga Pengaman Karir",
-              "use_global_stats": true
-            },
-            {
-              "_type": "cta_banner",
-              "_version": 1,
-              "_key": "home-cta",
-              "eyebrow": "Let's Get Started",
-              "heading": "Siap memulai langkah menuju karir global kamu?",
-              "lead": "Diskusikan pilihan program, jadwal gelombang terdekat, dan alur penempatan resmi bersama tim konsultan MTC Internasional.",
-              "buttons": [
-                {
-                  "label": "Daftar Online Sekarang",
-                  "to": "/contact-us",
-                  "color": "brand",
-                  "icon": "arrow",
-                  "new_tab": false
-                },
-                {
-                  "label": "Konsultasi WhatsApp",
-                  "to": "whatsapp",
-                  "color": "outline-light",
-                  "icon": "whatsapp",
-                  "new_tab": true
                 }
               ]
             },
@@ -4212,7 +4180,7 @@
               "_key": "home-testimonials",
               "eyebrow": "Cerita Alumni",
               "heading": "Mereka Telah Membuktikan",
-              "intro": "Kisah nyata para lulusan MTC Internasional yang menembus standar kerja hotel dan spa global.",
+              "intro": "Kisah nyata para lulusan MTC Internasional yang menembus standar kerja hotel bintang lima global.",
               "only_featured": false,
               "limit": 5
             },
@@ -4287,7 +4255,7 @@
                     {
                       "_type": "span",
                       "_key": "ab0s",
-                      "text": "Mitra Training Center (MTC) Internasional didukung oleh para instruktur terampil yang berpengalaman kerja di industri perhotelan dan spa dalam maupun luar negeri. Melalui kurikulum praktik intensif dan kemitraan internasional, peserta didik dibekali kompetensi siap pakai untuk bersaing di panggung global."
+                      "text": "Mitra Training Center (MTC) Internasional didukung oleh para instruktur terampil yang berpengalaman kerja di industri perhotelan dan kuliner dalam maupun luar negeri. Melalui kurikulum praktik intensif dan kemitraan internasional, peserta didik dibekali kompetensi siap pakai untuk bersaing di panggung global."
                     }
                   ]
                 }
@@ -4302,7 +4270,7 @@
                 {
                   "code": "02",
                   "title": "Mitra Industri Luas",
-                  "description": "Terhubung ke hotel bintang lima, kapal pesiar, dan kampus Eropa."
+                  "description": "Terhubung ke hotel bintang lima dan kampus Eropa."
                 },
                 {
                   "code": "03",
@@ -4323,14 +4291,14 @@
               "_key": "about-vm",
               "eyebrow": "Visi & Misi MTC Internasional",
               "vision_heading": "Visi",
-              "vision_text": "Menjadi Lembaga Pelatihan Kerja (LPK) profesional yang unggul dalam menyelenggarakan program belajar singkat untuk penempatan kerja cepat berstandar nasional dan internasional di industri perhotelan, kuliner, dan spa.",
+              "vision_text": "Menjadi Lembaga Pelatihan Kerja (LPK) profesional yang unggul dalam menyelenggarakan program belajar singkat untuk penempatan kerja cepat berstandar nasional dan internasional di industri perhotelan dan kuliner.",
               "mission_heading": "Misi",
               "mission_items": [
                 {
                   "text": "Turut membantu pemerintah menekan tingkat pengangguran dengan mencetak tenaga kerja vokasi yang kompeten dan siap pakai."
                 },
                 {
-                  "text": "Membentuk lulusan yang beriman, berkarakter kebangsaan, disiplin, dan berwawasan global sesuai standar pelayanan industri perhotelan dan spa internasional."
+                  "text": "Membentuk lulusan yang beriman, berkarakter kebangsaan, disiplin, dan berwawasan global sesuai standar pelayanan industri perhotelan dan kuliner internasional."
                 },
                 {
                   "text": "Menyelenggarakan sistem pendidikan dan pengajaran praktik yang efektif, terukur, serta terhubung langsung dengan mitra industri dan jalur penempatan resmi."
@@ -4371,30 +4339,6 @@
               "eyebrow": "Testimonial",
               "heading": "Mereka Telah Membuktikannya",
               "only_featured": false
-            },
-            {
-              "_type": "cta_banner",
-              "_version": 1,
-              "_key": "about-cta",
-              "eyebrow": "Let's Get Started",
-              "heading": "Kunjungi kampus kami atau konsultasi hari ini.",
-              "lead": "Tim konsultan MTC siap mendampingi kamu dan orang tua memahami alur belajar hingga penempatan kerja resmi.",
-              "buttons": [
-                {
-                  "label": "Hubungi Kami",
-                  "to": "/contact-us",
-                  "color": "brand",
-                  "icon": "arrow",
-                  "new_tab": false
-                },
-                {
-                  "label": "Konsultasi WhatsApp",
-                  "to": "whatsapp",
-                  "color": "outline-light",
-                  "icon": "whatsapp",
-                  "new_tab": true
-                }
-              ]
             }
           ]
         }

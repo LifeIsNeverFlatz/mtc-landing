@@ -6,13 +6,11 @@ import {
 	getSiteSettingsWithCacheHint,
 } from "emdash";
 import { PortableText } from "emdash/ui";
-import CtaBanner from "@/components/shared/CtaBanner/index.astro";
 import EditorialPageHeader from "@/components/shared/EditorialPageHeader/index.astro";
 import Band from "@/components/ui/Band.astro";
 import SectionHeader from "@/components/ui/SectionHeader.astro";
 import Base from "@/layouts/Base.astro";
 import { localizePath, normalizeLocale } from "@/i18n/index";
-import { resolveSiteConfig } from "@/utils/site-config";
 import { resolveBlogSiteIdentity } from "@/utils/site-identity";
 import "@/styles/prose.css";
 
@@ -35,9 +33,8 @@ if (canonicalTarget) {
 	return Astro.redirect(localizePath(canonicalTarget, locale), 301);
 }
 
-const [pageResult, siteConfigResult, siteSettingsResult] = await Promise.all([
+const [pageResult, siteSettingsResult] = await Promise.all([
 	getEmDashEntry("pages", slug, { locale }),
-	getEmDashEntry("site_config", "main", { locale }),
 	getSiteSettingsWithCacheHint(),
 ]);
 
@@ -49,7 +46,6 @@ if (!page) {
 if (Astro.cache?.enabled) {
 	const cacheHints = [
 		pageResult.cacheHint,
-		siteConfigResult.cacheHint,
 		siteSettingsResult.cacheHint,
 	];
 	for (const hint of cacheHints) {
@@ -59,7 +55,6 @@ if (Astro.cache?.enabled) {
 	}
 }
 
-const siteConfig = resolveSiteConfig(siteConfigResult.entry?.data);
 const { siteTitle } = resolveBlogSiteIdentity(siteSettingsResult.data);
 const seo = getSeoMeta(page, {
 	siteTitle,
@@ -134,17 +129,6 @@ const hasContent = Boolean(page.data.content && page.data.content.length > 0);
 								<PortableText value={block.body} />
 							</div>
 						</Band>
-					);
-				}
-
-				if (block._type === "cta_banner") {
-					return (
-						<CtaBanner
-							block={block}
-							whatsappNumber={siteConfig.whatsappNumber}
-							whatsappMessage={siteConfig.whatsappDefaultMessage}
-							registrationUrl={siteConfig.registrationUrl}
-						/>
 					);
 				}
 

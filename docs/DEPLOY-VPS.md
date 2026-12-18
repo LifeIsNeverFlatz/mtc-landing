@@ -14,7 +14,7 @@ Panduan ini memakai Ubuntu Server 24.04 LTS, systemd, Podman rootless dan Cloudf
 | Unit | `mtc-deployd@mtc-emdash-staging` | `mtc-deployd@mtc-emdash-production` |
 | Template | [staging](../deploy/staging.env.example) | [production](../deploy/production.env.example) |
 
-Installer mencari port receiver kosong mulai 9080. Selalu gunakan nilai aktual `DEPLOY_LISTEN`. Situs dan receiver punya port berbeda. Semua port ini cukup di loopback.
+Template staging memakai `127.0.0.1:9081`. Pastikan port tersebut tersedia. Jika `DEPLOY_LISTEN` tidak diisi, installer mencari port kosong mulai 9080. Selalu gunakan nilai aktual `DEPLOY_LISTEN`. Situs dan receiver punya port berbeda. Semua port ini cukup di loopback.
 
 ## 1. Siapkan VPS
 
@@ -185,10 +185,10 @@ sudo grep '^DEPLOY_LISTEN=' /etc/mtc-deployd/mtc-emdash-staging.env
 sudo journalctl -u mtc-deployd@mtc-emdash-staging -n 30 --no-pager
 ```
 
-Jika listener tercatat `127.0.0.1:9080`, jalankan ini. Sesuaikan port bila berbeda.
+Jika listener tercatat `127.0.0.1:9081`, jalankan ini. Sesuaikan port bila berbeda.
 
 ```bash
-curl -fsS http://127.0.0.1:9080/healthz
+curl -fsS http://127.0.0.1:9081/healthz
 ```
 
 Respons `ok` menandakan receiver aktif. Endpoint kesehatan aplikasi tetap `/_emdash/api/health` di port situs.
@@ -205,7 +205,7 @@ Gunakan tunnel yang sudah berjalan di VPS bila tersedia. Untuk tunnel baru ikuti
 | Hostname publik | Origin HTTP di VPS |
 | --- | --- |
 | `staging.example.com` | `127.0.0.1:4322` |
-| `hooks-staging.example.com` | `127.0.0.1:9080` atau listener aktual |
+| `hooks-staging.example.com` | `127.0.0.1:9081` atau listener aktual |
 
 5. Buka `https://staging.example.com/_emdash/admin`, selesaikan setup admin pertama, lalu periksa halaman CMS dan gambar. Pertahankan pembatasan staging sesuai kebutuhan tim.
 6. Pastikan hostname webhook bisa dijangkau GitHub tanpa login interaktif, redirect, cache atau challenge browser. Receiver memvalidasi tanda tangan setiap POST. Jangan terapkan pengecualian webhook ke hostname situs.

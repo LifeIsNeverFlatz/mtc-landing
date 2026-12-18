@@ -123,7 +123,7 @@ const countLabel = nextCursor
 					</svg>
 					<input
 						id="search-query"
-						class="search-field__input block h-[3.5rem] w-full appearance-none rounded-sharp border border-solid border-border-strong bg-surface py-0 ps-[3.25rem] pe-[7rem] [font:inherit] text-base text-ink shadow-sm transition-[border-color,box-shadow] duration-150 placeholder:text-muted hover:border-ink-secondary focus:border-brand focus:outline focus:outline-2 focus:outline-transparent"
+						class="[&::-webkit-search-cancel-button]:grayscale [&::-webkit-search-cancel-button]:cursor-pointer [&::-webkit-search-cancel-button]:ms-2 focus:shadow-[0_0_0_0.2rem_var(--color-brand-ring),var(--shadow-sm)] block h-[3.5rem] w-full appearance-none rounded-sharp border border-solid border-border-strong bg-surface py-0 ps-[3.25rem] pe-[7rem] [font:inherit] text-base text-ink shadow-sm transition-[border-color,box-shadow] duration-150 placeholder:text-muted hover:border-ink-secondary focus:border-brand focus:outline focus:outline-2 focus:outline-transparent"
 						type="search"
 						name="q"
 						value={query}
@@ -194,11 +194,19 @@ const countLabel = nextCursor
 								</a>
 							</div>
 							<ol
-								class="results list-none rounded-sharp border border-solid border-border bg-surface p-[var(--card-padding)]"
+								class="[&_mark]:box-decoration-clone [&_mark]:rounded-sharp [&_mark]:bg-surface-mist [&_mark]:px-[0.2rem] [&_mark]:font-semibold [&_mark]:text-brand list-none rounded-sharp border border-solid border-border bg-surface p-[var(--card-padding)]"
 								role="list"
 							>
-								{rows.map((row) => (
-									<li class="result relative grid grid-cols-[1.5rem_minmax(0,1fr)_auto] xs:grid-cols-[2rem_minmax(0,1fr)_auto] items-baseline gap-3 xs:gap-4 p-4 xs:p-5 transition-colors duration-150">
+								{rows.map((row, index) => (
+									<li class:list={[
+										"group relative grid grid-cols-[1.5rem_minmax(0,1fr)_auto] items-baseline gap-3 p-4 xs:grid-cols-[2rem_minmax(0,1fr)_auto] xs:gap-4 xs:p-5",
+										"transition-colors duration-150 hover:bg-fill has-[:focus-visible]:bg-fill",
+										"after:content-[''] after:absolute after:inset-x-5 after:top-0 after:border-0 after:border-t after:border-solid after:border-border after:[transition:opacity_var(--transition-fast)] first:after:hidden max-[35rem]:after:inset-x-4",
+										"hover:after:opacity-0 has-[:focus-visible]:after:opacity-0 [&:hover+li]:after:opacity-0 [&:has(:focus-visible)+li]:after:opacity-0",
+									]}>
+										<span class="font-mono text-label font-medium tabular-nums text-brand" aria-hidden="true">
+											{String(index + 1).padStart(2, "0")}
+										</span>
 										<div class="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-2">
 											<div class="flex items-center gap-2">
 												<Badge variant="mono">
@@ -208,7 +216,7 @@ const countLabel = nextCursor
 											<h2 class="text-lg leading-[var(--leading-snug)]">
 												<a
 													href={row.path}
-													class="result__link text-ink no-underline focus-visible:outline-none"
+													class="after:content-[''] after:absolute after:inset-0 focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-brand text-ink no-underline focus-visible:outline-none"
 												>
 													{row.titleHtml ? (
 														<Fragment set:html={row.titleHtml} />
@@ -233,7 +241,7 @@ const countLabel = nextCursor
 											</p>
 										</div>
 										<svg
-											class="result__arrow h-[1rem] w-[1rem] self-center text-muted"
+											class="size-4 [transition:color_var(--transition-fast),translate_var(--transition-fast)] group-hover:text-brand group-hover:[translate:0.125rem_0] rtl:[scale:-1_1] rtl:group-hover:[translate:-0.125rem_0] self-center text-muted"
 											viewBox="0 0 24 24"
 											fill="none"
 											stroke="currentColor"
@@ -272,104 +280,3 @@ const countLabel = nextCursor
 		)
 	}
 </Base>
-
-<style>
-	.search-field__input::-webkit-search-cancel-button {
-		margin-inline-start: var(--spacing-2);
-		filter: grayscale(1);
-		cursor: pointer;
-	}
-
-	/* Transparent rather than none so forced-colors mode still draws a ring */
-	.search-field__input:focus {
-		box-shadow:
-			0 0 0 0.2rem var(--color-brand-ring),
-			var(--shadow-sm);
-	}
-
-	.results {
-		counter-reset: result;
-	}
-
-	.result {
-		counter-increment: result;
-	}
-
-	.result::before {
-		content: counter(result, decimal-leading-zero);
-		content: counter(result, decimal-leading-zero) / "";
-		font-family: var(--font-mono);
-		font-size: var(--font-size-label);
-		color: var(--color-brand);
-		font-weight: 500;
-		font-variant-numeric: tabular-nums;
-	}
-
-	.result + .result::after {
-		content: "";
-		position: absolute;
-		top: 0;
-		inset-inline: var(--spacing-5);
-		border-top: 1px solid var(--color-border);
-		transition: opacity var(--transition-fast);
-	}
-
-	.result:hover,
-	.result:has(.result__link:focus-visible) {
-		background: var(--color-fill);
-	}
-
-	.result:hover::after,
-	.result:hover + .result::after,
-	.result:has(.result__link:focus-visible)::after,
-	.result:has(.result__link:focus-visible) + .result::after {
-		opacity: 0;
-	}
-
-	.result__link::after {
-		content: "";
-		position: absolute;
-		inset: 0;
-	}
-
-	.result__link:focus-visible::after {
-		outline: 0.125rem solid var(--color-brand);
-		outline-offset: 0.125rem;
-	}
-
-	.result__arrow {
-		transition:
-			color var(--transition-fast),
-			translate var(--transition-fast);
-	}
-
-	.result:hover .result__arrow {
-		color: var(--color-brand);
-		translate: 0.125rem 0;
-	}
-
-	.result__arrow:dir(rtl) {
-		scale: -1 1;
-	}
-
-	.result:hover .result__arrow:dir(rtl) {
-		translate: -0.125rem 0;
-	}
-
-	/* FTS wraps matched terms in <mark> */
-	.results :global(mark) {
-		padding-inline: 0.2rem;
-		border-radius: var(--radius-sharp);
-		background: var(--surface-mist);
-		color: var(--color-brand);
-		font-weight: 600;
-		-webkit-box-decoration-break: clone;
-		box-decoration-break: clone;
-	}
-
-	@media (max-width: 35rem) {
-		.result + .result::after {
-			inset-inline: var(--spacing-4);
-		}
-	}
-</style>

@@ -1,3 +1,4 @@
+import tailwindUrl from "@/styles/tailwind.css?url";
 import type { APIRoute } from "astro";
 import { getEmDashEntry } from "emdash";
 
@@ -30,8 +31,9 @@ function htmlErrorResponse(
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${escapeHtml(title)} — MTC Internasional</title>
+  <link rel="stylesheet" href="${tailwindUrl}" />
 </head>
-<body style="font-family: system-ui, sans-serif; max-width: 38rem; margin: 4rem auto; padding: 0 1.25rem; line-height: 1.6; color: #171717;">
+<body class="mx-auto my-16 max-w-[38rem] px-5 font-sans leading-[1.6] text-neutral-900">
   <h1>${escapeHtml(title)}</h1>
   ${items ? `<ul>${items}</ul>` : ""}
   <p><a href="${escapeHtml(backHref)}">Kembali ke formulir konsultasi</a></p>

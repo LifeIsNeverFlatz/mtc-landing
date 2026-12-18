@@ -99,7 +99,7 @@ const extraContent = notFoundPage?.data.content ?? [];
 		: undefined}
 >
 	<section class="band pt-[calc(var(--header-height,5rem)+clamp(3rem,2rem+4vw,5.5rem))] pb-[clamp(4rem,2.5rem+6vw,7.5rem)]">
-		<div class="not-found__backdrop pointer-events-none absolute inset-0" aria-hidden="true"></div>
+		<div class="bg-[radial-gradient(circle,var(--color-border-strong)_1px,transparent_0.1rem)] bg-center bg-[length:1rem_1rem] [mask-image:radial-gradient(ellipse_closest-side_at_center,black_15%,transparent_100%)] pointer-events-none absolute inset-0" aria-hidden="true"></div>
 		<div class="mx-auto w-frame relative flex flex-col items-center text-center">
 			<p
 				class="m-0 mb-3 font-heading text-[clamp(4.5rem,3rem+6vw,8rem)] font-medium leading-[0.95] tracking-[-0.04em] tabular-nums text-brand"
@@ -107,14 +107,14 @@ const extraContent = notFoundPage?.data.content ?? [];
 			>
 				404
 			</p>
-			<p class="font-mono text-label font-medium uppercase leading-[var(--leading-snug)] tracking-[var(--tracking-wider)] not-found__code mb-4 inline-flex min-h-[1.75rem] items-center gap-2 rounded-sharp border border-solid border-border bg-surface px-[0.75rem] py-[0.125rem] text-ink-secondary">
+			<p class="font-mono text-label font-medium uppercase leading-[var(--leading-snug)] tracking-[var(--tracking-wider)] before:content-[''] before:size-1.5 before:rounded-full before:bg-brand mb-4 inline-flex min-h-[1.75rem] items-center gap-2 rounded-sharp border border-solid border-border bg-surface px-[0.75rem] py-[0.125rem] text-ink-secondary">
 				{eyebrow}
 			</p>
 			<h1 class="mt-4 max-w-[22ch] text-display leading-[1.05]" {...notFoundPage?.edit.title}>
 				{heading}
 			</h1>
 			<p
-				class="mt-5 break-words text-lg leading-[var(--leading-normal)] text-ink-secondary max-w-[44ch] [text-wrap:balance]"
+				class="mt-5 break-words text-lg leading-[var(--leading-normal)] text-ink-secondary max-w-[44ch] text-balance"
 				{...notFoundPage?.edit.subtitle}
 			>
 				{lead}
@@ -179,14 +179,14 @@ const extraContent = notFoundPage?.data.content ?? [];
 				</svg>
 				<input
 					id="not-found-query"
-					class="not-found__search-input block h-[2.875rem] w-full appearance-none rounded-sharp border border-solid border-border-strong bg-surface py-0 ps-[2.625rem] pe-[3.25rem] [font:inherit] text-base text-ink transition-[border-color,box-shadow] duration-150 placeholder:text-muted hover:border-ink-secondary focus:border-brand focus:outline focus:outline-2 focus:outline-transparent"
+					class="[&::-webkit-search-cancel-button]:grayscale [&::-webkit-search-cancel-button]:cursor-pointer focus:shadow-[0_0_0_0.2rem_var(--color-brand-ring)] block h-[2.875rem] w-full appearance-none rounded-sharp border border-solid border-border-strong bg-surface py-0 ps-[2.625rem] pe-[3.25rem] [font:inherit] text-base text-ink transition-[border-color,box-shadow] duration-150 placeholder:text-muted hover:border-ink-secondary focus:border-brand focus:outline focus:outline-2 focus:outline-transparent"
 					type="search"
 					name="q"
 					placeholder={ui.notFound.searchPlaceholder}
 				/>
 				<button
 					type="submit"
-					class={buttonVariants({ size: "icon", className: "not-found__search-submit absolute end-[0.375rem] top-[0.375rem]" })}
+					class={buttonVariants({ size: "icon", className: "rtl:[&_svg]:[scale:-1_1] absolute end-[0.375rem] top-[0.375rem]" })}
 					aria-label={ui.notFound.searchSubmit}
 				>
 					<svg
@@ -206,42 +206,3 @@ const extraContent = notFoundPage?.data.content ?? [];
 		</div>
 	</section>
 </Base>
-
-<style>
-	.not-found__backdrop {
-		background-image: radial-gradient(
-			circle,
-			var(--color-border-strong) 1px,
-			transparent 0.1rem
-		);
-		background-position: center;
-		background-size: 1rem 1rem;
-		mask-image: radial-gradient(
-			ellipse closest-side at 50% 50%,
-			#000 15%,
-			transparent 100%
-		);
-	}
-
-	.not-found__code::before {
-		content: "";
-		width: 0.375rem;
-		height: 0.375rem;
-		border-radius: var(--radius-full);
-		background: var(--color-brand);
-	}
-
-	.not-found__search-input::-webkit-search-cancel-button {
-		filter: grayscale(1);
-		cursor: pointer;
-	}
-
-	/* Transparent rather than none so forced-colors mode still draws a ring */
-	.not-found__search-input:focus {
-		box-shadow: 0 0 0 0.2rem var(--color-brand-ring);
-	}
-
-	.not-found__search-submit svg:dir(rtl) {
-		scale: -1 1;
-	}
-</style>

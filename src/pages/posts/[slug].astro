@@ -145,17 +145,16 @@ const featuredImageSizes = "(min-width: 1356px) 1260px, 92vw";
 	modifiedTime={post.data.updatedAt.toISOString()}
 	content={{ collection: "posts", id: post.data.id, slug }}
 >
-	<article class="post">
-		<header class="relative py-section bg-surface-charcoal text-on-charcoal [&_:is(h1,h2,h3,h4)]:text-on-charcoal post-banner">
+	<article>
+		<header class="relative overflow-hidden bg-surface-charcoal bg-[image:radial-gradient(ellipse_70%_60%_at_78%_24%,var(--hero-tint-soft),transparent_70%),var(--hero-gradient)] pt-[calc(var(--header-height,5rem)+clamp(2rem,2.5vw,3rem))] pb-[clamp(2.5rem,2rem+2.5vw,3.75rem)] text-on-charcoal [&_:is(h1,h2,h3,h4)]:text-on-charcoal">
 			{
 				post.data.featured_image && (
-					<div class="post-banner__backdrop" aria-hidden="true">
+					<div class="pointer-events-none absolute inset-0 z-0 [&_:is(picture,img)]:block [&_:is(picture,img)]:size-full [&_:is(picture,img)]:max-h-none [&_:is(picture,img)]:max-w-none [&_:is(picture,img)]:object-cover [&_:is(picture,img)]:object-[center_35%] [&_:is(picture,img)]:blur-[18px] [&_:is(picture,img)]:saturate-[1.05] [&_:is(picture,img)]:scale-[1.08] [&_:is(picture,img)]:opacity-[0.34]" aria-hidden="true">
 						<Image
 							image={post.data.featured_image}
 							sizes={featuredImageSizes}
-							class="post-banner__bg-img"
 						/>
-						<div class="post-banner__scrim" />
+						<div class="absolute inset-0 bg-[image:linear-gradient(100deg,rgb(20_19_24/0.92),rgb(20_19_24/0.8)_50%,rgb(20_19_24/0.56)),linear-gradient(180deg,rgb(20_19_24/0.45),rgb(20_19_24/0.25)_45%,rgb(20_19_24/0.92))]" />
 					</div>
 				)
 			}
@@ -164,7 +163,7 @@ const featuredImageSizes = "(min-width: 1356px) 1260px, 92vw";
 				<div class="grid max-w-[52rem] gap-4">
 					<a
 						href={localizePath("/posts", locale)}
-						class="inline-flex items-center gap-1 whitespace-nowrap text-sm font-medium no-underline transition-colors hover:text-ink [&_svg]:size-[16px] [&_svg]:transition-[translate] hover:[&_svg]:[translate:2px_0] rtl:[&_svg]:[scale:-1_1] rtl:hover:[&_svg]:[translate:-2px_0] back-link justify-self-start text-on-charcoal-muted hover:text-on-charcoal focus-visible:rounded-sharp focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[0.2rem] focus-visible:outline-on-charcoal"
+						class="inline-flex items-center gap-1 whitespace-nowrap text-sm font-medium no-underline transition-colors [&_svg]:size-4 [&_svg]:transition-[translate] hover:[&_svg]:[translate:-0.125rem_0] rtl:[&_svg]:[scale:-1_1] rtl:hover:[&_svg]:[translate:0.125rem_0] justify-self-start text-on-charcoal-muted hover:text-on-charcoal focus-visible:rounded-sharp focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[0.2rem] focus-visible:outline-on-charcoal"
 					>
 						<svg
 							viewBox="0 0 24 24"
@@ -231,7 +230,7 @@ const featuredImageSizes = "(min-width: 1356px) 1260px, 92vw";
 
 					<div class="[--avatar-ring:var(--surface-charcoal-deep)] flex flex-wrap items-center gap-x-5 gap-y-3 pt-2 text-on-charcoal min-[68.75rem]:hidden">
 						<Byline bylines={bylines} layout="inline" max={2} size="md" wrap />
-						<p class="post-banner__dateline flex flex-wrap gap-x-2 font-mono text-xs tabular-nums text-on-charcoal-muted">
+						<p class="[&>*+*]:before:content-['·'/''] [&>*+*]:before:me-2 flex flex-wrap gap-x-2 font-mono text-xs tabular-nums text-on-charcoal-muted">
 							{
 								publishedAt && (
 									<time datetime={publishedAt.toISOString()}>
@@ -248,7 +247,7 @@ const featuredImageSizes = "(min-width: 1356px) 1260px, 92vw";
 				{
 					post.data.featured_image && (
 						<div
-							class="post-banner__media relative aspect-[16/9] overflow-hidden rounded-sharp border border-solid border-white/15 bg-surface-charcoal"
+							class="[&_:is(picture,img)]:block [&_:is(picture,img)]:size-full [&_:is(picture,img)]:max-h-none [&_:is(picture,img)]:max-w-none [&_:is(picture,img)]:object-cover relative aspect-[16/9] overflow-hidden rounded-sharp border border-solid border-white/15 bg-surface-charcoal"
 							{...post.edit.featured_image}
 						>
 							<Image
@@ -361,9 +360,9 @@ const featuredImageSizes = "(min-width: 1356px) 1260px, 92vw";
 					</div>
 				</div>
 
-				<div class="post-rail mx-auto grid w-full max-w-content grid-cols-[minmax(0,1fr)] items-start gap-5 [overflow-wrap:anywhere] min-[68.75rem]:max-w-none">
+				<div class="[@media_not_all_and_(min-width:68.75rem)]:[&:not(:has(.widget))]:hidden mx-auto grid w-full max-w-content grid-cols-[minmax(0,1fr)] items-start gap-5 [overflow-wrap:anywhere] min-[68.75rem]:max-w-none">
 					<nav
-						class="toc hidden rounded-none border-0 border-t border-solid border-border bg-transparent pt-4 min-[68.75rem]:block"
+						class="[&[hidden]]:hidden hidden rounded-none border-0 border-t border-solid border-border bg-transparent pt-4 min-[68.75rem]:block"
 						aria-labelledby="toc-title"
 						hidden={!hasHeadings}
 						data-toc
@@ -381,7 +380,93 @@ const featuredImageSizes = "(min-width: 1356px) 1260px, 92vw";
 					</nav>
 
 					<aside
-						class="post-widgets border-0 border-t border-solid border-border pt-8 min-[68.75rem]:border-t-0 min-[68.75rem]:pt-0"
+						class:list={[
+							"[&:not(:has(.widget))]:hidden border-0 border-t border-solid border-border pt-8 min-[68.75rem]:border-t-0 min-[68.75rem]:pt-0",
+							"[&_.widget-area]:grid [&_.widget-area]:grid-cols-[repeat(auto-fit,minmax(min(100%,16rem),1fr))] [&_.widget-area]:items-start [&_.widget-area]:gap-4",
+							"min-[68.75rem]:[&_.widget-area]:grid-cols-1",
+							"[&_.widget]:min-w-0 [&_.widget]:rounded-none [&_.widget]:border-0 [&_.widget]:border-t [&_.widget]:border-solid [&_.widget]:border-border",
+							"[&_.widget]:bg-transparent [&_.widget]:p-0 [&_.widget]:pt-4 [&_.widget]:text-sm",
+							String.raw`[&_.widget\_\_title]:mb-3 [&_.widget\_\_title]:pb-0 [&_.widget\_\_title]:border-b-0 [&_.widget\_\_title]:font-body [&_.widget\_\_title]:text-xs`,
+							String.raw`[&_.widget\_\_title]:font-semibold [&_.widget\_\_title]:leading-[var(--leading-snug)] [&_.widget\_\_title]:tracking-wider`,
+							String.raw`[&_.widget\_\_title]:uppercase [&_.widget\_\_title]:text-brand`,
+							String.raw`[&_.widget\_\_content]:text-xs [&_.widget\_\_content]:leading-[var(--leading-relaxed)] [&_.widget\_\_content]:text-ink-secondary`,
+							String.raw`[&_.widget\_\_content_ul]:list-none`,
+							String.raw`[&_.widget\_\_content_p+p]:mt-3`,
+							String.raw`[&_.widget\_\_menu_ul]:grid [&_.widget\_\_menu_ul]:gap-2`,
+							String.raw`[&_:is(.widget\_\_menu,.widget-categories,.widget-archives)_a]:text-ink-secondary`,
+							String.raw`[&_:is(.widget\_\_menu,.widget-categories,.widget-archives)_a]:no-underline`,
+							String.raw`[&_:is(.widget\_\_menu,.widget-categories,.widget-archives)_a]:[transition:color_var(--transition-fast)]`,
+							String.raw`[&_:is(.widget\_\_menu,.widget-categories,.widget-archives)_a:hover]:text-brand`,
+							"[&_.widget-search]:flex [&_.widget-search]:items-stretch [&_.widget-search]:gap-2",
+							String.raw`[&_:is(.widget-search\_\_input,.widget-search\_\_button)]:h-[2.35rem] [&_:is(.widget-search\_\_input,.widget-search\_\_button)]:px-3`,
+							String.raw`[&_:is(.widget-search\_\_input,.widget-search\_\_button)]:border [&_:is(.widget-search\_\_input,.widget-search\_\_button)]:border-solid`,
+							String.raw`[&_:is(.widget-search\_\_input,.widget-search\_\_button)]:rounded-sharp [&_:is(.widget-search\_\_input,.widget-search\_\_button)]:font-body`,
+							String.raw`[&_:is(.widget-search\_\_input,.widget-search\_\_button)]:leading-[inherit]`,
+							String.raw`[&_.widget-search\_\_input]:flex-auto [&_.widget-search\_\_input]:min-w-0 [&_.widget-search\_\_input]:py-0`,
+							String.raw`[&_.widget-search\_\_input]:border-border-strong [&_.widget-search\_\_input]:bg-surface [&_.widget-search\_\_input]:text-ink`,
+							String.raw`[&_.widget-search\_\_input]:appearance-none [&_.widget-search\_\_input]:text-xs`,
+							String.raw`[&_.widget-search\_\_input]:[transition:border-color_var(--transition-fast),box-shadow_var(--transition-fast)]`,
+							String.raw`max-[45rem]:[&_.widget-search\_\_input]:text-base`,
+							String.raw`[&_.widget-search\_\_input::placeholder]:text-muted`,
+							String.raw`[&_.widget-search\_\_input:hover]:border-ink-secondary`,
+							String.raw`[&_.widget-search\_\_input:focus]:outline [&_.widget-search\_\_input:focus]:outline-2 [&_.widget-search\_\_input:focus]:outline-transparent`,
+							String.raw`[&_.widget-search\_\_input:focus]:border-brand [&_.widget-search\_\_input:focus]:shadow-[0_0_0_0.2rem_var(--color-brand-ring)]`,
+							String.raw`[&_.widget-search\_\_button]:static [&_.widget-search\_\_button]:shrink-0 [&_.widget-search\_\_button]:border-brand`,
+							String.raw`[&_.widget-search\_\_button]:bg-brand [&_.widget-search\_\_button]:text-on-brand [&_.widget-search\_\_button]:font-semibold`,
+							String.raw`[&_.widget-search\_\_button]:text-xs [&_.widget-search\_\_button]:whitespace-nowrap [&_.widget-search\_\_button]:cursor-pointer`,
+							String.raw`[&_.widget-search\_\_button]:[transition:background-color_var(--transition-fast),border-color_var(--transition-fast)]`,
+							String.raw`[&_.widget-search\_\_button:hover]:bg-brand-hover [&_.widget-search\_\_button:hover]:border-brand-hover`,
+							"[&_:is(.widget-categories,.widget-archives)]:grid [&_:is(.widget-categories,.widget-archives)]:gap-0",
+							"[&_:is(.widget-categories,.widget-archives)_li]:flex [&_:is(.widget-categories,.widget-archives)_li]:items-center",
+							"[&_:is(.widget-categories,.widget-archives)_li]:justify-between [&_:is(.widget-categories,.widget-archives)_li]:gap-3",
+							"[&_:is(.widget-categories,.widget-archives)_li]:py-2 [&_:is(.widget-categories,.widget-archives)_li]:border-0",
+							"[&_:is(.widget-categories,.widget-archives)_li]:border-b [&_:is(.widget-categories,.widget-archives)_li]:border-solid",
+							"[&_:is(.widget-categories,.widget-archives)_li]:border-border-subtle",
+							"[&_:is(.widget-categories,.widget-archives)_li:first-child]:pt-0",
+							"[&_:is(.widget-categories,.widget-archives)_li:last-child]:border-b-0 [&_:is(.widget-categories,.widget-archives)_li:last-child]:pb-0",
+							String.raw`[&_:is(.widget-categories\_\_count,.widget-archives\_\_count,.widget-tags\_\_count)]:inline-flex`,
+							String.raw`[&_:is(.widget-categories\_\_count,.widget-archives\_\_count,.widget-tags\_\_count)]:items-center`,
+							String.raw`[&_:is(.widget-categories\_\_count,.widget-archives\_\_count,.widget-tags\_\_count)]:justify-center`,
+							String.raw`[&_:is(.widget-categories\_\_count,.widget-archives\_\_count,.widget-tags\_\_count)]:shrink-0`,
+							String.raw`[&_:is(.widget-categories\_\_count,.widget-archives\_\_count,.widget-tags\_\_count)]:p-0`,
+							String.raw`[&_:is(.widget-categories\_\_count,.widget-archives\_\_count,.widget-tags\_\_count)]:border-0`,
+							String.raw`[&_:is(.widget-categories\_\_count,.widget-archives\_\_count,.widget-tags\_\_count)]:rounded-none`,
+							String.raw`[&_:is(.widget-categories\_\_count,.widget-archives\_\_count,.widget-tags\_\_count)]:bg-transparent`,
+							String.raw`[&_:is(.widget-categories\_\_count,.widget-archives\_\_count,.widget-tags\_\_count)]:font-body`,
+							String.raw`[&_:is(.widget-categories\_\_count,.widget-archives\_\_count,.widget-tags\_\_count)]:text-xs`,
+							String.raw`[&_:is(.widget-categories\_\_count,.widget-archives\_\_count,.widget-tags\_\_count)]:font-medium`,
+							String.raw`[&_:is(.widget-categories\_\_count,.widget-archives\_\_count,.widget-tags\_\_count)]:leading-[1.2]`,
+							String.raw`[&_:is(.widget-categories\_\_count,.widget-archives\_\_count,.widget-tags\_\_count)]:text-muted`,
+							String.raw`[&_:is(.widget-categories\_\_count,.widget-archives\_\_count,.widget-tags\_\_count)]:tabular-nums`,
+							String.raw`[&_:is(.widget-categories\_\_empty,.widget-tags\_\_empty)]:text-muted`,
+							String.raw`[&_.widget-tags\_\_cloud]:flex [&_.widget-tags\_\_cloud]:flex-wrap [&_.widget-tags\_\_cloud]:items-center [&_.widget-tags\_\_cloud]:gap-x-2`,
+							String.raw`[&_.widget-tags\_\_cloud]:gap-y-[0.35rem]`,
+							String.raw`[&_.widget-tags\_\_cloud_li]:inline-flex [&_.widget-tags\_\_cloud_li]:items-center [&_.widget-tags\_\_cloud_li]:gap-2`,
+							String.raw`[&_.widget-tags\_\_cloud_li:not(:last-child)]:after:content-['·'] [&_.widget-tags\_\_cloud_li:not(:last-child)]:after:text-border-strong`,
+							String.raw`[&_.widget-tags\_\_cloud_li:not(:last-child)]:after:text-xs`,
+							String.raw`[&_.widget-tags\_\_link]:inline-flex [&_.widget-tags\_\_link]:items-center [&_.widget-tags\_\_link]:p-0 [&_.widget-tags\_\_link]:border-0`,
+							String.raw`[&_.widget-tags\_\_link]:rounded-none [&_.widget-tags\_\_link]:bg-transparent [&_.widget-tags\_\_link]:text-xs [&_.widget-tags\_\_link]:font-medium`,
+							String.raw`[&_.widget-tags\_\_link]:leading-[1.45] [&_.widget-tags\_\_link]:text-ink-secondary [&_.widget-tags\_\_link]:no-underline`,
+							String.raw`[&_.widget-tags\_\_link]:[transition:color_var(--transition-fast)]`,
+							String.raw`[&_.widget-tags\_\_link:hover]:bg-transparent [&_.widget-tags\_\_link:hover]:text-brand [&_.widget-tags\_\_link:hover]:underline`,
+							String.raw`[&_.widget-tags\_\_link:hover]:underline-offset-[0.2em]`,
+							"[&_.widget-recent-posts]:grid [&_.widget-recent-posts]:gap-3",
+							"[&_.widget-recent-posts_li]:grid [&_.widget-recent-posts_li]:gap-1",
+							"[&_.widget-recent-posts_li+li]:pt-3 [&_.widget-recent-posts_li+li]:border-0 [&_.widget-recent-posts_li+li]:border-t",
+							"[&_.widget-recent-posts_li+li]:border-solid [&_.widget-recent-posts_li+li]:border-border-subtle",
+							String.raw`[&_.widget-recent-posts_li:has(>.widget-recent-posts\_\_thumbnail)]:grid-cols-[2.5rem_minmax(0,1fr)]`,
+							String.raw`[&_.widget-recent-posts_li:has(>.widget-recent-posts\_\_thumbnail)]:items-center`,
+							String.raw`[&_.widget-recent-posts_li:has(>.widget-recent-posts\_\_thumbnail)]:gap-x-3`,
+							String.raw`[&_.widget-recent-posts\_\_thumbnail]:row-span-2 [&_.widget-recent-posts\_\_thumbnail]:size-10 [&_.widget-recent-posts\_\_thumbnail]:rounded-sharp`,
+							String.raw`[&_.widget-recent-posts\_\_thumbnail]:object-cover [&_.widget-recent-posts\_\_thumbnail]:outline [&_.widget-recent-posts\_\_thumbnail]:outline-1`,
+							String.raw`[&_.widget-recent-posts\_\_thumbnail]:-outline-offset-1 [&_.widget-recent-posts\_\_thumbnail]:outline-[color:var(--color-media-outline)]`,
+							String.raw`[&_.widget-recent-posts\_\_link]:line-clamp-2 [&_.widget-recent-posts\_\_link]:text-xs [&_.widget-recent-posts\_\_link]:font-semibold`,
+							String.raw`[&_.widget-recent-posts\_\_link]:leading-[var(--leading-snug)] [&_.widget-recent-posts\_\_link]:text-ink [&_.widget-recent-posts\_\_link]:underline`,
+							String.raw`[&_.widget-recent-posts\_\_link]:decoration-transparent`,
+							String.raw`[&_.widget-recent-posts\_\_link:hover]:text-brand [&_.widget-recent-posts\_\_link:hover]:decoration-current`,
+							String.raw`[&_.widget-recent-posts\_\_date]:font-mono [&_.widget-recent-posts\_\_date]:text-[0.69rem] [&_.widget-recent-posts\_\_date]:text-muted`,
+							String.raw`[&_.widget-recent-posts\_\_date]:tabular-nums`,
+						]}
 						aria-labelledby="widgets-title"
 					>
 						<h2 id="widgets-title" class="sr-only">
@@ -444,14 +529,13 @@ const featuredImageSizes = "(min-width: 1356px) 1260px, 92vw";
 				}
 
 				const item = document.createElement("li");
-				item.className =
-					heading.tagName === "H3"
-						? "toc__item toc__item--nested"
-						: "toc__item";
-
 				const link = document.createElement("a");
 				link.href = `#${heading.id}`;
-				link.className = "toc__link";
+				link.className = [
+					"block -ms-px border-0 border-s-2 border-solid border-transparent py-[0.31rem] pe-0 text-xs leading-[var(--leading-snug)] text-ink-secondary no-underline",
+					heading.tagName === "H3" ? "ps-5" : "ps-3",
+					"[transition:color_var(--transition-fast),border-color_var(--transition-fast)] hover:text-ink aria-[current=true]:border-s-brand aria-[current=true]:font-semibold aria-[current=true]:text-brand",
+				].join(" ");
 				link.textContent = heading.textContent;
 
 				item.appendChild(link);
@@ -485,423 +569,3 @@ const featuredImageSizes = "(min-width: 1356px) 1260px, 92vw";
 		document.addEventListener("astro:page-load", buildToc);
 	</script>
 </Base>
-
-<style>
-	/* Editorial Charcoal Post Banner */
-	.post-banner {
-		position: relative;
-		overflow: hidden;
-		padding-block: calc(var(--header-height, 5rem) + clamp(2rem, 2.5vw, 3rem))
-			clamp(2.5rem, 2rem + 2.5vw, 3.75rem);
-		background:
-			radial-gradient(
-				ellipse 70% 60% at 78% 24%,
-				var(--hero-tint-soft),
-				transparent 70%
-			),
-			var(--hero-gradient);
-	}
-
-	.post-banner__backdrop {
-		position: absolute;
-		inset: 0;
-		z-index: 0;
-		pointer-events: none;
-	}
-
-	.post-banner__backdrop :global(.post-banner__bg-img),
-	.post-banner__backdrop :global(picture),
-	.post-banner__backdrop :global(img) {
-		width: 100%;
-		height: 100%;
-		max-width: none;
-		max-height: none;
-		object-fit: cover;
-		object-position: center 35%;
-		display: block;
-		filter: blur(18px) saturate(1.05);
-		transform: scale(1.08);
-		opacity: 0.34;
-	}
-
-	.post-banner__scrim {
-		position: absolute;
-		inset: 0;
-		background:
-			linear-gradient(
-				100deg,
-				rgb(20 19 24 / 0.92) 0%,
-				rgb(20 19 24 / 0.8) 50%,
-				rgb(20 19 24 / 0.56) 100%
-			),
-			linear-gradient(
-				180deg,
-				rgb(20 19 24 / 0.45) 0%,
-				rgb(20 19 24 / 0.25) 45%,
-				rgb(20 19 24 / 0.92) 100%
-			);
-	}
-
-	.back-link:hover svg {
-		translate: -0.125rem 0;
-	}
-
-	.back-link:hover svg:dir(rtl) {
-		translate: 0.125rem 0;
-	}
-
-	.post-banner__dateline > * + *::before {
-		content: "·";
-		content: "·" / "";
-		margin-inline-end: var(--spacing-2);
-	}
-
-	.post-banner__media :global(picture),
-	.post-banner__media :global(img) {
-		width: 100%;
-		max-width: none;
-		height: 100%;
-		max-height: none;
-		object-fit: cover;
-		display: block;
-	}
-
-	/* Right Rail Sections: TOC + Widgets (1px hairline dividers, no heavy boxes) */
-	.post-widgets :global(.widget) {
-		background: transparent;
-		border: 0;
-		border-top: 1px solid var(--color-border);
-		border-radius: 0;
-		padding: var(--spacing-4) 0 0;
-	}
-
-	.post-widgets :global(.widget__title) {
-		margin-block-end: var(--spacing-3);
-		padding-bottom: 0;
-		border-bottom: 0;
-		font-family: var(--font-body);
-		font-size: var(--font-size-xs);
-		font-weight: 600;
-		line-height: var(--leading-snug);
-		letter-spacing: 0.05em;
-		text-transform: uppercase;
-		color: var(--color-brand);
-	}
-
-	.toc :global(.toc__link) {
-		display: block;
-		margin-inline-start: -1px;
-		padding-block: 0.31rem;
-		padding-inline: var(--spacing-3) 0;
-		border-inline-start: 0.125rem solid transparent;
-		color: var(--color-text-secondary);
-		font-size: var(--font-size-xs);
-		line-height: var(--leading-snug);
-		text-decoration: none;
-		transition:
-			color var(--transition-fast),
-			border-color var(--transition-fast);
-	}
-
-	.toc :global(.toc__item--nested .toc__link) {
-		padding-inline-start: var(--spacing-5);
-	}
-
-	.toc :global(.toc__link:hover) {
-		color: var(--color-text);
-	}
-
-	.toc :global(.toc__link[aria-current="true"]) {
-		border-inline-start-color: var(--color-brand);
-		color: var(--color-brand);
-		font-weight: 600;
-	}
-
-	@media (min-width: 68.75rem) {
-		.toc[hidden] {
-			display: none;
-		}
-	}
-
-	/* Sidebar widgets */
-	:global(.post-widgets:not(:has(.widget))) {
-		display: none;
-	}
-
-	@media (max-width: 68.75rem) {
-		:global(.post-rail:not(:has(.widget))) {
-			display: none;
-		}
-	}
-
-	.post-widgets :global(.widget-area) {
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-		align-items: start;
-		gap: var(--spacing-4);
-	}
-
-	.post-widgets :global(.widget) {
-		min-width: 0;
-		font-size: var(--font-size-sm);
-	}
-
-	.post-widgets :global(.widget__content) {
-		font-size: var(--font-size-xs);
-		line-height: var(--leading-relaxed);
-		color: var(--color-text-secondary);
-	}
-
-	.post-widgets :global(.widget__content ul) {
-		list-style: none;
-	}
-
-	.post-widgets :global(.widget__content p + p) {
-		margin-block-start: var(--spacing-3);
-	}
-
-	.post-widgets :global(.widget__menu ul) {
-		display: grid;
-		gap: var(--spacing-2);
-	}
-
-	.post-widgets
-		:global(:is(.widget__menu, .widget-categories, .widget-archives) a) {
-		color: var(--color-text-secondary);
-		text-decoration: none;
-		transition: color var(--transition-fast);
-	}
-
-	.post-widgets
-		:global(:is(.widget__menu, .widget-categories, .widget-archives) a:hover) {
-		color: var(--color-brand);
-	}
-
-	/* Clean non-overlapping flex row Search widget */
-	.post-widgets :global(.widget-search) {
-		display: flex;
-		align-items: stretch;
-		gap: var(--spacing-2);
-	}
-
-	.post-widgets :global(.widget-search__input) {
-		flex: 1 1 auto;
-		min-width: 0;
-		height: 2.35rem;
-		padding: 0 var(--spacing-3);
-		border: 1px solid var(--color-border-strong);
-		border-radius: var(--radius-sharp);
-		background: var(--color-surface);
-		color: var(--color-text);
-		font: inherit;
-		font-size: var(--font-size-xs);
-		appearance: none;
-		transition:
-			border-color var(--transition-fast),
-			box-shadow var(--transition-fast);
-	}
-
-	.post-widgets :global(.widget-search__input::placeholder) {
-		color: var(--color-muted);
-	}
-
-	.post-widgets :global(.widget-search__input:hover) {
-		border-color: var(--color-text-secondary);
-	}
-
-	.post-widgets :global(.widget-search__input:focus) {
-		outline: 0.125rem solid transparent;
-		border-color: var(--color-brand);
-		box-shadow: 0 0 0 0.2rem var(--color-brand-ring);
-	}
-
-	.post-widgets :global(.widget-search__button) {
-		position: static;
-		flex-shrink: 0;
-		height: 2.35rem;
-		padding-inline: var(--spacing-3);
-		border: 1px solid var(--color-brand);
-		border-radius: var(--radius-sharp);
-		background: var(--color-brand);
-		color: var(--color-on-brand);
-		font: inherit;
-		font-size: var(--font-size-xs);
-		font-weight: 600;
-		white-space: nowrap;
-		cursor: pointer;
-		transition:
-			background-color var(--transition-fast),
-			border-color var(--transition-fast);
-	}
-
-	.post-widgets :global(.widget-search__button:hover) {
-		background: var(--color-brand-hover);
-		border-color: var(--color-brand-hover);
-	}
-
-	/* Categories widget: hairline dividers + mono count badge */
-	.post-widgets :global(:is(.widget-categories, .widget-archives)) {
-		display: grid;
-		gap: 0;
-	}
-
-	.post-widgets :global(:is(.widget-categories, .widget-archives) li) {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: var(--spacing-3);
-		padding-block: var(--spacing-2);
-		border-bottom: 1px solid var(--color-border-subtle);
-	}
-
-	.post-widgets :global(:is(.widget-categories, .widget-archives) li:first-child) {
-		padding-top: 0;
-	}
-
-	.post-widgets :global(:is(.widget-categories, .widget-archives) li:last-child) {
-		border-bottom: 0;
-		padding-bottom: 0;
-	}
-
-	.post-widgets
-		:global(:is(.widget-categories__count, .widget-archives__count)),
-	.post-widgets :global(.widget-tags__count) {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		flex-shrink: 0;
-		padding: 0;
-		border: 0;
-		border-radius: 0;
-		background: transparent;
-		font-family: var(--font-body);
-		font-size: var(--font-size-xs);
-		font-weight: 500;
-		line-height: 1.2;
-		color: var(--color-muted);
-		font-variant-numeric: tabular-nums;
-	}
-
-	.post-widgets :global(:is(.widget-categories__empty, .widget-tags__empty)) {
-		color: var(--color-muted);
-	}
-
-	/* Tags widget: clean inline typographic tag links */
-	.post-widgets :global(.widget-tags__cloud) {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		column-gap: 0.5rem;
-		row-gap: 0.35rem;
-	}
-
-	.post-widgets :global(.widget-tags__cloud li) {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.5rem;
-	}
-
-	.post-widgets :global(.widget-tags__cloud li:not(:last-child)::after) {
-		content: "·";
-		color: var(--color-border-strong);
-		font-size: var(--font-size-xs);
-	}
-
-	.post-widgets :global(.widget-tags__link) {
-		display: inline-flex;
-		align-items: center;
-		padding: 0;
-		border: 0;
-		border-radius: 0;
-		background: transparent;
-		font-size: var(--font-size-xs);
-		font-weight: 500;
-		line-height: 1.45;
-		color: var(--color-text-secondary);
-		text-decoration: none;
-		transition: color var(--transition-fast);
-	}
-
-	.post-widgets :global(.widget-tags__link:hover) {
-		background: transparent;
-		color: var(--color-brand);
-		text-decoration: underline;
-		text-underline-offset: 0.2em;
-	}
-
-	/* Recent posts widget: 2-line title clamp (preserving inline editing) */
-	.post-widgets :global(.widget-recent-posts) {
-		display: grid;
-		gap: var(--spacing-3);
-	}
-
-	.post-widgets :global(.widget-recent-posts li) {
-		display: grid;
-		gap: 0.25rem;
-	}
-
-	.post-widgets :global(.widget-recent-posts li + li) {
-		padding-top: var(--spacing-3);
-		border-top: 1px solid var(--color-border-subtle);
-	}
-
-	.post-widgets
-		:global(.widget-recent-posts li:has(> .widget-recent-posts__thumbnail)) {
-		grid-template-columns: 2.5rem minmax(0, 1fr);
-		align-items: center;
-		column-gap: var(--spacing-3);
-	}
-
-	.post-widgets :global(.widget-recent-posts__thumbnail) {
-		grid-row: span 2;
-		width: 2.5rem;
-		height: 2.5rem;
-		border-radius: var(--radius-sharp);
-		object-fit: cover;
-		outline: 1px solid var(--color-media-outline);
-		outline-offset: -1px;
-	}
-
-	.post-widgets :global(.widget-recent-posts__link) {
-		display: -webkit-box;
-		-webkit-line-clamp: 2;
-		-webkit-box-orient: vertical;
-		overflow: hidden;
-		font-size: var(--font-size-xs);
-		font-weight: 600;
-		line-height: var(--leading-snug);
-		color: var(--color-text);
-		text-decoration-line: underline;
-		text-decoration-color: transparent;
-	}
-
-	.post-widgets :global(.widget-recent-posts__link[data-emdash-editing]) {
-		display: block;
-		-webkit-line-clamp: unset;
-		overflow: visible;
-	}
-
-	.post-widgets :global(.widget-recent-posts__link:hover) {
-		color: var(--color-brand);
-		text-decoration-color: currentColor;
-	}
-
-	.post-widgets :global(.widget-recent-posts__date) {
-		font-family: var(--font-mono);
-		font-size: 0.69rem;
-		color: var(--color-muted);
-		font-variant-numeric: tabular-nums;
-	}
-
-	@media (min-width: 68.75rem) {
-		.post-widgets :global(.widget-area) {
-			grid-template-columns: minmax(0, 1fr);
-		}
-	}
-
-	@media (max-width: 45rem) {
-		.post-widgets :global(.widget-search__input) {
-			font-size: var(--font-size-base);
-		}
-	}
-</style>

@@ -32,7 +32,7 @@ const quickFacts = (block.quick_facts ?? []).slice(0, 4);
 				<div class="bg-[image:radial-gradient(ellipse_70%_60%_at_75%_25%,var(--hero-tint),transparent_70%),var(--hero-gradient)] h-full w-full" aria-hidden="true" />
 			)
 		}
-		<div class="bg-[image:linear-gradient(100deg,rgb(20_19_24_/_0.92)_0%,rgb(20_19_24_/_0.8)_46%,rgb(20_19_24_/_0.45)_100%),linear-gradient(180deg,rgb(20_19_24_/_0.35)_0%,rgb(20_19_24_/_0.15)_45%,rgb(20_19_24_/_0.88)_100%)] absolute inset-0" aria-hidden="true" />
+		<div class="bg-[image:linear-gradient(rgb(var(--overlay-navy-rgb)_/_0.50),rgb(var(--overlay-navy-rgb)_/_0.45)),linear-gradient(180deg,rgb(var(--overlay-navy-rgb)_/_0.35)_0%,rgb(var(--overlay-navy-rgb)_/_0.15)_45%,rgb(var(--overlay-navy-rgb)_/_0.88)_100%)] absolute inset-0" aria-hidden="true" />
 	</div>
 
 	<div class="mx-auto w-frame relative z-[1] grid gap-[clamp(2.5rem,4vw,4rem)] pt-[calc(var(--header-height,5rem)+clamp(2.5rem,4.5vw,4.75rem))] pb-[clamp(2rem,3vw,3rem)]">
@@ -85,7 +85,7 @@ const quickFacts = (block.quick_facts ?? []).slice(0, 4);
 		{
 			quickFacts.length > 0 && (
 				<dl
-					class="max-[35rem]:grid-cols-1 max-[60rem]:grid-cols-2 grid-cols-[repeat(var(--facts-count,4),minmax(0,1fr))] motion-safe:[html.reveal-enabled_&]:animate-facts m-0 grid border-0 border-t border-solid border-white/20 bg-[rgb(20_19_24/0.52)] backdrop-blur-[8px]"
+					class="max-[35rem]:grid-cols-1 max-[60rem]:grid-cols-2 grid-cols-[repeat(var(--facts-count,4),minmax(0,1fr))] motion-safe:[html.reveal-enabled_&]:animate-facts m-0 grid border-0 border-t border-solid border-[color:color-mix(in_srgb,var(--color-accent-gold)_45%,transparent)] bg-[rgb(var(--overlay-navy-rgb)/0.6)] backdrop-blur-[8px]"
 					style={`--facts-count: ${quickFacts.length}`}
 					aria-label="Ringkasan fakta MTC Internasional"
 				>

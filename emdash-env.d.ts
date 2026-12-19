@@ -198,7 +198,7 @@ export interface PageSectionsFaqShowcaseV1Block {
   "eyebrow"?: string | null;
   "heading": string;
   "intro"?: string | null;
-  "topic_filter"?: "all" | "pendaftaran" | "program" | "penempatan-luar-negeri" | "biaya-durasi" | "legalitas" | null;
+  "topic_filter"?: string | null;
   "limit"?: number | null;
 }
 

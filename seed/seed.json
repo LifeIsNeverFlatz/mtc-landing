@@ -4,12 +4,12 @@
   "defaultLocale": "id",
   "meta": {
     "name": "MTC Internasional",
-    "description": "Website resmi LPK Mitra Training Center Internasional Bali — Sekolah Vokasi Perhotelan & Kuliner Global.",
+    "description": "Website resmi LPK Mitra Training Center Internasional Bali — Sekolah Vokasi Perhotelan & Perkebunan.",
     "author": "MTC Internasional"
   },
   "settings": {
     "title": "MTC Internasional",
-    "tagline": "Kuliah Singkat, Cepat Kerja — Gerbang Karir Global",
+    "tagline": "Innovating Knowledge and Skills for a Global Dream Career",
     "logo": {
       "url": "/images/branding/mtc-internasional.png",
       "alt": "MTC Internasional"
@@ -2086,7 +2086,7 @@
         },
         {
           "slug": "penempatan-luar-negeri",
-          "label": "Penempatan Luar Negeri & Pathway"
+          "label": "Rekomendasi Karir & Pathway"
         },
         {
           "slug": "biaya-durasi",
@@ -2094,7 +2094,7 @@
         },
         {
           "slug": "legalitas",
-          "label": "Legalitas & Payung Hukum P3MI"
+          "label": "Legalitas Resmi LPK MTC"
         }
       ]
     },
@@ -2144,11 +2144,11 @@
         },
         {
           "slug": "p3mi",
-          "label": "Mitra Resmi P3MI"
+          "label": "Mitra Pengurusan P3MI Resmi"
         },
         {
           "slug": "industry",
-          "label": "Mitra Industri & Penempatan"
+          "label": "Jejaring Mitra Industri"
         }
       ]
     }
@@ -2207,6 +2207,11 @@
               "type": "custom",
               "label": "Housekeeping",
               "url": "/programs/housekeeping"
+            },
+            {
+              "type": "custom",
+              "label": "Perkebunan (Agriculture)",
+              "url": "/programs/perkebunan"
             }
           ]
         },
@@ -2278,6 +2283,11 @@
           "type": "custom",
           "label": "Housekeeping",
           "url": "/programs/housekeeping"
+        },
+        {
+          "type": "custom",
+          "label": "Perkebunan (Agriculture)",
+          "url": "/programs/perkebunan"
         }
       ],
       "locale": "id"
@@ -2315,6 +2325,11 @@
               "type": "custom",
               "label": "Housekeeping",
               "url": "/en/programs/housekeeping"
+            },
+            {
+              "type": "custom",
+              "label": "Plantation (Agriculture)",
+              "url": "/en/programs/perkebunan"
             }
           ]
         },
@@ -2386,6 +2401,11 @@
           "type": "custom",
           "label": "Housekeeping",
           "url": "/en/programs/housekeeping"
+        },
+        {
+          "type": "custom",
+          "label": "Plantation (Agriculture)",
+          "url": "/en/programs/perkebunan"
         }
       ],
       "locale": "en"
@@ -2433,7 +2453,7 @@
                 {
                   "_type": "span",
                   "_key": "ws0s",
-                  "text": "Ingin tahu jadwal gelombang terdekat dan alur penempatan luar negeri resmi P3MI? Hubungi tim konsultan MTC Internasional melalui WhatsApp 0823-4249-6889."
+                  "text": "Ingin tahu jadwal gelombang terdekat, persiapan CV & wawancara kerja, atau informasi peluang kerja di website Dream Career? Hubungi tim konsultan MTC Internasional melalui WhatsApp 0823-4249-6889."
                 }
               ]
             }
@@ -2458,7 +2478,7 @@
                 {
                   "_type": "span",
                   "_key": "wf0s",
-                  "text": "LPK Mitra Training Center Internasional — Kuliah Singkat, Cepat Kerja. Berdiri 15 September 2023 di Pedungan, Denpasar Selatan, Bali."
+                  "text": "LPK Mitra Training Center Internasional — Innovating Knowledge and Skills for a Global Dream Career. Berdiri 15 September 2023 di Pedungan, Denpasar Selatan, Bali (NIB: 1408230021705)."
                 }
               ]
             }
@@ -2500,7 +2520,7 @@
             {
               "_type": "span",
               "_key": "scta1s",
-              "text": "Wujudkan visi Kuliah Singkat, Cepat Kerja bersama MTC Internasional. Konsultasikan pilihan jurusan dan jadwal gelombang terdekat melalui WhatsApp 0823-4249-6889 atau kunjungi halaman Contact Us."
+              "text": "Wujudkan langkah awal karirmu melalui Innovating Knowledge and Skills for a Global Dream Career bersama MTC Internasional. Konsultasikan pilihan jurusan dan jadwal gelombang terdekat melalui WhatsApp 0823-4249-6889 atau kunjungi halaman Contact Us."
             }
           ]
         }
@@ -2576,24 +2596,24 @@
           "copyright_text": "MTC Internasional. All Rights Reserved.",
           "stats": [
             {
-              "value": "120+",
+              "value": "250+",
               "label": "Alumni Terlatih",
-              "footnote": "Terserap di hotel bintang 5 internasional"
+              "footnote": "Alumni terlatih untuk industri perhotelan & perkebunan global"
             },
             {
-              "value": "3 Bln",
-              "label": "Durasi Cepat Kerja",
-              "footnote": "Pelatihan praktik intensif siap seleksi industri"
+              "value": "4 Program",
+              "label": "Pelatihan Vokasi",
+              "footnote": "F&B Production, F&B Service, Housekeeping & Perkebunan"
             },
             {
-              "value": "4+",
-              "label": "Negara Kemitraan",
-              "footnote": "Turki, Montenegro, Australia & Cyprus"
+              "value": "4 Negara",
+              "label": "Peluang Karir Global",
+              "footnote": "Membuka peluang kerja ke Greece, Turki, Cyprus & Kanada"
             },
             {
-              "value": "100%",
-              "label": "Legalitas P3MI",
-              "footnote": "Visa, dokumen & kontrak kerja resmi negara"
+              "value": "100% Resmi",
+              "label": "NIB: 1408230021705",
+              "footnote": "Sertifikat Standar: 14082300217050002"
             }
           ],
           "whatsapp_default_message": "Halo MTC Internasional, saya ingin berkonsultasi mengenai program pelatihan vokasi dan pendaftaran."
@@ -2764,7 +2784,7 @@
           "duration": "3 Bulan Intensif",
           "learning_mode": "Simulasi Restoran & Table Service Praktis",
           "certification": "Sertifikat Kompetensi LPK MTC Internasional",
-          "target_destinations": "Hotel Bintang 5, Fine Dining, Turki & Kampus Eropa",
+          "target_destinations": "Hotel Bintang 5, Fine Dining, Greece, Turki & Cyprus",
           "curriculum_highlights": [
             {
               "topic": "Table Set-Up & Sequence of Service",
@@ -2883,7 +2903,7 @@
           "duration": "3 Bulan Intensif",
           "learning_mode": "Praktik Laboratorium Kamar & Simulasi Hotel",
           "certification": "Sertifikat Kompetensi LPK MTC Internasional",
-          "target_destinations": "Hotel Bintang 5, Turki, Montenegro & Kampus Eropa",
+          "target_destinations": "Hotel Bintang 5, Greece, Turki, Cyprus & Kanada",
           "curriculum_highlights": [
             {
               "topic": "Room Making & Bed Styling",
@@ -2953,6 +2973,100 @@
           "display_order": 3,
           "is_featured": true
         }
+      },
+      {
+        "id": "prog-perkebunan",
+        "slug": "perkebunan",
+        "status": "published",
+        "data": {
+          "title": "Perkebunan (Agriculture)",
+          "eyebrow": "Program 04 • Perkebunan & Agribisnis",
+          "short_description": "Kuasai teknik budidaya, perawatan tanaman, panen, dan keselamatan kerja perkebunan standar internasional.",
+          "description": [
+            {
+              "_type": "block",
+              "_key": "agr0",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "agr0s",
+                  "text": "Program pelatihan Perkebunan (Agriculture) di MTC Internasional dirancang untuk mempersiapkan tenaga terampil di sektor agribisnis dan perkebunan modern. Peserta dibekali pengetahuan praktis mengenai teknik penanaman, perawatan lahan, pengendalian mutu hasil panen, serta standar keselamatan kerja lapangan."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "agr1",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "agr1s",
+                  "text": "Selain keterampilan teknis, peserta juga mendapatkan pembinaan etos kerja, penguatan bahasa Inggris praktis, penyusunan CV, dan simulasi interview agar siap menghadapi proses seleksi mitra industri maupun rekomendasi karir."
+                }
+              ]
+            }
+          ],
+          "featured_image": {
+            "$media": {
+              "file": "media/posts/post-darwin.webp",
+              "alt": "Pelatihan vokasi dan kesiapan karir internasional program Perkebunan MTC Internasional",
+              "filename": "program-perkebunan.webp"
+            }
+          },
+          "duration": "3 Bulan Intensif",
+          "learning_mode": "Praktik Lapangan, Etos Kerja & Interview Preparation",
+          "certification": "Sertifikat Kompetensi LPK MTC Internasional",
+          "target_destinations": "Perkebunan & Agribisnis (Kanada, Greece, Turki & Eropa)",
+          "curriculum_highlights": [
+            {
+              "topic": "Teknik Budidaya & Perawatan Tanaman",
+              "detail": "Pengolahan media tanam, pemupukan terukur, irigasi, dan pemeliharaan kesehatan tanaman."
+            },
+            {
+              "topic": "Manajemen Panen & Pascapanen",
+              "detail": "Standar pemetikan, sortasi kualitas produk agribisnis, dan penanganan pascapanen."
+            },
+            {
+              "topic": "Keselamatan & Kesehatan Kerja (K3) Lapangan",
+              "detail": "Penggunaan peralatan perkebunan secara aman dan disiplin prosedur kerja internasional."
+            },
+            {
+              "topic": "Practical English & Interview Preparation",
+              "detail": "Pembekalan komunikasi kerja dasar, penyusunan CV, dan simulasi wawancara."
+            }
+          ],
+          "career_prospects": [
+            {
+              "role": "Agriculture / Farm Worker",
+              "summary": "Operasional harian budidaya, perawatan, dan pemeliharaan area perkebunan."
+            },
+            {
+              "role": "Greenhouse & Nursery Crew",
+              "summary": "Pengelolaan pembibitan, penyemaian, dan pemeliharaan tanaman dalam rumah kaca."
+            },
+            {
+              "role": "Harvest & Quality Sorting Staff",
+              "summary": "Pemetikan hasil panen serta pemeriksaan kualitas produk sesuai standar industri."
+            }
+          ],
+          "career_summary": "Lulusan dibekali keterampilan teknis perkebunan, kesiapan CV, dan latihan interview untuk peluang karir di sektor agribisnis dalam maupun luar negeri.",
+          "requirements": [
+            {
+              "item": "Lulusan SMA/SMK/Sederajat atau berusia minimal 18 tahun"
+            },
+            {
+              "item": "Sehat jasmani dan rohani serta siap bekerja aktif di area lapangan"
+            },
+            {
+              "item": "Disiplin, berdedikasi tinggi, dan siap mengikuti pelatihan bahasa & interview"
+            }
+          ],
+          "gallery": [],
+          "display_order": 4,
+          "is_featured": true
+        }
       }
     ],
     "testimonials": [
@@ -3007,9 +3121,9 @@
           "country": "Cyprus (Eropa)",
           "logo": {
             "$media": {
-              "file": "media/partners/partner-1.webp",
+              "file": "media/partners/partner-4.webp",
               "alt": "Logo Mitra Casa College Cyprus",
-              "filename": "partner-1.webp"
+              "filename": "partner-4.webp"
             }
           },
           "summary": "Jalur pendidikan hospitality berbasis European Credit Transfer System (ECTS), Cruise Ship Hospitality Operations, dan Erasmus+.",
@@ -3037,32 +3151,8 @@
               "filename": "partner-2.webp"
             }
           },
-          "summary": "Grup perhotelan bintang lima dari Turki yang melakukan audit dan verifikasi kualitas langsung di kampus MTC Internasional.",
+          "summary": "Grup perhotelan bintang lima dari Turki yang melakukan audit dan verifikasi kualitas pelatihan langsung di kampus MTC Internasional.",
           "display_order": 2,
-          "is_featured": true
-        },
-        "taxonomies": {
-          "partner_type": [
-            "employer"
-          ]
-        }
-      },
-      {
-        "id": "partner-zenz-global",
-        "status": "published",
-        "data": {
-          "name": "Zenz Global Montenegro",
-          "partner_type": "employer",
-          "country": "Montenegro (Eropa)",
-          "logo": {
-            "$media": {
-              "file": "media/partners/partner-3.webp",
-              "alt": "Logo Mitra Zenz Global Montenegro",
-              "filename": "partner-3.webp"
-            }
-          },
-          "summary": "Mitra rekrutmen Eropa yang melaksanakan Final Interview langsung untuk penempatan hotel bintang lima di Montenegro.",
-          "display_order": 3,
           "is_featured": true
         },
         "taxonomies": {
@@ -3075,18 +3165,18 @@
         "id": "partner-dcpm-p3mi",
         "status": "published",
         "data": {
-          "name": "PT Dwi Citra Putra Mandiri (P3MI)",
+          "name": "PT Dwi Citra Putra Mandiri",
           "partner_type": "p3mi",
           "country": "Indonesia",
           "logo": {
             "$media": {
-              "file": "media/partners/partner-4.webp",
-              "alt": "Logo Mitra P3MI PT Dwi Citra Putra Mandiri",
-              "filename": "partner-4.webp"
+              "file": "media/partners/partner-1.webp",
+              "alt": "Logo PT Dwi Citra Putra Mandiri",
+              "filename": "partner-1.webp"
             }
           },
-          "summary": "Mitra eksklusif P3MI resmi yang mengawal legalitas dokumen, visa kerja, dan kontrak penempatan luar negeri.",
-          "display_order": 4,
+          "summary": "Mitra P3MI resmi yang memproses legalitas dokumen, visa kerja, dan pengurusan kerja ke luar negeri.",
+          "display_order": 3,
           "is_featured": true
         },
         "taxonomies": {
@@ -3096,19 +3186,35 @@
         }
       },
       {
-        "id": "partner-industry-5",
+        "id": "partner-industry-disnaker",
         "status": "published",
         "data": {
-          "name": "Mitra Industri Hospitality 05",
+          "name": "Disnaker",
           "partner_type": "industry",
-          "country": "Internasional",
+          "country": "Indonesia",
           "logo": {
             "$media": {
-              "file": "media/partners/partner-5.webp",
-              "alt": "Logo Mitra Industri MTC 5",
-              "filename": "partner-5.webp"
+              "file": "media/partners/partner-8.webp",
+              "alt": "Logo Disnaker Provinsi Bali",
+              "filename": "partner-8.webp"
             }
           },
+          "display_order": 4,
+          "is_featured": true
+        },
+        "taxonomies": {
+          "partner_type": [
+            "industry"
+          ]
+        }
+      },
+      {
+        "id": "partner-industry-pgri-bali",
+        "status": "published",
+        "data": {
+          "name": "PGRI Provinsi Bali",
+          "partner_type": "industry",
+          "country": "Bali, Indonesia",
           "display_order": 5,
           "is_featured": true
         },
@@ -3119,19 +3225,12 @@
         }
       },
       {
-        "id": "partner-industry-6",
+        "id": "partner-industry-kadin-denpasar",
         "status": "published",
         "data": {
-          "name": "Mitra Industri Hospitality 06",
+          "name": "Kadin Denpasar",
           "partner_type": "industry",
-          "country": "Internasional",
-          "logo": {
-            "$media": {
-              "file": "media/partners/partner-6.webp",
-              "alt": "Logo Mitra Industri MTC 6",
-              "filename": "partner-6.webp"
-            }
-          },
+          "country": "Denpasar, Bali",
           "display_order": 6,
           "is_featured": true
         },
@@ -3142,19 +3241,12 @@
         }
       },
       {
-        "id": "partner-industry-7",
+        "id": "partner-industry-dream-career",
         "status": "published",
         "data": {
-          "name": "Mitra Industri Hospitality 07",
+          "name": "PT Dream Career Internasional",
           "partner_type": "industry",
-          "country": "Internasional",
-          "logo": {
-            "$media": {
-              "file": "media/partners/partner-7.webp",
-              "alt": "Logo Mitra Industri MTC 7",
-              "filename": "partner-7.webp"
-            }
-          },
+          "country": "Indonesia",
           "display_order": 7,
           "is_featured": true
         },
@@ -3165,20 +3257,185 @@
         }
       },
       {
-        "id": "partner-industry-8",
+        "id": "partner-industry-prima-mandiri",
         "status": "published",
         "data": {
-          "name": "Mitra Industri Hospitality 08",
+          "name": "PT Prima Mandiri Istana",
+          "partner_type": "industry",
+          "country": "Indonesia",
+          "display_order": 8,
+          "is_featured": true
+        },
+        "taxonomies": {
+          "partner_type": [
+            "industry"
+          ]
+        }
+      },
+      {
+        "id": "partner-industry-dcpm-2",
+        "status": "published",
+        "data": {
+          "name": "Dwicitra Putra Mandiri",
+          "partner_type": "industry",
+          "country": "Indonesia",
+          "logo": {
+            "$media": {
+              "file": "media/partners/partner-1.webp",
+              "alt": "Logo Dwicitra Putra Mandiri",
+              "filename": "partner-1.webp"
+            }
+          },
+          "display_order": 9,
+          "is_featured": true
+        },
+        "taxonomies": {
+          "partner_type": [
+            "industry"
+          ]
+        }
+      },
+      {
+        "id": "partner-industry-dcpm",
+        "status": "published",
+        "data": {
+          "name": "PT Dwicitra Putra Mandiri",
+          "partner_type": "industry",
+          "country": "Indonesia",
+          "logo": {
+            "$media": {
+              "file": "media/partners/partner-1.webp",
+              "alt": "Logo PT Dwicitra Putra Mandiri",
+              "filename": "partner-1.webp"
+            }
+          },
+          "display_order": 10,
+          "is_featured": true
+        },
+        "taxonomies": {
+          "partner_type": [
+            "industry"
+          ]
+        }
+      },
+      {
+        "id": "partner-industry-ggs",
+        "status": "published",
+        "data": {
+          "name": "PT Genta Gumi Selapawis",
+          "partner_type": "industry",
+          "country": "Indonesia",
+          "display_order": 11,
+          "is_featured": true
+        },
+        "taxonomies": {
+          "partner_type": [
+            "industry"
+          ]
+        }
+      },
+      {
+        "id": "partner-industry-tayga",
+        "status": "published",
+        "data": {
+          "name": "Tayga Group Turki",
+          "partner_type": "industry",
+          "country": "Turki",
+          "logo": {
+            "$media": {
+              "file": "media/partners/partner-2.webp",
+              "alt": "Logo Tayga Group Turki",
+              "filename": "partner-2.webp"
+            }
+          },
+          "display_order": 12,
+          "is_featured": true
+        },
+        "taxonomies": {
+          "partner_type": [
+            "industry"
+          ]
+        }
+      },
+      {
+        "id": "partner-industry-cas-recruitment",
+        "status": "published",
+        "data": {
+          "name": "Cas Recruitment",
           "partner_type": "industry",
           "country": "Internasional",
           "logo": {
             "$media": {
-              "file": "media/partners/partner-8.webp",
-              "alt": "Logo Mitra Industri MTC 8",
-              "filename": "partner-8.webp"
+              "file": "media/partners/partner-5.webp",
+              "alt": "Logo Cas Recruitment",
+              "filename": "partner-5.webp"
             }
           },
-          "display_order": 8,
+          "display_order": 13,
+          "is_featured": true
+        },
+        "taxonomies": {
+          "partner_type": [
+            "industry"
+          ]
+        }
+      },
+      {
+        "id": "partner-industry-aston-kuta",
+        "status": "published",
+        "data": {
+          "name": "Aston Kuta",
+          "partner_type": "industry",
+          "country": "Bali, Indonesia",
+          "display_order": 14,
+          "is_featured": true
+        },
+        "taxonomies": {
+          "partner_type": [
+            "industry"
+          ]
+        }
+      },
+      {
+        "id": "partner-industry-fairfield-marriott",
+        "status": "published",
+        "data": {
+          "name": "Fairfield By Marriott",
+          "partner_type": "industry",
+          "country": "Bali, Indonesia",
+          "display_order": 15,
+          "is_featured": true
+        },
+        "taxonomies": {
+          "partner_type": [
+            "industry"
+          ]
+        }
+      },
+      {
+        "id": "partner-industry-four-points",
+        "status": "published",
+        "data": {
+          "name": "Four Points By Sheraton",
+          "partner_type": "industry",
+          "country": "Bali, Indonesia",
+          "display_order": 16,
+          "is_featured": true
+        },
+        "taxonomies": {
+          "partner_type": [
+            "industry"
+          ]
+        }
+      },
+      {
+        "id": "partner-industry-lsp-persada",
+        "status": "published",
+        "data": {
+          "name": "LSP Pelatihan Persada Berkarya",
+          "partner_type": "industry",
+          "country": "Indonesia",
+          "display_order": 17,
           "is_featured": true
         },
         "taxonomies": {
@@ -3323,7 +3580,7 @@
                 {
                   "_type": "span",
                   "_key": "cc9s",
-                  "text": "Peserta dibekali pengalaman praktik industri dan proyek operasional untuk meniti karir di hotel bintang lima, resort, restoran fine dining, dan perusahaan kapal pesiar internasional."
+                  "text": "Peserta dibekali pengalaman praktik industri dan proyek operasional untuk meniti karir di hotel bintang lima, restoran fine dining, dan jaringan hospitality internasional."
                 }
               ]
             },
@@ -3828,7 +4085,7 @@
         "id": "faq-legalitas",
         "status": "published",
         "data": {
-          "question": "Apakah penempatan kerja ke luar negeri di MTC legal dan resmi?",
+          "question": "Bagaimana legalitas LPK MTC Internasional dan informasi peluang kerja luar negeri?",
           "answer": [
             {
               "_type": "block",
@@ -3838,7 +4095,7 @@
                 {
                   "_type": "span",
                   "_key": "fq1s",
-                  "text": "Ya. MTC Internasional bekerja sama langsung dengan P3MI resmi (termasuk PT Dwi Citra Putra Mandiri) serta user hotel luar negeri yang melakukan verifikasi langsung ke kampus. Seluruh dokumen, visa kerja, dan kontrak penempatan diproses secara legal sesuai regulasi negara."
+                  "text": "LPK Mitra Training Center Internasional memiliki izin resmi dengan NIB 1408230021705 dan Sertifikat Standar 14082300217050002. Sebagai LPK, MTC berfokus pada pelatihan vokasi, penyusunan CV, persiapan interview, dan rekomendasi kerja ke mitra industri. Untuk informasi peluang kerja luar negeri dapat dilihat di website Dream Career, dan proses penempatannya ditangani oleh P3MI resmi yaitu PT Dwi Citra Putra Mandiri dan PT Genta Gumi Selapawis."
                 }
               ]
             }
@@ -3867,7 +4124,7 @@
                 {
                   "_type": "span",
                   "_key": "fq2s",
-                  "text": "Sesuai visi Kuliah Singkat, Cepat Kerja, program pelatihan vokasi dirancang padat dan fokus praktik nyata mulai dari 3 bulan intensif, sehingga kamu bisa segera mengikuti seleksi Final Interview sesuai kesiapan kompetensi dan bahasa."
+                  "text": "Sejalan dengan visi Innovating Knowledge and Skills for a Global Dream Career, program pelatihan vokasi dirancang padat dan fokus praktik nyata mulai dari 3 bulan intensif, dilengkapi persiapan CV dan simulasi interview agar siap menghadapi seleksi mitra industri."
                 }
               ]
             }
@@ -3976,17 +4233,17 @@
         "slug": "home",
         "status": "published",
         "data": {
-          "title": "MTC Internasional — Sekolah Vokasi Perhotelan & Kuliner Global",
-          "subtitle": "LPK Mitra Training Center Internasional Bali — Kuliah Singkat, Cepat Kerja dengan jalur resmi penempatan karir global.",
+          "title": "MTC Internasional — Sekolah Vokasi Perhotelan & Perkebunan",
+          "subtitle": "LPK Mitra Training Center Internasional Bali — Innovating Knowledge and Skills for a Global Dream Career.",
           "sections": [
             {
               "_type": "hero_banner",
               "_version": 1,
               "_key": "home-hero",
-              "eyebrow": "Kuliah Singkat, Cepat Kerja • Denpasar, Bali",
+              "eyebrow": "Innovating Knowledge and Skills for a Global Dream Career • Denpasar, Bali",
               "heading": "Gerbang Karir Global",
-              "heading_accent": "Perhotelan & Kuliner",
-              "description": "MTC Internasional membentuk kamu menjadi tenaga profesional siap kerja melalui pelatihan vokasi praktik intensif, penguasaan bahasa asing, dan penempatan luar negeri yang resmi serta terverifikasi.",
+              "heading_accent": "Perhotelan & Perkebunan",
+              "description": "LPK MTC Internasional membentuk kamu menjadi tenaga terampil siap kerja melalui pelatihan vokasi praktik intensif, persiapan CV dan interview kerja, serta rekomendasi peluang karir ke mitra industri.",
               "hero_image": {
                 "$media": {
                   "file": "media/posts/post-darwin.webp",
@@ -3996,20 +4253,20 @@
               },
               "quick_facts": [
                 {
-                  "value": "3 Program",
-                  "label": "F&B Production, F&B Service & Housekeeping"
+                  "value": "4 Program",
+                  "label": "F&B Production, F&B Service, Housekeeping & Perkebunan"
                 },
                 {
-                  "value": "120+ Alumni",
-                  "label": "Terserap di hotel bintang 5 internasional"
+                  "value": "250+ Alumni",
+                  "label": "Terlatih di bidang perhotelan & perkebunan"
                 },
                 {
                   "value": "4 Negara",
-                  "label": "Jejaring Turki, Montenegro, Australia & Cyprus"
+                  "label": "Membuka Peluang Kerja ke Greece, Turki, Cyprus & Kanada"
                 },
                 {
                   "value": "100% Resmi",
-                  "label": "Verifikasi langsung user asing & payung hukum P3MI"
+                  "label": "NIB: 1408230021705 • Sertifikat Standar: 14082300217050002"
                 }
               ],
               "buttons": [
@@ -4021,7 +4278,7 @@
                   "new_tab": true
                 },
                 {
-                  "label": "Jelajahi 3 Program",
+                  "label": "Jelajahi 4 Program",
                   "to": "/programs",
                   "color": "outline-light",
                   "icon": "none",
@@ -4033,7 +4290,7 @@
               "_type": "institution_intro",
               "_version": 1,
               "_key": "home-leadership",
-              "eyebrow": "Innovates Knowledge and Skills",
+              "eyebrow": "Innovating Knowledge and Skills",
               "heading": "MTC Internasional : Gerbang Karir Global",
               "show_ceo_profile": true,
               "ceo_quote": "",
@@ -4046,7 +4303,7 @@
                     {
                       "_type": "span",
                       "_key": "home-intro-s1",
-                      "text": "Melalui kurikulum berstandar industri dan jaringan kemitraan strategis hingga ke luar negeri (seperti Casa College, Cyprus), kami berkomitmen mewujudkan visi \"Kuliah Singkat, Kerja Cepat\". Kami hadir untuk menjembatani talenta muda Indonesia menuju kesuksesan karir di kancah internasional."
+                      "text": "Melalui kurikulum berstandar industri dan kemitraan strategis hingga ke luar negeri (seperti Casa College, Cyprus), kami berkomitmen mewujudkan visi \"Innovating Knowledge and Skills for a Global Dream Career\". Kami hadir mempersiapkan talenta muda Indonesia dengan kompetensi praktik, CV, dan kesiapan wawancara kerja."
                     }
                   ]
                 }
@@ -4060,17 +4317,17 @@
                 {
                   "code": "02",
                   "title": "Mitra Industri Luas",
-                  "description": "Terhubung ke hotel bintang lima dan kampus Eropa."
+                  "description": "Terhubung ke grup hotel bintang lima dan kampus Eropa."
                 },
                 {
                   "code": "03",
-                  "title": "Penempatan Kerja",
-                  "description": "Jalur penempatan kerja resmi ke hotel bintang lima internasional."
+                  "title": "Rekomendasi Karir",
+                  "description": "Pendampingan penyusunan CV, rekomendasi mitra industri, serta rujukan ke website Dream Career (diproses oleh P3MI resmi PT Dwicitra dan GGS)."
                 },
                 {
                   "code": "04",
-                  "title": "Mahir Bahasa Asing",
-                  "description": "Hospitality English dan pembinaan bahasa negara tujuan."
+                  "title": "Interview Preparation",
+                  "description": "Pembinaan bahasa Inggris praktis, bahasa negara tujuan, dan simulasi wawancara kerja."
                 }
               ],
               "buttons": []
@@ -4080,12 +4337,12 @@
               "_version": 1,
               "_key": "home-partners",
               "eyebrow": "Verifikasi & Kemitraan Resmi",
-              "heading": "Dipercaya mitra industri internasional dan P3MI resmi.",
-              "intro": "Sejak berdiri pada 15 September 2023 di Denpasar Selatan, MTC Internasional aktif menerima kunjungan verifikasi kualitas langsung dari delegasi pemerintah, grup hotel bintang 5 luar negeri, serta institusi pendidikan hospitality Eropa.",
+              "heading": "Dipercaya mitra industri internasional dan lembaga resmi.",
+              "intro": "Sejak berdiri pada 15 September 2023 di Denpasar Selatan, MTC Internasional aktif menjalin kemitraan bersama instansi pemerintah, grup hotel bintang lima, institusi pendidikan hospitality Eropa, serta mitra resmi industri.",
               "mode": "accreditation",
               "buttons": [
                 {
-                  "label": "Lihat dokumentasi verifikasi resmi",
+                  "label": "Lihat dokumentasi kemitraan resmi",
                   "to": "/posts",
                   "color": "link",
                   "icon": "arrow",
@@ -4098,8 +4355,8 @@
               "_version": 1,
               "_key": "home-programs",
               "eyebrow": "Program Kami",
-              "heading": "Tiga Program Pelatihan Vokasi Siap Kerja",
-              "intro": "Dirancang dengan porsi praktik laboratorium intensif, pembiasaan bahasa asing, dan standar pelayanan hotel bintang lima internasional.",
+              "heading": "Empat Program Pelatihan Vokasi Siap Kerja",
+              "intro": "Dirancang dengan porsi praktik laboratorium intensif, persiapan wawancara, dan standar operasional industri perhotelan maupun perkebunan global.",
               "only_featured": true,
               "limit": 5,
               "buttons": [
@@ -4118,7 +4375,7 @@
               "_key": "home-pathway",
               "eyebrow": "International Pathway Education",
               "heading": "MTC Bali × Casa College Cyprus",
-              "lead": "Selain jalur kerja cepat, kamu juga bisa menempuh jalur pendidikan hospitality Eropa melalui kemitraan resmi dengan Casa College (Nicosia, Cyprus) berbasis European Credit Transfer System (ECTS) dan akses mobilitas Erasmus+.",
+              "lead": "Selain pelatihan vokasi dan persiapan karir industri, kamu juga bisa menempuh jalur pendidikan hospitality Eropa melalui kemitraan resmi dengan Casa College (Nicosia, Cyprus) berbasis European Credit Transfer System (ECTS) dan akses mobilitas Erasmus+.",
               "steps": [
                 {
                   "step_number": "01",
@@ -4180,7 +4437,7 @@
               "_key": "home-testimonials",
               "eyebrow": "Cerita Alumni",
               "heading": "Mereka Telah Membuktikan",
-              "intro": "Kisah nyata para lulusan MTC Internasional yang menembus standar kerja hotel bintang lima global.",
+              "intro": "Kisah nyata para alumni MTC Internasional di industri perhotelan dan perkebunan global.",
               "only_featured": false,
               "limit": 5
             },
@@ -4237,14 +4494,14 @@
               "_key": "about-header",
               "eyebrow": "Tentang Kami",
               "heading": "Mitra Training Center Internasional",
-              "lead": "Lembaga Pelatihan Kerja (LPK) spesialisasi Perhotelan dan Kuliner yang resmi berdiri pada 15 September 2023 di Pedungan, Denpasar Selatan, Bali.",
+              "lead": "Lembaga Pelatihan Kerja (LPK) bidang Perhotelan dan Perkebunan yang resmi berdiri pada 15 September 2023 di Pedungan, Denpasar Selatan, Bali (NIB: 1408230021705).",
               "theme": "charcoal"
             },
             {
               "_type": "institution_intro",
               "_version": 1,
               "_key": "about-intro",
-              "eyebrow": "Innovates Knowledge and Skills",
+              "eyebrow": "Innovating Knowledge and Skills",
               "heading": "Gerbang Karir Global untuk Talenta Muda Indonesia",
               "body": [
                 {
@@ -4255,7 +4512,7 @@
                     {
                       "_type": "span",
                       "_key": "ab0s",
-                      "text": "Mitra Training Center (MTC) Internasional didukung oleh para instruktur terampil yang berpengalaman kerja di industri perhotelan dan kuliner dalam maupun luar negeri. Melalui kurikulum praktik intensif dan kemitraan internasional, peserta didik dibekali kompetensi siap pakai untuk bersaing di panggung global."
+                      "text": "Mitra Training Center (MTC) Internasional didukung oleh para instruktur terampil yang berpengalaman kerja di industri perhotelan dan perkebunan dalam maupun luar negeri. Melalui kurikulum praktik intensif, persiapan wawancara kerja, dan kemitraan internasional, peserta didik dibekali kompetensi siap bersaing di panggung global."
                     }
                   ]
                 }
@@ -4270,17 +4527,17 @@
                 {
                   "code": "02",
                   "title": "Mitra Industri Luas",
-                  "description": "Terhubung ke hotel bintang lima dan kampus Eropa."
+                  "description": "Terhubung ke grup hotel bintang lima dan kampus Eropa."
                 },
                 {
                   "code": "03",
-                  "title": "Penempatan Kerja Resmi",
-                  "description": "Sinergi P3MI resmi untuk dokumen, visa, dan kontrak kerja legal."
+                  "title": "Rekomendasi Karir",
+                  "description": "Persiapan CV, rekomendasi ke mitra industri, serta rujukan ke website Dream Career (diproses oleh P3MI resmi PT Dwicitra dan GGS)."
                 },
                 {
                   "code": "04",
-                  "title": "Mahir Bahasa Asing",
-                  "description": "Hospitality English dan pembinaan bahasa negara tujuan."
+                  "title": "Interview Preparation",
+                  "description": "Hospitality English, pembinaan bahasa negara tujuan, dan simulasi wawancara."
                 }
               ],
               "buttons": []
@@ -4291,17 +4548,17 @@
               "_key": "about-vm",
               "eyebrow": "Visi & Misi MTC Internasional",
               "vision_heading": "Visi",
-              "vision_text": "Menjadi Lembaga Pelatihan Kerja (LPK) profesional yang unggul dalam menyelenggarakan program belajar singkat untuk penempatan kerja cepat berstandar nasional dan internasional di industri perhotelan dan kuliner.",
+              "vision_text": "Menjadi Lembaga Pelatihan Kerja (LPK) profesional yang unggul dalam mewujudkan Innovating Knowledge and Skills for a Global Dream Career di industri perhotelan dan perkebunan.",
               "mission_heading": "Misi",
               "mission_items": [
                 {
-                  "text": "Turut membantu pemerintah menekan tingkat pengangguran dengan mencetak tenaga kerja vokasi yang kompeten dan siap pakai."
+                  "text": "Turut membantu pemerintah menekan tingkat pengangguran dengan mencetak tenaga kerja vokasi yang kompeten dan siap bersaing."
                 },
                 {
-                  "text": "Membentuk lulusan yang beriman, berkarakter kebangsaan, disiplin, dan berwawasan global sesuai standar pelayanan industri perhotelan dan kuliner internasional."
+                  "text": "Membentuk lulusan yang beriman, berkarakter kebangsaan, disiplin, dan berwawasan global sesuai standar pelayanan industri perhotelan dan perkebunan internasional."
                 },
                 {
-                  "text": "Menyelenggarakan sistem pendidikan dan pengajaran praktik yang efektif, terukur, serta terhubung langsung dengan mitra industri dan jalur penempatan resmi."
+                  "text": "Menyelenggarakan sistem pendidikan praktik yang efektif serta pendampingan persiapan CV, simulasi wawancara, dan rekomendasi karir."
                 }
               ]
             },
@@ -4310,7 +4567,7 @@
               "_version": 1,
               "_key": "about-partners",
               "eyebrow": "Ekosistem Kemitraan",
-              "heading": "Mitra Global & Payung Hukum Resmi",
+              "heading": "Mitra Global & Lembaga Resmi",
               "mode": "grouped",
               "buttons": []
             },
@@ -4319,7 +4576,7 @@
               "_version": 1,
               "_key": "about-programs",
               "eyebrow": "Program Kami",
-              "heading": "Tiga Jalur Kompetensi Vokasi",
+              "heading": "Empat Jalur Kompetensi Vokasi",
               "only_featured": false,
               "limit": 5,
               "buttons": [
@@ -4349,7 +4606,7 @@
         "status": "published",
         "data": {
           "title": "Galeri",
-          "subtitle": "Dokumentasi kegiatan praktik laboratorium perhotelan dan kuliner di kampus MTC Internasional Bali.",
+          "subtitle": "Dokumentasi kegiatan praktik laboratorium perhotelan dan perkebunan di kampus MTC Internasional Bali.",
           "sections": [
             {
               "_type": "gallery_showcase",
@@ -4401,7 +4658,7 @@
               "_key": "contact-faq",
               "eyebrow": "Pertanyaan Umum",
               "heading": "Hal yang Sering Ditanyakan",
-              "intro": "Jawaban lengkap mengenai legalitas P3MI, durasi pelatihan, syarat pendaftaran, dan jalur Casa College Cyprus.",
+              "intro": "Jawaban lengkap mengenai legalitas LPK (NIB 1408230021705), durasi pelatihan, persiapan interview, dan jalur Casa College Cyprus.",
               "topic_filter": "all",
               "limit": 10
             }

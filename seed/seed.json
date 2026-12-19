@@ -4023,7 +4023,14 @@
           "partner_type": "industry",
           "country": "Bali, Indonesia",
           "display_order": 5,
-          "is_featured": true
+          "is_featured": true,
+          "logo": {
+            "$media": {
+              "file": "media/partners/partner-9.webp",
+              "alt": "Logo PGRI Provinsi Bali",
+              "filename": "partner-9.webp"
+            }
+          }
         },
         "taxonomies": {
           "partner_type": [
@@ -4039,7 +4046,14 @@
           "partner_type": "industry",
           "country": "Denpasar, Bali",
           "display_order": 6,
-          "is_featured": true
+          "is_featured": true,
+          "logo": {
+            "$media": {
+              "file": "media/partners/partner-10.webp",
+              "alt": "Logo Kadin Denpasar",
+              "filename": "partner-10.webp"
+            }
+          }
         },
         "taxonomies": {
           "partner_type": [
@@ -4055,7 +4069,14 @@
           "partner_type": "industry",
           "country": "Indonesia",
           "display_order": 7,
-          "is_featured": true
+          "is_featured": true,
+          "logo": {
+            "$media": {
+              "file": "media/partners/partner-11.webp",
+              "alt": "Logo PT Dream Career Internasional",
+              "filename": "partner-11.webp"
+            }
+          }
         },
         "taxonomies": {
           "partner_type": [
@@ -4071,53 +4092,14 @@
           "partner_type": "industry",
           "country": "Indonesia",
           "display_order": 8,
-          "is_featured": true
-        },
-        "taxonomies": {
-          "partner_type": [
-            "industry"
-          ]
-        }
-      },
-      {
-        "id": "partner-industry-dcpm-2",
-        "status": "published",
-        "data": {
-          "name": "Dwicitra Putra Mandiri",
-          "partner_type": "industry",
-          "country": "Indonesia",
+          "is_featured": true,
           "logo": {
             "$media": {
-              "file": "media/partners/partner-1.webp",
-              "alt": "Logo Dwicitra Putra Mandiri",
-              "filename": "partner-1.webp"
+              "file": "media/partners/partner-12.webp",
+              "alt": "Logo PT Prima Mandiri Istana",
+              "filename": "partner-12.webp"
             }
-          },
-          "display_order": 9,
-          "is_featured": true
-        },
-        "taxonomies": {
-          "partner_type": [
-            "industry"
-          ]
-        }
-      },
-      {
-        "id": "partner-industry-dcpm",
-        "status": "published",
-        "data": {
-          "name": "PT Dwicitra Putra Mandiri",
-          "partner_type": "industry",
-          "country": "Indonesia",
-          "logo": {
-            "$media": {
-              "file": "media/partners/partner-1.webp",
-              "alt": "Logo PT Dwicitra Putra Mandiri",
-              "filename": "partner-1.webp"
-            }
-          },
-          "display_order": 10,
-          "is_featured": true
+          }
         },
         "taxonomies": {
           "partner_type": [
@@ -4133,30 +4115,14 @@
           "partner_type": "industry",
           "country": "Indonesia",
           "display_order": 11,
-          "is_featured": true
-        },
-        "taxonomies": {
-          "partner_type": [
-            "industry"
-          ]
-        }
-      },
-      {
-        "id": "partner-industry-tayga",
-        "status": "published",
-        "data": {
-          "name": "Tayga Group Turki",
-          "partner_type": "industry",
-          "country": "Turki",
+          "is_featured": true,
           "logo": {
             "$media": {
-              "file": "media/partners/partner-2.webp",
-              "alt": "Logo Tayga Group Turki",
-              "filename": "partner-2.webp"
+              "file": "media/partners/partner-13.webp",
+              "alt": "Logo PT Genta Gumi Selapawis",
+              "filename": "partner-13.webp"
             }
-          },
-          "display_order": 12,
-          "is_featured": true
+          }
         },
         "taxonomies": {
           "partner_type": [
@@ -4195,7 +4161,14 @@
           "partner_type": "industry",
           "country": "Bali, Indonesia",
           "display_order": 14,
-          "is_featured": true
+          "is_featured": true,
+          "logo": {
+            "$media": {
+              "file": "media/partners/partner-14.webp",
+              "alt": "Logo Aston Kuta",
+              "filename": "partner-14.webp"
+            }
+          }
         },
         "taxonomies": {
           "partner_type": [
@@ -4211,7 +4184,14 @@
           "partner_type": "industry",
           "country": "Bali, Indonesia",
           "display_order": 15,
-          "is_featured": true
+          "is_featured": true,
+          "logo": {
+            "$media": {
+              "file": "media/partners/partner-15.webp",
+              "alt": "Logo Fairfield By Marriott",
+              "filename": "partner-15.webp"
+            }
+          }
         },
         "taxonomies": {
           "partner_type": [
@@ -4227,7 +4207,14 @@
           "partner_type": "industry",
           "country": "Bali, Indonesia",
           "display_order": 16,
-          "is_featured": true
+          "is_featured": true,
+          "logo": {
+            "$media": {
+              "file": "media/partners/partner-16.webp",
+              "alt": "Logo Four Points By Sheraton",
+              "filename": "partner-16.webp"
+            }
+          }
         },
         "taxonomies": {
           "partner_type": [
@@ -4243,7 +4230,14 @@
           "partner_type": "industry",
           "country": "Indonesia",
           "display_order": 17,
-          "is_featured": true
+          "is_featured": true,
+          "logo": {
+            "$media": {
+              "file": "media/partners/partner-17.webp",
+              "alt": "Logo LSP Pelatihan Persada Berkarya",
+              "filename": "partner-17.webp"
+            }
+          }
         },
         "taxonomies": {
           "partner_type": [
@@ -4365,7 +4359,14 @@
           "partner_type": "industry",
           "country": "Bali, Indonesia",
           "display_order": 5,
-          "is_featured": true
+          "is_featured": true,
+          "logo": {
+            "$media": {
+              "file": "media/partners/partner-9.webp",
+              "alt": "PGRI Provinsi Bali Logo",
+              "filename": "partner-9.webp"
+            }
+          }
         },
         "taxonomies": {
           "partner_type": [
@@ -4383,7 +4384,14 @@
           "partner_type": "industry",
           "country": "Denpasar, Bali",
           "display_order": 6,
-          "is_featured": true
+          "is_featured": true,
+          "logo": {
+            "$media": {
+              "file": "media/partners/partner-10.webp",
+              "alt": "Kadin Denpasar Logo",
+              "filename": "partner-10.webp"
+            }
+          }
         },
         "taxonomies": {
           "partner_type": [
@@ -4401,7 +4409,14 @@
           "partner_type": "industry",
           "country": "Indonesia",
           "display_order": 7,
-          "is_featured": true
+          "is_featured": true,
+          "logo": {
+            "$media": {
+              "file": "media/partners/partner-11.webp",
+              "alt": "PT Dream Career Internasional Logo",
+              "filename": "partner-11.webp"
+            }
+          }
         },
         "taxonomies": {
           "partner_type": [
@@ -4419,57 +4434,14 @@
           "partner_type": "industry",
           "country": "Indonesia",
           "display_order": 8,
-          "is_featured": true
-        },
-        "taxonomies": {
-          "partner_type": [
-            "industry"
-          ]
-        }
-      },
-      {
-        "id": "partner-industry-dcpm-2-en",
-        "locale": "en",
-        "translationOf": "partner-industry-dcpm-2",
-        "status": "published",
-        "data": {
-          "name": "Dwicitra Putra Mandiri",
-          "partner_type": "industry",
-          "country": "Indonesia",
+          "is_featured": true,
           "logo": {
             "$media": {
-              "file": "media/partners/partner-1.webp",
-              "alt": "Dwicitra Putra Mandiri Logo",
-              "filename": "partner-1.webp"
+              "file": "media/partners/partner-12.webp",
+              "alt": "PT Prima Mandiri Istana Logo",
+              "filename": "partner-12.webp"
             }
-          },
-          "display_order": 9,
-          "is_featured": true
-        },
-        "taxonomies": {
-          "partner_type": [
-            "industry"
-          ]
-        }
-      },
-      {
-        "id": "partner-industry-dcpm-en",
-        "locale": "en",
-        "translationOf": "partner-industry-dcpm",
-        "status": "published",
-        "data": {
-          "name": "PT Dwicitra Putra Mandiri",
-          "partner_type": "industry",
-          "country": "Indonesia",
-          "logo": {
-            "$media": {
-              "file": "media/partners/partner-1.webp",
-              "alt": "PT Dwicitra Putra Mandiri Logo",
-              "filename": "partner-1.webp"
-            }
-          },
-          "display_order": 10,
-          "is_featured": true
+          }
         },
         "taxonomies": {
           "partner_type": [
@@ -4487,32 +4459,14 @@
           "partner_type": "industry",
           "country": "Indonesia",
           "display_order": 11,
-          "is_featured": true
-        },
-        "taxonomies": {
-          "partner_type": [
-            "industry"
-          ]
-        }
-      },
-      {
-        "id": "partner-industry-tayga-en",
-        "locale": "en",
-        "translationOf": "partner-industry-tayga",
-        "status": "published",
-        "data": {
-          "name": "Tayga Group Turki",
-          "partner_type": "industry",
-          "country": "Turkey",
+          "is_featured": true,
           "logo": {
             "$media": {
-              "file": "media/partners/partner-2.webp",
-              "alt": "Tayga Group Turki Logo",
-              "filename": "partner-2.webp"
+              "file": "media/partners/partner-13.webp",
+              "alt": "PT Genta Gumi Selapawis Logo",
+              "filename": "partner-13.webp"
             }
-          },
-          "display_order": 12,
-          "is_featured": true
+          }
         },
         "taxonomies": {
           "partner_type": [
@@ -4555,7 +4509,14 @@
           "partner_type": "industry",
           "country": "Bali, Indonesia",
           "display_order": 14,
-          "is_featured": true
+          "is_featured": true,
+          "logo": {
+            "$media": {
+              "file": "media/partners/partner-14.webp",
+              "alt": "Aston Kuta Logo",
+              "filename": "partner-14.webp"
+            }
+          }
         },
         "taxonomies": {
           "partner_type": [
@@ -4573,7 +4534,14 @@
           "partner_type": "industry",
           "country": "Bali, Indonesia",
           "display_order": 15,
-          "is_featured": true
+          "is_featured": true,
+          "logo": {
+            "$media": {
+              "file": "media/partners/partner-15.webp",
+              "alt": "Fairfield By Marriott Logo",
+              "filename": "partner-15.webp"
+            }
+          }
         },
         "taxonomies": {
           "partner_type": [
@@ -4591,7 +4559,14 @@
           "partner_type": "industry",
           "country": "Bali, Indonesia",
           "display_order": 16,
-          "is_featured": true
+          "is_featured": true,
+          "logo": {
+            "$media": {
+              "file": "media/partners/partner-16.webp",
+              "alt": "Four Points By Sheraton Logo",
+              "filename": "partner-16.webp"
+            }
+          }
         },
         "taxonomies": {
           "partner_type": [
@@ -4609,7 +4584,14 @@
           "partner_type": "industry",
           "country": "Indonesia",
           "display_order": 17,
-          "is_featured": true
+          "is_featured": true,
+          "logo": {
+            "$media": {
+              "file": "media/partners/partner-17.webp",
+              "alt": "LSP Pelatihan Persada Berkarya Logo",
+              "filename": "partner-17.webp"
+            }
+          }
         },
         "taxonomies": {
           "partner_type": [

@@ -1973,21 +1973,21 @@
       "terms": [
         {
           "slug": "kemitraan-global",
-          "label": "Kemitraan Global"
-        },
-        {
-          "slug": "seleksi-penempatan",
-          "label": "Seleksi & Penempatan"
+          "label": "Kemitraan Global",
+          "id": "term:category:kemitraan-global"
         },
         {
           "slug": "kunjungan-resmi",
-          "label": "Kunjungan Resmi"
+          "label": "Kunjungan Resmi",
+          "id": "term:category:kunjungan-resmi"
         },
         {
           "slug": "berita-kampus",
-          "label": "Berita Kampus"
+          "label": "Berita Kampus",
+          "id": "term:category:berita-kampus"
         }
-      ]
+      ],
+      "id": "tax:category"
     },
     {
       "name": "tag",
@@ -2000,29 +2000,31 @@
       "terms": [
         {
           "slug": "featured",
-          "label": "Featured"
-        },
-        {
-          "slug": "p3mi",
-          "label": "P3MI"
+          "label": "Featured",
+          "id": "term:tag:featured"
         },
         {
           "slug": "verifikasi",
-          "label": "Verifikasi"
+          "label": "Verifikasi",
+          "id": "term:tag:verifikasi"
         },
         {
           "slug": "casa-college",
-          "label": "Casa College"
+          "label": "Casa College",
+          "id": "term:tag:casa-college"
         },
         {
           "slug": "turki",
-          "label": "Turki"
+          "label": "Turki",
+          "id": "term:tag:turki"
         },
         {
           "slug": "cyprus",
-          "label": "Cyprus"
+          "label": "Cyprus",
+          "id": "term:tag:cyprus"
         }
-      ]
+      ],
+      "id": "tax:tag"
     },
     {
       "name": "gallery_album",
@@ -2035,25 +2037,31 @@
       "terms": [
         {
           "slug": "fb-production",
-          "label": "F&B Production (Cookery)"
+          "label": "F&B Production (Cookery)",
+          "id": "term:gallery_album:fb-production"
         },
         {
           "slug": "fb-service",
-          "label": "F&B Service (Waiting)"
+          "label": "F&B Service (Waiting)",
+          "id": "term:gallery_album:fb-service"
         },
         {
           "slug": "housekeeping",
-          "label": "Housekeeping"
+          "label": "Housekeeping",
+          "id": "term:gallery_album:housekeeping"
         },
         {
           "slug": "kegiatan-kampus",
-          "label": "Kegiatan Kampus"
+          "label": "Kegiatan Kampus",
+          "id": "term:gallery_album:kegiatan-kampus"
         },
         {
           "slug": "kunjungan-global",
-          "label": "Kunjungan Global"
+          "label": "Kunjungan Global",
+          "id": "term:gallery_album:kunjungan-global"
         }
-      ]
+      ],
+      "id": "tax:gallery_album"
     },
     {
       "name": "faq_topic",
@@ -2066,25 +2074,31 @@
       "terms": [
         {
           "slug": "pendaftaran",
-          "label": "Pendaftaran & Persyaratan"
+          "label": "Pendaftaran & Persyaratan",
+          "id": "term:faq_topic:pendaftaran"
         },
         {
           "slug": "program",
-          "label": "Program & Kurikulum"
+          "label": "Program & Kurikulum",
+          "id": "term:faq_topic:program"
         },
         {
           "slug": "penempatan-luar-negeri",
-          "label": "Rekomendasi Karir & Pathway"
+          "label": "Rekomendasi Karir & Pathway",
+          "id": "term:faq_topic:penempatan-luar-negeri"
         },
         {
           "slug": "biaya-durasi",
-          "label": "Biaya & Durasi Pelatihan"
+          "label": "Biaya & Durasi Pelatihan",
+          "id": "term:faq_topic:biaya-durasi"
         },
         {
           "slug": "legalitas",
-          "label": "Legalitas Resmi LPK MTC"
+          "label": "Legalitas Resmi LPK MTC",
+          "id": "term:faq_topic:legalitas"
         }
-      ]
+      ],
+      "id": "tax:faq_topic"
     },
     {
       "name": "event_type",
@@ -2097,21 +2111,26 @@
       "terms": [
         {
           "slug": "training",
-          "label": "Pelatihan"
+          "label": "Pelatihan",
+          "id": "term:event_type:training"
         },
         {
           "slug": "recruitment",
-          "label": "Rekrutmen"
+          "label": "Rekrutmen",
+          "id": "term:event_type:recruitment"
         },
         {
           "slug": "visit",
-          "label": "Kunjungan"
+          "label": "Kunjungan",
+          "id": "term:event_type:visit"
         },
         {
           "slug": "campus",
-          "label": "Kampus"
+          "label": "Kampus",
+          "id": "term:event_type:campus"
         }
-      ]
+      ],
+      "id": "tax:event_type"
     },
     {
       "name": "partner_type",
@@ -2124,19 +2143,266 @@
       "terms": [
         {
           "slug": "education",
-          "label": "Mitra Pendidikan Internasional"
+          "label": "Mitra Pendidikan Internasional",
+          "id": "term:partner_type:education"
         },
         {
           "slug": "employer",
-          "label": "Mitra Kerja & Employer"
+          "label": "Mitra Kerja & Employer",
+          "id": "term:partner_type:employer"
         },
         {
           "slug": "p3mi",
-          "label": "Mitra Pengurusan P3MI Resmi"
+          "label": "Mitra Pengurusan Resmi",
+          "id": "term:partner_type:p3mi"
         },
         {
           "slug": "industry",
-          "label": "Jejaring Mitra Industri"
+          "label": "Jejaring Mitra Industri",
+          "id": "term:partner_type:industry"
+        }
+      ],
+      "id": "tax:partner_type"
+    },
+    {
+      "id": "tax:category:en",
+      "name": "category",
+      "label": "Categories",
+      "labelSingular": "Category",
+      "locale": "en",
+      "translationOf": "tax:category",
+      "terms": [
+        {
+          "id": "term:category:kemitraan-global:en",
+          "slug": "kemitraan-global",
+          "label": "Global Partnership",
+          "locale": "en",
+          "translationOf": "term:category:kemitraan-global"
+        },
+        {
+          "id": "term:category:kunjungan-resmi:en",
+          "slug": "kunjungan-resmi",
+          "label": "Official Visit",
+          "locale": "en",
+          "translationOf": "term:category:kunjungan-resmi"
+        },
+        {
+          "id": "term:category:berita-kampus:en",
+          "slug": "berita-kampus",
+          "label": "Campus News",
+          "locale": "en",
+          "translationOf": "term:category:berita-kampus"
+        }
+      ]
+    },
+    {
+      "id": "tax:tag:en",
+      "name": "tag",
+      "label": "Tags",
+      "labelSingular": "Tag",
+      "locale": "en",
+      "translationOf": "tax:tag",
+      "terms": [
+        {
+          "id": "term:tag:featured:en",
+          "slug": "featured",
+          "label": "Featured",
+          "locale": "en",
+          "translationOf": "term:tag:featured"
+        },
+        {
+          "id": "term:tag:verifikasi:en",
+          "slug": "verifikasi",
+          "label": "Verification",
+          "locale": "en",
+          "translationOf": "term:tag:verifikasi"
+        },
+        {
+          "id": "term:tag:casa-college:en",
+          "slug": "casa-college",
+          "label": "Casa College",
+          "locale": "en",
+          "translationOf": "term:tag:casa-college"
+        },
+        {
+          "id": "term:tag:turki:en",
+          "slug": "turki",
+          "label": "Turkey",
+          "locale": "en",
+          "translationOf": "term:tag:turki"
+        },
+        {
+          "id": "term:tag:cyprus:en",
+          "slug": "cyprus",
+          "label": "Cyprus",
+          "locale": "en",
+          "translationOf": "term:tag:cyprus"
+        }
+      ]
+    },
+    {
+      "id": "tax:gallery_album:en",
+      "name": "gallery_album",
+      "label": "Gallery Albums",
+      "labelSingular": "Gallery Album",
+      "locale": "en",
+      "translationOf": "tax:gallery_album",
+      "terms": [
+        {
+          "id": "term:gallery_album:fb-production:en",
+          "slug": "fb-production",
+          "label": "F&B Production (Cookery)",
+          "locale": "en",
+          "translationOf": "term:gallery_album:fb-production"
+        },
+        {
+          "id": "term:gallery_album:fb-service:en",
+          "slug": "fb-service",
+          "label": "F&B Service (Waiting)",
+          "locale": "en",
+          "translationOf": "term:gallery_album:fb-service"
+        },
+        {
+          "id": "term:gallery_album:housekeeping:en",
+          "slug": "housekeeping",
+          "label": "Housekeeping",
+          "locale": "en",
+          "translationOf": "term:gallery_album:housekeeping"
+        },
+        {
+          "id": "term:gallery_album:kegiatan-kampus:en",
+          "slug": "kegiatan-kampus",
+          "label": "Campus Activities",
+          "locale": "en",
+          "translationOf": "term:gallery_album:kegiatan-kampus"
+        },
+        {
+          "id": "term:gallery_album:kunjungan-global:en",
+          "slug": "kunjungan-global",
+          "label": "Global Visits",
+          "locale": "en",
+          "translationOf": "term:gallery_album:kunjungan-global"
+        }
+      ]
+    },
+    {
+      "id": "tax:faq_topic:en",
+      "name": "faq_topic",
+      "label": "FAQ Topics",
+      "labelSingular": "FAQ Topic",
+      "locale": "en",
+      "translationOf": "tax:faq_topic",
+      "terms": [
+        {
+          "id": "term:faq_topic:pendaftaran:en",
+          "slug": "pendaftaran",
+          "label": "Admission & Requirements",
+          "locale": "en",
+          "translationOf": "term:faq_topic:pendaftaran"
+        },
+        {
+          "id": "term:faq_topic:program:en",
+          "slug": "program",
+          "label": "Program & Curriculum",
+          "locale": "en",
+          "translationOf": "term:faq_topic:program"
+        },
+        {
+          "id": "term:faq_topic:penempatan-luar-negeri:en",
+          "slug": "penempatan-luar-negeri",
+          "label": "Career Recommendation & Pathway",
+          "locale": "en",
+          "translationOf": "term:faq_topic:penempatan-luar-negeri"
+        },
+        {
+          "id": "term:faq_topic:biaya-durasi:en",
+          "slug": "biaya-durasi",
+          "label": "Tuition & Training Duration",
+          "locale": "en",
+          "translationOf": "term:faq_topic:biaya-durasi"
+        },
+        {
+          "id": "term:faq_topic:legalitas:en",
+          "slug": "legalitas",
+          "label": "Official LPK MTC Legal Status",
+          "locale": "en",
+          "translationOf": "term:faq_topic:legalitas"
+        }
+      ]
+    },
+    {
+      "id": "tax:event_type:en",
+      "name": "event_type",
+      "label": "Event Types",
+      "labelSingular": "Event Type",
+      "locale": "en",
+      "translationOf": "tax:event_type",
+      "terms": [
+        {
+          "id": "term:event_type:training:en",
+          "slug": "training",
+          "label": "Training",
+          "locale": "en",
+          "translationOf": "term:event_type:training"
+        },
+        {
+          "id": "term:event_type:recruitment:en",
+          "slug": "recruitment",
+          "label": "Recruitment",
+          "locale": "en",
+          "translationOf": "term:event_type:recruitment"
+        },
+        {
+          "id": "term:event_type:visit:en",
+          "slug": "visit",
+          "label": "Visit",
+          "locale": "en",
+          "translationOf": "term:event_type:visit"
+        },
+        {
+          "id": "term:event_type:campus:en",
+          "slug": "campus",
+          "label": "Campus",
+          "locale": "en",
+          "translationOf": "term:event_type:campus"
+        }
+      ]
+    },
+    {
+      "id": "tax:partner_type:en",
+      "name": "partner_type",
+      "label": "Partner Types",
+      "labelSingular": "Partner Type",
+      "locale": "en",
+      "translationOf": "tax:partner_type",
+      "terms": [
+        {
+          "id": "term:partner_type:education:en",
+          "slug": "education",
+          "label": "International Education Partner",
+          "locale": "en",
+          "translationOf": "term:partner_type:education"
+        },
+        {
+          "id": "term:partner_type:employer:en",
+          "slug": "employer",
+          "label": "Employer & Work Partner",
+          "locale": "en",
+          "translationOf": "term:partner_type:employer"
+        },
+        {
+          "id": "term:partner_type:p3mi:en",
+          "slug": "p3mi",
+          "label": "Official Processing Partner",
+          "locale": "en",
+          "translationOf": "term:partner_type:p3mi"
+        },
+        {
+          "id": "term:partner_type:industry:en",
+          "slug": "industry",
+          "label": "Industry Partner Network",
+          "locale": "en",
+          "translationOf": "term:partner_type:industry"
         }
       ]
     }
@@ -2606,6 +2872,60 @@
           ],
           "whatsapp_default_message": "Halo MTC Internasional, saya ingin berkonsultasi mengenai program pelatihan vokasi dan pendaftaran."
         }
+      },
+      {
+        "id": "site-config-main-en",
+        "slug": "main",
+        "locale": "en",
+        "translationOf": "site-config-main",
+        "status": "published",
+        "data": {
+          "institution_name": "LPK Mitra Training Center Internasional",
+          "founded_date": "15 September 2023",
+          "ceo_name": "I Putu Miasta",
+          "ceo_title": "CEO of MTC Internasional",
+          "ceo_photo": {
+            "$media": {
+              "file": "media/home/ceo-i-putu-miasta.webp",
+              "alt": "I Putu Miasta, CEO of MTC Internasional",
+              "filename": "ceo-i-putu-miasta.webp"
+            }
+          },
+          "address": "Jl. Pulau Moyo Gg. Taman Suci, Pedungan, Denpasar Selatan, Kota Denpasar, Bali 80222",
+          "phone_display": "0823-4249-6889",
+          "phone_tel": "+6282342496889",
+          "whatsapp_number": "6282342496889",
+          "email": "info@mtcinternasional.com",
+          "office_hours": "Monday – Friday, 08:00 – 17:00 WITA · Saturday, 08:00 – 14:00 WITA",
+          "registration_url": "https://forms.gle/J7xnLrJRk5d6ZJRD9",
+          "registration_cta_label": "Register Online",
+          "maps_embed_url": "https://maps.google.com/maps?q=MTC%20INTERNASIONAL%20Denpasar&t=m&z=14&output=embed",
+          "maps_directions_url": "https://maps.google.com/?q=MTC+INTERNASIONAL+Denpasar",
+          "copyright_text": "MTC Internasional. All Rights Reserved.",
+          "stats": [
+            {
+              "value": "250+",
+              "label": "Trained Alumni",
+              "footnote": "Alumni trained for the global hospitality & plantation industry"
+            },
+            {
+              "value": "4 Programs",
+              "label": "Vocational Training",
+              "footnote": "F&B Production, F&B Service, Housekeeping & Plantation"
+            },
+            {
+              "value": "4 Countries",
+              "label": "Global Career Opportunities",
+              "footnote": "Opening job opportunities to Greece, Turkey, Cyprus & Canada"
+            },
+            {
+              "value": "100% Licensed",
+              "label": "NIB: 1408230021705",
+              "footnote": "Standard Certificate: 14082300217050002"
+            }
+          ],
+          "whatsapp_default_message": "Hello MTC Internasional, I would like to consult about the vocational training programs and registration."
+        }
       }
     ],
     "programs": [
@@ -3055,6 +3375,461 @@
           "display_order": 4,
           "is_featured": true
         }
+      },
+      {
+        "id": "prog-fb-production-en",
+        "slug": "food-and-beverage-production",
+        "locale": "en",
+        "translationOf": "prog-fb-production",
+        "status": "published",
+        "data": {
+          "title": "Food & Beverage Production (COOKERY)",
+          "eyebrow": "Program 01 • Culinary & Kitchen",
+          "short_description": "Turn raw ingredients into culinary masterpieces to global professional kitchen standards.",
+          "description": [
+            {
+              "_type": "block",
+              "_key": "cul0",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cul0s",
+                  "text": "The Culinary Program at MTC Internasional focuses specifically on food production and professional culinary arts. With a detailed, structured balance of theory and practice, you are guided directly by experienced kitchen instructors."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cul1",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cul1s",
+                  "text": "Supported by well-equipped practical kitchen facilities, we prepare you to become a competent culinary professional, disciplined in food safety standards, and ready to compete in the global tourism industry."
+                }
+              ]
+            }
+          ],
+          "featured_image": {
+            "$media": {
+              "file": "media/programs/program-culinary.webp",
+              "alt": "Professional culinary kitchen practice at MTC Internasional",
+              "filename": "program-culinary.webp"
+            }
+          },
+          "duration": "3-Month Intensive",
+          "learning_mode": "Professional Kitchen Practice & Food Presentation",
+          "certification": "MTC Internasional LPK Competency Certificate",
+          "target_destinations": "5-Star Hotels, Fine Dining, Catering & International Restaurants",
+          "curriculum_highlights": [
+            {
+              "topic": "Basic Knife Skills & Cooking Methods",
+              "detail": "Basic ingredient cutting techniques, mother sauces, and professional cooking methods."
+            },
+            {
+              "topic": "Food Hygiene & Kitchen Safety (HACCP)",
+              "detail": "Food hygiene standards, storage, and kitchen workplace safety."
+            },
+            {
+              "topic": "Continental, Asian & Pastry Basics",
+              "detail": "Preparing international hotel menus plus pastry and bakery fundamentals."
+            },
+            {
+              "topic": "Plating & Kitchen Teamwork",
+              "detail": "Plate presentation aesthetics and team coordination under kitchen pressure."
+            }
+          ],
+          "career_prospects": [
+            {
+              "role": "Commis Chef / Cook",
+              "summary": "Entry-level dish preparation role in hotel and restaurant kitchens."
+            },
+            {
+              "role": "Line Cook",
+              "summary": "Responsible for a specific cooking station during kitchen operating hours."
+            },
+            {
+              "role": "Pastry Cook / Baker",
+              "summary": "Preparing hotel-standard desserts, breads, and pastries."
+            },
+            {
+              "role": "Chef de Partie",
+              "summary": "Career step leading a professional kitchen section."
+            }
+          ],
+          "career_summary": "Your culinary career can grow in five-star hotels, restaurants, cafés, professional catering, and international culinary institutions.",
+          "requirements": [
+            {
+              "item": "High school/vocational school graduate or equivalent with a strong interest in culinary arts"
+            },
+            {
+              "item": "Physically healthy, disciplined, and ready to work in a kitchen team"
+            },
+            {
+              "item": "Willing to complete all kitchen practical sessions and hygiene standards"
+            }
+          ],
+          "gallery": [
+            {
+              "image": {
+                "$media": {
+                  "file": "media/programs/cul-gal-1.webp",
+                  "alt": "Culinary plating session for MTC students",
+                  "filename": "cul-gal-1.webp"
+                }
+              },
+              "caption": "Plating & Food Presentation"
+            },
+            {
+              "image": {
+                "$media": {
+                  "file": "media/programs/cul-gal-2.webp",
+                  "alt": "Cooking practice in the MTC Internasional kitchen",
+                  "filename": "cul-gal-2.webp"
+                }
+              },
+              "caption": "Professional Training Kitchen"
+            }
+          ],
+          "display_order": 1,
+          "is_featured": true
+        }
+      },
+      {
+        "id": "prog-fb-service-en",
+        "slug": "food-and-beverage-service",
+        "locale": "en",
+        "translationOf": "prog-fb-service",
+        "status": "published",
+        "data": {
+          "title": "Food & Beverage Service (WAITING)",
+          "eyebrow": "Program 02 • Restaurant Service",
+          "short_description": "Become a restaurant server with professional food & beverage service skills.",
+          "description": [
+            {
+              "_type": "block",
+              "_key": "fb0",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "fb0s",
+                  "text": "The Food & Beverage Service training program at MTC Internasional is specifically designed to shape you into a service professional who is not only personable and knowledgeable but also skilled in delivering exceptional food and beverage service."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "fb1",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "fb1s",
+                  "text": "We equip you with in-depth understanding of menu knowledge, table set-up, sequence of service, and guest communication skills so you are ready to contribute professionally in five-star hotels, fine dining restaurants, and international cafés."
+                }
+              ]
+            }
+          ],
+          "featured_image": {
+            "$media": {
+              "file": "media/programs/program-fb-service.webp",
+              "alt": "Food and Beverage Service restaurant practice at MTC Internasional",
+              "filename": "program-fb-service.webp"
+            }
+          },
+          "duration": "3-Month Intensive",
+          "learning_mode": "Restaurant Simulation & Practical Table Service",
+          "certification": "MTC Internasional LPK Competency Certificate",
+          "target_destinations": "5-Star Hotels, Fine Dining, Greece, Turkey & Cyprus",
+          "curriculum_highlights": [
+            {
+              "topic": "Table Set-Up & Sequence of Service",
+              "detail": "Fine dining, buffet, and international banquet table-setting standards."
+            },
+            {
+              "topic": "Menu & Beverage Knowledge",
+              "detail": "Understanding international dishes, menu recommendations, and professional upselling."
+            },
+            {
+              "topic": "Guest Handling & Complaint Resolution",
+              "detail": "Serving multicultural guests calmly, promptly, and courteously."
+            },
+            {
+              "topic": "Hospitality English for Restaurant",
+              "detail": "Active communication for taking orders and interacting with foreign guests."
+            }
+          ],
+          "career_prospects": [
+            {
+              "role": "Waiter / Waitress",
+              "summary": "Primary food and beverage service role in five-star hotel restaurants."
+            },
+            {
+              "role": "Banquet Server",
+              "summary": "Handling large-scale banquet service, conferences, and exclusive events."
+            },
+            {
+              "role": "Restaurant Host / Hostess",
+              "summary": "Welcoming guests, managing reservations, and seating flow."
+            },
+            {
+              "role": "F&B Captain / Supervisor",
+              "summary": "Career step coordinating service teams in F&B outlets."
+            }
+          ],
+          "career_summary": "F&B Service graduates are in demand across the hospitality industry—from five-star hotels and fine dining restaurants to international modern cafés.",
+          "requirements": [
+            {
+              "item": "High school/vocational school graduate or equivalent with a neat appearance and strong communication skills"
+            },
+            {
+              "item": "Interested in guest service and the hospitality industry"
+            },
+            {
+              "item": "Willing to attend restaurant simulation practice sessions and language classes"
+            }
+          ],
+          "gallery": [
+            {
+              "image": {
+                "$media": {
+                  "file": "media/programs/fb-gal-1.webp",
+                  "alt": "F&B Service table set-up simulation at MTC",
+                  "filename": "fb-gal-1.webp"
+                }
+              },
+              "caption": "Restaurant Table Set-Up Simulation"
+            },
+            {
+              "image": {
+                "$media": {
+                  "file": "media/programs/fb-gal-2.webp",
+                  "alt": "Food service practice by F&B Service students",
+                  "filename": "fb-gal-2.webp"
+                }
+              },
+              "caption": "Practical Sequence of Service"
+            }
+          ],
+          "display_order": 2,
+          "is_featured": true
+        }
+      },
+      {
+        "id": "prog-housekeeping-en",
+        "slug": "housekeeping",
+        "locale": "en",
+        "translationOf": "prog-housekeeping",
+        "status": "published",
+        "data": {
+          "title": "Housekeeping",
+          "eyebrow": "Program 03 • Housekeeping",
+          "short_description": "Master the art of housekeeping to ensure cleanliness and comfort in five-star hotels.",
+          "description": [
+            {
+              "_type": "block",
+              "_key": "hk0",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "hk0s",
+                  "text": "The Housekeeping training program at MTC Internasional focuses specifically on hotel housekeeping. We equip you with in-depth understanding and practical skills to maintain the cleanliness, comfort, and aesthetics of guest rooms and public areas according to global hospitality and tourism industry standards."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "hk1",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "hk1s",
+                  "text": "Through a combination of structured theory and hands-on practice in our campus room laboratory, you are thoroughly prepared to enter the professional workforce in international five-star hotel networks."
+                }
+              ]
+            }
+          ],
+          "featured_image": {
+            "$media": {
+              "file": "media/programs/program-housekeeping.webp",
+              "alt": "Housekeeping practice at MTC Internasional",
+              "filename": "program-housekeeping.webp"
+            }
+          },
+          "duration": "3-Month Intensive",
+          "learning_mode": "Room Laboratory Practice & Hotel Simulation",
+          "certification": "MTC Internasional LPK Competency Certificate",
+          "target_destinations": "5-Star Hotels, Greece, Turkey, Cyprus & Canada",
+          "curriculum_highlights": [
+            {
+              "topic": "Room Making & Bed Styling",
+              "detail": "Room making techniques, linen handling, and five-star hotel aesthetic standards."
+            },
+            {
+              "topic": "Public Area & Chemical Safety",
+              "detail": "Public area cleaning management and safe use of chemicals and equipment."
+            },
+            {
+              "topic": "Laundry & Valet Operations",
+              "detail": "Guest linen handling flow, professional pressing, and quality inspection."
+            },
+            {
+              "topic": "Hospitality English & Guest Etiquette",
+              "detail": "English guest communication and international-standard work attitude."
+            }
+          ],
+          "career_prospects": [
+            {
+              "role": "Room Attendant / Housekeeper",
+              "summary": "Responsible for the cleanliness and comfort of guest rooms."
+            },
+            {
+              "role": "Public Area Attendant",
+              "summary": "Maintaining the aesthetics of the lobby, corridors, restaurants, and public facilities."
+            },
+            {
+              "role": "Housekeeping Supervisor / Assistant Manager",
+              "summary": "Career step supervising housekeeping operations in five-star hotels."
+            }
+          ],
+          "career_summary": "Wide career opportunities await in international five-star hotels and professional housekeeping service companies.",
+          "requirements": [
+            {
+              "item": "High school/vocational school graduate or equivalent, or at least 18 years old"
+            },
+            {
+              "item": "Physically and mentally healthy with high work motivation"
+            },
+            {
+              "item": "Ready to join English coaching and campus discipline programs"
+            }
+          ],
+          "gallery": [
+            {
+              "image": {
+                "$media": {
+                  "file": "media/programs/hk-gal-1.webp",
+                  "alt": "Detailed room cleanliness inspection by Housekeeping students",
+                  "filename": "hk-gal-1.webp"
+                }
+              },
+              "caption": "Detailed Room Standard Inspection"
+            },
+            {
+              "image": {
+                "$media": {
+                  "file": "media/programs/hk-gal-2.webp",
+                  "alt": "Hotel-standard bed making practice at MTC Internasional",
+                  "filename": "hk-gal-2.webp"
+                }
+              },
+              "caption": "Bed Making & Housekeeping Practice"
+            }
+          ],
+          "display_order": 3,
+          "is_featured": true
+        }
+      },
+      {
+        "id": "prog-perkebunan-en",
+        "slug": "perkebunan",
+        "locale": "en",
+        "translationOf": "prog-perkebunan",
+        "status": "published",
+        "data": {
+          "title": "Plantation (Agriculture)",
+          "eyebrow": "Program 04 • Plantation & Agribusiness",
+          "short_description": "Master cultivation techniques, plant care, harvesting, and international-standard plantation workplace safety.",
+          "description": [
+            {
+              "_type": "block",
+              "_key": "agr0",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "agr0s",
+                  "text": "The Plantation (Agriculture) training program at MTC Internasional is designed to prepare skilled workers for the agribusiness and modern plantation sectors. Participants gain practical knowledge of planting techniques, land maintenance, harvest quality control, and field workplace safety standards."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "agr1",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "agr1s",
+                  "text": "In addition to technical skills, participants receive work ethic coaching, practical English strengthening, CV preparation, and interview simulations to prepare them for industry partner selection processes and career recommendations."
+                }
+              ]
+            }
+          ],
+          "featured_image": {
+            "$media": {
+              "file": "media/posts/post-darwin.webp",
+              "alt": "Vocational training and international career readiness for the MTC Internasional Plantation program",
+              "filename": "program-perkebunan.webp"
+            }
+          },
+          "duration": "3-Month Intensive",
+          "learning_mode": "Field Practice, Work Ethic & Interview Preparation",
+          "certification": "MTC Internasional LPK Competency Certificate",
+          "target_destinations": "Plantation & Agribusiness (Canada, Greece, Turkey & Europe)",
+          "curriculum_highlights": [
+            {
+              "topic": "Cultivation Techniques & Plant Care",
+              "detail": "Growing media preparation, measured fertilization, irrigation, and plant health maintenance."
+            },
+            {
+              "topic": "Harvest & Post-Harvest Management",
+              "detail": "Picking standards, agribusiness product quality sorting, and post-harvest handling."
+            },
+            {
+              "topic": "Field Occupational Safety & Health (K3)",
+              "detail": "Safe use of plantation equipment and disciplined international work procedures."
+            },
+            {
+              "topic": "Practical English & Interview Preparation",
+              "detail": "Basic workplace communication skills, CV preparation, and interview simulations."
+            }
+          ],
+          "career_prospects": [
+            {
+              "role": "Agriculture / Farm Worker",
+              "summary": "Daily cultivation, care, and maintenance operations in plantation areas."
+            },
+            {
+              "role": "Greenhouse & Nursery Crew",
+              "summary": "Managing nurseries, seedlings, and plant care inside greenhouses."
+            },
+            {
+              "role": "Harvest & Quality Sorting Staff",
+              "summary": "Harvesting crops and inspecting product quality to industry standards."
+            }
+          ],
+          "career_summary": "Graduates are equipped with technical plantation skills, CV readiness, and interview training for career opportunities in the agribusiness sector domestically and abroad.",
+          "requirements": [
+            {
+              "item": "High school/vocational school graduate or equivalent, or at least 18 years old"
+            },
+            {
+              "item": "Physically and mentally healthy and ready to work actively in the field"
+            },
+            {
+              "item": "Disciplined, highly dedicated, and ready to join language & interview training"
+            }
+          ],
+          "gallery": [],
+          "display_order": 4,
+          "is_featured": true
+        }
       }
     ],
     "testimonials": [
@@ -3090,6 +3865,50 @@
             "$media": {
               "file": "media/testimonials/alumni-herkualianus.webp",
               "alt": "Foto alumni Herkualianus Jahung",
+              "filename": "alumni-herkualianus.webp"
+            }
+          },
+          "placement_country": "Hospitality",
+          "is_featured": true,
+          "display_order": 2
+        }
+      },
+      {
+        "id": "testi-bisma-en",
+        "locale": "en",
+        "translationOf": "testi-bisma",
+        "status": "published",
+        "data": {
+          "alumni_name": "Bisma",
+          "program": "$ref:prog-housekeeping",
+          "role_label": "Alumni Housekeeping",
+          "quote": "MTC is amazing! The housekeeping training provided me with incredible skills, and the facilities were top-notch. I even got the opportunity to work in Turkey, which made my experience with MTC truly unforgettable and a game-changer for my career!",
+          "photo": {
+            "$media": {
+              "file": "media/testimonials/alumni-bisma.webp",
+              "alt": "Photo of alumnus Bisma",
+              "filename": "alumni-bisma.webp"
+            }
+          },
+          "placement_country": "Turkey",
+          "is_featured": true,
+          "display_order": 1
+        }
+      },
+      {
+        "id": "testi-herkualianus-en",
+        "locale": "en",
+        "translationOf": "testi-herkualianus",
+        "status": "published",
+        "data": {
+          "alumni_name": "Herkualianus Jahung",
+          "program": "$ref:prog-housekeeping",
+          "role_label": "Alumni Housekeeping",
+          "quote": "A good training institution doesn't just give you a certificate, it also gives you skills you can immediately use in the workplace. It's a place where you learn from real practice, not just theory. And at MTC Internasional, all of that is here.",
+          "photo": {
+            "$media": {
+              "file": "media/testimonials/alumni-herkualianus.webp",
+              "alt": "Photo of alumnus Herkualianus Jahung",
               "filename": "alumni-herkualianus.webp"
             }
           },
@@ -3163,7 +3982,7 @@
               "filename": "partner-1.webp"
             }
           },
-          "summary": "Mitra P3MI resmi yang memproses legalitas dokumen, visa kerja, dan pengurusan kerja ke luar negeri.",
+          "summary": "Mitra pengurusan resmi yang memproses legalitas dokumen, visa kerja, dan pengurusan kerja ke luar negeri.",
           "display_order": 3,
           "is_featured": true
         },
@@ -3431,6 +4250,372 @@
             "industry"
           ]
         }
+      },
+      {
+        "id": "partner-casa-college-en",
+        "locale": "en",
+        "translationOf": "partner-casa-college",
+        "status": "published",
+        "data": {
+          "name": "Casa College Cyprus",
+          "partner_type": "education",
+          "country": "Cyprus (Europe)",
+          "logo": {
+            "$media": {
+              "file": "media/partners/partner-4.webp",
+              "alt": "Casa College Cyprus Partner Logo",
+              "filename": "partner-4.webp"
+            }
+          },
+          "summary": "Hospitality education pathway with a BSc Hotel Administration option based on the European Credit Transfer System (ECTS) and Erasmus+.",
+          "website_url": "https://casacollege.ac.cy/",
+          "display_order": 1,
+          "is_featured": true
+        },
+        "taxonomies": {
+          "partner_type": [
+            "education"
+          ]
+        }
+      },
+      {
+        "id": "partner-tayga-group-en",
+        "locale": "en",
+        "translationOf": "partner-tayga-group",
+        "status": "published",
+        "data": {
+          "name": "Tayga Group Turki",
+          "partner_type": "employer",
+          "country": "Turkey",
+          "logo": {
+            "$media": {
+              "file": "media/partners/partner-2.webp",
+              "alt": "Tayga Group Turki Partner Logo",
+              "filename": "partner-2.webp"
+            }
+          },
+          "summary": "Five-star hotel group from Turkey that audits and verifies training quality directly at the MTC Internasional campus.",
+          "display_order": 2,
+          "is_featured": true
+        },
+        "taxonomies": {
+          "partner_type": [
+            "employer"
+          ]
+        }
+      },
+      {
+        "id": "partner-dcpm-p3mi-en",
+        "locale": "en",
+        "translationOf": "partner-dcpm-p3mi",
+        "status": "published",
+        "data": {
+          "name": "PT Dwi Citra Putra Mandiri",
+          "partner_type": "p3mi",
+          "country": "Indonesia",
+          "logo": {
+            "$media": {
+              "file": "media/partners/partner-1.webp",
+              "alt": "PT Dwi Citra Putra Mandiri Logo",
+              "filename": "partner-1.webp"
+            }
+          },
+          "summary": "Official processing partner handling document legality, work visas, and overseas employment arrangements.",
+          "display_order": 3,
+          "is_featured": true
+        },
+        "taxonomies": {
+          "partner_type": [
+            "p3mi"
+          ]
+        }
+      },
+      {
+        "id": "partner-industry-disnaker-en",
+        "locale": "en",
+        "translationOf": "partner-industry-disnaker",
+        "status": "published",
+        "data": {
+          "name": "Disnaker",
+          "partner_type": "industry",
+          "country": "Indonesia",
+          "logo": {
+            "$media": {
+              "file": "media/partners/partner-8.webp",
+              "alt": "Bali Provincial Disnaker Logo",
+              "filename": "partner-8.webp"
+            }
+          },
+          "display_order": 4,
+          "is_featured": true
+        },
+        "taxonomies": {
+          "partner_type": [
+            "industry"
+          ]
+        }
+      },
+      {
+        "id": "partner-industry-pgri-bali-en",
+        "locale": "en",
+        "translationOf": "partner-industry-pgri-bali",
+        "status": "published",
+        "data": {
+          "name": "PGRI Provinsi Bali",
+          "partner_type": "industry",
+          "country": "Bali, Indonesia",
+          "display_order": 5,
+          "is_featured": true
+        },
+        "taxonomies": {
+          "partner_type": [
+            "industry"
+          ]
+        }
+      },
+      {
+        "id": "partner-industry-kadin-denpasar-en",
+        "locale": "en",
+        "translationOf": "partner-industry-kadin-denpasar",
+        "status": "published",
+        "data": {
+          "name": "Kadin Denpasar",
+          "partner_type": "industry",
+          "country": "Denpasar, Bali",
+          "display_order": 6,
+          "is_featured": true
+        },
+        "taxonomies": {
+          "partner_type": [
+            "industry"
+          ]
+        }
+      },
+      {
+        "id": "partner-industry-dream-career-en",
+        "locale": "en",
+        "translationOf": "partner-industry-dream-career",
+        "status": "published",
+        "data": {
+          "name": "PT Dream Career Internasional",
+          "partner_type": "industry",
+          "country": "Indonesia",
+          "display_order": 7,
+          "is_featured": true
+        },
+        "taxonomies": {
+          "partner_type": [
+            "industry"
+          ]
+        }
+      },
+      {
+        "id": "partner-industry-prima-mandiri-en",
+        "locale": "en",
+        "translationOf": "partner-industry-prima-mandiri",
+        "status": "published",
+        "data": {
+          "name": "PT Prima Mandiri Istana",
+          "partner_type": "industry",
+          "country": "Indonesia",
+          "display_order": 8,
+          "is_featured": true
+        },
+        "taxonomies": {
+          "partner_type": [
+            "industry"
+          ]
+        }
+      },
+      {
+        "id": "partner-industry-dcpm-2-en",
+        "locale": "en",
+        "translationOf": "partner-industry-dcpm-2",
+        "status": "published",
+        "data": {
+          "name": "Dwicitra Putra Mandiri",
+          "partner_type": "industry",
+          "country": "Indonesia",
+          "logo": {
+            "$media": {
+              "file": "media/partners/partner-1.webp",
+              "alt": "Dwicitra Putra Mandiri Logo",
+              "filename": "partner-1.webp"
+            }
+          },
+          "display_order": 9,
+          "is_featured": true
+        },
+        "taxonomies": {
+          "partner_type": [
+            "industry"
+          ]
+        }
+      },
+      {
+        "id": "partner-industry-dcpm-en",
+        "locale": "en",
+        "translationOf": "partner-industry-dcpm",
+        "status": "published",
+        "data": {
+          "name": "PT Dwicitra Putra Mandiri",
+          "partner_type": "industry",
+          "country": "Indonesia",
+          "logo": {
+            "$media": {
+              "file": "media/partners/partner-1.webp",
+              "alt": "PT Dwicitra Putra Mandiri Logo",
+              "filename": "partner-1.webp"
+            }
+          },
+          "display_order": 10,
+          "is_featured": true
+        },
+        "taxonomies": {
+          "partner_type": [
+            "industry"
+          ]
+        }
+      },
+      {
+        "id": "partner-industry-ggs-en",
+        "locale": "en",
+        "translationOf": "partner-industry-ggs",
+        "status": "published",
+        "data": {
+          "name": "PT Genta Gumi Selapawis",
+          "partner_type": "industry",
+          "country": "Indonesia",
+          "display_order": 11,
+          "is_featured": true
+        },
+        "taxonomies": {
+          "partner_type": [
+            "industry"
+          ]
+        }
+      },
+      {
+        "id": "partner-industry-tayga-en",
+        "locale": "en",
+        "translationOf": "partner-industry-tayga",
+        "status": "published",
+        "data": {
+          "name": "Tayga Group Turki",
+          "partner_type": "industry",
+          "country": "Turkey",
+          "logo": {
+            "$media": {
+              "file": "media/partners/partner-2.webp",
+              "alt": "Tayga Group Turki Logo",
+              "filename": "partner-2.webp"
+            }
+          },
+          "display_order": 12,
+          "is_featured": true
+        },
+        "taxonomies": {
+          "partner_type": [
+            "industry"
+          ]
+        }
+      },
+      {
+        "id": "partner-industry-cas-recruitment-en",
+        "locale": "en",
+        "translationOf": "partner-industry-cas-recruitment",
+        "status": "published",
+        "data": {
+          "name": "Cas Recruitment",
+          "partner_type": "industry",
+          "country": "International",
+          "logo": {
+            "$media": {
+              "file": "media/partners/partner-5.webp",
+              "alt": "Logo Cas Recruitment",
+              "filename": "partner-5.webp"
+            }
+          },
+          "display_order": 13,
+          "is_featured": true
+        },
+        "taxonomies": {
+          "partner_type": [
+            "industry"
+          ]
+        }
+      },
+      {
+        "id": "partner-industry-aston-kuta-en",
+        "locale": "en",
+        "translationOf": "partner-industry-aston-kuta",
+        "status": "published",
+        "data": {
+          "name": "Aston Kuta",
+          "partner_type": "industry",
+          "country": "Bali, Indonesia",
+          "display_order": 14,
+          "is_featured": true
+        },
+        "taxonomies": {
+          "partner_type": [
+            "industry"
+          ]
+        }
+      },
+      {
+        "id": "partner-industry-fairfield-marriott-en",
+        "locale": "en",
+        "translationOf": "partner-industry-fairfield-marriott",
+        "status": "published",
+        "data": {
+          "name": "Fairfield By Marriott",
+          "partner_type": "industry",
+          "country": "Bali, Indonesia",
+          "display_order": 15,
+          "is_featured": true
+        },
+        "taxonomies": {
+          "partner_type": [
+            "industry"
+          ]
+        }
+      },
+      {
+        "id": "partner-industry-four-points-en",
+        "locale": "en",
+        "translationOf": "partner-industry-four-points",
+        "status": "published",
+        "data": {
+          "name": "Four Points By Sheraton",
+          "partner_type": "industry",
+          "country": "Bali, Indonesia",
+          "display_order": 16,
+          "is_featured": true
+        },
+        "taxonomies": {
+          "partner_type": [
+            "industry"
+          ]
+        }
+      },
+      {
+        "id": "partner-industry-lsp-persada-en",
+        "locale": "en",
+        "translationOf": "partner-industry-lsp-persada",
+        "status": "published",
+        "data": {
+          "name": "LSP Pelatihan Persada Berkarya",
+          "partner_type": "industry",
+          "country": "Indonesia",
+          "display_order": 17,
+          "is_featured": true
+        },
+        "taxonomies": {
+          "partner_type": [
+            "industry"
+          ]
+        }
       }
     ],
     "posts": [
@@ -3619,12 +4804,12 @@
         "slug": "verifikasi-resmi-gm-tayga-group-turki-dan-p3mi",
         "status": "published",
         "data": {
-          "title": "Perkuat Sinergi Global, GM Tayga Group Turki & P3MI Lakukan Verifikasi Resmi di MTC",
-          "excerpt": "General Manager Tayga Group Turki duduk satu meja bersama perwakilan P3MI di kampus MTC Internasional untuk memastikan segitiga pengaman kualitas, user hotel bintang 5, dan legalitas penuh.",
+          "title": "Perkuat Sinergi Global, GM Tayga Group Turki Lakukan Verifikasi Resmi di MTC",
+          "excerpt": "General Manager Tayga Group Turki duduk satu meja bersama mitra pengurusan resmi di kampus MTC Internasional untuk memastikan segitiga pengaman kualitas, user hotel bintang 5, dan legalitas penuh.",
           "featured_image": {
             "$media": {
               "file": "media/posts/post-tayga-turki.webp",
-              "alt": "Verifikasi resmi GM Tayga Group Turki dan P3MI di MTC Internasional",
+              "alt": "Verifikasi resmi GM Tayga Group Turki di MTC Internasional",
               "filename": "post-tayga-turki.webp"
             }
           },
@@ -3640,7 +4825,7 @@
                 {
                   "_type": "span",
                   "_key": "tg0s",
-                  "text": "Jumat, 7 November 2025, MTC Internasional menerima kunjungan kehormatan yang sangat strategis: General Manager Tayga Group dari Turki duduk satu meja dengan perwakilan resmi P3MI (Perusahaan Penempatan Pekerja Migran Indonesia)."
+                  "text": "Jumat, 7 November 2025, MTC Internasional menerima kunjungan kehormatan yang sangat strategis: General Manager Tayga Group dari Turki duduk satu meja dengan perwakilan mitra pengurusan resmi."
                 }
               ]
             },
@@ -3664,7 +4849,7 @@
                 {
                   "_type": "span",
                   "_key": "tg2s",
-                  "text": "Agenda verifikasi total ini menyatukan tiga pilar perlindungan bagi peserta MTC: MTC Internasional sebagai pencetak kualitas berstandar global, Tayga Group Turki sebagai pengguna hotel bintang lima bonafide, dan P3MI sebagai payung hukum yang memastikan dokumen, visa, dan kontrak kerja 100% legal."
+                  "text": "Agenda verifikasi total ini menyatukan tiga pilar perlindungan bagi peserta MTC: MTC Internasional sebagai pencetak kualitas berstandar global, Tayga Group Turki sebagai pengguna hotel bintang lima bonafide, dan mitra pengurusan resmi sebagai payung hukum yang memastikan dokumen, visa, dan kontrak kerja 100% legal."
                 }
               ]
             },
@@ -3701,10 +4886,288 @@
         ],
         "taxonomies": {
           "category": [
-            "seleksi-penempatan"
+            "kemitraan-global"
           ],
           "tag": [
-            "p3mi",
+            "verifikasi",
+            "turki"
+          ]
+        }
+      },
+      {
+        "id": "post-casa-college-en",
+        "slug": "mtc-international-bali-x-casa-college-cyprus",
+        "locale": "en",
+        "translationOf": "post-casa-college",
+        "status": "published",
+        "data": {
+          "title": "MTC International Bali × Casa College Cyprus: Hospitality Education Pathway & Global Career",
+          "excerpt": "The partnership between MTC International Bali and Casa College Cyprus offers an international hospitality education pathway based on the European Credit Transfer System (ECTS), industry internships, and the BSc Hotel Administration.",
+          "featured_image": {
+            "$media": {
+              "file": "media/posts/post-casa-college.webp",
+              "alt": "MTC International Bali and Casa College Cyprus partnership",
+              "filename": "post-casa-college.webp"
+            }
+          },
+          "event_location": "Denpasar, Bali & Nicosia, Cyprus",
+          "partner_country": "Cyprus",
+          "is_featured": true,
+          "content": [
+            {
+              "_type": "block",
+              "_key": "cc0",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cc0s",
+                  "text": "MTC International Bali partners with Casa College Cyprus to present an international hospitality education program based on the European hospitality education system, practical industry training, and global career preparation."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cc1",
+              "style": "h2",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cc1s",
+                  "text": "About Casa College Cyprus"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cc2",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cc2s",
+                  "text": "Casa College is a private higher education institution in Nicosia, Cyprus, established in 1997 and focused on Hospitality Education, Hotel Administration, and Tourism & Business Education based on the European Credit Transfer System (ECTS)."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cc3",
+              "style": "h2",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cc3s",
+                  "text": "Three Stages of the Education System"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cc4",
+              "style": "h3",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cc4s",
+                  "text": "1. Training in Bali (MTC International Bali)"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cc5",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cc5s",
+                  "text": "Participants begin the program with practical hospitality training in Bali covering Food & Beverage Service, Housekeeping Operations, Hospitality English, Barista & Beverage, and Personality Development."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cc6",
+              "style": "h3",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cc6s",
+                  "text": "2. European Pathway Education (Casa College Cyprus)"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cc7",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cc7s",
+                  "text": "Participants have the opportunity to continue to the academic pathway in Cyprus through the BSc Hotel Administration (4-year Bachelor Degree / 240 ECTS), complemented by Erasmus+ mobility opportunities."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cc8",
+              "style": "h3",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cc8s",
+                  "text": "3. International Industry Experience"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cc9",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cc9s",
+                  "text": "Participants gain hands-on industry practice and operational projects to build careers in five-star hotels, fine dining restaurants, and international hospitality networks."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cc10",
+              "style": "h2",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cc10s",
+                  "text": "Important Notice"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "cc11",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "cc11s",
+                  "text": "MTC International Bali is a vocational training institution and international pathway preparation provider. Academic degree programs and higher education qualifications are delivered by partner institutions in accordance with the regulations of the destination country."
+                }
+              ]
+            }
+          ]
+        },
+        "bylines": [
+          {
+            "byline": "byline-mtc-editorial"
+          }
+        ],
+        "taxonomies": {
+          "category": [
+            "kemitraan-global"
+          ],
+          "tag": [
+            "featured",
+            "casa-college",
+            "cyprus"
+          ]
+        }
+      },
+      {
+        "id": "post-tayga-turki-en",
+        "slug": "verifikasi-resmi-gm-tayga-group-turki-dan-p3mi",
+        "locale": "en",
+        "translationOf": "post-tayga-turki",
+        "status": "published",
+        "data": {
+          "title": "Strengthening Global Synergy: GM of Tayga Group Turki Conducts Official Verification at MTC",
+          "excerpt": "The General Manager of Tayga Group Turki sat down with official processing partners at the MTC Internasional campus to ensure a three-way quality safeguard: five-star hotel employers and full legality.",
+          "featured_image": {
+            "$media": {
+              "file": "media/posts/post-tayga-turki.webp",
+              "alt": "Official verification by GM Tayga Group Turki at MTC Internasional",
+              "filename": "post-tayga-turki.webp"
+            }
+          },
+          "event_location": "Denpasar, Bali",
+          "partner_country": "Turkey",
+          "is_featured": false,
+          "content": [
+            {
+              "_type": "block",
+              "_key": "tg0",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "tg0s",
+                  "text": "Friday, 7 November 2025 — MTC Internasional received a highly strategic honorary visit: the General Manager of Tayga Group from Turkey sat at one table with official representatives of the processing partner."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "tg1",
+              "style": "h2",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "tg1s",
+                  "text": "A Safety Triangle for Your Career"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "tg2",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "tg2s",
+                  "text": "This full verification agenda unites three pillars of protection for MTC participants: MTC Internasional as a provider of globally standardized quality, Tayga Group Turki as a bona fide five-star hotel employer, and the official processing partner as the legal framework ensuring documents, visas, and work contracts are 100% legal."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "tg3",
+              "style": "h2",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "tg3s",
+                  "text": "Departing with Confidence and Peace of Mind"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "tg4",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "tg4s",
+                  "text": "The direct arrival of Tayga Group's GM to review training facilities and student discipline validates the quality of MTC graduates in hospitality and plantation. Together with MTC Internasional, you build a global career through an official and dignified pathway."
+                }
+              ]
+            }
+          ]
+        },
+        "bylines": [
+          {
+            "byline": "byline-mtc-editorial"
+          }
+        ],
+        "taxonomies": {
+          "category": [
+            "kemitraan-global"
+          ],
+          "tag": [
             "verifikasi",
             "turki"
           ]
@@ -3732,6 +5195,34 @@
           "is_featured": true
         },
         "slug": "turkish-program-speaking-presentation",
+        "taxonomies": {
+          "event_type": [
+            "training"
+          ]
+        }
+      },
+      {
+        "id": "evt-turkish-program-en",
+        "slug": "turkish-program-speaking-presentation",
+        "locale": "en",
+        "translationOf": "evt-turkish-program",
+        "status": "published",
+        "data": {
+          "title": "Turkish Program — Speaking & Presentation",
+          "event_type": "training",
+          "event_date": "2026-01-20T08:00:00+08:00",
+          "time_label": "08:00 – 10:00 WITA",
+          "location": "MTC Internasional Campus, Pedungan, South Denpasar",
+          "summary": "Advanced Turkish conversation practice session with presentation simulations and hospitality job interview practice.",
+          "image": {
+            "$media": {
+              "file": "media/events/event-turkish-program.webp",
+              "alt": "Turkish Program class session at MTC Internasional",
+              "filename": "event-turkish-program.webp"
+            }
+          },
+          "is_featured": true
+        },
         "taxonomies": {
           "event_type": [
             "training"
@@ -3845,6 +5336,131 @@
             }
           },
           "caption": "Latihan presentasi hidangan berstandar restoran hotel bintang lima.",
+          "program": "$ref:prog-fb-production",
+          "show_on_home": true,
+          "display_order": 7
+        },
+        "taxonomies": {
+          "gallery_album": [
+            "fb-production"
+          ]
+        }
+      },
+      {
+        "id": "gal-1-en",
+        "locale": "en",
+        "translationOf": "gal-1",
+        "status": "published",
+        "data": {
+          "title": "Room Housekeeping Standards",
+          "image": {
+            "$media": {
+              "file": "media/programs/hk-gal-2.webp",
+              "alt": "Hotel-standard bed making practice at MTC Internasional",
+              "filename": "gal-hk-1.webp"
+            }
+          },
+          "caption": "Hotel-standard bed making and five-star room styling practice.",
+          "program": "$ref:prog-housekeeping",
+          "show_on_home": true,
+          "display_order": 1
+        },
+        "taxonomies": {
+          "gallery_album": [
+            "housekeeping"
+          ]
+        }
+      },
+      {
+        "id": "gal-2-en",
+        "locale": "en",
+        "translationOf": "gal-2",
+        "status": "published",
+        "data": {
+          "title": "Table Set-Up F&B Service",
+          "image": {
+            "$media": {
+              "file": "media/programs/fb-gal-1.webp",
+              "alt": "F&B Service restaurant table set-up simulation",
+              "filename": "gal-fb-1.webp"
+            }
+          },
+          "caption": "Fine dining table setting and guest service simulation.",
+          "program": "$ref:prog-fb-service",
+          "show_on_home": true,
+          "display_order": 2
+        },
+        "taxonomies": {
+          "gallery_album": [
+            "fb-service"
+          ]
+        }
+      },
+      {
+        "id": "gal-3-en",
+        "locale": "en",
+        "translationOf": "gal-3",
+        "status": "published",
+        "data": {
+          "title": "F&B Production (Cookery) Training Kitchen",
+          "image": {
+            "$media": {
+              "file": "media/programs/cul-gal-2.webp",
+              "alt": "Professional MTC Culinary kitchen practice",
+              "filename": "gal-cul-1.webp"
+            }
+          },
+          "caption": "Cooking technique training and team coordination in the training kitchen.",
+          "program": "$ref:prog-fb-production",
+          "show_on_home": true,
+          "display_order": 3
+        },
+        "taxonomies": {
+          "gallery_album": [
+            "fb-production"
+          ]
+        }
+      },
+      {
+        "id": "gal-6-en",
+        "locale": "en",
+        "translationOf": "gal-6",
+        "status": "published",
+        "data": {
+          "title": "Detailed Cleanliness Inspection",
+          "image": {
+            "$media": {
+              "file": "media/programs/hk-gal-1.webp",
+              "alt": "Detailed room inspection by Housekeeping students",
+              "filename": "gal-hk-2.webp"
+            }
+          },
+          "caption": "Evaluation of room cleanliness and tidiness standards by instructors.",
+          "program": "$ref:prog-housekeeping",
+          "show_on_home": true,
+          "display_order": 6
+        },
+        "taxonomies": {
+          "gallery_album": [
+            "housekeeping"
+          ]
+        }
+      },
+      {
+        "id": "gal-7-en",
+        "locale": "en",
+        "translationOf": "gal-7",
+        "status": "published",
+        "data": {
+          "title": "Plating & Food Presentation",
+          "image": {
+            "$media": {
+              "file": "media/programs/cul-gal-1.webp",
+              "alt": "Culinary students' dish plating session",
+              "filename": "gal-cul-2.webp"
+            }
+          },
+          "caption": "Five-star hotel restaurant-standard dish presentation practice.",
           "program": "$ref:prog-fb-production",
           "show_on_home": true,
           "display_order": 7
@@ -3988,6 +5604,161 @@
                   "_type": "span",
                   "_key": "fq5s",
                   "text": "Sangat bisa dan kami anjurkan. Kamu bersama orang tua dapat berkunjung langsung ke kampus MTC Internasional di Jl. Pulau Moyo Gg. Taman Suci, Pedungan, Denpasar Selatan pada jam operasional Senin–Jumat (08:00–17:00 WITA) dan Sabtu (08:00–14:00 WITA) untuk melihat fasilitas praktik dan berdiskusi langsung dengan tim kami."
+                }
+              ]
+            }
+          ],
+          "topic": "pendaftaran",
+          "display_order": 5,
+          "is_featured": false
+        },
+        "taxonomies": {
+          "faq_topic": [
+            "pendaftaran"
+          ]
+        }
+      },
+      {
+        "id": "faq-legalitas-en",
+        "locale": "en",
+        "translationOf": "faq-legalitas",
+        "status": "published",
+        "data": {
+          "question": "How is the legal status of LPK MTC Internasional, and how can I find overseas job opportunities?",
+          "answer": [
+            {
+              "_type": "block",
+              "_key": "fq1",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "fq1s",
+                  "text": "LPK Mitra Training Center Internasional is officially licensed with NIB 1408230021705 and Standard Certificate 14082300217050002. As an LPK, MTC focuses on vocational training, CV preparation, interview preparation, and job recommendations to industry partners. For information about overseas job opportunities, please visit the Dream Career website; the placement process is handled by official P3MI partners, namely PT Dwi Citra Putra Mandiri and PT Genta Gumi Selapawis."
+                }
+              ]
+            }
+          ],
+          "topic": "legalitas",
+          "display_order": 1,
+          "is_featured": true
+        },
+        "taxonomies": {
+          "faq_topic": [
+            "legalitas"
+          ]
+        }
+      },
+      {
+        "id": "faq-durasi-en",
+        "locale": "en",
+        "translationOf": "faq-durasi",
+        "status": "published",
+        "data": {
+          "question": "How long is the training program before I am ready to join job selection processes?",
+          "answer": [
+            {
+              "_type": "block",
+              "_key": "fq2",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "fq2s",
+                  "text": "In line with the vision of Innovating Knowledge and Skills for a Global Dream Career, the vocational training program is designed to be intensive and focused on real practice from a 3-month intensive program, complemented by CV preparation and interview simulations to prepare you for industry partner selection."
+                }
+              ]
+            }
+          ],
+          "topic": "biaya-durasi",
+          "display_order": 2,
+          "is_featured": true
+        },
+        "taxonomies": {
+          "faq_topic": [
+            "biaya-durasi"
+          ]
+        }
+      },
+      {
+        "id": "faq-syarat-en",
+        "locale": "en",
+        "translationOf": "faq-syarat",
+        "status": "published",
+        "data": {
+          "question": "Can high school/vocational school graduates without a hospitality background apply?",
+          "answer": [
+            {
+              "_type": "block",
+              "_key": "fq3",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "fq3s",
+                  "text": "Yes. MTC's curriculum starts from industry practice foundations and five-star hotel work attitude coaching to hospitality English classes and destination-country languages, making it ideal for beginners and high school/vocational school graduates alike."
+                }
+              ]
+            }
+          ],
+          "topic": "pendaftaran",
+          "display_order": 3,
+          "is_featured": true
+        },
+        "taxonomies": {
+          "faq_topic": [
+            "pendaftaran"
+          ]
+        }
+      },
+      {
+        "id": "faq-casa-college-en",
+        "locale": "en",
+        "translationOf": "faq-casa-college",
+        "status": "published",
+        "data": {
+          "question": "How does the Casa College Cyprus European education pathway work?",
+          "answer": [
+            {
+              "_type": "block",
+              "_key": "fq4",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "fq4s",
+                  "text": "You begin with practical hospitality training and language strengthening at MTC Bali, then complete an interview assessment and academic requirements to continue to the BSc Hotel Administration program (4 years / 240 ECTS) at Casa College Cyprus."
+                }
+              ]
+            }
+          ],
+          "topic": "penempatan-luar-negeri",
+          "display_order": 4,
+          "is_featured": true
+        },
+        "taxonomies": {
+          "faq_topic": [
+            "penempatan-luar-negeri"
+          ]
+        }
+      },
+      {
+        "id": "faq-kunjungan-en",
+        "locale": "en",
+        "translationOf": "faq-kunjungan",
+        "status": "published",
+        "data": {
+          "question": "Can parents visit the campus directly before enrolling?",
+          "answer": [
+            {
+              "_type": "block",
+              "_key": "fq5",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "fq5s",
+                  "text": "Yes, and we highly recommend it. You and your parents can visit the MTC Internasional campus at Jl. Pulau Moyo Gg. Taman Suci, Pedungan, South Denpasar during operating hours Monday–Friday (08:00–17:00 WITA) and Saturday (08:00–14:00 WITA) to see the training facilities and talk directly with our team."
                 }
               ]
             }
@@ -4537,6 +6308,451 @@
                   "new_tab": true
                 }
               ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "page-home-en",
+        "slug": "home",
+        "locale": "en",
+        "translationOf": "page-home",
+        "status": "published",
+        "data": {
+          "title": "MTC Internasional — Hospitality & Plantation Vocational School",
+          "subtitle": "LPK Mitra Training Center Internasional Bali — Innovating Knowledge and Skills for a Global Dream Career.",
+          "sections": [
+            {
+              "_type": "hero_banner",
+              "_version": 1,
+              "_key": "home-hero",
+              "eyebrow": "Innovating Knowledge and Skills for a Global Dream Career • Denpasar, Bali",
+              "heading": "Gateway to a Global Career",
+              "heading_accent": "Hospitality & Plantation",
+              "description": "LPK MTC Internasional shapes you into a skilled, job-ready professional through intensive hands-on vocational training, CV and job interview preparation, and career opportunity recommendations to industry partners.",
+              "hero_image": {
+                "$media": {
+                  "file": "media/posts/post-darwin.webp",
+                  "alt": "Campus atmosphere and international delegation at MTC Internasional Denpasar",
+                  "filename": "home-hero.webp"
+                }
+              },
+              "quick_facts": [
+                {
+                  "value": "4 Programs",
+                  "label": "F&B Production, F&B Service, Housekeeping & Plantation"
+                },
+                {
+                  "value": "250+ Alumni",
+                  "label": "Trained in hospitality & plantation"
+                },
+                {
+                  "value": "4 Countries",
+                  "label": "Opening Job Opportunities to Greece, Turkey, Cyprus & Canada"
+                },
+                {
+                  "value": "100% Licensed",
+                  "label": "NIB: 1408230021705 • Standard Certificate: 14082300217050002"
+                }
+              ],
+              "buttons": [
+                {
+                  "label": "Register Online",
+                  "to": "register",
+                  "color": "brand",
+                  "icon": "arrow",
+                  "new_tab": true
+                },
+                {
+                  "label": "Explore 4 Programs",
+                  "to": "/programs",
+                  "color": "outline-light",
+                  "icon": "none",
+                  "new_tab": false
+                }
+              ]
+            },
+            {
+              "_type": "institution_intro",
+              "_version": 1,
+              "_key": "home-leadership",
+              "eyebrow": "Innovating Knowledge and Skills",
+              "heading": "MTC Internasional: Gateway to a Global Career",
+              "show_ceo_profile": true,
+              "ceo_quote": "",
+              "body": [
+                {
+                  "_type": "block",
+                  "_key": "home-intro-b1",
+                  "style": "normal",
+                  "children": [
+                    {
+                      "_type": "span",
+                      "_key": "home-intro-s1",
+                      "text": "Through industry-standard curriculum and strategic partnerships extending abroad (such as Casa College, Cyprus), we are committed to realizing the vision \"Innovating Knowledge and Skills for a Global Dream Career\". We prepare young Indonesian talent with practical competence, CV readiness, and job interview readiness."
+                    }
+                  ]
+                }
+              ],
+              "highlights": [
+                {
+                  "code": "01",
+                  "title": "Top Instructors",
+                  "description": "Practitioner instructors with domestic and international industry experience."
+                },
+                {
+                  "code": "02",
+                  "title": "Broad Industry Partners",
+                  "description": "Connected to five-star hotel groups and European campuses."
+                },
+                {
+                  "code": "03",
+                  "title": "Career Recommendations",
+                  "description": "CV preparation support, industry partner recommendations, and referral to the Dream Career website (processed by official P3MI partners PT Dwicitra and GGS)."
+                },
+                {
+                  "code": "04",
+                  "title": "Interview Preparation",
+                  "description": "Practical English coaching, destination-country language, and job interview simulations."
+                }
+              ],
+              "buttons": []
+            },
+            {
+              "_type": "partner_showcase",
+              "_version": 1,
+              "_key": "home-partners",
+              "eyebrow": "Official Verification & Partnerships",
+              "heading": "Trusted by international industry partners and official institutions.",
+              "intro": "Since its establishment on 15 September 2023 in South Denpasar, MTC Internasional has actively built partnerships with government agencies, five-star hotel groups, European hospitality education institutions, and official industry partners.",
+              "mode": "accreditation",
+              "buttons": [
+                {
+                  "label": "View official partnership documentation",
+                  "to": "/posts",
+                  "color": "link",
+                  "icon": "arrow",
+                  "new_tab": false
+                }
+              ]
+            },
+            {
+              "_type": "program_showcase",
+              "_version": 1,
+              "_key": "home-programs",
+              "eyebrow": "Our Programs",
+              "heading": "Four Job-Ready Vocational Training Programs",
+              "intro": "Designed with intensive laboratory practice, interview preparation, and operational standards for the global hospitality and plantation industries.",
+              "only_featured": true,
+              "limit": 5,
+              "buttons": [
+                {
+                  "label": "Compare all programs",
+                  "to": "/programs",
+                  "color": "link",
+                  "icon": "arrow",
+                  "new_tab": false
+                }
+              ]
+            },
+            {
+              "_type": "pathway_spotlight",
+              "_version": 1,
+              "_key": "home-pathway",
+              "eyebrow": "International Pathway Education",
+              "heading": "MTC Bali × Casa College Cyprus",
+              "lead": "Beyond vocational training and industry career preparation, you can also pursue a European hospitality education pathway through our official partnership with Casa College (Nicosia, Cyprus), based on the European Credit Transfer System (ECTS) with access to Erasmus+ mobility.",
+              "steps": [
+                {
+                  "step_number": "01",
+                  "title": "Training in Bali — MTC Internasional",
+                  "description": "F&B Service, Housekeeping, Barista, Hospitality English, and Personality Development."
+                },
+                {
+                  "step_number": "02",
+                  "title": "European Pathway — Casa College Cyprus",
+                  "description": "BSc Hotel Administration Program (4 Years / 240 ECTS)."
+                },
+                {
+                  "step_number": "03",
+                  "title": "Global Industry Exposure",
+                  "description": "Industry internships & career exposure to five-star hotel groups and European hospitality networks."
+                }
+              ],
+              "image": {
+                "$media": {
+                  "file": "media/posts/post-casa-college.webp",
+                  "alt": "International education pathway partnership between MTC Bali and Casa College Cyprus",
+                  "filename": "home-pathway.webp"
+                }
+              },
+              "buttons": [
+                {
+                  "label": "Learn About the Casa College Pathway",
+                  "to": "/posts/mtc-international-bali-x-casa-college-cyprus",
+                  "color": "brand",
+                  "icon": "arrow",
+                  "new_tab": false
+                }
+              ]
+            },
+            {
+              "_type": "gallery_showcase",
+              "_version": 1,
+              "_key": "home-gallery",
+              "watermark": "Life on campus",
+              "eyebrow": "See Our Campus in Action",
+              "heading": "Real Practice in Our Bali Campus Laboratories",
+              "only_home_selection": true,
+              "limit": 8,
+              "enable_album_filter": true,
+              "show_visit_campus": true,
+              "buttons": [
+                {
+                  "label": "View all gallery",
+                  "to": "/gallery",
+                  "color": "link",
+                  "icon": "arrow",
+                  "new_tab": false
+                }
+              ]
+            },
+            {
+              "_type": "testimonial_showcase",
+              "_version": 1,
+              "_key": "home-testimonials",
+              "eyebrow": "Alumni Stories",
+              "heading": "They Have Proven It",
+              "intro": "Real stories of MTC Internasional alumni in the global hospitality and plantation industries.",
+              "only_featured": false,
+              "limit": 5
+            },
+            {
+              "_type": "news_showcase",
+              "_version": 1,
+              "_key": "home-news",
+              "eyebrow": "Latest News",
+              "heading": "MTC Event & News",
+              "limit": 3,
+              "buttons": [
+                {
+                  "label": "All news & articles",
+                  "to": "/posts",
+                  "color": "link",
+                  "icon": "arrow",
+                  "new_tab": false
+                }
+              ]
+            },
+            {
+              "_type": "event_showcase",
+              "_version": 1,
+              "_key": "home-events",
+              "eyebrow": "Meet MTC • Upcoming Events",
+              "heading": "Campus & Selection Agenda",
+              "limit": 3
+            },
+            {
+              "_type": "contact_section",
+              "_version": 1,
+              "_key": "home-contact",
+              "eyebrow": "Get In Touch",
+              "heading": "Consultation & Online Registration",
+              "intro": "Your big dream starts with one small step. Contact the MTC consultant team via official WhatsApp or register online.",
+              "submit_label": "Register Online",
+              "show_faq_beside": true,
+              "show_direct_contacts": false
+            }
+          ]
+        }
+      },
+      {
+        "id": "page-about-en",
+        "slug": "about-us",
+        "locale": "en",
+        "translationOf": "page-about",
+        "status": "published",
+        "data": {
+          "title": "About Us",
+          "subtitle": "Profile of LPK Mitra Training Center Internasional Bali, vision & mission, training advantages, and global partnerships.",
+          "sections": [
+            {
+              "_type": "page_header",
+              "_version": 1,
+              "_key": "about-header",
+              "eyebrow": "About Us",
+              "heading": "Mitra Training Center Internasional",
+              "lead": "A Vocational Training Institution (LPK) in Hospitality and Plantation, officially established on 15 September 2023 in Pedungan, South Denpasar, Bali (NIB: 1408230021705).",
+              "theme": "charcoal"
+            },
+            {
+              "_type": "institution_intro",
+              "_version": 1,
+              "_key": "about-intro",
+              "eyebrow": "Innovating Knowledge and Skills",
+              "heading": "A Gateway to a Global Career for Young Indonesian Talent",
+              "body": [
+                {
+                  "_type": "block",
+                  "_key": "ab0",
+                  "style": "normal",
+                  "children": [
+                    {
+                      "_type": "span",
+                      "_key": "ab0s",
+                      "text": "Mitra Training Center (MTC) Internasional is supported by skilled instructors with work experience in the hospitality and plantation industries both domestically and abroad. Through an intensive practical curriculum, job interview preparation, and international partnerships, students are equipped with competencies ready to compete on the global stage."
+                    }
+                  ]
+                }
+              ],
+              "show_ceo_profile": true,
+              "highlights": [
+                {
+                  "code": "01",
+                  "title": "Top Instructors",
+                  "description": "Practitioner instructors with domestic and international industry experience."
+                },
+                {
+                  "code": "02",
+                  "title": "Broad Industry Partners",
+                  "description": "Connected to five-star hotel groups and European campuses."
+                },
+                {
+                  "code": "03",
+                  "title": "Career Recommendations",
+                  "description": "CV preparation, recommendations to industry partners, and referral to the Dream Career website (processed by official P3MI partners PT Dwicitra and GGS)."
+                },
+                {
+                  "code": "04",
+                  "title": "Interview Preparation",
+                  "description": "Hospitality English, destination-country language coaching, and interview simulations."
+                }
+              ],
+              "buttons": []
+            },
+            {
+              "_type": "vision_mission",
+              "_version": 1,
+              "_key": "about-vm",
+              "eyebrow": "Vision & Mission of MTC Internasional",
+              "vision_heading": "Vision",
+              "vision_text": "To become a professional Vocational Training Institution (LPK) that excels in realizing Innovating Knowledge and Skills for a Global Dream Career in the hospitality and plantation industries.",
+              "mission_heading": "Mission",
+              "mission_items": [
+                {
+                  "text": "Help the government reduce unemployment by producing competent and competitive vocational workers."
+                },
+                {
+                  "text": "Shape graduates who are faithful, nationally minded, disciplined, and globally minded in accordance with international hospitality and plantation service standards."
+                },
+                {
+                  "text": "Deliver an effective practical education system along with CV preparation support, interview simulations, and career recommendations."
+                }
+              ]
+            },
+            {
+              "_type": "partner_showcase",
+              "_version": 1,
+              "_key": "about-partners",
+              "eyebrow": "Partnership Ecosystem",
+              "heading": "Global Partners & Official Institutions",
+              "mode": "grouped",
+              "buttons": []
+            },
+            {
+              "_type": "program_showcase",
+              "_version": 1,
+              "_key": "about-programs",
+              "eyebrow": "Our Programs",
+              "heading": "Four Vocational Competency Tracks",
+              "only_featured": false,
+              "limit": 5,
+              "buttons": [
+                {
+                  "label": "View program comparison",
+                  "to": "/programs",
+                  "color": "link",
+                  "icon": "arrow",
+                  "new_tab": false
+                }
+              ]
+            },
+            {
+              "_type": "testimonial_showcase",
+              "_version": 1,
+              "_key": "about-testi",
+              "eyebrow": "Testimonial",
+              "heading": "They Have Proven It",
+              "only_featured": false
+            }
+          ]
+        }
+      },
+      {
+        "id": "page-gallery-en",
+        "slug": "gallery",
+        "locale": "en",
+        "translationOf": "page-gallery",
+        "status": "published",
+        "data": {
+          "title": "Gallery",
+          "subtitle": "Documentation of hospitality and plantation laboratory practice activities at the MTC Internasional Bali campus.",
+          "sections": [
+            {
+              "_type": "gallery_showcase",
+              "_version": 1,
+              "_key": "gal-main",
+              "watermark": "Life on campus",
+              "eyebrow": "Campus Documentation",
+              "heading": "MTC Internasional Practice & Activity Gallery",
+              "only_home_selection": false,
+              "limit": 24,
+              "enable_album_filter": true,
+              "show_visit_campus": true,
+              "buttons": []
+            }
+          ]
+        }
+      },
+      {
+        "id": "page-contact-en",
+        "slug": "contact-us",
+        "locale": "en",
+        "translationOf": "page-contact",
+        "status": "published",
+        "data": {
+          "title": "Contact",
+          "subtitle": "Contact MTC Internasional Denpasar, Bali for vocational training program consultations and online registration.",
+          "sections": [
+            {
+              "_type": "page_header",
+              "_version": 1,
+              "_key": "contact-header",
+              "eyebrow": "Come & Join Us",
+              "heading": "Design Your Global Career Future",
+              "lead": "Your first step into a career in the hospitality and plantation industries starts with one conversation. We are ready to listen to your aspirations and answer all your questions together with your parents.",
+              "theme": "charcoal"
+            },
+            {
+              "_type": "contact_section",
+              "_version": 1,
+              "_key": "contact-main",
+              "eyebrow": "Get In Touch",
+              "heading": "Consultation & Registration",
+              "intro": "Contact our official WhatsApp directly or our admissions team for program consultation and registration.",
+              "submit_label": "Chat WhatsApp",
+              "show_faq_beside": false,
+              "show_direct_contacts": true
+            },
+            {
+              "_type": "faq_showcase",
+              "_version": 1,
+              "_key": "contact-faq",
+              "eyebrow": "Frequently Asked Questions",
+              "heading": "Frequently Asked Questions",
+              "intro": "Complete answers about LPK legality (NIB 1408230021705), training duration, interview preparation, and the Casa College Cyprus pathway.",
+              "topic_filter": "all",
+              "limit": 10
             }
           ]
         }

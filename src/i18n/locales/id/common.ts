@@ -64,13 +64,13 @@ export const commonId: CommonCopy = {
 		typeLabels: {
 			education: "Kampus Eropa",
 			employer: "Mitra Industri",
-			p3mi: "Mitra Pengurusan P3MI Resmi",
+			p3mi: "Mitra Pengurusan Resmi",
 			industry: "Jejaring Industri",
 		},
 		groupedTitles: {
 			education: "Kampus Mitra Eropa",
 			employer: "User / Grup Hotel",
-			p3mi: "Mitra Pengurusan P3MI Resmi",
+			p3mi: "Mitra Pengurusan Resmi",
 			industry: "Jejaring Industri Global",
 		},
 		partnerFallback: "Mitra",

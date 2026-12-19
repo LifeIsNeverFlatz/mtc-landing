@@ -64,13 +64,13 @@ export const commonEn: CommonCopy = {
 		typeLabels: {
 			education: "European Campus",
 			employer: "Industry Partner",
-			p3mi: "Official P3MI Partner",
+			p3mi: "Official Processing Partner",
 			industry: "Industry Network",
 		},
 		groupedTitles: {
 			education: "European Partner Campus",
 			employer: "Employers & Hotel Groups",
-			p3mi: "Official P3MI Partner",
+			p3mi: "Official Processing Partner",
 			industry: "Global Industry Network",
 		},
 		partnerFallback: "Partner",

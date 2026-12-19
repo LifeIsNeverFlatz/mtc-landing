@@ -256,6 +256,36 @@ export interface NotFoundCopy {
 	searchSubmit: string;
 }
 
+export interface SearchCopy {
+	pageTitle: string;
+	title: (query: string) => string;
+	metaDescription: string;
+	eyebrow: string;
+	heading: string;
+	formAriaLabel: string;
+	label: string;
+	placeholder: string;
+	submit: string;
+	helperStart: string;
+	helperExplorePrograms: string;
+	helperOr: string;
+	helperReadNews: string;
+	helperEnd: string;
+	unavailableTitle: string;
+	unavailableBody: string;
+	unavailableProgramsCta: string;
+	unavailableNewsCta: string;
+	resultsTop: (count: number, query: string) => string;
+	resultsFound: (count: number, query: string) => string;
+	allPrograms: string;
+	noResults: (query: string) => string;
+	noResultsBody: string;
+	exploreProgramsCta: string;
+	allNewsCta: string;
+	collectionLabels: Record<string, string>;
+	untitled: string;
+}
+
 export interface UiCopy extends CommonCopy {
 	home: HomeCopy;
 	program: ProgramsCopy;
@@ -264,4 +294,5 @@ export interface UiCopy extends CommonCopy {
 	posts: PostsCopy;
 	events: EventsCopy;
 	notFound: NotFoundCopy;
+	search: SearchCopy;
 }

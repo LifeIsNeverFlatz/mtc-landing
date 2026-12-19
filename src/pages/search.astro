@@ -5,8 +5,11 @@ export const prerender = false;
 
 import { search, type SearchResult } from "emdash";
 import Base from "@/layouts/Base.astro";
+import { getUiCopy, localizePath, normalizeLocale } from "@/i18n/index";
 
 const query = Astro.url.searchParams.get("q")?.trim() || "";
+const locale = normalizeLocale(Astro.currentLocale);
+const ui = getUiCopy(locale);
 
 let results: SearchResult[] = [];
 let nextCursor: string | undefined;
@@ -16,6 +19,7 @@ if (query) {
 	try {
 		const res = await search(query, {
 			collections: ["posts", "programs", "pages", "faqs"],
+			locale,
 			limit: 30,
 		});
 		results = res.items;
@@ -32,12 +36,7 @@ const SPECIAL_PAGE_ROUTES: Record<string, string> = {
 	"contact-us": "/contact-us",
 };
 
-const COLLECTION_LABELS: Record<string, string> = {
-	posts: "Berita & Artikel",
-	programs: "Program Vokasi",
-	pages: "Halaman",
-	faqs: "FAQ",
-};
+const COLLECTION_LABELS: Record<string, string> = ui.search.collectionLabels;
 
 function resolveResultPath(result: SearchResult): string {
 	const slugOrId = result.slug ?? result.id;
@@ -69,11 +68,11 @@ function escapeHtml(text: string) {
 }
 
 const rows = results.map((result) => {
-	const title = result.title ?? "Tanpa Judul";
+	const title = result.title ?? ui.search.untitled;
 	const snippetIsTitle =
 		result.snippet?.replaceAll("<mark>", "").replaceAll("</mark>", "") ===
 		escapeHtml(title);
-	const path = resolveResultPath(result);
+	const path = localizePath(resolveResultPath(result), locale);
 	const badgeLabel = COLLECTION_LABELS[result.collection] ?? result.collection;
 	return {
 		path,
@@ -85,27 +84,27 @@ const rows = results.map((result) => {
 });
 
 const countLabel = nextCursor
-	? `${rows.length} hasil teratas`
-	: `${rows.length} hasil ditemukan`;
+	? ui.search.resultsTop(rows.length, query)
+	: ui.search.resultsFound(rows.length, query);
 ---
 
 <Base
-	title={query ? `Pencarian: ${query}` : "Pencarian"}
-	description="Cari program pelatihan vokasi, berita & artikel, halaman informasi, dan FAQ MTC Internasional."
+	title={query ? ui.search.title(query) : ui.search.pageTitle}
+	description={ui.search.metaDescription}
 >
 	<header class="band pt-[calc(var(--header-height,5rem)+clamp(2rem,1.5rem+2.5vw,3.25rem))] pb-[clamp(2.5rem,1.75rem+2.5vw,3.5rem)]">
 		<div class="mx-auto w-frame">
-			<p class="font-mono text-label font-medium uppercase leading-[var(--leading-snug)] tracking-[var(--tracking-wider)] text-muted">Pencarian Situs</p>
-			<h1 class="mt-4 max-w-[22ch] text-display leading-[1.05]">Apa yang sedang kamu cari?</h1>
+			<p class="font-mono text-label font-medium uppercase leading-[var(--leading-snug)] tracking-[var(--tracking-wider)] text-muted">{ui.search.eyebrow}</p>
+			<h1 class="mt-4 max-w-[22ch] text-display leading-[1.05]">{ui.search.heading}</h1>
 			<form
 				method="get"
-				action="/search"
+				action={localizePath("/search", locale)}
 				role="search"
-				aria-label="Pencarian konten MTC Internasional"
+				aria-label={ui.search.formAriaLabel}
 				class="mt-8 max-w-[40rem]"
 			>
 				<label for="search-query" class="sr-only">
-					Cari program, berita, halaman, atau FAQ
+					{ui.search.label}
 				</label>
 				<div class="relative">
 					<svg
@@ -127,23 +126,25 @@ const countLabel = nextCursor
 						type="search"
 						name="q"
 						value={query}
-						placeholder="Cari housekeeping, perkebunan, atau artikel..."
+						placeholder={ui.search.placeholder}
 						autofocus={!query}
 					/>
 					<button
 						type="submit"
 						class={buttonVariants({ size: "search", className: "absolute inset-y-[0.375rem] end-[0.375rem] h-auto" })}
 					>
-						Cari
+						{ui.search.submit}
 					</button>
 				</div>
 			</form>
 			{
 				!query && (
 					<p class="mt-4 max-w-[40rem] text-sm text-muted">
-						Mencari di seluruh program vokasi, berita &amp; artikel, halaman profil, serta FAQ. Belum yakin mulai dari mana?{" "}
-						<a href="/programs">Jelajahi semua program</a> atau{" "}
-						<a href="/posts">baca berita terbaru</a>.
+						{ui.search.helperStart}
+						<a href={localizePath("/programs", locale)}>{ui.search.helperExplorePrograms}</a>
+						{ui.search.helperOr}
+						<a href={localizePath("/posts", locale)}>{ui.search.helperReadNews}</a>
+						{ui.search.helperEnd}
 					</p>
 				)
 			}
@@ -157,28 +158,28 @@ const countLabel = nextCursor
 					{searchUnavailable ? (
 						<div class="mx-auto flex max-w-[420px] flex-col items-center gap-3 py-16 text-center">
 							<h2 class="text-2xl [overflow-wrap:anywhere]">
-								Layanan pencarian sedang tidak tersedia
+								{ui.search.unavailableTitle}
 							</h2>
 							<p class="text-ink-secondary">
-								Silakan jelajahi daftar program atau berita resmi MTC Internasional secara langsung.
+								{ui.search.unavailableBody}
 							</p>
 							<div class="mt-3 flex flex-wrap justify-center gap-3">
-								<a href="/programs" class={buttonVariants()}>
-									Lihat Semua Program
+								<a href={localizePath("/programs", locale)} class={buttonVariants()}>
+									{ui.search.unavailableProgramsCta}
 								</a>
-								<a href="/posts" class={buttonVariants({ variant: "outline" })}>
-									Semua Berita
+								<a href={localizePath("/posts", locale)} class={buttonVariants({ variant: "outline" })}>
+									{ui.search.unavailableNewsCta}
 								</a>
 							</div>
 						</div>
 					) : rows.length > 0 ? (
 						<>
 							<div class="mb-6 flex items-baseline justify-between gap-4">
-								<p class="min-w-0 text-sm text-muted [overflow-wrap:anywhere] [&>strong]:font-semibold [&>strong]:text-ink">
-									<strong>{countLabel}</strong> untuk “{query}”
+								<p class="min-w-0 text-sm text-muted [overflow-wrap:anywhere]">
+									{countLabel}
 								</p>
-								<a href="/programs" class="inline-flex items-center gap-1 whitespace-nowrap text-sm font-medium text-ink-secondary no-underline transition-colors hover:text-ink [&_svg]:size-[16px] [&_svg]:transition-[translate] hover:[&_svg]:[translate:2px_0] rtl:[&_svg]:[scale:-1_1] rtl:hover:[&_svg]:[translate:-2px_0]">
-									Semua program
+								<a href={localizePath("/programs", locale)} class="inline-flex items-center gap-1 whitespace-nowrap text-sm font-medium text-ink-secondary no-underline transition-colors hover:text-ink [&_svg]:size-[16px] [&_svg]:transition-[translate] hover:[&_svg]:[translate:2px_0] rtl:[&_svg]:[scale:-1_1] rtl:hover:[&_svg]:[translate:-2px_0]">
+									{ui.search.allPrograms}
 									<svg
 										viewBox="0 0 24 24"
 										fill="none"
@@ -260,17 +261,17 @@ const countLabel = nextCursor
 					) : (
 						<div class="mx-auto flex max-w-[420px] flex-col items-center gap-3 py-16 text-center">
 							<h2 class="text-2xl [overflow-wrap:anywhere]">
-								Tidak ada hasil untuk “{query}”
+								{ui.search.noResults(query)}
 							</h2>
 							<p class="text-ink-secondary">
-								Periksa ejaan kata kunci, gunakan istilah yang lebih umum, atau jelajahi program dan berita secara langsung.
+								{ui.search.noResultsBody}
 							</p>
 							<div class="mt-3 flex flex-wrap justify-center gap-3">
-								<a href="/programs" class={buttonVariants()}>
-									Jelajahi Program
+								<a href={localizePath("/programs", locale)} class={buttonVariants()}>
+									{ui.search.exploreProgramsCta}
 								</a>
-								<a href="/posts" class={buttonVariants({ variant: "outline" })}>
-									Lihat Semua Berita
+								<a href={localizePath("/posts", locale)} class={buttonVariants({ variant: "outline" })}>
+									{ui.search.allNewsCta}
 								</a>
 							</div>
 						</div>

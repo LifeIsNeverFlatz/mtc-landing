@@ -5,6 +5,7 @@ import type { PageSectionsPathwaySpotlightBlock } from "@emdash-env";
 import Band from "@/components/ui/Band.astro";
 import ButtonGroup from "@/components/ui/ButtonGroup.astro";
 import type { SiteConfigData } from "@/utils/site-config";
+import { splitHeadingAccent } from "@/utils/brand-heading";
 
 interface Props {
 	block: PageSectionsPathwaySpotlightBlock;
@@ -15,15 +16,26 @@ const { block, siteConfig } = Astro.props;
 const steps = (block.steps ?? []).slice(0, 3);
 const buttons = block.buttons ?? [];
 const mediaCaption = block.image?.caption || block.image?.alt || null;
+const headingParts = splitHeadingAccent(block.heading);
 ---
 
 <Band id="pathway" surface="mist" labelledBy="pathway-heading">
 	<div class="grid grid-cols-1 items-center gap-[clamp(2rem,4vw,4rem)] min-[60rem]:grid-cols-[minmax(0,1.12fr)_minmax(0,0.88fr)]">
 		<div class="grid gap-6">
 			<div class="grid gap-3" data-reveal>
-				{block.eyebrow && <p class="inline-flex items-center font-body text-label font-semibold uppercase tracking-[0.14em] text-brand [.bg-surface-charcoal_&]:text-[color:var(--on-charcoal-link)]">{block.eyebrow}</p>}
+				{block.eyebrow && (
+					<p class="inline-flex items-center font-body text-label font-semibold uppercase tracking-[0.14em] text-brand [.bg-surface-charcoal_&]:text-[color:var(--on-charcoal-link)]">
+					
+						{block.eyebrow}
+					</p>
+				)}
 				<h2 id="pathway-heading" class="break-words text-balance font-heading font-title text-h2 leading-[1.12] tracking-[-0.02em]">
-					{block.heading}
+					{headingParts.before}
+					{headingParts.accent && (
+						<span class="italic text-[color:var(--heading-accent-color,var(--color-brand))]">
+							{headingParts.accent}
+						</span>
+					)}
 				</h2>
 				{block.lead && <p class="max-w-[58ch] text-lead leading-[1.65] text-ink-secondary [.bg-surface-charcoal_&]:text-on-charcoal-muted">{block.lead}</p>}
 			</div>

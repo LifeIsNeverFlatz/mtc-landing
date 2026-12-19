@@ -21,7 +21,7 @@ const surfaceClass =
 		: surface === "mist"
 			? "bg-surface-mist text-ink"
 			: surface === "charcoal"
-				? "bg-surface-charcoal text-on-charcoal [&_:is(h1,h2,h3,h4)]:text-on-charcoal"
+				? "bg-surface-charcoal text-on-charcoal [&_:is(h1,h2,h3,h4)]:text-on-charcoal [--heading-accent-color:var(--on-charcoal-accent)]"
 				: "bg-surface text-ink";
 ---
 

@@ -16,6 +16,7 @@ import Band from "@/components/ui/Band.astro";
 import SectionHeader from "@/components/ui/SectionHeader.astro";
 import { getUiCopy, localizePath, normalizeLocale } from "@/i18n/index";
 import { formatDate } from "@/utils/locale";
+import { splitHeadingAccent } from "@/utils/brand-heading";
 import { getLocalizedCollection } from "@/utils/localized-content";
 import { formatReadingTime, getReadingTime } from "@/utils/reading-time";
 import { resolveBlogSiteIdentity } from "@/utils/site-identity";
@@ -44,6 +45,8 @@ const { entry: post, cacheHint } = postResult;
 if (!post) {
 	return Astro.rewrite(locale === "en" ? "/en/404" : "/404");
 }
+
+const titleParts = splitHeadingAccent(post.data.title);
 
 if (Astro.cache?.enabled) {
 	const cacheHints = [
@@ -151,7 +154,7 @@ const featuredImageSizes = "(min-width: 1356px) 1260px, 92vw";
 	content={{ collection: "posts", id: post.data.id, slug }}
 >
 	<article>
-		<header class="relative overflow-hidden bg-surface-charcoal bg-[image:radial-gradient(ellipse_70%_60%_at_78%_24%,var(--hero-tint-soft),transparent_70%),var(--hero-gradient)] pt-[calc(var(--header-height,5rem)+clamp(2rem,2.5vw,3rem))] pb-[clamp(2.5rem,2rem+2.5vw,3.75rem)] text-on-charcoal [&_:is(h1,h2,h3,h4)]:text-on-charcoal">
+		<header class="relative overflow-hidden bg-surface-charcoal bg-[image:radial-gradient(ellipse_70%_60%_at_78%_24%,var(--hero-tint-soft),transparent_70%),var(--hero-gradient)] pt-[calc(var(--header-height,5rem)+clamp(2rem,2.5vw,3rem))] pb-[clamp(2.5rem,2rem+2.5vw,3.75rem)] text-on-charcoal [&_:is(h1,h2,h3,h4)]:text-on-charcoal [--heading-accent-color:var(--on-charcoal-accent)]">
 			{
 				post.data.featured_image && (
 					<div class="pointer-events-none absolute inset-0 z-0 [&_:is(picture,img)]:block [&_:is(picture,img)]:size-full [&_:is(picture,img)]:max-h-none [&_:is(picture,img)]:max-w-none [&_:is(picture,img)]:object-cover [&_:is(picture,img)]:object-[center_35%] [&_:is(picture,img)]:blur-[18px] [&_:is(picture,img)]:saturate-[1.05] [&_:is(picture,img)]:scale-[1.08] [&_:is(picture,img)]:opacity-[0.34]" aria-hidden="true">
@@ -219,7 +222,12 @@ const featuredImageSizes = "(min-width: 1356px) 1260px, 92vw";
 						class="break-words text-balance font-heading font-title text-h1 leading-[1.04] tracking-[-0.025em] max-w-[24ch] text-on-charcoal"
 						{...post.edit.title}
 					>
-						{post.data.title}
+						{titleParts.before}
+						{titleParts.accent && (
+							<span class="italic text-[color:var(--heading-accent-color,var(--on-charcoal-accent))]">
+								{titleParts.accent}
+							</span>
+						)}
 					</h1>
 
 					{

@@ -17,7 +17,7 @@ const quickFacts = (block.quick_facts ?? []).slice(0, 4);
 ---
 
 <section
-	class="relative overflow-hidden bg-surface-charcoal-deep text-on-charcoal"
+	class="relative overflow-hidden bg-surface-charcoal-deep text-on-charcoal [--heading-accent-color:var(--on-charcoal-accent-soft)]"
 	aria-labelledby="home-hero-title"
 >
 	<div class="[&_:is(picture,img)]:block [&_:is(picture,img)]:size-full [&_:is(picture,img)]:max-h-none [&_:is(picture,img)]:max-w-none [&_:is(picture,img)]:object-cover [&_:is(picture,img)]:object-[center_35%] absolute inset-0 z-0">
@@ -53,7 +53,7 @@ const quickFacts = (block.quick_facts ?? []).slice(0, 4);
 					block.heading_accent && (
 						<>
 							{" "}
-							<span class="block font-normal italic text-on-charcoal-accent-soft">
+							<span class="block font-normal italic text-[color:var(--heading-accent-color,var(--on-charcoal-accent-soft))]">
 								{block.heading_accent}
 							</span>
 						</>

@@ -75,6 +75,7 @@
 	--color-accent-gold-shadow: hsl(43 78% 42% / 0.22);
 	--color-accent-gold-soft: #f6e7b8;
 	--color-accent-crimson: #b42318;
+	--heading-accent-color: var(--color-brand);
 
 	/* Crisp 1px card borders & ultra-soft gray-50 ambient elevation (no double ring) */
 	--color-border: hsl(220 13% 91%);
@@ -123,8 +124,12 @@
 	--on-footer-secondary: hsl(214 40% 91%);
 	--on-footer-muted: hsl(214 34% 84%);
 	--on-footer-link-hover: #ffffff;
-	--on-footer-watermark-start: rgb(255 255 255 / 0.3);
-	--on-footer-watermark-end: rgb(255 255 255 / 0.08);
+	--on-footer-watermark-gradient: linear-gradient(
+		90deg,
+		hsl(217.5 75% 68% / 0.26) 0%,
+		hsl(217.5 55% 82% / 0.14) 45%,
+		hsl(43 85% 62% / 0.3) 100%
+	);
 
 	/* Semantic validation & rating tokens */
 	--color-danger: #b42318;

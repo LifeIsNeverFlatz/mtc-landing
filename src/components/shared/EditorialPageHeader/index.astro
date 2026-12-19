@@ -2,6 +2,7 @@
 import type { ImageValue } from "emdash";
 import { Image } from "emdash/ui";
 import Breadcrumbs from "@/components/shared/Breadcrumbs/index.astro";
+import { splitHeadingAccent } from "@/utils/brand-heading";
 
 export interface EditorialBreadcrumb {
 	label: string;
@@ -42,11 +43,12 @@ const activeTheme = theme ?? "charcoal";
 const isCharcoal = activeTheme === "charcoal";
 const surfaceClass =
 	activeTheme === "charcoal"
-		? "bg-surface-charcoal text-on-charcoal [&_:is(h1,h2,h3,h4)]:text-on-charcoal bg-[image:radial-gradient(ellipse_70%_60%_at_78%_24%,var(--hero-tint-soft),transparent_70%),var(--hero-gradient)] [&_[data-filter-bar]]:border-b-white/20 grid min-h-[clamp(21rem,28vw,26.5rem)] items-center pt-[calc(var(--header-height,5.5rem)+clamp(2.25rem,3vw,3.5rem))] pb-[clamp(3rem,2.2rem+3.4vw,4.75rem)]"
+		? "bg-surface-charcoal text-on-charcoal [&_:is(h1,h2,h3,h4)]:text-on-charcoal bg-[image:radial-gradient(ellipse_70%_60%_at_78%_24%,var(--hero-tint-soft),transparent_70%),var(--hero-gradient)] [&_[data-filter-bar]]:border-b-white/20 [--heading-accent-color:var(--on-charcoal-accent)] grid min-h-[clamp(21rem,28vw,26.5rem)] items-center pt-[calc(var(--header-height,5.5rem)+clamp(2.25rem,3vw,3.5rem))] pb-[clamp(3rem,2.2rem+3.4vw,4.75rem)]"
 		: activeTheme === "grey"
 			? "bg-surface-grey text-ink border-0 border-b border-solid border-border pt-[calc(var(--header-height,5.5rem)+clamp(1.75rem,2.5vw,2.75rem))] pb-[clamp(2.5rem,1.8rem+3vw,4.25rem)]"
 			: "bg-surface text-ink border-0 border-b border-solid border-border pt-[calc(var(--header-height,5.5rem)+clamp(1.75rem,2.5vw,2.75rem))] pb-[clamp(2.5rem,1.8rem+3vw,4.25rem)]";
 const hasSlot = Astro.slots.has("default");
+const headingParts = splitHeadingAccent(heading);
 ---
 
 <header
@@ -102,13 +104,22 @@ const hasSlot = Astro.slots.has("default");
 
 		<div class="relative grid gap-6">
 			<div class="motion-safe:[html.reveal-enabled_&>*]:animate-editorial [&>:nth-child(1)]:[--delay:60ms] [&>:nth-child(2)]:[--delay:120ms] [&>:nth-child(3)]:[--delay:180ms] grid max-w-[48rem] gap-4">
-				{eyebrow && <p class="inline-flex items-center font-body text-label font-semibold uppercase tracking-[0.14em] text-brand [.bg-surface-charcoal_&]:text-[color:var(--on-charcoal-link)]">{eyebrow}</p>}
+				{eyebrow && (
+					<p class="inline-flex items-center font-body text-label font-semibold uppercase tracking-[0.14em] text-brand [.bg-surface-charcoal_&]:text-[color:var(--on-charcoal-link)]">
+						{eyebrow}
+					</p>
+				)}
 				<h1
 					id={headingId}
 					class="break-words text-balance font-heading font-title text-h1 leading-[1.04] tracking-[-0.025em] max-w-[24ch]"
 					{...headingEdit}
 				>
-					{heading}
+					{headingParts.before}
+					{headingParts.accent && (
+						<span class="italic text-[color:var(--heading-accent-color,var(--color-brand))] [.bg-surface-charcoal_&]:text-[color:var(--on-charcoal-accent)]">
+							{headingParts.accent}
+						</span>
+					)}
 				</h1>
 				{
 					lead && (

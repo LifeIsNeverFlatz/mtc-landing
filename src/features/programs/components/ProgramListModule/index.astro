@@ -14,6 +14,7 @@ import SectionHeader from "@/components/ui/SectionHeader.astro";
 import ProgramCard from "@/components/shared/ProgramCard/index.astro";
 import { getUiCopy, localizePath, normalizeLocale } from "@/i18n/index";
 import type { SiteConfigData } from "@/utils/site-config";
+import { splitHeadingAccent } from "@/utils/brand-heading";
 
 type ProgramEntry = ContentEntry<InferCollectionData<"programs">>;
 
@@ -40,6 +41,9 @@ const {
 const locale = normalizeLocale(Astro.currentLocale);
 const ui = getUiCopy(locale);
 const pathwaySteps = pathwayBlock?.steps ?? [];
+const pathwayHeadingParts = pathwayBlock
+	? splitHeadingAccent(pathwayBlock.heading)
+	: null;
 ---
 
 <EditorialPageHeader
@@ -202,9 +206,18 @@ const pathwaySteps = pathwayBlock?.steps ?? [];
 		<Band id="jalur-eropa" surface="mist" labelledBy="programs-pathway-heading">
 			<div class="grid grid-cols-1 items-center gap-[clamp(2rem,4vw,4rem)] min-[60rem]:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
 				<div class="grid min-w-0 gap-4">
-					{pathwayBlock.eyebrow && <p class="inline-flex items-center font-body text-label font-semibold uppercase tracking-[0.14em] text-brand [.bg-surface-charcoal_&]:text-[color:var(--on-charcoal-link)]">{pathwayBlock.eyebrow}</p>}
+					{pathwayBlock.eyebrow && (
+						<p class="inline-flex items-center font-body text-label font-semibold uppercase tracking-[0.14em] text-brand [.bg-surface-charcoal_&]:text-[color:var(--on-charcoal-link)]">
+							{pathwayBlock.eyebrow}
+						</p>
+					)}
 					<h2 id="programs-pathway-heading" class="break-words text-balance font-heading font-title text-h2 leading-[1.12] tracking-[-0.02em]">
-						{pathwayBlock.heading}
+						{pathwayHeadingParts?.before}
+						{pathwayHeadingParts?.accent && (
+							<span class="italic text-[color:var(--heading-accent-color,var(--color-brand))]">
+								{pathwayHeadingParts.accent}
+							</span>
+						)}
 					</h2>
 					{pathwayBlock.lead && <p class="max-w-[58ch] text-lead leading-[1.65] text-ink-secondary [.bg-surface-charcoal_&]:text-on-charcoal-muted">{pathwayBlock.lead}</p>}
 

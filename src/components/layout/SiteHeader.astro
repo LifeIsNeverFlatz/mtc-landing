@@ -247,10 +247,10 @@ const navLink =
 			}
 
 			<div class:list={[
-				"[@media(max-width:640px)]:grid [@media(max-width:640px)]:grid-cols-1 [@media(max-width:640px)]:gap-2 [@media(max-width:640px)]:mt-4",
-				"[@media(max-width:640px)]:pt-4 [@media(max-width:640px)]:border-0 [@media(max-width:640px)]:border-t [@media(max-width:640px)]:border-solid",
-				"[@media(max-width:640px)]:border-border [@media(max-width:640px)]:[&>a]:w-full [@media(max-width:640px)]:[&>a]:min-h-11",
-				"[@media(max-width:640px)]:[&>a]:rounded-full hidden",
+				"[@media(min-width:1121px)]:hidden",
+				"mt-4 flex flex-wrap items-center gap-2 border-0 border-t border-solid border-border pt-4",
+				"[@media(max-width:640px)]:grid [@media(max-width:640px)]:grid-cols-1 [@media(max-width:640px)]:gap-2",
+				"[@media(max-width:640px)]:[&>a]:w-full [@media(max-width:640px)]:[&>a]:min-h-11 [@media(max-width:640px)]:[&>a]:rounded-full",
 			]}>
 				<div class="border border-solid border-surface-mist-border inline-flex items-center p-[0.2rem] rounded-full bg-surface-mist gap-[0.125rem] w-fit" role="group" aria-label={ui.nav.languageSwitcherLabel}>
 					<a
@@ -276,13 +276,13 @@ const navLink =
 					href={registrationUrl}
 					target={isRegistrationExternal ? "_blank" : undefined}
 					rel={isRegistrationExternal ? "noopener noreferrer" : undefined}
-					class={buttonVariants({ size: "sm" })}
+					class={buttonVariants({ size: "sm", className: "[@media(min-width:641px)]:hidden" })}
 				>
 					{registrationCtaLabel}
 				</a>
 				{
 					isLoggedIn && (
-						<a href="/_emdash/admin" class={buttonVariants({ variant: "outline", size: "sm", className: "w-full" })}>
+						<a href="/_emdash/admin" class={buttonVariants({ variant: "outline", size: "sm", className: "w-full [@media(min-width:641px)]:hidden" })}>
 							Admin
 						</a>
 					)

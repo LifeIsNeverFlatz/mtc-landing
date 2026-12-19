@@ -16,16 +16,17 @@ export const commonEn: CommonCopy = {
 	},
 	footer: {
 		ctaKicker: "Start Your Global Career",
-		ctaHeading: "Ready to work in five-star international hotels?",
+		ctaHeading: "Ready to start your career in hospitality and plantation?",
 		ctaLead:
-			"Consult our upcoming intake schedules, requirements, and official overseas placement pathways with the MTC Internasional team.",
+			"Consult upcoming intake schedules and CV & interview preparation with the MTC Internasional team. For overseas job opportunities, visit the Dream Career website.",
 		ctaWhatsapp: "WhatsApp Consultation",
 		exploreTitle: "Explore",
 		programsTitle: "Vocational Programs",
 		contactTitle: "Denpasar Campus",
 		openInMaps: "Open in Google Maps",
 		backToTop: "Back to top",
-		officialLicenseNote: "Licensed Vocational Center & Legal P3MI Placement",
+		officialLicenseNote:
+			"Licensed Vocational Center • NIB: 1408230021705 • Standard Certificate: 14082300217050002",
 	},
 	whatsapp: {
 		floatingTitle: "Chat via WhatsApp",
@@ -63,20 +64,20 @@ export const commonEn: CommonCopy = {
 		typeLabels: {
 			education: "European Campus",
 			employer: "Industry Partner",
-			p3mi: "Official P3MI",
+			p3mi: "Official P3MI Partner",
 			industry: "Industry Network",
 		},
 		groupedTitles: {
 			education: "European Partner Campus",
 			employer: "Employers & Hotel Groups",
-			p3mi: "Official P3MI Legal Partner",
+			p3mi: "Official P3MI Partner",
 			industry: "Global Industry Network",
 		},
 		partnerFallback: "Partner",
 		countLabel: (count) => `${count} ${count === 1 ? "Partner" : "Partners"}`,
 		empty:
 			"Official partner entries are not yet available. Add entries to the Partners collection in EmDash Admin.",
-		industryAriaLabel: "Hospitality industry partners",
-		industryStripLabel: "Global Industry & Placement Partner Network",
+		industryAriaLabel: "Hospitality and plantation industry partners",
+		industryStripLabel: "Industry Partner & Career Recommendation Network",
 	},
 };

@@ -827,7 +827,7 @@
     {
       "slug": "partner_showcase",
       "label": "Kemitraan & Verifikasi Resmi",
-      "description": "Menampilkan mitra industri, kampus luar negeri, dan P3MI dari collection partners.",
+      "description": "Menampilkan mitra industri, kampus luar negeri, dan lembaga resmi dari collection partners.",
       "category": "Showcase",
       "currentVersion": 1,
       "versions": [
@@ -1015,8 +1015,8 @@
     },
     {
       "slug": "contact_section",
-      "label": "Kontak & Formulir Konsultasi",
-      "description": "Menampilkan info kontak langsung, peta kampus Denpasar, dan form konsultasi.",
+      "label": "Kontak & Konsultasi",
+      "description": "Menampilkan info kontak langsung, peta kampus Denpasar, dan tombol konsultasi.",
       "category": "Conversion",
       "currentVersion": 1,
       "versions": [
@@ -1030,7 +1030,7 @@
             },
             {
               "slug": "heading",
-              "label": "Judul Form / Section",
+              "label": "Judul Section",
               "type": "string",
               "required": true
             },
@@ -1041,7 +1041,7 @@
             },
             {
               "slug": "submit_label",
-              "label": "Label Tombol Kirim",
+              "label": "Label Tombol Aksi (Opsional)",
               "type": "string"
             },
             {
@@ -2011,24 +2011,12 @@
           "label": "Verifikasi"
         },
         {
-          "slug": "final-interview",
-          "label": "Final Interview"
-        },
-        {
           "slug": "casa-college",
           "label": "Casa College"
         },
         {
           "slug": "turki",
           "label": "Turki"
-        },
-        {
-          "slug": "montenegro",
-          "label": "Montenegro"
-        },
-        {
-          "slug": "australia",
-          "label": "Australia"
         },
         {
           "slug": "cyprus",
@@ -3126,7 +3114,7 @@
               "filename": "partner-4.webp"
             }
           },
-          "summary": "Jalur pendidikan hospitality berbasis European Credit Transfer System (ECTS), Cruise Ship Hospitality Operations, dan Erasmus+.",
+          "summary": "Jalur pendidikan hospitality dengan opsi BSc Hotel Administration berbasis European Credit Transfer System (ECTS) dan Erasmus+.",
           "website_url": "https://casacollege.ac.cy/",
           "display_order": 1,
           "is_featured": true
@@ -3452,7 +3440,7 @@
         "status": "published",
         "data": {
           "title": "MTC International Bali × Casa College Cyprus: Jalur Pendidikan Hospitality & Karir Global",
-          "excerpt": "Kerja sama MTC International Bali dan Casa College Cyprus menghadirkan jalur pendidikan hospitality berbasis European Credit Transfer System (ECTS), magang industri, dan Cruise Ship Hospitality.",
+          "excerpt": "Kerja sama MTC International Bali dan Casa College Cyprus menghadirkan jalur pendidikan hospitality berbasis European Credit Transfer System (ECTS), magang industri, dan BSc Hotel Administration.",
           "featured_image": {
             "$media": {
               "file": "media/posts/post-casa-college.webp",
@@ -3496,7 +3484,7 @@
                 {
                   "_type": "span",
                   "_key": "cc2s",
-                  "text": "Casa College merupakan institusi pendidikan tinggi swasta di Nicosia, Cyprus yang berdiri sejak 1997 dengan fokus pada Hospitality Education, Hotel Administration, Cruise Ship Hospitality Operations, dan Tourism & Business Education berbasis European Credit Transfer System (ECTS)."
+                  "text": "Casa College merupakan institusi pendidikan tinggi swasta di Nicosia, Cyprus yang berdiri sejak 1997 dengan fokus pada Hospitality Education, Hotel Administration, dan Tourism & Business Education berbasis European Credit Transfer System (ECTS)."
                 }
               ]
             },
@@ -3532,7 +3520,7 @@
                 {
                   "_type": "span",
                   "_key": "cc5s",
-                  "text": "Peserta memulai program melalui pelatihan praktik hospitality di Bali meliputi Food & Beverage Service, Housekeeping Operations, Hospitality English, Barista & Beverage, Cruise Hospitality Preparation, dan Personality Development."
+                  "text": "Peserta memulai program melalui pelatihan praktik hospitality di Bali meliputi Food & Beverage Service, Housekeeping Operations, Hospitality English, Barista & Beverage, dan Personality Development."
                 }
               ]
             },
@@ -3556,7 +3544,7 @@
                 {
                   "_type": "span",
                   "_key": "cc7s",
-                  "text": "Peserta berkesempatan melanjutkan ke jalur akademik di Cyprus, termasuk Cruise Ship Hospitality Operations (certificate 1 tahun / 60 ECTS) atau BSc Hotel Administration (Bachelor Degree 4 tahun / 240 ECTS), dilengkapi peluang mobilitas Erasmus+."
+                  "text": "Peserta berkesempatan melanjutkan ke jalur akademik di Cyprus melalui BSc Hotel Administration (Bachelor Degree 4 tahun / 240 ECTS), dilengkapi peluang mobilitas Erasmus+."
                 }
               ]
             },
@@ -3623,103 +3611,6 @@
             "featured",
             "casa-college",
             "cyprus"
-          ]
-        }
-      },
-      {
-        "id": "post-darwin",
-        "slug": "kunjungan-user-dan-delegasi-walikota-darwin",
-        "status": "published",
-        "data": {
-          "title": "Kunjungan Strategis User & Delegasi Walikota Darwin untuk Verifikasi Kualitas di MTC",
-          "excerpt": "Kampus MTC Internasional Denpasar menerima kunjungan kerja User dan Delegasi Walikota Darwin, Australia untuk memverifikasi kurikulum, fasilitas praktik, dan kesiapan talenta hospitality.",
-          "featured_image": {
-            "$media": {
-              "file": "media/posts/post-darwin.webp",
-              "alt": "Kunjungan Delegasi Walikota Darwin Australia di MTC Internasional",
-              "filename": "post-darwin.webp"
-            }
-          },
-          "event_location": "Denpasar, Bali",
-          "partner_country": "Australia",
-          "is_featured": false,
-          "content": [
-            {
-              "_type": "block",
-              "_key": "dw0",
-              "style": "normal",
-              "children": [
-                {
-                  "_type": "span",
-                  "_key": "dw0s",
-                  "text": "DENPASAR, 9 Desember 2025 — Sebuah langkah besar kembali diukir oleh MTC Internasional dalam peta pendidikan vokasi dan penempatan kerja global dengan hadirnya tamu kehormatan dari benua tetangga: User dan Delegasi Walikota Darwin, Australia."
-                }
-              ]
-            },
-            {
-              "_type": "block",
-              "_key": "dw1",
-              "style": "h2",
-              "children": [
-                {
-                  "_type": "span",
-                  "_key": "dw1s",
-                  "text": "Bukan Sekadar Seremoni, Tapi Verifikasi Nyata"
-                }
-              ]
-            },
-            {
-              "_type": "block",
-              "_key": "dw2",
-              "style": "normal",
-              "children": [
-                {
-                  "_type": "span",
-                  "_key": "dw2s",
-                  "text": "Delegasi Darwin melakukan tinjauan langsung ke lapangan (site visit): meninjau ruang kelas, mengamati fasilitas praktik, melihat kedisiplinan peserta didik, hingga mengevaluasi kurikulum yang diterapkan di kampus MTC."
-                }
-              ]
-            },
-            {
-              "_type": "block",
-              "_key": "dw3",
-              "style": "h2",
-              "children": [
-                {
-                  "_type": "span",
-                  "_key": "dw3s",
-                  "text": "Membuka Jalan Tol Menuju Karir Australia"
-                }
-              ]
-            },
-            {
-              "_type": "block",
-              "_key": "dw4",
-              "style": "normal",
-              "children": [
-                {
-                  "_type": "span",
-                  "_key": "dw4s",
-                  "text": "Dengan hadirnya user dan delegasi Darwin secara langsung ke kampus, peluang lulusan MTC Internasional untuk dilirik dan direkrut industri hospitality Australia semakin terbuka lebar. Kami mendatangkan dunia ke dalam kampus agar kamu bisa melangkah keluar menaklukkan dunia."
-                }
-              ]
-            }
-          ]
-        },
-        "bylines": [
-          {
-            "byline": "byline-mtc-editorial"
-          }
-        ],
-        "taxonomies": {
-          "category": [
-            "kunjungan-resmi"
-          ],
-          "tag": [
-            "featured",
-            "australia",
-            "verifikasi",
-            "p3mi"
           ]
         }
       },
@@ -3797,7 +3688,7 @@
                 {
                   "_type": "span",
                   "_key": "tg4s",
-                  "text": "Kedatangan langsung GM Tayga Group untuk meninjau fasilitas praktik dan kedisiplinan siswa memvalidasi kualitas lulusan MTC di bidang hospitality dan spa therapist. Bersama MTC Internasional, kamu meniti karir global melalui jalur resmi dan bermartabat."
+                  "text": "Kedatangan langsung GM Tayga Group untuk meninjau fasilitas praktik dan kedisiplinan siswa memvalidasi kualitas lulusan MTC di bidang perhotelan dan perkebunan. Bersama MTC Internasional, kamu meniti karir global melalui jalur resmi dan bermartabat."
                 }
               ]
             }
@@ -3816,102 +3707,6 @@
             "p3mi",
             "verifikasi",
             "turki"
-          ]
-        }
-      },
-      {
-        "id": "post-montenegro",
-        "slug": "final-interview-montenegro-di-mtc-internasional",
-        "status": "published",
-        "data": {
-          "title": "Membuka Gerbang Eropa: Final Interview Montenegro di MTC Internasional",
-          "excerpt": "Momen krusial Final Interview bersama Zenz Global Montenegro didampingi mitra eksklusif P3MI PT Dwi Citra Putra Mandiri Cabang Denpasar langsung di kampus MTC.",
-          "featured_image": {
-            "$media": {
-              "file": "media/posts/post-montenegro.webp",
-              "alt": "Final Interview Zenz Global Montenegro di MTC Internasional",
-              "filename": "post-montenegro.webp"
-            }
-          },
-          "event_location": "Denpasar, Bali",
-          "partner_country": "Montenegro",
-          "is_featured": false,
-          "content": [
-            {
-              "_type": "block",
-              "_key": "mn0",
-              "style": "normal",
-              "children": [
-                {
-                  "_type": "span",
-                  "_key": "mn0s",
-                  "text": "Suasana ruang seleksi di kampus MTC Internasional terasa penuh semangat saat PT Dwi Citra Putra Mandiri Cabang Denpasar selaku Exclusive Hiring Partner mendampingi proses Final Interview langsung bersama perwakilan Zenz Global Montenegro."
-                }
-              ]
-            },
-            {
-              "_type": "block",
-              "_key": "mn1",
-              "style": "h2",
-              "children": [
-                {
-                  "_type": "span",
-                  "_key": "mn1s",
-                  "text": "Sinergi Keamanan dan Kualitas Menuju Eropa"
-                }
-              ]
-            },
-            {
-              "_type": "block",
-              "_key": "mn2",
-              "style": "normal",
-              "children": [
-                {
-                  "_type": "span",
-                  "_key": "mn2s",
-                  "text": "Kehadiran PT Dwi Citra Putra Mandiri bersama Zenz Global Montenegro memastikan talenta terbaik dari Bali mendapatkan akses langsung ke user di Eropa melalui jalur yang resmi, terproteksi, dan tanpa perantara berbelit."
-                }
-              ]
-            },
-            {
-              "_type": "block",
-              "_key": "mn3",
-              "style": "h2",
-              "children": [
-                {
-                  "_type": "span",
-                  "_key": "mn3s",
-                  "text": "Standar Bintang Lima untuk Talenta Bintang Lima"
-                }
-              ]
-            },
-            {
-              "_type": "block",
-              "_key": "mn4",
-              "style": "normal",
-              "children": [
-                {
-                  "_type": "span",
-                  "_key": "mn4s",
-                  "text": "Peserta tidak hanya diuji kemampuan bahasa Inggris dan teknis hospitality, tetapi juga mentalitas serta kesiapan kerja standar hotel bintang lima Eropa. Eropa bukan lagi sekadar angan-angan—Montenegro sudah di depan mata."
-                }
-              ]
-            }
-          ]
-        },
-        "bylines": [
-          {
-            "byline": "byline-mtc-editorial"
-          }
-        ],
-        "taxonomies": {
-          "category": [
-            "seleksi-penempatan"
-          ],
-          "tag": [
-            "final-interview",
-            "p3mi",
-            "montenegro"
           ]
         }
       }
@@ -3940,25 +3735,6 @@
         "taxonomies": {
           "event_type": [
             "training"
-          ]
-        }
-      },
-      {
-        "id": "evt-final-interview",
-        "status": "published",
-        "data": {
-          "title": "Final Interview Mitra Eropa & Timur Tengah",
-          "event_type": "recruitment",
-          "event_date": "2026-06-15T09:00:00+08:00",
-          "time_label": "09:00 – 16:00 WITA",
-          "location": "Ruang Seleksi MTC Internasional, Denpasar",
-          "summary": "Seleksi langsung bersama mitra resmi Zenz Global Montenegro dan Tayga Group Turki didampingi P3MI resmi.",
-          "is_featured": true
-        },
-        "slug": "final-interview-mitra-eropa-timur-tengah",
-        "taxonomies": {
-          "event_type": [
-            "recruitment"
           ]
         }
       }
@@ -4182,7 +3958,7 @@
                 {
                   "_type": "span",
                   "_key": "fq4s",
-                  "text": "Kamu memulai pelatihan praktik hospitality dan penguatan bahasa di MTC Bali, lalu mengikuti asesmen wawancara serta persyaratan akademik untuk melanjutkan program Cruise Ship Hospitality Operations (1 tahun / 60 ECTS) atau BSc Hotel Administration (4 tahun / 240 ECTS) di Casa College Cyprus."
+                  "text": "Kamu memulai pelatihan praktik hospitality dan penguatan bahasa di MTC Bali, lalu mengikuti asesmen wawancara serta persyaratan akademik untuk melanjutkan program BSc Hotel Administration (4 tahun / 240 ECTS) di Casa College Cyprus."
                 }
               ]
             }
@@ -4380,12 +4156,12 @@
                 {
                   "step_number": "01",
                   "title": "Training in Bali — MTC Internasional",
-                  "description": "F&B Service, Housekeeping, Barista, Hospitality English, Cruise Preparation, dan Personality Development."
+                  "description": "F&B Service, Housekeeping, Barista, Hospitality English, dan Personality Development."
                 },
                 {
                   "step_number": "02",
                   "title": "European Pathway — Casa College Cyprus",
-                  "description": "Pilihan Cruise Ship Hospitality Operations (1 Tahun / 60 ECTS) atau BSc Hotel Administration (4 Tahun / 240 ECTS)."
+                  "description": "Program BSc Hotel Administration (4 Tahun / 240 ECTS)."
                 },
                 {
                   "step_number": "03",
@@ -4472,8 +4248,8 @@
               "_key": "home-contact",
               "eyebrow": "Get In Touch",
               "heading": "Konsultasi & Pendaftaran Online",
-              "intro": "Mimpi besar kamu dimulai dari satu langkah kecil. Isi data di bawah agar tim konsultan MTC dapat menghubungi kamu.",
-              "submit_label": "Kirim Pesan",
+              "intro": "Mimpi besar kamu dimulai dari satu langkah kecil. Hubungi tim konsultan MTC melalui WhatsApp resmi atau daftar online.",
+              "submit_label": "Daftar Online",
               "show_faq_beside": true,
               "show_direct_contacts": false
             }
@@ -4638,7 +4414,7 @@
               "_key": "contact-header",
               "eyebrow": "Come & Join Us",
               "heading": "Rancang Masa Depan Karir Global Kamu",
-              "lead": "Mimpi besar kamu untuk bekerja di luar negeri dimulai dari satu langkah kecil. Kami siap mendengarkan aspirasi kamu dan menjawab semua pertanyaan kamu bersama orang tua.",
+              "lead": "Langkah awal karir di industri perhotelan dan perkebunan dimulai dari satu percakapan. Kami siap mendengarkan aspirasi kamu dan menjawab semua pertanyaan kamu bersama orang tua.",
               "theme": "charcoal"
             },
             {
@@ -4646,9 +4422,9 @@
               "_version": 1,
               "_key": "contact-main",
               "eyebrow": "Get In Touch",
-              "heading": "Formulir Konsultasi & Pendaftaran",
-              "intro": "Isi data kamu di bawah atau hubungi langsung WhatsApp resmi kami untuk respons lebih cepat.",
-              "submit_label": "Kirim Pesan",
+              "heading": "Konsultasi & Pendaftaran",
+              "intro": "Hubungi langsung WhatsApp resmi kami atau tim admisi untuk konsultasi program dan pendaftaran.",
+              "submit_label": "Chat WhatsApp",
               "show_faq_beside": false,
               "show_direct_contacts": true
             },

@@ -4,7 +4,7 @@ export const contactId: ContactCopy = {
 	eyebrowFallback: "Hubungi Kami",
 	headingFallback: "Rancang Masa Depan Karir Global Kamu",
 	leadFallback:
-		"Mimpi besar kamu untuk bekerja di luar negeri dimulai dari satu langkah kecil. Kami siap mendengarkan aspirasi kamu dan menjawab semua pertanyaan kamu bersama orang tua.",
+		"Langkah awal karir di industri perhotelan dan perkebunan dimulai dari satu percakapan. Kami siap mendengarkan aspirasi kamu dan menjawab semua pertanyaan kamu bersama orang tua.",
 	officialContactKicker: "Kontak Resmi Kampus",
 	officialContactLead:
 		"Hubungi langsung tim admisi dan konsultan kami atau jadwalkan kunjungan kampus bersama orang tua.",
@@ -23,9 +23,9 @@ export const contactId: ContactCopy = {
 	faqEmpty: "Daftar pertanyaan umum belum tersedia saat ini.",
 	faqTopics: {
 		pendaftaran: "Pendaftaran & Persyaratan",
-		program: "Program Pelatihan Vokasi",
-		"penempatan-luar-negeri": "Penempatan Luar Negeri & Pathway",
+		program: "Program & Kurikulum",
+		"penempatan-luar-negeri": "Rekomendasi Karir & Pathway",
 		"biaya-durasi": "Biaya & Durasi Pelatihan",
-		legalitas: "Legalitas & Payung Hukum P3MI",
+		legalitas: "Legalitas Resmi LPK MTC",
 	},
 };

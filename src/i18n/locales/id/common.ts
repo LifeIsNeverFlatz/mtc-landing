@@ -16,16 +16,17 @@ export const commonId: CommonCopy = {
 	},
 	footer: {
 		ctaKicker: "Mulai Langkah Karir Global",
-		ctaHeading: "Siap berkarir di jaringan perhotelan bintang lima?",
+		ctaHeading: "Siap berkarir di industri perhotelan & perkebunan?",
 		ctaLead:
-			"Konsultasikan jadwal gelombang terdekat, persyaratan, dan alur penempatan luar negeri resmi bersama tim MTC Internasional.",
+			"Konsultasikan jadwal gelombang terdekat dan persiapan CV & interview bersama tim MTC Internasional. Info peluang kerja luar negeri kunjungi website Dream Career.",
 		ctaWhatsapp: "Konsultasi WhatsApp",
 		exploreTitle: "Eksplorasi",
 		programsTitle: "Program Vokasi",
 		contactTitle: "Kampus Denpasar",
 		openInMaps: "Buka di Google Maps",
 		backToTop: "Kembali ke atas",
-		officialLicenseNote: "LPK Resmi & Jalur Penempatan P3MI Legal",
+		officialLicenseNote:
+			"LPK Resmi • NIB: 1408230021705 • Sertifikat Standar: 14082300217050002",
 	},
 	whatsapp: {
 		floatingTitle: "Konsultasi via WhatsApp",
@@ -63,20 +64,20 @@ export const commonId: CommonCopy = {
 		typeLabels: {
 			education: "Kampus Eropa",
 			employer: "Mitra Industri",
-			p3mi: "P3MI Resmi",
+			p3mi: "Mitra Pengurusan P3MI Resmi",
 			industry: "Jejaring Industri",
 		},
 		groupedTitles: {
 			education: "Kampus Mitra Eropa",
 			employer: "User / Grup Hotel",
-			p3mi: "P3MI Resmi",
+			p3mi: "Mitra Pengurusan P3MI Resmi",
 			industry: "Jejaring Industri Global",
 		},
 		partnerFallback: "Mitra",
 		countLabel: (count) => `${count} Mitra`,
 		empty:
 			"Data mitra resmi belum tersedia. Tambahkan entri pada koleksi Partners di admin EmDash.",
-		industryAriaLabel: "Mitra industri perhotelan",
-		industryStripLabel: "Jejaring Mitra Industri & Penempatan Global",
+		industryAriaLabel: "Mitra industri perhotelan dan perkebunan",
+		industryStripLabel: "Jejaring Mitra Industri & Rekomendasi Karir",
 	},
 };

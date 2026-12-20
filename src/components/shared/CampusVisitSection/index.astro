@@ -7,6 +7,7 @@ import Band from "@/components/ui/Band.astro";
 import Button from "@/components/ui/Button.astro";
 import { textLinkClass } from "@/components/ui/buttonVariants";
 import { getUiCopy, localizePath, normalizeLocale } from "@/i18n/index";
+import { splitHeadingAccent } from "@/utils/brand-heading";
 import {
 	buildWhatsappHref,
 	isExternalHref,
@@ -38,6 +39,7 @@ const whatsappHref = buildWhatsappHref(
 	siteConfig.whatsappDefaultMessage,
 );
 const Heading = headingTag;
+const headingParts = splitHeadingAccent(siteConfig.institutionName);
 ---
 
 <Band id={id} surface="mist" labelledBy={headingId}>
@@ -50,7 +52,12 @@ const Heading = headingTag;
 				id={headingId}
 				class="break-words text-balance font-heading font-title leading-[1.12] tracking-[-0.02em] text-[clamp(1.45rem,1.15rem+1vw,2rem)]"
 			>
-				{siteConfig.institutionName}
+				{headingParts.before}
+				{headingParts.accent && (
+					<span class="italic text-[color:var(--heading-accent-color,var(--color-brand))]">
+						{headingParts.accent}
+					</span>
+				)}
 			</Heading>
 			<dl class="grid gap-4 mt-2 mb-0 pt-4 border-0 border-t border-solid border-surface-mist-border">
 				<div class="grid gap-1">

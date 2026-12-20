@@ -71,6 +71,10 @@ export default {
 				"border-strong": "var(--color-border-strong)",
 				ring: "var(--color-ring)",
 				rating: "var(--color-rating)",
+				"accent-gold": "var(--color-accent-gold)",
+				"accent-gold-shadow": "var(--color-accent-gold-shadow)",
+				"accent-gold-soft": "var(--color-accent-gold-soft)",
+				"accent-crimson": "var(--color-accent-crimson)",
 			},
 			fontFamily: {
 				heading: ["var(--font-heading)", "Georgia", "serif"],

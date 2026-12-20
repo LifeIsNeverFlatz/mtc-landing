@@ -87,24 +87,24 @@ export const DEFAULT_SITE_CONFIG_DATA: SiteConfigData = {
 	copyrightText: "MTC Internasional. All Rights Reserved.",
 	stats: [
 		{
-			value: "120+",
+			value: "250+",
 			label: "Alumni Terlatih",
-			footnote: "Terserap di hotel bintang 5 internasional",
+			footnote: "Alumni terlatih untuk industri perhotelan & perkebunan global",
 		},
 		{
-			value: "3 Bln",
-			label: "Durasi Cepat Kerja",
-			footnote: "Pelatihan praktik intensif siap seleksi industri",
+			value: "4 Program",
+			label: "Pelatihan Vokasi",
+			footnote: "F&B Production, F&B Service, Housekeeping & Perkebunan",
 		},
 		{
-			value: "4+",
-			label: "Negara Kemitraan",
-			footnote: "Turki, Montenegro, Australia & Cyprus",
+			value: "4 Negara",
+			label: "Peluang Karir Global",
+			footnote: "Membuka peluang kerja ke Greece, Turki, Cyprus & Kanada",
 		},
 		{
-			value: "100%",
-			label: "Legalitas P3MI",
-			footnote: "Visa, dokumen & kontrak kerja resmi negara",
+			value: "100% Resmi",
+			label: "NIB: 1408230021705",
+			footnote: "Sertifikat Standar: 14082300217050002",
 		},
 	],
 };

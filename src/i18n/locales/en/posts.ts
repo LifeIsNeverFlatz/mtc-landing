@@ -3,7 +3,7 @@ import type { PostsCopy } from "@/i18n/types";
 export const postsEn: PostsCopy = {
 	kicker: "News & Articles",
 	heading: "Campus Updates & Global Career Insights",
-	lead: "Coverage of international hiring partner visits, placement interviews, and hospitality career guides.",
+	lead: "Coverage of partnership activities, campus events, and hospitality & plantation career preparation guides.",
 	allCategories: "All Categories",
 	filterCategoryAria: "Filter articles by category",
 	readMore: "Read more",

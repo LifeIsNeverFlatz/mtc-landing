@@ -48,25 +48,34 @@
 	--on-brand-fixed: #ffffff;
 	--color-brand-ring: color-mix(in srgb, var(--color-brand) 30%, transparent);
 
-	/* Swiss Hospitality architectural surfaces (Light Mode) */
-	--surface-grey: #f2f2f2;
+	/* Swiss Hospitality architectural surfaces (Light Mode — MTC Blue, Gold & subtle Red) */
+	--surface-grey: #f2f4f8;
 	--surface-mist: hsl(217.5 45% 95%);
 	--surface-mist-border: hsl(217.5 32% 86%);
-	--surface-charcoal: #2f2d32;
-	--surface-charcoal-deep: #222024;
+	--surface-charcoal: hsl(217.5 58% 22%);
+	--surface-charcoal-deep: hsl(218 64% 15%);
+	/* RGB channels of --surface-charcoal-deep (hsl(218 64% 15%)) for translucent scrims */
+	--overlay-navy-rgb: 14 32 63;
 	--surface-logo-plate: #ffffff;
 	--on-logo-plate: #171717;
 
-	/* Charcoal surface typography & accents */
-	--on-charcoal: #f7f6f8;
-	--on-charcoal-secondary: #e2dfe7;
-	--on-charcoal-muted: #c2bfc7;
-	--on-charcoal-link: hsl(217.5 80% 76%);
-	--on-charcoal-accent: hsl(217.5 85% 78%);
-	--on-charcoal-accent-soft: hsl(217.5 85% 82%);
-	--on-charcoal-accent-border: hsl(217.5 85% 74%);
-	--on-charcoal-accent-border-soft: hsl(217.5 85% 74% / 0.65);
-	--on-charcoal-pill-bg: hsl(var(--primary) / 0.78);
+	/* MTC Royal Navy surface typography & Gold accents */
+	--on-charcoal: #f8fafc;
+	--on-charcoal-secondary: hsl(214 40% 91%);
+	--on-charcoal-muted: hsl(214 32% 82%);
+	--on-charcoal-link: #f2c94c;
+	--on-charcoal-accent: #f3c64f;
+	--on-charcoal-accent-soft: #f7d97e;
+	--on-charcoal-accent-border: hsl(43 85% 62%);
+	--on-charcoal-accent-border-soft: hsl(43 85% 62% / 0.65);
+	--on-charcoal-pill-bg: hsl(var(--primary) / 0.85);
+
+	/* MTC Gold & subtle Crimson accents */
+	--color-accent-gold: #c9961a;
+	--color-accent-gold-shadow: hsl(43 78% 42% / 0.22);
+	--color-accent-gold-soft: #f6e7b8;
+	--color-accent-crimson: #b42318;
+	--heading-accent-color: var(--color-brand);
 
 	/* Crisp 1px card borders & ultra-soft gray-50 ambient elevation (no double ring) */
 	--color-border: hsl(220 13% 91%);
@@ -86,10 +95,15 @@
 		0 4px 10px -2px rgb(17 24 39 / 0.03),
 		0 16px 32px -8px rgb(17 24 39 / 0.07);
 
-	/* Hero & banner atmospheric backdrop */
-	--hero-gradient: linear-gradient(135deg, #1b1a1f 0%, #2b2930 100%);
-	--hero-tint: hsl(217.5 45% 24% / 0.55);
-	--hero-tint-soft: hsl(217.5 45% 24% / 0.45);
+	/* Hero & banner atmospheric backdrop (MTC Royal Navy + subtle Gold glow) */
+	--hero-gradient: linear-gradient(
+		135deg,
+		hsl(218 64% 15%) 0%,
+		hsl(217.5 58% 25%) 55%,
+		hsl(217.5 57.8% 32.5%) 100%
+	);
+	--hero-tint: hsl(43 85% 56% / 0.16);
+	--hero-tint-soft: hsl(217.8 65% 48% / 0.28);
 
 	/* Footer primary Royal Blue gradient (mymtc-staging primary stops + deep navy base) */
 	--footer-gradient: linear-gradient(
@@ -110,8 +124,12 @@
 	--on-footer-secondary: hsl(214 40% 91%);
 	--on-footer-muted: hsl(214 34% 84%);
 	--on-footer-link-hover: #ffffff;
-	--on-footer-watermark-start: rgb(255 255 255 / 0.3);
-	--on-footer-watermark-end: rgb(255 255 255 / 0.08);
+	--on-footer-watermark-gradient: linear-gradient(
+		90deg,
+		hsl(217.5 75% 68% / 0.26) 0%,
+		hsl(217.5 55% 82% / 0.14) 45%,
+		hsl(43 85% 62% / 0.3) 100%
+	);
 
 	/* Semantic validation & rating tokens */
 	--color-danger: #b42318;

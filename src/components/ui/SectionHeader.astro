@@ -1,6 +1,7 @@
 ---
 import { textLinkClass } from "./buttonVariants";
 import { localizePath, normalizeLocale } from "@/i18n/index";
+import { splitHeadingAccent } from "@/utils/brand-heading";
 
 interface Props {
 	kicker?: string | null;
@@ -33,13 +34,23 @@ const headingSizeClass = {
 	3: "text-h3 leading-[1.22] tracking-[-0.02em]",
 }[headingLevel];
 const hasActionSlot = Astro.slots.has("actions");
+const titleParts = splitHeadingAccent(title);
 ---
 
 <div class:list={["mb-10 flex flex-wrap items-end justify-between gap-6", className]} data-reveal>
 	<div class="grid max-w-[640px] gap-3">
-		{kicker && <p class="inline-flex items-center font-body text-label font-semibold uppercase tracking-[0.14em] text-brand [.bg-surface-charcoal_&]:text-[color:var(--on-charcoal-link)]">{kicker}</p>}
+		{kicker && (
+			<p class="inline-flex items-center font-body text-label font-semibold uppercase tracking-[0.14em] text-brand [.bg-surface-charcoal_&]:text-[color:var(--on-charcoal-link)]">
+				{kicker}
+			</p>
+		)}
 		<Heading id={titleId} class:list={["break-words text-balance font-heading font-title", headingSizeClass]}>
-			{title}
+			{titleParts.before}
+			{titleParts.accent && (
+				<span class="italic text-[color:var(--heading-accent-color,var(--color-brand))]">
+					{titleParts.accent}
+				</span>
+			)}
 		</Heading>
 		{lead && <p class="max-w-[58ch] text-lead leading-[1.65] text-ink-secondary [.bg-surface-charcoal_&]:text-on-charcoal-muted">{lead}</p>}
 	</div>

@@ -7,6 +7,7 @@ import { getUiCopy, localizePath, normalizeLocale } from "@/i18n/index";
 import type { SiteConfigData } from "@/utils/site-config";
 import { buildWhatsappHref, isExternalHref } from "@/utils/site-config";
 import type { FaqEntry, ProgramEntry } from "@/features/home/types";
+import { splitHeadingAccent } from "@/utils/brand-heading";
 
 interface Props {
 	block: PageSectionsContactSectionBlock;
@@ -26,6 +27,7 @@ const fallbackWaHref = buildWhatsappHref(
 	siteConfig.whatsappNumber,
 	siteConfig.whatsappDefaultMessage,
 );
+const faqHeadingParts = splitHeadingAccent(ui.home.faqHeading);
 ---
 
 <Band id="konsultasi" surface="grey" labelledBy="faq-heading">
@@ -35,9 +37,16 @@ const fallbackWaHref = buildWhatsappHref(
 			data-reveal
 		>
 			<div class="grid gap-3">
-				<p class="inline-flex items-center font-body text-label font-semibold uppercase tracking-[0.14em] text-brand [.bg-surface-charcoal_&]:text-[color:var(--on-charcoal-link)]">{ui.home.faqKicker}</p>
+				<p class="inline-flex items-center font-body text-label font-semibold uppercase tracking-[0.14em] text-brand [.bg-surface-charcoal_&]:text-[color:var(--on-charcoal-link)]">
+					{ui.home.faqKicker}
+				</p>
 				<h2 id="faq-heading" class="break-words text-balance font-heading font-title text-h2 leading-[1.12] tracking-[-0.02em]">
-					{ui.home.faqHeading}
+					{faqHeadingParts.before}
+					{faqHeadingParts.accent && (
+						<span class="italic text-[color:var(--heading-accent-color,var(--color-brand))]">
+							{faqHeadingParts.accent}
+						</span>
+					)}
 				</h2>
 				<p class="max-w-[58ch] text-lead leading-[1.65] text-ink-secondary [.bg-surface-charcoal_&]:text-on-charcoal-muted">
 					{ui.home.faqLead}

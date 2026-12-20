@@ -29,22 +29,22 @@ export const programsEn: ProgramsCopy = {
 	testimonialsHeadingPrefix: "Alumni Stories",
 	testimonialsFallbackHeading: "Proven by Our Graduates",
 	testimonialsLeadSpecific: (title) =>
-		`Real stories from MTC Internasional ${title} graduates working in global hospitality and culinary industries.`,
+		`Real stories from MTC Internasional ${title} graduates working in global hospitality and plantation industries.`,
 	testimonialsLeadFallback:
-		"Real journeys of MTC Internasional graduates meeting international hotel and culinary standards.",
+		"Real journeys of MTC Internasional graduates meeting international hospitality and plantation standards.",
 	otherProgramsKicker: "Explore Majors",
 	otherProgramsHeading: "Explore Other Programs",
 	ctaEyebrow: "Next Step",
 	ctaHeading: (title) => `Ready to start ${title} training at MTC Bali?`,
 	ctaLead:
-		"Discuss upcoming intake dates, document readiness, and official overseas placement pathways with our consultants.",
+		"Discuss upcoming intake dates, document readiness, and CV & interview preparation with our consultants.",
 	eyebrowFallback: "Vocational Program",
 	careerProspectsAria: "Career prospects",
 	listTitleFallback: "Vocational Programs",
 	emptyList:
 		"Training programs are not yet available. Add entries to the Programs collection in EmDash Admin.",
 	comparisonKicker: "Program Comparison",
-	comparisonHeading: "Curriculum & Placement Matrix",
+	comparisonHeading: "Curriculum & Career Prospects Matrix",
 	comparisonLead:
 		"Compare training duration, practical learning methods, certification, target destinations, and career prospects to choose your best track.",
 	comparisonCaption:

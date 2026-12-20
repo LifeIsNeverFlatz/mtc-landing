@@ -10,7 +10,7 @@ export const buttonVariants = cva([
 	variants: {
 		variant: {
 			primary: "border border-solid border-transparent bg-brand text-on-brand hover:bg-brand-hover",
-			outline: "border border-solid border-border-strong bg-transparent text-ink hover:border-ink hover:bg-ink hover:text-bg",
+			outline: "border border-solid border-border-strong bg-transparent text-ink hover:border-brand hover:bg-brand hover:text-on-brand",
 			"outline-light": "border border-solid border-white/[0.45] bg-transparent text-on-charcoal hover:border-on-charcoal hover:bg-on-charcoal hover:text-surface-charcoal-deep",
 			ghost: "gap-2 rounded-full border-0 bg-surface font-medium text-ink shadow-[inset_0_0_0_1px_var(--color-border),var(--shadow-sm)] hover:shadow-[inset_0_0_0_1px_var(--color-border-strong),var(--shadow-sm)] active:[scale:0.96]",
 		},

@@ -28,6 +28,7 @@ const {
 	surface = "white",
 } = Astro.props;
 const ui = getUiCopy(normalizeLocale(Astro.currentLocale));
+const PARTNER_LOGO_PLACEHOLDER = "/images/partners/placeholder.webp";
 
 const mode = block.mode ?? "accreditation";
 
@@ -191,23 +192,24 @@ const sectionSurfaceClass =
 												class="grid content-between gap-3 rounded-xl border border-solid border-border bg-surface p-4 shadow-card transition-[transform,box-shadow,border-color] duration-[220ms] ease-out hover:-translate-y-[0.125rem] hover:border-surface-mist-border hover:shadow-card-hover motion-reduce:transition-none motion-reduce:hover:transform-none"
 												data-reveal
 											>
-												{partner.data.logo ? (
-													<div
-														class="[&_img]:w-auto [&_img]:h-full [&_img]:max-w-full [&_img]:max-h-11 [&_img]:object-contain flex h-[3.75rem] items-center justify-center rounded-lg border border-solid border-border-subtle bg-logo-plate px-3 py-2"
-														{...partner.edit.logo}
-													>
+												<div
+													class="[&_img]:w-auto [&_img]:h-full [&_img]:max-w-full [&_img]:max-h-11 [&_img]:object-contain flex h-[3.75rem] items-center justify-center rounded-lg border border-solid border-border-subtle bg-logo-plate px-3 py-2"
+													{...partner.edit.logo}
+												>
+													{partner.data.logo ? (
 														<Image
 															image={partner.data.logo}
 															sizes="180px"
 														/>
-													</div>
-												) : (
-													<div class="flex h-[3.75rem] items-center justify-center rounded-lg border border-solid border-border-subtle bg-surface-mist px-3 py-2">
-														<span class="font-mono text-xs uppercase tracking-wider text-muted tabular-nums">
-															{partner.data.name.slice(0, 3)}
-														</span>
-													</div>
-												)}
+													) : (
+														<img
+															src={PARTNER_LOGO_PLACEHOLDER}
+															alt=""
+															loading="lazy"
+															decoding="async"
+														/>
+													)}
+												</div>
 												<div class="grid gap-[0.2rem]">
 													<span
 														class="text-sm font-semibold text-ink"
@@ -238,27 +240,28 @@ const sectionSurfaceClass =
 												data-reveal
 											>
 												<div class="relative z-[1] grid justify-items-start gap-3">
-													{partner.data.logo ? (
-														<div
-															class:list={[
-																"[&_img]:size-full [&_img]:max-w-none [&_img]:max-h-none [&_img]:object-contain flex h-[3.5rem] w-[6rem] shrink-0 items-center justify-center",
-																"overflow-hidden rounded-lg border border-solid border-border bg-logo-plate px-[0.75rem] py-[0.45rem] transition-colors duration-[220ms] ease-out",
-																"group-hover:border-surface-mist-border motion-reduce:transition-none",
-															]}
-															{...partner.edit.logo}
-														>
+													<div
+														class:list={[
+															"[&_img]:size-full [&_img]:max-w-none [&_img]:max-h-none [&_img]:object-contain flex h-[3.5rem] w-[6rem] shrink-0 items-center justify-center",
+															"overflow-hidden rounded-lg border border-solid border-border bg-logo-plate px-[0.75rem] py-[0.45rem] transition-colors duration-[220ms] ease-out",
+															"group-hover:border-surface-mist-border motion-reduce:transition-none",
+														]}
+														{...partner.edit.logo}
+													>
+														{partner.data.logo ? (
 															<Image
 																image={partner.data.logo}
 																sizes="120px"
 															/>
-														</div>
-													) : (
-														<div class="flex h-[3.5rem] w-[6rem] shrink-0 items-center justify-center overflow-hidden rounded-lg border border-solid border-border bg-surface-mist px-[0.75rem] py-[0.45rem] text-brand transition-colors duration-[220ms] ease-out group-hover:border-surface-mist-border motion-reduce:transition-none">
-															<span class="font-mono text-xs uppercase tracking-wider text-muted tabular-nums">
-																{partner.data.name.slice(0, 3)}
-															</span>
-														</div>
-													)}
+														) : (
+															<img
+																src={PARTNER_LOGO_PLACEHOLDER}
+																alt=""
+																loading="lazy"
+																decoding="async"
+															/>
+														)}
+													</div>
 													<p class="relative z-[1] m-0 flex flex-wrap items-center gap-x-[0.4rem] gap-y-[0.15rem] text-xs leading-[1.4]">
 														<span class="font-semibold uppercase tracking-[0.04em] text-brand">
 															{getPartnerTypeLabel(partner)}
@@ -374,25 +377,28 @@ const sectionSurfaceClass =
 												data-reveal
 											>
 												<div class="relative z-[1] grid justify-items-start gap-3">
-													{partner.data.logo ? (
-														<div
-															class:list={[
-																"[&_img]:size-full [&_img]:max-w-none [&_img]:max-h-none [&_img]:object-contain flex h-[3.5rem] w-[6rem] shrink-0 items-center justify-center",
-																"overflow-hidden rounded-lg border border-solid border-border bg-logo-plate px-[0.75rem] py-[0.45rem] transition-colors duration-[220ms] ease-out",
-																"group-hover:border-surface-mist-border motion-reduce:transition-none",
-															]}
-															{...partner.edit.logo}
-														>
+													<div
+														class:list={[
+															"[&_img]:size-full [&_img]:max-w-none [&_img]:max-h-none [&_img]:object-contain flex h-[3.5rem] w-[6rem] shrink-0 items-center justify-center",
+															"overflow-hidden rounded-lg border border-solid border-border bg-logo-plate px-[0.75rem] py-[0.45rem] transition-colors duration-[220ms] ease-out",
+															"group-hover:border-surface-mist-border motion-reduce:transition-none",
+														]}
+														{...partner.edit.logo}
+													>
+														{partner.data.logo ? (
 															<Image
 																image={partner.data.logo}
 																sizes="120px"
 															/>
-														</div>
-													) : (
-														<div class="flex h-[3.5rem] w-[6rem] shrink-0 items-center justify-center overflow-hidden rounded-lg border border-solid border-border bg-surface-mist px-[0.75rem] py-[0.45rem] text-brand transition-colors duration-[220ms] ease-out group-hover:border-surface-mist-border motion-reduce:transition-none">
-															<span class="font-mono text-xs uppercase tracking-wider text-muted tabular-nums">{partner.data.name.slice(0, 3)}</span>
-														</div>
-													)}
+														) : (
+															<img
+																src={PARTNER_LOGO_PLACEHOLDER}
+																alt=""
+																loading="lazy"
+																decoding="async"
+															/>
+														)}
+													</div>
 													<p class="relative z-[1] m-0 flex flex-wrap items-center gap-x-[0.4rem] gap-y-[0.15rem] text-xs leading-[1.4]">
 														<span class="font-semibold uppercase tracking-[0.04em] text-brand">
 															{typeLabel}
@@ -493,8 +499,8 @@ const sectionSurfaceClass =
 											aria-hidden={cycleIdx > 0 ? "true" : undefined}
 											{...(cycleIdx === 0 ? partner.edit.name : {})}
 										>
-											{partner.data.logo ? (
-												<div class="[&_img]:w-auto [&_img]:h-full [&_img]:max-w-full [&_img]:max-h-11 [&_img]:object-contain flex h-[2.75rem] w-full items-center justify-center">
+											<div class="[&_img]:w-auto [&_img]:h-full [&_img]:max-w-full [&_img]:max-h-11 [&_img]:object-contain flex h-[2.75rem] w-full items-center justify-center">
+												{partner.data.logo ? (
 													<Image
 														image={partner.data.logo}
 														alt={
@@ -504,12 +510,15 @@ const sectionSurfaceClass =
 														}
 														sizes="160px"
 													/>
-												</div>
-											) : (
-												<span class="text-center text-xs font-semibold text-on-logo-plate">
-													{partner.data.name}
-												</span>
-											)}
+												) : (
+													<img
+														src={PARTNER_LOGO_PLACEHOLDER}
+														alt={cycleIdx === 0 ? partner.data.name : ""}
+														loading="lazy"
+														decoding="async"
+													/>
+												)}
+											</div>
 										</li>
 									))}
 								</ul>
@@ -523,19 +532,22 @@ const sectionSurfaceClass =
 											"px-4 py-3 shadow-card transition-[border-color,box-shadow,transform] duration-[220ms] ease-out hover:-translate-y-[0.125rem]",
 											"hover:border-surface-mist-border hover:shadow-card-hover motion-reduce:transition-none motion-reduce:hover:transform-none",
 										]}>
-											{partner.data.logo ? (
-												<div class="[&_img]:w-auto [&_img]:h-full [&_img]:max-w-full [&_img]:max-h-11 [&_img]:object-contain flex h-[2.75rem] w-full items-center justify-center">
+											<div class="[&_img]:w-auto [&_img]:h-full [&_img]:max-w-full [&_img]:max-h-11 [&_img]:object-contain flex h-[2.75rem] w-full items-center justify-center">
+												{partner.data.logo ? (
 													<Image
 														image={partner.data.logo}
 														alt=""
 														sizes="160px"
 													/>
-												</div>
-											) : (
-												<span class="text-center text-xs font-semibold text-on-logo-plate">
-													{partner.data.name}
-												</span>
-											)}
+												) : (
+													<img
+														src={PARTNER_LOGO_PLACEHOLDER}
+														alt=""
+														loading="lazy"
+														decoding="async"
+													/>
+												)}
+											</div>
 										</li>
 									))}
 								</ul>

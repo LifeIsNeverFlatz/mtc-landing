@@ -4,6 +4,7 @@ import { textLinkClass } from "@/components/ui/buttonVariants";
 import type { ContentEntry, InferCollectionData } from "emdash";
 import { Image, PortableText } from "emdash/ui";
 import Breadcrumbs from "@/components/shared/Breadcrumbs/index.astro";
+import { splitHeadingAccent } from "@/utils/brand-heading";
 import ProgramCard from "@/components/shared/ProgramCard/index.astro";
 import TestimonialShowcase from "@/components/shared/TestimonialShowcase/index.astro";
 import Band from "@/components/ui/Band.astro";
@@ -99,10 +100,12 @@ const careerColsClass =
 
 // Let the blurred backdrop reuse the foreground image candidate.
 const featuredImageSizes = "(min-width: 85rem) 580px, (min-width: 60rem) 42vw, 92vw";
+const titleParts = splitHeadingAccent(program.data.title);
+const aboutHeadingParts = splitHeadingAccent(ui.program.aboutHeading);
 ---
 
 <section
-	class="relative overflow-hidden bg-surface-charcoal-deep pt-[calc(var(--header-height,5rem)+clamp(2rem,3vw,3.25rem))] pb-[clamp(2rem,3vw,3rem)] text-on-charcoal"
+	class="relative overflow-hidden bg-surface-charcoal-deep pt-[calc(var(--header-height,5rem)+clamp(2rem,3vw,3.25rem))] pb-[clamp(2rem,3vw,3rem)] text-on-charcoal [--heading-accent-color:var(--on-charcoal-accent)]"
 	aria-labelledby="program-hero-title"
 >
 	{
@@ -119,7 +122,7 @@ const featuredImageSizes = "(min-width: 85rem) 580px, (min-width: 60rem) 42vw, 9
 					image={program.data.featured_image}
 					sizes={featuredImageSizes}
 				/>
-				<div class="bg-[image:linear-gradient(100deg,rgb(20_19_24_/_0.92)_0%,rgb(20_19_24_/_0.8)_50%,rgb(20_19_24_/_0.56)_100%),linear-gradient(180deg,rgb(20_19_24_/_0.45)_0%,rgb(20_19_24_/_0.25)_45%,rgb(20_19_24_/_0.9)_100%)] absolute inset-0" />
+				<div class="bg-[image:linear-gradient(rgb(var(--overlay-navy-rgb)_/_0.56),rgb(var(--overlay-navy-rgb)_/_0.56)),linear-gradient(180deg,rgb(var(--overlay-navy-rgb)_/_0.45)_0%,rgb(var(--overlay-navy-rgb)_/_0.25)_45%,rgb(var(--overlay-navy-rgb)_/_0.9)_100%)] absolute inset-0" />
 			</div>
 		)
 	}
@@ -148,7 +151,12 @@ const featuredImageSizes = "(min-width: 85rem) 580px, (min-width: 60rem) 42vw, 9
 					class="break-words text-balance font-heading font-title text-h1 leading-[1.04] tracking-[-0.025em] text-on-charcoal"
 					{...program.edit.title}
 				>
-					{program.data.title}
+					{titleParts.before}
+					{titleParts.accent && (
+						<span class="italic text-[color:var(--heading-accent-color,var(--on-charcoal-accent))]">
+							{titleParts.accent}
+						</span>
+					)}
 				</h1>
 
 				<p
@@ -223,7 +231,12 @@ const featuredImageSizes = "(min-width: 85rem) 580px, (min-width: 60rem) 42vw, 9
 			<div class="grid gap-3">
 				<p class="inline-flex items-center font-body text-label font-semibold uppercase tracking-[0.14em] text-brand [.bg-surface-charcoal_&]:text-[color:var(--on-charcoal-link)]">{ui.program.aboutKicker}</p>
 				<h2 id="program-overview-heading" class="break-words text-balance font-heading font-title text-h2 leading-[1.12] tracking-[-0.02em]">
-					{ui.program.aboutHeading}
+					{aboutHeadingParts.before}
+					{aboutHeadingParts.accent && (
+						<span class="italic text-[color:var(--heading-accent-color,var(--color-brand))]">
+							{aboutHeadingParts.accent}
+						</span>
+					)}
 				</h2>
 			</div>
 

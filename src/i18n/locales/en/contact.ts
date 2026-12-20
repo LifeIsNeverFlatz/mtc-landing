@@ -4,7 +4,7 @@ export const contactEn: ContactCopy = {
 	eyebrowFallback: "Contact Us",
 	headingFallback: "Plan Your Global Hospitality Career",
 	leadFallback:
-		"Your international career journey starts with one conversation. Our admissions team is ready to answer all questions from you and your parents.",
+		"Your career journey in hospitality and plantation starts with one conversation. Our admissions team is ready to answer all questions from you and your parents.",
 	officialContactKicker: "Official Campus Contact",
 	officialContactLead:
 		"Reach our admissions and consulting team directly, or schedule a campus tour with your parents.",
@@ -23,9 +23,9 @@ export const contactEn: ContactCopy = {
 	faqEmpty: "Frequently asked questions are not available yet.",
 	faqTopics: {
 		pendaftaran: "Admission & Requirements",
-		program: "Vocational Training Programs",
-		"penempatan-luar-negeri": "Overseas Placement & Pathway",
+		program: "Programs & Curriculum",
+		"penempatan-luar-negeri": "Career Recommendation & Pathway",
 		"biaya-durasi": "Tuition & Training Duration",
-		legalitas: "Official P3MI Legal Framework",
+		legalitas: "Official LPK Legal Status (NIB & Standard Certificate)",
 	},
 };

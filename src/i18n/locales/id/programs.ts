@@ -29,22 +29,22 @@ export const programsId: ProgramsCopy = {
 	testimonialsHeadingPrefix: "Cerita Alumni",
 	testimonialsFallbackHeading: "Mereka Telah Membuktikan",
 	testimonialsLeadSpecific: (title) =>
-		`Pengalaman nyata lulusan program ${title} MTC Internasional di industri perhotelan & kuliner global.`,
+		`Pengalaman nyata lulusan program ${title} MTC Internasional di industri perhotelan & perkebunan global.`,
 	testimonialsLeadFallback:
-		"Kisah nyata lulusan MTC Internasional yang menembus standar kerja hotel dan kuliner internasional.",
+		"Kisah nyata lulusan MTC Internasional yang menembus standar industri perhotelan dan perkebunan internasional.",
 	otherProgramsKicker: "Eksplorasi Jurusan",
 	otherProgramsHeading: "Jelajahi Program Lainnya",
 	ctaEyebrow: "Langkah Selanjutnya",
 	ctaHeading: (title) => `Siap mulai pelatihan ${title} di MTC Bali?`,
 	ctaLead:
-		"Diskusikan jadwal gelombang terdekat, kesiapan dokumen, dan alur penempatan luar negeri resmi bersama konsultan kami.",
+		"Diskusikan jadwal gelombang terdekat, kesiapan dokumen, serta persiapan CV & interview bersama konsultan kami.",
 	eyebrowFallback: "Program Vokasi",
 	careerProspectsAria: "Prospek karir",
 	listTitleFallback: "Daftar Program",
 	emptyList:
 		"Daftar program pelatihan belum tersedia. Tambahkan entri pada koleksi Programs di admin EmDash.",
 	comparisonKicker: "Perbandingan Program",
-	comparisonHeading: "Matriks Kurikulum & Penempatan",
+	comparisonHeading: "Matriks Kurikulum & Prospek Karir",
 	comparisonLead:
 		"Bandingkan durasi pelatihan, metode praktik, sertifikasi, negara tujuan, dan prospek karir untuk menemukan jurusan paling sesuai.",
 	comparisonCaption:

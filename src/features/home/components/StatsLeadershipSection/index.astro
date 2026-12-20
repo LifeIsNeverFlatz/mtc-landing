@@ -10,6 +10,7 @@ import ButtonGroup from "@/components/ui/ButtonGroup.astro";
 import { getUiCopy, normalizeLocale } from "@/i18n/index";
 import type { SiteConfigData } from "@/utils/site-config";
 import { getInitials } from "@/utils/site-config";
+import { splitHeadingAccent } from "@/utils/brand-heading";
 
 interface Props {
 	statsBlock?: PageSectionsStatsCtaBlock | null;
@@ -64,6 +65,9 @@ function splitColonHeading(raw?: string | null): [string, string] | null {
 }
 
 const headingLines = splitColonHeading(introBlock?.heading);
+const statsHeadingParts = statsBlock ? splitHeadingAccent(statsBlock.heading) : null;
+const introHeadingParts =
+	introBlock && !headingLines ? splitHeadingAccent(introBlock.heading) : null;
 const LeadershipHeadingTag = statsBlock ? "h3" : "h2";
 ---
 
@@ -72,9 +76,19 @@ const LeadershipHeadingTag = statsBlock ? "h3" : "h2";
 		statsBlock && (
 			<div class="grid gap-8">
 				<div class="grid max-w-[44rem] gap-3" data-reveal>
-					{statsBlock.eyebrow && <p class="inline-flex items-center font-body text-label font-semibold uppercase tracking-[0.14em] text-brand [.bg-surface-charcoal_&]:text-[color:var(--on-charcoal-link)]">{statsBlock.eyebrow}</p>}
+					{statsBlock.eyebrow && (
+						<p class="inline-flex items-center font-body text-label font-semibold uppercase tracking-[0.14em] text-brand [.bg-surface-charcoal_&]:text-[color:var(--on-charcoal-link)]">
+							
+							{statsBlock.eyebrow}
+						</p>
+					)}
 					<h2 id={headingId} class="break-words text-balance font-heading font-title text-h2 leading-[1.12] tracking-[-0.02em]">
-						{statsBlock.heading}
+						{statsHeadingParts?.before}
+						{statsHeadingParts?.accent && (
+							<span class="italic text-[color:var(--heading-accent-color,var(--color-brand))]">
+								{statsHeadingParts.accent}
+							</span>
+						)}
 					</h2>
 				</div>
 
@@ -210,7 +224,11 @@ const LeadershipHeadingTag = statsBlock ? "h3" : "h2";
 						]}
 						data-reveal
 					>
-						{introBlock.eyebrow && <p class="inline-flex items-center font-body text-label font-semibold uppercase tracking-[0.14em] text-brand [.bg-surface-charcoal_&]:text-[color:var(--on-charcoal-link)]">{introBlock.eyebrow}</p>}
+						{introBlock.eyebrow && (
+							<p class="inline-flex items-center font-body text-label font-semibold uppercase tracking-[0.14em] text-brand [.bg-surface-charcoal_&]:text-[color:var(--on-charcoal-link)]">
+{introBlock.eyebrow}
+							</p>
+						)}
 						<LeadershipHeadingTag
 							id={statsBlock ? undefined : headingId}
 							class="break-words text-balance font-heading font-title text-h2 leading-[1.12] tracking-[-0.02em]"
@@ -219,7 +237,16 @@ const LeadershipHeadingTag = statsBlock ? "h3" : "h2";
 								<>
 									{headingLines[0]}
 									<br />
-									{headingLines[1]}
+									<span class="italic text-[color:var(--heading-accent-color,var(--color-brand))]">
+										{headingLines[1]}
+									</span>
+								</>
+							) : introHeadingParts?.accent ? (
+								<>
+									{introHeadingParts.before}
+									<span class="italic text-[color:var(--heading-accent-color,var(--color-brand))]">
+										{introHeadingParts.accent}
+									</span>
 								</>
 							) : (
 								introBlock.heading

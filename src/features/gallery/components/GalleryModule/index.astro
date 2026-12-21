@@ -11,6 +11,7 @@ import { Image } from "emdash/ui";
 import EditorialPageHeader from "@/components/shared/EditorialPageHeader/index.astro";
 import Band from "@/components/ui/Band.astro";
 import Button from "@/components/ui/Button.astro";
+import FilterTabBar from "@/components/ui/FilterTabBar.astro";
 import { getUiCopy, localizePath, normalizeLocale } from "@/i18n/index";
 import type { SiteConfigData } from "@/utils/site-config";
 import CampusVisitSection from "@/components/shared/CampusVisitSection/index.astro";
@@ -113,12 +114,16 @@ function getBentoSpanClasses(spanType: BentoSpanType): string {
 	lead={lead}
 	theme={headerTheme ?? "charcoal"}
 	backgroundImage={bannerImage}
+	imagePosition="center 58%"
 	watermark={watermark}
 >
 	{
 		showFilterNav && visibleAlbumTerms.length > 0 && (
-			<nav class="grid gap-3" aria-label={ui.gallery.filterAriaLabel}>
-				<div data-filter-bar class="flex flex-wrap items-center gap-5 border-0 border-b border-solid border-border">
+			<nav class="grid min-w-0 gap-3" aria-label={ui.gallery.filterAriaLabel}>
+				<FilterTabBar
+					prevLabel={ui.nav.scrollTabsLeft}
+					nextLabel={ui.nav.scrollTabsRight}
+				>
 					<a
 						href={localizePath("/gallery", locale)}
 						data-filter-trigger class={filterButtonClass}
@@ -137,7 +142,7 @@ function getBentoSpanClasses(spanType: BentoSpanType): string {
 							{term.label} ({albumCounts[term.slug] ?? 0})
 						</a>
 					))}
-				</div>
+				</FilterTabBar>
 				<p class="font-mono text-xs uppercase tracking-wider tabular-nums m-0 text-ink-secondary [.bg-surface-charcoal_&]:text-on-charcoal-muted">
 					{activeAlbum
 						? ui.gallery.showingAlbum(items.length, activeAlbum.label)

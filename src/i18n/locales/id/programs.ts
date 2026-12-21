@@ -61,4 +61,14 @@ export const programsId: ProgramsCopy = {
 	registerProgramFallback: "Daftar Program",
 	whatsappInquiry: (title) =>
 		`Halo MTC Internasional, saya tertarik dengan program ${title}. Mohon informasi jadwal gelombang terdekat dan persyaratannya.`,
+	comingSoonBadge: "Segera Hadir",
+	comingSoonCardCta: "Lihat info status",
+	comingSoonAboutHeading: "Status & Rencana Program",
+	comingSoonStatusEyebrow: "Status Program",
+	comingSoonStatusLabel: "Status",
+	comingSoonStatusValue: "Dalam tahap persiapan — pendaftaran belum dibuka",
+	comingSoonWaCta: "Tanya Info Pembukaan via WA",
+	comingSoonExploreActiveCta: "Lihat Program Aktif",
+	comingSoonWhatsappInquiry: (title) =>
+		`Halo MTC Internasional, saya ingin mendapatkan informasi terbaru saat program ${title} resmi dibuka.`,
 };

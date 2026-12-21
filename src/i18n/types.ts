@@ -7,6 +7,8 @@ export interface CommonCopy {
 		toggleMenu: string;
 		submenuLabel: (label: string) => string;
 		languageSwitcherLabel: string;
+		scrollTabsLeft: string;
+		scrollTabsRight: string;
 		home: string;
 		about: string;
 		programs: string;
@@ -134,6 +136,15 @@ export interface ProgramsCopy {
 	comparisonEmpty: string;
 	registerProgramFallback: string;
 	whatsappInquiry: (title: string) => string;
+	comingSoonBadge: string;
+	comingSoonCardCta: string;
+	comingSoonAboutHeading: string;
+	comingSoonStatusEyebrow: string;
+	comingSoonStatusLabel: string;
+	comingSoonStatusValue: string;
+	comingSoonWaCta: string;
+	comingSoonExploreActiveCta: string;
+	comingSoonWhatsappInquiry: (title: string) => string;
 }
 
 export interface ContactCopy {

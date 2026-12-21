@@ -3156,11 +3156,21 @@
               "image": {
                 "$media": {
                   "file": "media/programs/fb-gal-2.webp",
-                  "alt": "Praktik penyajian hidangan siswa F&B Service",
-                  "filename": "fb-gal-2.webp"
+                  "filename": "fb-gal-2.webp",
+                  "alt": "Praktik peracikan dan penyajian minuman siswa F&B Service di bar kampus MTC Internasional"
                 }
               },
-              "caption": "Sequence of Service Praktis"
+              "caption": "Praktik Bar & Penyajian Minuman"
+            },
+            {
+              "image": {
+                "$media": {
+                  "file": "media/programs/fb-gal-3.webp",
+                  "filename": "fb-gal-3.webp",
+                  "alt": "Penataan meja formal banquet oleh siswa F&B Service MTC Internasional"
+                }
+              },
+              "caption": "Penataan Meja Formal & Banquet"
             }
           ],
           "display_order": 2,
@@ -3288,8 +3298,8 @@
         "status": "published",
         "data": {
           "title": "Perkebunan (Agriculture)",
-          "eyebrow": "Program 04 • Perkebunan & Agribisnis",
-          "short_description": "Kuasai teknik budidaya, perawatan tanaman, panen, dan keselamatan kerja perkebunan standar internasional.",
+          "eyebrow": "Segera Hadir • Perkebunan",
+          "short_description": "Program pelatihan vokasi bidang perkebunan sedang dalam tahap persiapan. Informasi resmi mengenai kurikulum, durasi, dan jadwal pembukaan akan segera diumumkan.",
           "description": [
             {
               "_type": "block",
@@ -3299,7 +3309,7 @@
                 {
                   "_type": "span",
                   "_key": "agr0s",
-                  "text": "Program pelatihan Perkebunan (Agriculture) di MTC Internasional dirancang untuk mempersiapkan tenaga terampil di sektor agribisnis dan perkebunan modern. Peserta dibekali pengetahuan praktis mengenai teknik penanaman, perawatan lahan, pengendalian mutu hasil panen, serta standar keselamatan kerja lapangan."
+                  "text": "Program Perkebunan (Agriculture) di LPK MTC Internasional saat ini masih dalam tahap perencanaan dan penyusunan kurikulum agar selaras dengan kebutuhan standar industri."
                 }
               ]
             },
@@ -3311,66 +3321,26 @@
                 {
                   "_type": "span",
                   "_key": "agr1s",
-                  "text": "Selain keterampilan teknis, peserta juga mendapatkan pembinaan etos kerja, penguatan bahasa Inggris praktis, penyusunan CV, dan simulasi interview agar siap menghadapi proses seleksi mitra industri maupun rekomendasi karir."
+                  "text": "Detail lengkap mengenai materi pelatihan, durasi, persyaratan, dan jadwal pendaftaran resmi belum dibuka serta akan diperbarui segera setelah program siap dijalankan. Sambil menunggu, kamu dapat menghubungi tim kami melalui WhatsApp untuk mendapatkan informasi pembukaan terbaru atau menjelajahi tiga program perhotelan yang sudah aktif."
                 }
               ]
             }
           ],
           "featured_image": {
             "$media": {
-              "file": "media/posts/post-darwin.webp",
-              "alt": "Pelatihan vokasi dan kesiapan karir internasional program Perkebunan MTC Internasional",
-              "filename": "program-perkebunan.webp"
+              "file": "media/programs/program-perkebunan-coming-soon.webp",
+              "alt": "Coming Soon — Program Perkebunan (Agriculture) MTC Internasional Bali dalam tahap persiapan",
+              "filename": "program-perkebunan-coming-soon.webp"
             }
           },
-          "duration": "3 Bulan Intensif",
-          "learning_mode": "Praktik Lapangan, Etos Kerja & Interview Preparation",
-          "certification": "Sertifikat Kompetensi LPK MTC Internasional",
-          "target_destinations": "Perkebunan & Agribisnis (Kanada, Greece, Turki & Eropa)",
-          "curriculum_highlights": [
-            {
-              "topic": "Teknik Budidaya & Perawatan Tanaman",
-              "detail": "Pengolahan media tanam, pemupukan terukur, irigasi, dan pemeliharaan kesehatan tanaman."
-            },
-            {
-              "topic": "Manajemen Panen & Pascapanen",
-              "detail": "Standar pemetikan, sortasi kualitas produk agribisnis, dan penanganan pascapanen."
-            },
-            {
-              "topic": "Keselamatan & Kesehatan Kerja (K3) Lapangan",
-              "detail": "Penggunaan peralatan perkebunan secara aman dan disiplin prosedur kerja internasional."
-            },
-            {
-              "topic": "Practical English & Interview Preparation",
-              "detail": "Pembekalan komunikasi kerja dasar, penyusunan CV, dan simulasi wawancara."
-            }
-          ],
-          "career_prospects": [
-            {
-              "role": "Agriculture / Farm Worker",
-              "summary": "Operasional harian budidaya, perawatan, dan pemeliharaan area perkebunan."
-            },
-            {
-              "role": "Greenhouse & Nursery Crew",
-              "summary": "Pengelolaan pembibitan, penyemaian, dan pemeliharaan tanaman dalam rumah kaca."
-            },
-            {
-              "role": "Harvest & Quality Sorting Staff",
-              "summary": "Pemetikan hasil panen serta pemeriksaan kualitas produk sesuai standar industri."
-            }
-          ],
-          "career_summary": "Lulusan dibekali keterampilan teknis perkebunan, kesiapan CV, dan latihan interview untuk peluang karir di sektor agribisnis dalam maupun luar negeri.",
-          "requirements": [
-            {
-              "item": "Lulusan SMA/SMK/Sederajat atau berusia minimal 18 tahun"
-            },
-            {
-              "item": "Sehat jasmani dan rohani serta siap bekerja aktif di area lapangan"
-            },
-            {
-              "item": "Disiplin, berdedikasi tinggi, dan siap mengikuti pelatihan bahasa & interview"
-            }
-          ],
+          "duration": "Segera Hadir",
+          "learning_mode": "",
+          "certification": "",
+          "target_destinations": "",
+          "curriculum_highlights": [],
+          "career_prospects": [],
+          "career_summary": "",
+          "requirements": [],
           "gallery": [],
           "display_order": 4,
           "is_featured": true
@@ -3607,11 +3577,21 @@
               "image": {
                 "$media": {
                   "file": "media/programs/fb-gal-2.webp",
-                  "alt": "Food service practice by F&B Service students",
-                  "filename": "fb-gal-2.webp"
+                  "filename": "fb-gal-2.webp",
+                  "alt": "F&B Service students preparing and serving beverages at the MTC Internasional campus bar"
                 }
               },
-              "caption": "Practical Sequence of Service"
+              "caption": "Bar & Beverage Service Practice"
+            },
+            {
+              "image": {
+                "$media": {
+                  "file": "media/programs/fb-gal-3.webp",
+                  "filename": "fb-gal-3.webp",
+                  "alt": "Formal banquet table styling by an F&B Service student at MTC Internasional"
+                }
+              },
+              "caption": "Formal Banquet Table Styling"
             }
           ],
           "display_order": 2,
@@ -3743,8 +3723,8 @@
         "status": "published",
         "data": {
           "title": "Plantation (Agriculture)",
-          "eyebrow": "Program 04 • Plantation & Agribusiness",
-          "short_description": "Master cultivation techniques, plant care, harvesting, and international-standard plantation workplace safety.",
+          "eyebrow": "Coming Soon • Plantation",
+          "short_description": "Our vocational training program in plantation is currently in preparation. Official details on curriculum, duration, and opening schedule will be announced soon.",
           "description": [
             {
               "_type": "block",
@@ -3754,7 +3734,7 @@
                 {
                   "_type": "span",
                   "_key": "agr0s",
-                  "text": "The Plantation (Agriculture) training program at MTC Internasional is designed to prepare skilled workers for the agribusiness and modern plantation sectors. Participants gain practical knowledge of planting techniques, land maintenance, harvest quality control, and field workplace safety standards."
+                  "text": "The Plantation (Agriculture) program at LPK MTC Internasional is currently in the planning and curriculum preparation stage to align with industry standards."
                 }
               ]
             },
@@ -3766,66 +3746,26 @@
                 {
                   "_type": "span",
                   "_key": "agr1s",
-                  "text": "In addition to technical skills, participants receive work ethic coaching, practical English strengthening, CV preparation, and interview simulations to prepare them for industry partner selection processes and career recommendations."
+                  "text": "Full details regarding training syllabus, duration, admission requirements, and official registration dates are not yet open and will be published once the program is ready. In the meantime, you may contact our team via WhatsApp for opening updates or explore our three active hospitality programs."
                 }
               ]
             }
           ],
           "featured_image": {
             "$media": {
-              "file": "media/posts/post-darwin.webp",
-              "alt": "Vocational training and international career readiness for the MTC Internasional Plantation program",
-              "filename": "program-perkebunan.webp"
+              "file": "media/programs/program-perkebunan-coming-soon-en.webp",
+              "alt": "Coming Soon — Plantation (Agriculture) Program at MTC Internasional Bali in preparation",
+              "filename": "program-perkebunan-coming-soon-en.webp"
             }
           },
-          "duration": "3-Month Intensive",
-          "learning_mode": "Field Practice, Work Ethic & Interview Preparation",
-          "certification": "MTC Internasional LPK Competency Certificate",
-          "target_destinations": "Plantation & Agribusiness (Canada, Greece, Turkey & Europe)",
-          "curriculum_highlights": [
-            {
-              "topic": "Cultivation Techniques & Plant Care",
-              "detail": "Growing media preparation, measured fertilization, irrigation, and plant health maintenance."
-            },
-            {
-              "topic": "Harvest & Post-Harvest Management",
-              "detail": "Picking standards, agribusiness product quality sorting, and post-harvest handling."
-            },
-            {
-              "topic": "Field Occupational Safety & Health (K3)",
-              "detail": "Safe use of plantation equipment and disciplined international work procedures."
-            },
-            {
-              "topic": "Practical English & Interview Preparation",
-              "detail": "Basic workplace communication skills, CV preparation, and interview simulations."
-            }
-          ],
-          "career_prospects": [
-            {
-              "role": "Agriculture / Farm Worker",
-              "summary": "Daily cultivation, care, and maintenance operations in plantation areas."
-            },
-            {
-              "role": "Greenhouse & Nursery Crew",
-              "summary": "Managing nurseries, seedlings, and plant care inside greenhouses."
-            },
-            {
-              "role": "Harvest & Quality Sorting Staff",
-              "summary": "Harvesting crops and inspecting product quality to industry standards."
-            }
-          ],
-          "career_summary": "Graduates are equipped with technical plantation skills, CV readiness, and interview training for career opportunities in the agribusiness sector domestically and abroad.",
-          "requirements": [
-            {
-              "item": "High school/vocational school graduate or equivalent, or at least 18 years old"
-            },
-            {
-              "item": "Physically and mentally healthy and ready to work actively in the field"
-            },
-            {
-              "item": "Disciplined, highly dedicated, and ready to join language & interview training"
-            }
-          ],
+          "duration": "Coming Soon",
+          "learning_mode": "",
+          "certification": "",
+          "target_destinations": "",
+          "curriculum_highlights": [],
+          "career_prospects": [],
+          "career_summary": "",
+          "requirements": [],
           "gallery": [],
           "display_order": 4,
           "is_featured": true
@@ -5329,6 +5269,138 @@
         }
       },
       {
+        "id": "gal-8",
+        "status": "published",
+        "data": {
+          "title": "Profil Siswa & Grooming Perhotelan",
+          "image": {
+            "$media": {
+              "file": "media/gallery/campus-students-lobby.webp",
+              "filename": "campus-students-lobby.webp",
+              "alt": "Siswa MTC Internasional berseragam blazer resmi di lobi kampus Denpasar"
+            }
+          },
+          "caption": "Standar penampilan dan keramahan siswa MTC Internasional di lobi kampus Denpasar.",
+          "show_on_home": true,
+          "display_order": 8
+        },
+        "taxonomies": {
+          "gallery_album": [
+            "kegiatan-kampus"
+          ]
+        }
+      },
+      {
+        "id": "gal-9",
+        "status": "published",
+        "data": {
+          "title": "Sesi Pembelajaran Kelas Vokasi",
+          "image": {
+            "$media": {
+              "file": "media/gallery/campus-classroom-session.webp",
+              "filename": "campus-classroom-session.webp",
+              "alt": "Suasana sesi belajar di ruang kelas kampus MTC Internasional"
+            }
+          },
+          "caption": "Suasana belajar interaktif di ruang kelas kampus MTC Internasional bersama instruktur dan delegasi.",
+          "show_on_home": true,
+          "display_order": 9
+        },
+        "taxonomies": {
+          "gallery_album": [
+            "kegiatan-kampus"
+          ]
+        }
+      },
+      {
+        "id": "gal-10",
+        "status": "published",
+        "data": {
+          "title": "Pertukaran Cinderamata Kunjungan Global",
+          "image": {
+            "$media": {
+              "file": "media/gallery/global-visit-plaque-exchange.webp",
+              "filename": "global-visit-plaque-exchange.webp",
+              "alt": "Serah terima plakat resmi kerja sama internasional di ruang direksi MTC Internasional"
+            }
+          },
+          "caption": "Momen serah terima plakat resmi kerja sama internasional di ruang direksi MTC Internasional Bali.",
+          "show_on_home": true,
+          "display_order": 10
+        },
+        "taxonomies": {
+          "gallery_album": [
+            "kunjungan-global"
+          ]
+        }
+      },
+      {
+        "id": "gal-11",
+        "status": "published",
+        "data": {
+          "title": "Rapat Bilateral Mitra Internasional",
+          "image": {
+            "$media": {
+              "file": "media/gallery/global-visit-boardroom-meeting.webp",
+              "filename": "global-visit-boardroom-meeting.webp",
+              "alt": "Rapat bilateral delegasi internasional bersama CEO MTC Internasional"
+            }
+          },
+          "caption": "Diskusi resmi peluang penempatan kerja dan pendidikan global bersama CEO MTC Internasional.",
+          "show_on_home": false,
+          "display_order": 11
+        },
+        "taxonomies": {
+          "gallery_album": [
+            "kunjungan-global"
+          ]
+        }
+      },
+      {
+        "id": "gal-12",
+        "status": "published",
+        "data": {
+          "title": "Audiensi Resmi Pemerintah Kabupaten Tabanan",
+          "image": {
+            "$media": {
+              "file": "media/gallery/audiensi-pemkab-tabanan.webp",
+              "filename": "audiensi-pemkab-tabanan.webp",
+              "alt": "Serah terima cinderamata dalam audiensi resmi MTC Internasional bersama pimpinan Kabupaten Tabanan"
+            }
+          },
+          "caption": "Sinergi pelatihan tenaga kerja vokasi dan serah terima cinderamata bersama pimpinan Kabupaten Tabanan.",
+          "show_on_home": false,
+          "display_order": 12
+        },
+        "taxonomies": {
+          "gallery_album": [
+            "kegiatan-kampus"
+          ]
+        }
+      },
+      {
+        "id": "gal-13",
+        "status": "published",
+        "data": {
+          "title": "Kunjungan & Audiensi Wali Kota Denpasar",
+          "image": {
+            "$media": {
+              "file": "media/gallery/audiensi-wali-kota-denpasar.webp",
+              "filename": "audiensi-wali-kota-denpasar.webp",
+              "alt": "Foto bersama delegasi MTC Internasional setelah audiensi resmi dengan Wali Kota Denpasar"
+            }
+          },
+          "caption": "Foto bersama delegasi MTC Internasional seusai audiensi resmi di Rumah Jabatan Wali Kota Denpasar.",
+          "show_on_home": false,
+          "display_order": 13
+        },
+        "taxonomies": {
+          "gallery_album": [
+            "kegiatan-kampus"
+          ]
+        }
+      },
+      {
         "id": "gal-1-en",
         "locale": "en",
         "translationOf": "gal-1",
@@ -5452,6 +5524,150 @@
             "fb-production"
           ]
         }
+      },
+      {
+        "id": "gal-8-en",
+        "locale": "en",
+        "translationOf": "gal-8",
+        "status": "published",
+        "data": {
+          "title": "Student Profile & Hospitality Grooming",
+          "image": {
+            "$media": {
+              "file": "media/gallery/campus-students-lobby.webp",
+              "filename": "campus-students-lobby.webp",
+              "alt": "MTC Internasional students in formal blazers in the Denpasar campus lobby"
+            }
+          },
+          "caption": "Professional grooming and hospitality standards of MTC Internasional students in the Denpasar campus lobby.",
+          "show_on_home": true,
+          "display_order": 8
+        },
+        "taxonomies": {
+          "gallery_album": [
+            "kegiatan-kampus"
+          ]
+        }
+      },
+      {
+        "id": "gal-9-en",
+        "locale": "en",
+        "translationOf": "gal-9",
+        "status": "published",
+        "data": {
+          "title": "Vocational Classroom Session",
+          "image": {
+            "$media": {
+              "file": "media/gallery/campus-classroom-session.webp",
+              "filename": "campus-classroom-session.webp",
+              "alt": "Interactive classroom learning session at MTC Internasional"
+            }
+          },
+          "caption": "Interactive classroom learning atmosphere at MTC Internasional with instructors and visiting delegates.",
+          "show_on_home": true,
+          "display_order": 9
+        },
+        "taxonomies": {
+          "gallery_album": [
+            "kegiatan-kampus"
+          ]
+        }
+      },
+      {
+        "id": "gal-10-en",
+        "locale": "en",
+        "translationOf": "gal-10",
+        "status": "published",
+        "data": {
+          "title": "International Visit Plaque Exchange",
+          "image": {
+            "$media": {
+              "file": "media/gallery/global-visit-plaque-exchange.webp",
+              "filename": "global-visit-plaque-exchange.webp",
+              "alt": "Official international cooperation plaque exchange at the MTC Internasional boardroom"
+            }
+          },
+          "caption": "Official international cooperation plaque exchange at the MTC Internasional Bali boardroom.",
+          "show_on_home": true,
+          "display_order": 10
+        },
+        "taxonomies": {
+          "gallery_album": [
+            "kunjungan-global"
+          ]
+        }
+      },
+      {
+        "id": "gal-11-en",
+        "locale": "en",
+        "translationOf": "gal-11",
+        "status": "published",
+        "data": {
+          "title": "International Partner Bilateral Meeting",
+          "image": {
+            "$media": {
+              "file": "media/gallery/global-visit-boardroom-meeting.webp",
+              "filename": "global-visit-boardroom-meeting.webp",
+              "alt": "Bilateral meeting between international delegates and the CEO of MTC Internasional"
+            }
+          },
+          "caption": "Official discussion on global career placement and education pathways with the CEO of MTC Internasional.",
+          "show_on_home": false,
+          "display_order": 11
+        },
+        "taxonomies": {
+          "gallery_album": [
+            "kunjungan-global"
+          ]
+        }
+      },
+      {
+        "id": "gal-12-en",
+        "locale": "en",
+        "translationOf": "gal-12",
+        "status": "published",
+        "data": {
+          "title": "Official Audience with Tabanan Regency Government",
+          "image": {
+            "$media": {
+              "file": "media/gallery/audiensi-pemkab-tabanan.webp",
+              "filename": "audiensi-pemkab-tabanan.webp",
+              "alt": "Official souvenir exchange during MTC Internasional audience with Tabanan Regency leadership"
+            }
+          },
+          "caption": "Vocational workforce training synergy and official souvenir exchange with Tabanan Regency leadership.",
+          "show_on_home": false,
+          "display_order": 12
+        },
+        "taxonomies": {
+          "gallery_album": [
+            "kegiatan-kampus"
+          ]
+        }
+      },
+      {
+        "id": "gal-13-en",
+        "locale": "en",
+        "translationOf": "gal-13",
+        "status": "published",
+        "data": {
+          "title": "Denpasar Mayor Official Audience & Visit",
+          "image": {
+            "$media": {
+              "file": "media/gallery/audiensi-wali-kota-denpasar.webp",
+              "filename": "audiensi-wali-kota-denpasar.webp",
+              "alt": "Group portrait of MTC Internasional delegation after official audience with the Mayor of Denpasar"
+            }
+          },
+          "caption": "Group portrait of the MTC Internasional delegation following an official audience with the Mayor of Denpasar.",
+          "show_on_home": false,
+          "display_order": 13
+        },
+        "taxonomies": {
+          "gallery_album": [
+            "kegiatan-kampus"
+          ]
+        }
       }
     ],
     "faqs": [
@@ -5527,7 +5743,7 @@
                 {
                   "_type": "span",
                   "_key": "fq3s",
-                  "text": "Bisa. Kurikulum MTC dimulai dari fondasi praktik industri, pembinaan attitude kerja hotel bintang lima, hingga kelas bahasa Inggris hospitality dan bahasa negara tujuan sehingga sangat cocok bagi pemula maupun lulusan SMA/SMK."
+                  "text": "Bisa. Kurikulum MTC dimulai dari fondasi praktik industri, pembinaan attitude kerja hotel bintang lima, hingga kelas bahasa Inggris hospitality sehingga sangat cocok bagi pemula maupun lulusan SMA/SMK."
                 }
               ]
             }
@@ -5678,7 +5894,7 @@
                 {
                   "_type": "span",
                   "_key": "fq3s",
-                  "text": "Yes. MTC's curriculum starts from industry practice foundations and five-star hotel work attitude coaching to hospitality English classes and destination-country languages, making it ideal for beginners and high school/vocational school graduates alike."
+                  "text": "Yes. MTC's curriculum starts from industry practice foundations and five-star hotel work attitude coaching to hospitality English classes, making it ideal for beginners and high school/vocational school graduates alike."
                 }
               ]
             }
@@ -5775,9 +5991,9 @@
               "description": "LPK MTC Internasional membentuk kamu menjadi tenaga terampil siap kerja melalui pelatihan vokasi praktik intensif, persiapan CV dan interview kerja, serta rekomendasi peluang karir ke mitra industri.",
               "hero_image": {
                 "$media": {
-                  "file": "media/posts/post-darwin.webp",
-                  "alt": "Suasana kampus dan delegasi internasional di MTC Internasional Denpasar",
-                  "filename": "home-hero.webp"
+                  "file": "media/home/home-hero.webp",
+                  "filename": "home-hero.webp",
+                  "alt": "Fasad kampus MTC Internasional Denpasar bersama pimpinan, delegasi, dan siswa berseragam"
                 }
               },
               "quick_facts": [
@@ -5856,7 +6072,7 @@
                 {
                   "code": "04",
                   "title": "Interview Preparation",
-                  "description": "Pembinaan bahasa Inggris praktis, bahasa negara tujuan, dan simulasi wawancara kerja."
+                  "description": "Pembinaan bahasa Inggris praktis dan simulasi wawancara kerja."
                 }
               ],
               "buttons": []
@@ -6024,7 +6240,14 @@
               "eyebrow": "Tentang Kami",
               "heading": "Mitra Training Center Internasional",
               "lead": "Lembaga Pelatihan Kerja (LPK) bidang Perhotelan dan Perkebunan yang resmi berdiri pada 15 September 2023 di Pedungan, Denpasar Selatan, Bali (NIB: 1408230021705).",
-              "theme": "charcoal"
+              "theme": "charcoal",
+              "background_image": {
+                "$media": {
+                  "file": "media/pages/header-about-us.webp",
+                  "filename": "header-about-us.webp",
+                  "alt": "Lobi kampus MTC Internasional Denpasar bersama tim manajemen dan delegasi resmi"
+                }
+              }
             },
             {
               "_type": "institution_intro",
@@ -6066,7 +6289,7 @@
                 {
                   "code": "04",
                   "title": "Interview Preparation",
-                  "description": "Hospitality English, pembinaan bahasa negara tujuan, dan simulasi wawancara."
+                  "description": "Hospitality English dan simulasi wawancara."
                 }
               ],
               "buttons": []
@@ -6138,6 +6361,22 @@
           "subtitle": "Dokumentasi kegiatan praktik laboratorium perhotelan dan perkebunan di kampus MTC Internasional Bali.",
           "sections": [
             {
+              "_type": "page_header",
+              "_version": 1,
+              "_key": "gallery-header",
+              "eyebrow": "Dokumentasi Kampus",
+              "heading": "Galeri Praktik & Kegiatan MTC Internasional",
+              "lead": "Dokumentasi kegiatan praktik laboratorium perhotelan, ruang kelas, dan kunjungan internasional di kampus MTC Internasional Bali.",
+              "theme": "charcoal",
+              "background_image": {
+                "$media": {
+                  "file": "media/pages/header-gallery.webp",
+                  "filename": "header-gallery.webp",
+                  "alt": "Suasana ruang praktik dining dan bar kampus MTC Internasional bersama siswa dan tamu"
+                }
+              }
+            },
+            {
               "_type": "gallery_showcase",
               "_version": 1,
               "_key": "gal-main",
@@ -6168,7 +6407,14 @@
               "eyebrow": "Come & Join Us",
               "heading": "Rancang Masa Depan Karir Global Kamu",
               "lead": "Langkah awal karir di industri perhotelan dan perkebunan dimulai dari satu percakapan. Kami siap mendengarkan aspirasi kamu dan menjawab semua pertanyaan kamu bersama orang tua.",
-              "theme": "charcoal"
+              "theme": "charcoal",
+              "background_image": {
+                "$media": {
+                  "file": "media/pages/header-contact-us.webp",
+                  "filename": "header-contact-us.webp",
+                  "alt": "Siswa MTC Internasional berdiskusi melihat brosur program pelatihan di lobi kampus"
+                }
+              }
             },
             {
               "_type": "contact_section",
@@ -6314,9 +6560,9 @@
               "description": "LPK MTC Internasional shapes you into a skilled, job-ready professional through intensive hands-on vocational training, CV and job interview preparation, and career opportunity recommendations to industry partners.",
               "hero_image": {
                 "$media": {
-                  "file": "media/posts/post-darwin.webp",
-                  "alt": "Campus atmosphere and international delegation at MTC Internasional Denpasar",
-                  "filename": "home-hero.webp"
+                  "file": "media/home/home-hero.webp",
+                  "filename": "home-hero.webp",
+                  "alt": "MTC Internasional Denpasar campus facade with leadership, delegation, and uniformed students"
                 }
               },
               "quick_facts": [
@@ -6395,7 +6641,7 @@
                 {
                   "code": "04",
                   "title": "Interview Preparation",
-                  "description": "Practical English coaching, destination-country language, and job interview simulations."
+                  "description": "Practical English coaching and job interview simulations."
                 }
               ],
               "buttons": []
@@ -6565,7 +6811,14 @@
               "eyebrow": "About Us",
               "heading": "Mitra Training Center Internasional",
               "lead": "A Vocational Training Institution (LPK) in Hospitality and Plantation, officially established on 15 September 2023 in Pedungan, South Denpasar, Bali (NIB: 1408230021705).",
-              "theme": "charcoal"
+              "theme": "charcoal",
+              "background_image": {
+                "$media": {
+                  "file": "media/pages/header-about-us.webp",
+                  "filename": "header-about-us.webp",
+                  "alt": "MTC Internasional Denpasar campus lobby with management and official delegation"
+                }
+              }
             },
             {
               "_type": "institution_intro",
@@ -6607,7 +6860,7 @@
                 {
                   "code": "04",
                   "title": "Interview Preparation",
-                  "description": "Hospitality English, destination-country language coaching, and interview simulations."
+                  "description": "Hospitality English and interview simulations."
                 }
               ],
               "buttons": []
@@ -6681,6 +6934,22 @@
           "subtitle": "Documentation of hospitality and plantation laboratory practice activities at the MTC Internasional Bali campus.",
           "sections": [
             {
+              "_type": "page_header",
+              "_version": 1,
+              "_key": "gallery-header",
+              "eyebrow": "Campus Documentation",
+              "heading": "MTC Internasional Practice & Activity Gallery",
+              "lead": "Documentation of hospitality laboratory practice, classroom sessions, and international visits at the MTC Internasional Bali campus.",
+              "theme": "charcoal",
+              "background_image": {
+                "$media": {
+                  "file": "media/pages/header-gallery.webp",
+                  "filename": "header-gallery.webp",
+                  "alt": "MTC Internasional campus dining and bar practice hall with students and guests"
+                }
+              }
+            },
+            {
               "_type": "gallery_showcase",
               "_version": 1,
               "_key": "gal-main",
@@ -6713,7 +6982,14 @@
               "eyebrow": "Come & Join Us",
               "heading": "Design Your Global Career Future",
               "lead": "Your first step into a career in the hospitality and plantation industries starts with one conversation. We are ready to listen to your aspirations and answer all your questions together with your parents.",
-              "theme": "charcoal"
+              "theme": "charcoal",
+              "background_image": {
+                "$media": {
+                  "file": "media/pages/header-contact-us.webp",
+                  "filename": "header-contact-us.webp",
+                  "alt": "MTC Internasional students reviewing training program brochures in the campus lobby"
+                }
+              }
             },
             {
               "_type": "contact_section",

@@ -7,6 +7,8 @@ export const commonEn: CommonCopy = {
 		toggleMenu: "Navigation menu",
 		submenuLabel: (label) => `${label} submenu`,
 		languageSwitcherLabel: "Select language",
+		scrollTabsLeft: "Scroll tabs left",
+		scrollTabsRight: "Scroll tabs right",
 		home: "Home",
 		about: "About Us",
 		programs: "Programs",

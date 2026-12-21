@@ -7,6 +7,7 @@ import type { TaxonomyTerm } from "emdash";
 import type { PageSectionsGalleryShowcaseBlock } from "@emdash-env";
 import Band from "@/components/ui/Band.astro";
 import ButtonGroup from "@/components/ui/ButtonGroup.astro";
+import FilterTabBar from "@/components/ui/FilterTabBar.astro";
 import SectionHeader from "@/components/ui/SectionHeader.astro";
 import { getUiCopy, normalizeLocale } from "@/i18n/index";
 import type { SiteConfigData } from "@/utils/site-config";
@@ -79,10 +80,15 @@ const showVisitCampus = Boolean(block.show_visit_campus ?? true);
 			<div class="grid gap-6" data-gallery-root>
 				{showFilters && (
 					<div
-						class="flex flex-wrap items-center justify-between gap-4"
+						class="grid grid-cols-1 items-center gap-3 min-[60rem]:grid-cols-[minmax(0,1fr)_auto] min-[60rem]:gap-6"
 						data-reveal
 					>
-						<div data-filter-bar class="flex flex-wrap items-center gap-5 border-0 border-b border-solid border-border" role="group" aria-label={ui.gallery.filterAriaLabel}>
+						<FilterTabBar
+							role="group"
+							ariaLabel={ui.gallery.filterAriaLabel}
+							prevLabel={ui.nav.scrollTabsLeft}
+							nextLabel={ui.nav.scrollTabsRight}
+						>
 							<button
 								type="button"
 								data-filter-trigger class={filterButtonClass}
@@ -101,7 +107,7 @@ const showVisitCampus = Boolean(block.show_visit_campus ?? true);
 									{album.label} ({albumCountMap.get(album.slug)})
 								</button>
 							))}
-						</div>
+						</FilterTabBar>
 						<p
 							class="font-mono text-xs uppercase tracking-wider tabular-nums m-0 text-ink-secondary"
 							role="status"

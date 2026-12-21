@@ -3,6 +3,7 @@ import { buttonVariants, filterButtonClass } from "@/components/ui/buttonVariant
 import { getTermsForEntries } from "emdash";
 import Base from "@/layouts/Base.astro";
 import Breadcrumbs from "@/components/shared/Breadcrumbs/index.astro";
+import FilterTabBar from "@/components/ui/FilterTabBar.astro";
 import PostCard from "@/components/PostCard.astro";
 import Pagination from "@/components/Pagination.astro";
 import { getUiCopy, localizePath, normalizeLocale } from "@/i18n/index";
@@ -69,9 +70,12 @@ const postsWithTags = posts.map((post) => ({
 			</p>
 			{
 				categories.length > 0 && (
-					<nav
-						data-filter-bar class="flex flex-wrap items-center gap-5 border-0 border-b border-solid border-border mt-6"
-						aria-label={ui.posts.filterCategoryAria}
+					<FilterTabBar
+						as="nav"
+						ariaLabel={ui.posts.filterCategoryAria}
+						prevLabel={ui.nav.scrollTabsLeft}
+						nextLabel={ui.nav.scrollTabsRight}
+						class="mt-6"
 					>
 						<a href={localizePath("/posts", locale)} data-filter-trigger class={filterButtonClass} aria-current="page" data-preserve-scroll>
 							{ui.posts.allCategories}
@@ -81,7 +85,7 @@ const postsWithTags = posts.map((post) => ({
 								{cat.label}
 							</a>
 						))}
-					</nav>
+					</FilterTabBar>
 				)
 			}
 		</div>

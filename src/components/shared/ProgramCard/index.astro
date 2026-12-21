@@ -7,6 +7,7 @@ import {
 	normalizeLocale,
 	type AppLocale,
 } from "@/i18n/index";
+import { isProgramComingSoon } from "@/utils/program-status";
 
 interface Props {
 	locale?: AppLocale;
@@ -24,6 +25,7 @@ const {
 } = Astro.props;
 
 const ui = getUiCopy(locale);
+const comingSoon = isProgramComingSoon(program);
 const Heading = `h${headingLevel}` as const;
 const href = localizePath(`/programs/${program.id}`, locale);
 const rawEyebrow = program.data.eyebrow?.trim() ?? "";
@@ -45,7 +47,8 @@ const imageSizes = featured
 		<div
 			class:list={[
 				"relative w-full overflow-hidden",
-				"[&_:is(picture,img)]:block [&_:is(picture,img)]:size-full [&_:is(picture,img)]:max-w-none [&_:is(picture,img)]:max-h-none [&_:is(picture,img)]:object-cover [&_:is(picture,img)]:object-[center_22%]",
+				"[&_:is(picture,img)]:block [&_:is(picture,img)]:size-full [&_:is(picture,img)]:max-w-none [&_:is(picture,img)]:max-h-none [&_:is(picture,img)]:object-cover",
+				comingSoon ? "[&_:is(picture,img)]:object-center" : "[&_:is(picture,img)]:object-[center_22%]",
 				"motion-safe:[&_img]:transition-[scale] motion-safe:[&_img]:duration-500 motion-safe:[&_img]:ease-[var(--ease-out)] motion-safe:group-hover:[&_img]:[scale:1.03] motion-safe:group-focus-within:[&_img]:[scale:1.03]",
 				featured ? "aspect-[16/9]" : "aspect-[16/10]",
 			]}
@@ -124,7 +127,7 @@ const imageSizes = featured
 			aria-hidden="true"
 		>
 			<span class="text-xs font-semibold tracking-[0.015em] text-ink transition-colors duration-150 group-hover:text-brand motion-reduce:transition-none">
-				{ui.program.cardCta}
+				{comingSoon ? ui.program.comingSoonCardCta : ui.program.cardCta}
 			</span>
 			<span class="inline-grid h-[2rem] w-[2rem] shrink-0 place-items-center rounded-full border border-solid border-border bg-fill text-ink transition-[background-color,border-color,color,transform] duration-150 group-hover:border-brand group-hover:bg-brand group-hover:text-on-brand motion-reduce:transition-none">
 				<svg

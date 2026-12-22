@@ -3,7 +3,12 @@ import type { ContentEntry, InferCollectionData } from "emdash";
 import { Image } from "emdash/ui";
 import Badge from "@/components/ui/Badge.astro";
 import { getUiCopy, normalizeLocale } from "@/i18n/index";
-import { getInitials } from "@/utils/site-config";
+import {
+	DEFAULT_IMAGE_PLACEHOLDER,
+	DEFAULT_IMAGE_PLACEHOLDER_HEIGHT,
+	DEFAULT_IMAGE_PLACEHOLDER_WIDTH,
+	hasCmsImage,
+} from "@/utils/media-placeholder";
 
 type TestimonialEntry = ContentEntry<InferCollectionData<"testimonials">>;
 
@@ -43,7 +48,6 @@ const formatIndex = (n: number) => String(n + 1).padStart(2, "0");
 					data-at-deck
 				>
 					{testimonials.map((testimonial, index) => {
-						const initials = getInitials(testimonial.data.alumni_name || "MT");
 						const badgeText = [
 							testimonial.data.placement_country,
 							testimonial.data.placement_duration,
@@ -76,7 +80,7 @@ const formatIndex = (n: number) => String(n + 1).padStart(2, "0");
 									]}
 									{...testimonial.edit.photo}
 								>
-									{testimonial.data.photo ? (
+									{hasCmsImage(testimonial.data.photo) ? (
 										<Image
 											image={testimonial.data.photo}
 											width={480}
@@ -84,12 +88,14 @@ const formatIndex = (n: number) => String(n + 1).padStart(2, "0");
 											sizes="(min-width: 960px) 384px, 300px"
 										/>
 									) : (
-										<div
-											class="absolute inset-0 grid place-items-center font-heading text-[3.5rem] font-medium text-brand"
-											aria-hidden="true"
-										>
-											<span>{initials}</span>
-										</div>
+										<img
+											src={DEFAULT_IMAGE_PLACEHOLDER}
+											alt=""
+											width={DEFAULT_IMAGE_PLACEHOLDER_WIDTH}
+											height={DEFAULT_IMAGE_PLACEHOLDER_HEIGHT}
+											loading="lazy"
+											decoding="async"
+										/>
 									)}
 								</div>
 								{badgeText && (

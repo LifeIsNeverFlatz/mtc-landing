@@ -13,6 +13,12 @@ import SectionHeader from "@/components/ui/SectionHeader.astro";
 import { getUiCopy, localizePath, normalizeLocale } from "@/i18n/index";
 import type { EventEntry, HomePostItem } from "@/features/home/types";
 import {
+	DEFAULT_IMAGE_PLACEHOLDER,
+	DEFAULT_IMAGE_PLACEHOLDER_HEIGHT,
+	DEFAULT_IMAGE_PLACEHOLDER_WIDTH,
+	hasCmsImage,
+} from "@/utils/media-placeholder";
+import {
 	formatEventDateParts,
 	isExternalHref,
 	type SiteConfigData,
@@ -140,6 +146,9 @@ const visibleEvents = events.slice(0, eventBlock?.limit && eventBlock.limit > 0 
 								? ui.events.registerEvent
 								: ui.events.viewDetail;
 							const isActionExternal = isExternalHref(actionHref);
+							const eventImage = hasCmsImage(event.data.image)
+								? event.data.image
+								: null;
 							return (
 								<li
 									class="hover:bg-[color-mix(in_srgb,var(--surface-mist)_55%,transparent)] group grid grid-cols-1 items-center gap-4 rounded-lg border-0 border-b border-solid border-border px-0 py-6 transition-colors duration-200 ease-out min-[54rem]:grid-cols-[minmax(10.5rem,12.5rem)_minmax(0,1fr)_auto] min-[54rem]:gap-6 min-[54rem]:px-4 motion-reduce:transition-none"
@@ -231,17 +240,26 @@ const visibleEvents = events.slice(0, eventBlock?.limit && eventBlock.limit > 0 
 									</div>
 
 									<div class="flex flex-wrap items-center gap-4 justify-self-start min-[54rem]:flex-nowrap min-[54rem]:justify-self-end">
-										{event.data.image && (
-											<div
-												class="[&_:is(picture,img)]:block [&_:is(picture,img)]:size-full [&_:is(picture,img)]:object-cover [&_:is(picture,img)]:max-h-none [&_:is(picture,img)]:max-w-none aspect-[4/3] w-[5.25rem] shrink-0 overflow-hidden rounded-lg border border-solid border-border bg-surface-grey"
-												{...event.edit.image}
-											>
+										<div
+											class="[&_:is(picture,img)]:block [&_:is(picture,img)]:size-full [&_:is(picture,img)]:object-cover [&_:is(picture,img)]:max-h-none [&_:is(picture,img)]:max-w-none aspect-[4/3] w-[5.25rem] shrink-0 overflow-hidden rounded-lg border border-solid border-border bg-surface-grey"
+											{...event.edit.image}
+										>
+											{eventImage ? (
 												<Image
-													image={event.data.image}
+													image={eventImage}
 													sizes="5.25rem"
 												/>
-											</div>
-										)}
+											) : (
+												<img
+													src={DEFAULT_IMAGE_PLACEHOLDER}
+													alt=""
+													width={DEFAULT_IMAGE_PLACEHOLDER_WIDTH}
+													height={DEFAULT_IMAGE_PLACEHOLDER_HEIGHT}
+													loading="lazy"
+													decoding="async"
+												/>
+											)}
+										</div>
 										<div class="justify-self-start min-[54rem]:justify-self-end">
 											<a
 												href={actionHref}

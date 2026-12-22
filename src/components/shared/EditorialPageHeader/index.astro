@@ -3,6 +3,12 @@ import type { ImageValue } from "emdash";
 import { Image } from "emdash/ui";
 import Breadcrumbs from "@/components/shared/Breadcrumbs/index.astro";
 import { splitHeadingAccent } from "@/utils/brand-heading";
+import {
+	DEFAULT_IMAGE_PLACEHOLDER,
+	DEFAULT_IMAGE_PLACEHOLDER_HEIGHT,
+	DEFAULT_IMAGE_PLACEHOLDER_WIDTH,
+	hasCmsImage,
+} from "@/utils/media-placeholder";
 
 export interface EditorialBreadcrumb {
 	label: string;
@@ -62,17 +68,29 @@ const headingParts = splitHeadingAccent(heading);
 	aria-labelledby={headingId}
 >
 	{
-		isCharcoal && backgroundImage && (
+		isCharcoal && (
 			<div
 				class="[&_:is(picture,img)]:block [&_:is(picture,img)]:size-full [&_:is(picture,img)]:max-h-none [&_:is(picture,img)]:max-w-none [&_:is(picture,img)]:object-cover [&_:is(picture,img)]:[object-position:var(--header-bg-pos,center_22%)] pointer-events-none absolute inset-0 z-0"
 				style={`--header-bg-pos: ${imagePosition};`}
 				aria-hidden="true"
 			>
-				<Image
-					image={backgroundImage}
-					priority={priority}
-					sizes="100vw"
-				/>
+				{hasCmsImage(backgroundImage) ? (
+					<Image
+						image={backgroundImage}
+						priority={priority}
+						sizes="100vw"
+					/>
+				) : (
+					<img
+						src={DEFAULT_IMAGE_PLACEHOLDER}
+						alt=""
+						width={DEFAULT_IMAGE_PLACEHOLDER_WIDTH}
+						height={DEFAULT_IMAGE_PLACEHOLDER_HEIGHT}
+						loading={priority ? undefined : "lazy"}
+						fetchpriority={priority ? "high" : undefined}
+						decoding="async"
+					/>
+				)}
 				<div class="bg-[image:linear-gradient(rgb(var(--overlay-navy-rgb)_/_0.75),rgb(var(--overlay-navy-rgb)_/_0.75)),linear-gradient(180deg,rgb(var(--overlay-navy-rgb)_/_0.35)_0%,rgb(var(--overlay-navy-rgb)_/_0.15)_45%,rgb(var(--overlay-navy-rgb)_/_0.88)_100%)] absolute inset-0" />
 			</div>
 		)

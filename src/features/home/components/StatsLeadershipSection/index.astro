@@ -9,8 +9,13 @@ import Band from "@/components/ui/Band.astro";
 import ButtonGroup from "@/components/ui/ButtonGroup.astro";
 import { getUiCopy, normalizeLocale } from "@/i18n/index";
 import type { SiteConfigData } from "@/utils/site-config";
-import { getInitials } from "@/utils/site-config";
 import { splitHeadingAccent } from "@/utils/brand-heading";
+import {
+	DEFAULT_IMAGE_PLACEHOLDER,
+	DEFAULT_IMAGE_PLACEHOLDER_HEIGHT,
+	DEFAULT_IMAGE_PLACEHOLDER_WIDTH,
+	hasCmsImage,
+} from "@/utils/media-placeholder";
 
 interface Props {
 	statsBlock?: PageSectionsStatsCtaBlock | null;
@@ -49,7 +54,6 @@ const hasStats =
 	stats.length > 0;
 const showCeo = Boolean(introBlock?.show_ceo_profile ?? true);
 const highlights = introBlock?.highlights ?? [];
-const ceoInitials = getInitials(siteConfig.ceoName || "PM");
 
 const statIcons = ["users", "globe", "award", "briefcase"] as const;
 const highlightIcons = ["award", "globe", "shield", "layers"] as const;
@@ -186,18 +190,20 @@ const LeadershipHeadingTag = statsBlock ? "h3" : "h2";
 							data-reveal
 						>
 							<div class:list={[mediaClass, "[&_img]:object-top aspect-[4/5] min-h-0 flex-none rounded-lg border-0 min-[60rem]:aspect-auto min-[60rem]:min-h-[25rem] min-[60rem]:flex-auto"]}>
-								{siteConfig.ceoPhoto ? (
+								{hasCmsImage(siteConfig.ceoPhoto) ? (
 									<Image
 										image={siteConfig.ceoPhoto}
 										sizes="(min-width: 960px) 420px, (min-width: 672px) 280px, 100vw"
 									/>
 								) : (
-									<div
-										class="absolute inset-0 grid place-items-center bg-surface-mist font-heading text-[3rem] font-semibold text-brand"
-										aria-hidden="true"
-									>
-										<span>{ceoInitials}</span>
-									</div>
+									<img
+										src={DEFAULT_IMAGE_PLACEHOLDER}
+										alt=""
+										width={DEFAULT_IMAGE_PLACEHOLDER_WIDTH}
+										height={DEFAULT_IMAGE_PLACEHOLDER_HEIGHT}
+										loading="lazy"
+										decoding="async"
+									/>
 								)}
 							</div>
 							{(siteConfig.ceoName || siteConfig.ceoTitle) && (

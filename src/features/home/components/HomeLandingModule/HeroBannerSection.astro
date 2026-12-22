@@ -2,6 +2,12 @@
 import { Image } from "emdash/ui";
 import type { PageSectionsHeroBannerBlock } from "@emdash-env";
 import ButtonGroup from "@/components/ui/ButtonGroup.astro";
+import {
+	DEFAULT_IMAGE_PLACEHOLDER,
+	DEFAULT_IMAGE_PLACEHOLDER_HEIGHT,
+	DEFAULT_IMAGE_PLACEHOLDER_WIDTH,
+	hasCmsImage,
+} from "@/utils/media-placeholder";
 
 interface Props {
 	priority: boolean;
@@ -21,17 +27,23 @@ const quickFacts = (block.quick_facts ?? []).slice(0, 4);
 	aria-labelledby="home-hero-title"
 >
 	<div class="[&_:is(picture,img)]:block [&_:is(picture,img)]:size-full [&_:is(picture,img)]:max-h-none [&_:is(picture,img)]:max-w-none [&_:is(picture,img)]:object-cover [&_:is(picture,img)]:object-[center_35%] absolute inset-0 z-0">
-		{
-			block.hero_image ? (
-				<Image
-					image={block.hero_image}
-					priority={priority}
-					sizes="100vw"
-				/>
-			) : (
-				<div class="bg-[image:radial-gradient(ellipse_70%_60%_at_75%_25%,var(--hero-tint),transparent_70%),var(--hero-gradient)] h-full w-full" aria-hidden="true" />
-			)
-		}
+		{hasCmsImage(block.hero_image) ? (
+			<Image
+				image={block.hero_image}
+				priority={priority}
+				sizes="100vw"
+			/>
+		) : (
+			<img
+				src={DEFAULT_IMAGE_PLACEHOLDER}
+				alt=""
+				width={DEFAULT_IMAGE_PLACEHOLDER_WIDTH}
+				height={DEFAULT_IMAGE_PLACEHOLDER_HEIGHT}
+				loading={priority ? undefined : "lazy"}
+				fetchpriority={priority ? "high" : undefined}
+				decoding="async"
+			/>
+		)}
 		<div class="bg-[image:linear-gradient(rgb(var(--overlay-navy-rgb)_/_0.75),rgb(var(--overlay-navy-rgb)_/_0.75)),linear-gradient(180deg,rgb(var(--overlay-navy-rgb)_/_0.35)_0%,rgb(var(--overlay-navy-rgb)_/_0.15)_45%,rgb(var(--overlay-navy-rgb)_/_0.88)_100%)] absolute inset-0" aria-hidden="true" />
 	</div>
 

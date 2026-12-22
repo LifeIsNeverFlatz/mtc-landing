@@ -103,19 +103,21 @@ const primaryPartners = partners
 	.filter((p) => !getPartnerTypeSlugs(p).includes("industry"))
 	.slice(0, 4);
 
-const industryPartners = partners.filter((p) =>
-	getPartnerTypeSlugs(p).includes("industry"),
+const marqueePartners = partners.filter((p) =>
+	getPartnerTypeSlugs(p).some((slug) =>
+		["industry", "p3mi", "employer"].includes(slug),
+	),
 );
 
 const marqueeRepeatCount =
-	industryPartners.length > 0
-		? Math.max(3, Math.ceil(16 / industryPartners.length))
+	marqueePartners.length > 0
+		? Math.max(3, Math.ceil(16 / marqueePartners.length))
 		: 0;
 
 const marqueeTrackItems = Array.from(
 	{ length: marqueeRepeatCount },
 	(_, cycleIdx) =>
-		industryPartners.map((partner) => ({ partner, cycleIdx })),
+		marqueePartners.map((partner) => ({ partner, cycleIdx })),
 ).flat();
 
 const marqueeDurationSeconds = Math.max(30, marqueeTrackItems.length * 3);
@@ -469,7 +471,7 @@ const sectionSurfaceClass =
 				</div>
 
 				{
-					industryPartners.length > 0 && (
+					marqueePartners.length > 0 && (
 						<div class="mt-[clamp(2.5rem,4vw,3.5rem)] border-0 border-t border-solid border-border pt-8">
 							<p class="font-mono text-xs uppercase tracking-wider text-muted tabular-nums m-0">
 								{ui.partners.industryStripLabel}
@@ -480,7 +482,7 @@ const sectionSurfaceClass =
 			</div>
 
 			{
-				industryPartners.length > 0 && (
+				marqueePartners.length > 0 && (
 					<div
 						class="mt-5 w-full"
 						aria-label={ui.partners.industryAriaLabel}

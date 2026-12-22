@@ -37,7 +37,7 @@ export const programsId: ProgramsCopy = {
 	ctaEyebrow: "Langkah Selanjutnya",
 	ctaHeading: (title) => `Siap mulai pelatihan ${title} di MTC Bali?`,
 	ctaLead:
-		"Diskusikan jadwal gelombang terdekat, kesiapan dokumen, serta persiapan CV & interview bersama konsultan kami.",
+		"Diskusikan jadwal gelombang terdekat, kesiapan dokumen, serta persiapan interview bersama konsultan kami.",
 	eyebrowFallback: "Program Vokasi",
 	careerProspectsAria: "Prospek karir",
 	listTitleFallback: "Daftar Program",

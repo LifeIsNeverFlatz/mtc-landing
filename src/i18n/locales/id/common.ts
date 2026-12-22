@@ -20,7 +20,7 @@ export const commonId: CommonCopy = {
 		ctaKicker: "Mulai Langkah Karir Global",
 		ctaHeading: "Siap berkarir di industri perhotelan & perkebunan?",
 		ctaLead:
-			"Konsultasikan jadwal gelombang terdekat dan persiapan CV & interview bersama tim MTC Internasional. Info peluang kerja luar negeri kunjungi website Dream Career.",
+			"Konsultasikan jadwal gelombang terdekat dan persiapan interview bersama tim MTC Internasional.",
 		ctaWhatsapp: "Konsultasi WhatsApp",
 		exploreTitle: "Eksplorasi",
 		programsTitle: "Program Vokasi",

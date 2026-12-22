@@ -37,7 +37,7 @@ export const programsEn: ProgramsCopy = {
 	ctaEyebrow: "Next Step",
 	ctaHeading: (title) => `Ready to start ${title} training at MTC Bali?`,
 	ctaLead:
-		"Discuss upcoming intake dates, document readiness, and CV & interview preparation with our consultants.",
+		"Discuss upcoming intake dates, document readiness, and interview preparation with our consultants.",
 	eyebrowFallback: "Vocational Program",
 	careerProspectsAria: "Career prospects",
 	listTitleFallback: "Vocational Programs",

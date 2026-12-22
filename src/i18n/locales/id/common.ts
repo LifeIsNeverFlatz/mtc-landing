@@ -7,6 +7,8 @@ export const commonId: CommonCopy = {
 		toggleMenu: "Menu navigasi",
 		submenuLabel: (label) => `Submenu ${label}`,
 		languageSwitcherLabel: "Pilih bahasa",
+		scrollTabsLeft: "Geser tab ke kiri",
+		scrollTabsRight: "Geser tab ke kanan",
 		home: "Beranda",
 		about: "Tentang Kami",
 		programs: "Program",

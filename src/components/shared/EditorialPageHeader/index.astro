@@ -17,6 +17,7 @@ interface Props {
 	theme?: "charcoal" | "white" | "grey" | null;
 	priority?: boolean;
 	backgroundImage?: ImageValue | null;
+	imagePosition?: string;
 	watermark?: string | null;
 	headingId?: string;
 	headingEdit?: Record<string, unknown>;
@@ -32,6 +33,7 @@ const {
 	theme = "charcoal",
 	priority = true,
 	backgroundImage,
+	imagePosition = "center 22%",
 	watermark,
 	headingId = "page-header-title",
 	headingEdit = {},
@@ -62,7 +64,8 @@ const headingParts = splitHeadingAccent(heading);
 	{
 		isCharcoal && backgroundImage && (
 			<div
-				class="[&_:is(picture,img)]:block [&_:is(picture,img)]:size-full [&_:is(picture,img)]:max-h-none [&_:is(picture,img)]:max-w-none [&_:is(picture,img)]:object-cover [&_:is(picture,img)]:object-[center_22%] pointer-events-none absolute inset-0 z-0"
+				class="[&_:is(picture,img)]:block [&_:is(picture,img)]:size-full [&_:is(picture,img)]:max-h-none [&_:is(picture,img)]:max-w-none [&_:is(picture,img)]:object-cover [&_:is(picture,img)]:[object-position:var(--header-bg-pos,center_22%)] pointer-events-none absolute inset-0 z-0"
+				style={`--header-bg-pos: ${imagePosition};`}
 				aria-hidden="true"
 			>
 				<Image
@@ -102,7 +105,7 @@ const headingParts = splitHeadingAccent(heading);
 			)
 		}
 
-		<div class="relative grid gap-6">
+		<div class="relative grid min-w-0 gap-6">
 			<div class="motion-safe:[html.reveal-enabled_&>*]:animate-editorial [&>:nth-child(1)]:[--delay:60ms] [&>:nth-child(2)]:[--delay:120ms] [&>:nth-child(3)]:[--delay:180ms] grid max-w-[48rem] gap-4">
 				{eyebrow && (
 					<p class="inline-flex items-center font-body text-label font-semibold uppercase tracking-[0.14em] text-brand [.bg-surface-charcoal_&]:text-[color:var(--on-charcoal-link)]">
@@ -138,7 +141,7 @@ const headingParts = splitHeadingAccent(heading);
 
 			{
 				hasSlot && (
-					<div class="motion-safe:[html.reveal-enabled_&]:animate-editorial [--delay:240ms] pt-2">
+					<div class="motion-safe:[html.reveal-enabled_&]:animate-editorial [--delay:240ms] min-w-0 pt-2">
 						<slot />
 					</div>
 				)

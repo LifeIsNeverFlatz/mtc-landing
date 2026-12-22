@@ -61,4 +61,14 @@ export const programsEn: ProgramsCopy = {
 	registerProgramFallback: "Register Program",
 	whatsappInquiry: (title) =>
 		`Hello MTC Internasional, I am interested in the ${title} program. Could you share upcoming intake dates and admission requirements?`,
+	comingSoonBadge: "Coming Soon",
+	comingSoonCardCta: "View status info",
+	comingSoonAboutHeading: "Program Status & Plan",
+	comingSoonStatusEyebrow: "Program Status",
+	comingSoonStatusLabel: "Status",
+	comingSoonStatusValue: "In preparation — registration not yet open",
+	comingSoonWaCta: "Ask Opening Info via WA",
+	comingSoonExploreActiveCta: "Explore Active Programs",
+	comingSoonWhatsappInquiry: (title) =>
+		`Hello MTC Internasional, I would like to receive updates once the ${title} program officially opens.`,
 };

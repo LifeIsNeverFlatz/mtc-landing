@@ -20,7 +20,7 @@ export const commonEn: CommonCopy = {
 		ctaKicker: "Start Your Global Career",
 		ctaHeading: "Ready to start your career in hospitality and plantation?",
 		ctaLead:
-			"Consult upcoming intake schedules and CV & interview preparation with the MTC Internasional team. For overseas job opportunities, visit the Dream Career website.",
+			"Consult upcoming intake schedules and interview preparation with the MTC Internasional team.",
 		ctaWhatsapp: "WhatsApp Consultation",
 		exploreTitle: "Explore",
 		programsTitle: "Vocational Programs",

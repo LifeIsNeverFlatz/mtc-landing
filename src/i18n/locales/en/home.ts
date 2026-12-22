@@ -4,7 +4,7 @@ export const homeEn: HomeCopy = {
 	faqKicker: "Frequently Asked Questions",
 	faqHeading: "Common Questions Answered",
 	faqLead:
-		"Quick answers on official LPK legal status, training duration, CV & interview preparation, and career recommendations.",
+		"Quick answers on official LPK legal status, training duration, interview preparation, and career recommendations.",
 	faqEmpty: "No FAQs are available at the moment.",
 	faqViewAll: "View all FAQs & campus contact",
 	emptyPrograms:

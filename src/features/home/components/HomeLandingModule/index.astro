@@ -134,7 +134,7 @@ function getVisiblePrograms(
 		? programs.filter((p) => p.data.is_featured !== false)
 		: programs;
 	const pool = filtered.length > 0 ? filtered : programs;
-	return pool.slice(0, limit && limit > 0 ? limit : 5);
+	return limit && limit > 0 ? pool.slice(0, limit) : pool;
 }
 
 function getVisibleTestimonials(
@@ -192,6 +192,7 @@ function getVisibleFaqs(
 					<HeroBannerSection
 						priority={index === 0}
 						block={block}
+						programs={programs}
 						registrationUrl={siteConfig.registrationUrl}
 						whatsappNumber={siteConfig.whatsappNumber}
 					/>

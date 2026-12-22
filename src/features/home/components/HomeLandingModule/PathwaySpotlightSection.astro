@@ -6,6 +6,12 @@ import Band from "@/components/ui/Band.astro";
 import ButtonGroup from "@/components/ui/ButtonGroup.astro";
 import type { SiteConfigData } from "@/utils/site-config";
 import { splitHeadingAccent } from "@/utils/brand-heading";
+import {
+	DEFAULT_IMAGE_PLACEHOLDER,
+	DEFAULT_IMAGE_PLACEHOLDER_HEIGHT,
+	DEFAULT_IMAGE_PLACEHOLDER_WIDTH,
+	hasCmsImage,
+} from "@/utils/media-placeholder";
 
 interface Props {
 	block: PageSectionsPathwaySpotlightBlock;
@@ -94,14 +100,21 @@ const headingParts = splitHeadingAccent(block.heading);
 			data-reveal
 		>
 			<div class:list={[mediaClass, "aspect-[4/3] rounded-lg border-0"]}>
-				{
-					block.image && (
-						<Image
-							image={block.image}
-							sizes="(min-width: 960px) 540px, 100vw"
-						/>
-					)
-				}
+				{hasCmsImage(block.image) ? (
+					<Image
+						image={block.image}
+						sizes="(min-width: 960px) 540px, 100vw"
+					/>
+				) : (
+					<img
+						src={DEFAULT_IMAGE_PLACEHOLDER}
+						alt=""
+						width={DEFAULT_IMAGE_PLACEHOLDER_WIDTH}
+						height={DEFAULT_IMAGE_PLACEHOLDER_HEIGHT}
+						loading="lazy"
+						decoding="async"
+					/>
+				)}
 			</div>
 			{(mediaCaption || block.eyebrow) && (
 				<figcaption class="grid gap-2 px-3 pt-4 pb-2">

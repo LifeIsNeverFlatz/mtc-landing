@@ -9,6 +9,12 @@ import Button from "@/components/ui/Button.astro";
 import SectionHeader from "@/components/ui/SectionHeader.astro";
 import { getUiCopy, localizePath, normalizeLocale } from "@/i18n/index";
 import {
+	DEFAULT_IMAGE_PLACEHOLDER,
+	DEFAULT_IMAGE_PLACEHOLDER_HEIGHT,
+	DEFAULT_IMAGE_PLACEHOLDER_WIDTH,
+	hasCmsImage,
+} from "@/utils/media-placeholder";
+import {
 	buildWhatsappHref,
 	formatEventDateParts,
 	isExternalHref,
@@ -49,6 +55,7 @@ const whatsappMessage = ui.events.whatsappInquiry(
 const whatsappHref = buildWhatsappHref(siteConfig.whatsappNumber, whatsappMessage);
 const rsvpHref = event.data.registration_url || whatsappHref;
 const isRsvpExternal = isExternalHref(rsvpHref);
+const eventImage = hasCmsImage(event.data.image) ? event.data.image : null;
 ---
 
 <EditorialPageHeader
@@ -61,7 +68,7 @@ const isRsvpExternal = isExternalHref(rsvpHref);
 	heading={event.data.title}
 	lead={event.data.summary}
 	theme="charcoal"
-	backgroundImage={event.data.image ?? fallbackBackgroundImage}
+	backgroundImage={eventImage ?? fallbackBackgroundImage}
 	headingEdit={event.edit.title}
 	leadEdit={event.edit.summary}
 />
@@ -69,19 +76,27 @@ const isRsvpExternal = isExternalHref(rsvpHref);
 <Band id="detail-agenda" surface="white" labelledBy="event-detail-heading">
 	<div class="grid grid-cols-1 items-start gap-[clamp(2rem,4vw,4rem)] min-[60rem]:grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)]">
 		<div class="grid gap-6">
-			{
-				event.data.image && (
-					<div
-						class="[&_:is(picture,img)]:block [&_:is(picture,img)]:size-full [&_:is(picture,img)]:object-cover aspect-[16/10] overflow-hidden rounded-xl border border-solid border-border shadow-card"
-						{...event.edit.image}
-					>
-						<Image
-							image={event.data.image}
-							sizes="100vw"
-						/>
-					</div>
-				)
-			}
+			<div
+				class="[&_:is(picture,img)]:block [&_:is(picture,img)]:size-full [&_:is(picture,img)]:object-cover aspect-[16/10] overflow-hidden rounded-xl border border-solid border-border shadow-card"
+				{...event.edit.image}
+			>
+				{eventImage ? (
+					<Image
+						image={eventImage}
+						sizes="100vw"
+						priority
+					/>
+				) : (
+					<img
+						src={DEFAULT_IMAGE_PLACEHOLDER}
+						alt=""
+						width={DEFAULT_IMAGE_PLACEHOLDER_WIDTH}
+						height={DEFAULT_IMAGE_PLACEHOLDER_HEIGHT}
+						fetchpriority="high"
+						decoding="async"
+					/>
+				)}
+			</div>
 
 			<div class="grid gap-3">
 				<h2 id="event-detail-heading" class="break-words text-balance font-heading font-title text-h2 leading-[1.12] tracking-[-0.02em]">

@@ -7,6 +7,12 @@ import Band from "@/components/ui/Band.astro";
 import ButtonGroup from "@/components/ui/ButtonGroup.astro";
 import SectionHeader from "@/components/ui/SectionHeader.astro";
 import { getUiCopy, normalizeLocale } from "@/i18n/index";
+import {
+	DEFAULT_IMAGE_PLACEHOLDER,
+	DEFAULT_IMAGE_PLACEHOLDER_HEIGHT,
+	DEFAULT_IMAGE_PLACEHOLDER_WIDTH,
+	hasCmsImage,
+} from "@/utils/media-placeholder";
 import type { SiteConfigData } from "@/utils/site-config";
 import type { PartnerEntry } from "@/features/home/types";
 
@@ -28,7 +34,7 @@ const {
 	surface = "white",
 } = Astro.props;
 const ui = getUiCopy(normalizeLocale(Astro.currentLocale));
-const PARTNER_LOGO_PLACEHOLDER = "/images/partners/placeholder.webp";
+const PARTNER_LOGO_PLACEHOLDER = DEFAULT_IMAGE_PLACEHOLDER;
 
 const mode = block.mode ?? "accreditation";
 
@@ -198,7 +204,7 @@ const sectionSurfaceClass =
 													class="[&_img]:w-auto [&_img]:h-full [&_img]:max-w-full [&_img]:max-h-11 [&_img]:object-contain flex h-[3.75rem] items-center justify-center rounded-lg border border-solid border-border-subtle bg-logo-plate px-3 py-2"
 													{...partner.edit.logo}
 												>
-													{partner.data.logo ? (
+													{hasCmsImage(partner.data.logo) ? (
 														<Image
 															image={partner.data.logo}
 															sizes="180px"
@@ -207,6 +213,8 @@ const sectionSurfaceClass =
 														<img
 															src={PARTNER_LOGO_PLACEHOLDER}
 															alt=""
+															width={DEFAULT_IMAGE_PLACEHOLDER_WIDTH}
+															height={DEFAULT_IMAGE_PLACEHOLDER_HEIGHT}
 															loading="lazy"
 															decoding="async"
 														/>
@@ -250,7 +258,7 @@ const sectionSurfaceClass =
 														]}
 														{...partner.edit.logo}
 													>
-														{partner.data.logo ? (
+														{hasCmsImage(partner.data.logo) ? (
 															<Image
 																image={partner.data.logo}
 																sizes="120px"
@@ -259,6 +267,8 @@ const sectionSurfaceClass =
 															<img
 																src={PARTNER_LOGO_PLACEHOLDER}
 																alt=""
+																width={DEFAULT_IMAGE_PLACEHOLDER_WIDTH}
+																height={DEFAULT_IMAGE_PLACEHOLDER_HEIGHT}
 																loading="lazy"
 																decoding="async"
 															/>
@@ -387,7 +397,7 @@ const sectionSurfaceClass =
 														]}
 														{...partner.edit.logo}
 													>
-														{partner.data.logo ? (
+														{hasCmsImage(partner.data.logo) ? (
 															<Image
 																image={partner.data.logo}
 																sizes="120px"
@@ -396,6 +406,8 @@ const sectionSurfaceClass =
 															<img
 																src={PARTNER_LOGO_PLACEHOLDER}
 																alt=""
+																width={DEFAULT_IMAGE_PLACEHOLDER_WIDTH}
+																height={DEFAULT_IMAGE_PLACEHOLDER_HEIGHT}
 																loading="lazy"
 																decoding="async"
 															/>
@@ -502,7 +514,7 @@ const sectionSurfaceClass =
 											{...(cycleIdx === 0 ? partner.edit.name : {})}
 										>
 											<div class="[&_img]:w-auto [&_img]:h-full [&_img]:max-w-full [&_img]:max-h-11 [&_img]:object-contain flex h-[2.75rem] w-full items-center justify-center">
-												{partner.data.logo ? (
+												{hasCmsImage(partner.data.logo) ? (
 													<Image
 														image={partner.data.logo}
 														alt={
@@ -516,6 +528,8 @@ const sectionSurfaceClass =
 													<img
 														src={PARTNER_LOGO_PLACEHOLDER}
 														alt={cycleIdx === 0 ? partner.data.name : ""}
+														width={DEFAULT_IMAGE_PLACEHOLDER_WIDTH}
+														height={DEFAULT_IMAGE_PLACEHOLDER_HEIGHT}
 														loading="lazy"
 														decoding="async"
 													/>
@@ -535,7 +549,7 @@ const sectionSurfaceClass =
 											"hover:border-surface-mist-border hover:shadow-card-hover motion-reduce:transition-none motion-reduce:hover:transform-none",
 										]}>
 											<div class="[&_img]:w-auto [&_img]:h-full [&_img]:max-w-full [&_img]:max-h-11 [&_img]:object-contain flex h-[2.75rem] w-full items-center justify-center">
-												{partner.data.logo ? (
+												{hasCmsImage(partner.data.logo) ? (
 													<Image
 														image={partner.data.logo}
 														alt=""
@@ -545,6 +559,8 @@ const sectionSurfaceClass =
 													<img
 														src={PARTNER_LOGO_PLACEHOLDER}
 														alt=""
+														width={DEFAULT_IMAGE_PLACEHOLDER_WIDTH}
+														height={DEFAULT_IMAGE_PLACEHOLDER_HEIGHT}
 														loading="lazy"
 														decoding="async"
 													/>

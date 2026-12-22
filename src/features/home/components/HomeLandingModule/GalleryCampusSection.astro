@@ -10,6 +10,12 @@ import ButtonGroup from "@/components/ui/ButtonGroup.astro";
 import FilterTabBar from "@/components/ui/FilterTabBar.astro";
 import SectionHeader from "@/components/ui/SectionHeader.astro";
 import { getUiCopy, normalizeLocale } from "@/i18n/index";
+import {
+	DEFAULT_IMAGE_PLACEHOLDER,
+	DEFAULT_IMAGE_PLACEHOLDER_HEIGHT,
+	DEFAULT_IMAGE_PLACEHOLDER_WIDTH,
+	hasCmsImage,
+} from "@/utils/media-placeholder";
 import type { SiteConfigData } from "@/utils/site-config";
 import CampusVisitSection from "@/components/shared/CampusVisitSection/index.astro";
 import type { HomeGalleryItem } from "@/features/home/types";
@@ -167,11 +173,22 @@ const showVisitCampus = Boolean(block.show_visit_campus ?? true);
 										class={galleryStyles.media}
 										{...entry.edit.image}
 									>
-										<Image
-											image={entry.data.image}
-											alt={altText}
-											sizes={sizesAttr}
-										/>
+										{hasCmsImage(entry.data.image) ? (
+											<Image
+												image={entry.data.image}
+												alt={altText}
+												sizes={sizesAttr}
+											/>
+										) : (
+											<img
+												src={DEFAULT_IMAGE_PLACEHOLDER}
+												alt={altText}
+												width={DEFAULT_IMAGE_PLACEHOLDER_WIDTH}
+												height={DEFAULT_IMAGE_PLACEHOLDER_HEIGHT}
+												loading="lazy"
+												decoding="async"
+											/>
+										)}
 									</span>
 
 									<span

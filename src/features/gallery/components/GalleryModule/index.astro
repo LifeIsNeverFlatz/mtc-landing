@@ -13,6 +13,12 @@ import Band from "@/components/ui/Band.astro";
 import Button from "@/components/ui/Button.astro";
 import FilterTabBar from "@/components/ui/FilterTabBar.astro";
 import { getUiCopy, localizePath, normalizeLocale } from "@/i18n/index";
+import {
+	DEFAULT_IMAGE_PLACEHOLDER,
+	DEFAULT_IMAGE_PLACEHOLDER_HEIGHT,
+	DEFAULT_IMAGE_PLACEHOLDER_WIDTH,
+	hasCmsImage,
+} from "@/utils/media-placeholder";
 import type { SiteConfigData } from "@/utils/site-config";
 import CampusVisitSection from "@/components/shared/CampusVisitSection/index.astro";
 
@@ -196,12 +202,32 @@ function getBentoSpanClasses(spanType: BentoSpanType): string {
 										class={galleryStyles.media}
 										{...entry.edit.image}
 									>
-										<Image
-											image={entry.data.image}
-											priority={index === 0 && (!bannerImage || (headerTheme ?? "charcoal") !== "charcoal")}
-											alt={altText}
-											sizes={sizesAttr}
-										/>
+										{hasCmsImage(entry.data.image) ? (
+											<Image
+												image={entry.data.image}
+												priority={index === 0 && (!bannerImage || (headerTheme ?? "charcoal") !== "charcoal")}
+												alt={altText}
+												sizes={sizesAttr}
+											/>
+										) : (
+											<img
+												src={DEFAULT_IMAGE_PLACEHOLDER}
+												alt={altText}
+												width={DEFAULT_IMAGE_PLACEHOLDER_WIDTH}
+												height={DEFAULT_IMAGE_PLACEHOLDER_HEIGHT}
+												loading={
+													index === 0 && (!bannerImage || (headerTheme ?? "charcoal") !== "charcoal")
+														? undefined
+														: "lazy"
+												}
+												fetchpriority={
+													index === 0 && (!bannerImage || (headerTheme ?? "charcoal") !== "charcoal")
+														? "high"
+														: undefined
+												}
+												decoding="async"
+											/>
+										)}
 									</span>
 
 									<span

@@ -11,6 +11,12 @@ import Band from "@/components/ui/Band.astro";
 import Button from "@/components/ui/Button.astro";
 import SectionHeader from "@/components/ui/SectionHeader.astro";
 import { getUiCopy, localizePath, normalizeLocale } from "@/i18n/index";
+import {
+	DEFAULT_IMAGE_PLACEHOLDER,
+	DEFAULT_IMAGE_PLACEHOLDER_HEIGHT,
+	DEFAULT_IMAGE_PLACEHOLDER_WIDTH,
+	hasCmsImage,
+} from "@/utils/media-placeholder";
 import { isProgramComingSoon } from "@/utils/program-status";
 import {
 	buildWhatsappHref,
@@ -115,7 +121,7 @@ const aboutHeadingParts = splitHeadingAccent(
 	aria-labelledby="program-hero-title"
 >
 	{
-		program.data.featured_image && (
+		hasCmsImage(program.data.featured_image) && (
 			<div
 				class:list={[
 					"[&_:is(picture,img)]:block [&_:is(picture,img)]:size-full [&_:is(picture,img)]:max-h-none [&_:is(picture,img)]:max-w-none",
@@ -220,15 +226,22 @@ const aboutHeadingParts = splitHeadingAccent(
 				]}
 				{...program.edit.featured_image}
 			>
-				{
-					program.data.featured_image && (
-						<Image
-							image={program.data.featured_image}
-							priority
-							sizes={featuredImageSizes}
-						/>
-					)
-				}
+				{hasCmsImage(program.data.featured_image) ? (
+					<Image
+						image={program.data.featured_image}
+						priority
+						sizes={featuredImageSizes}
+					/>
+				) : (
+					<img
+						src={DEFAULT_IMAGE_PLACEHOLDER}
+						alt=""
+						width={DEFAULT_IMAGE_PLACEHOLDER_WIDTH}
+						height={DEFAULT_IMAGE_PLACEHOLDER_HEIGHT}
+						fetchpriority="high"
+						decoding="async"
+					/>
+				)}
 			</div>
 		</div>
 
@@ -645,15 +658,26 @@ const aboutHeadingParts = splitHeadingAccent(
 				{galleryPhotos.map((item, index) => (
 					<figure class="m-0 border border-solid border-border bg-surface">
 						<div class:list={[mediaClass, "aspect-[4/3]"]}>
-							<Image
-								image={item.image}
-								alt={
-									item.image.alt ||
-									item.caption ||
-									`Praktik ${program.data.title} ${index + 1}`
-								}
-								sizes="(min-width: 1024px) 560px, 100vw"
-							/>
+							{hasCmsImage(item.image) ? (
+								<Image
+									image={item.image}
+									alt={
+										item.image.alt ||
+										item.caption ||
+										`Praktik ${program.data.title} ${index + 1}`
+									}
+									sizes="(min-width: 1024px) 560px, 100vw"
+								/>
+							) : (
+								<img
+									src={DEFAULT_IMAGE_PLACEHOLDER}
+									alt={item.caption || `Praktik ${program.data.title} ${index + 1}`}
+									width={DEFAULT_IMAGE_PLACEHOLDER_WIDTH}
+									height={DEFAULT_IMAGE_PLACEHOLDER_HEIGHT}
+									loading="lazy"
+									decoding="async"
+								/>
+							)}
 						</div>
 						{item.caption && (
 							<figcaption class="border-0 border-t border-solid border-border-subtle px-4 py-3 text-sm font-medium text-ink-secondary">

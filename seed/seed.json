@@ -4032,14 +4032,7 @@
           "partner_type": "industry",
           "country": "Indonesia",
           "display_order": 8,
-          "is_featured": true,
-          "logo": {
-            "$media": {
-              "file": "media/partners/partner-12.webp",
-              "alt": "Logo PT Prima Mandiri Istana",
-              "filename": "partner-12.webp"
-            }
-          }
+          "is_featured": true
         },
         "taxonomies": {
           "partner_type": [
@@ -4170,14 +4163,7 @@
           "partner_type": "industry",
           "country": "Indonesia",
           "display_order": 17,
-          "is_featured": true,
-          "logo": {
-            "$media": {
-              "file": "media/partners/partner-17.webp",
-              "alt": "Logo LSP Pelatihan Persada Berkarya",
-              "filename": "partner-17.webp"
-            }
-          }
+          "is_featured": true
         },
         "taxonomies": {
           "partner_type": [
@@ -4374,14 +4360,7 @@
           "partner_type": "industry",
           "country": "Indonesia",
           "display_order": 8,
-          "is_featured": true,
-          "logo": {
-            "$media": {
-              "file": "media/partners/partner-12.webp",
-              "alt": "PT Prima Mandiri Istana Logo",
-              "filename": "partner-12.webp"
-            }
-          }
+          "is_featured": true
         },
         "taxonomies": {
           "partner_type": [
@@ -4524,14 +4503,7 @@
           "partner_type": "industry",
           "country": "Indonesia",
           "display_order": 17,
-          "is_featured": true,
-          "logo": {
-            "$media": {
-              "file": "media/partners/partner-17.webp",
-              "alt": "LSP Pelatihan Persada Berkarya Logo",
-              "filename": "partner-17.webp"
-            }
-          }
+          "is_featured": true
         },
         "taxonomies": {
           "partner_type": [

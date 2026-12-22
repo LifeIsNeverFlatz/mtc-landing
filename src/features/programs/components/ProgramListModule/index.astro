@@ -13,6 +13,7 @@ import ButtonGroup from "@/components/ui/ButtonGroup.astro";
 import SectionHeader from "@/components/ui/SectionHeader.astro";
 import ProgramCard from "@/components/shared/ProgramCard/index.astro";
 import { getUiCopy, localizePath, normalizeLocale } from "@/i18n/index";
+import { isProgramComingSoon } from "@/utils/program-status";
 import type { SiteConfigData } from "@/utils/site-config";
 import { splitHeadingAccent } from "@/utils/brand-heading";
 
@@ -56,6 +57,7 @@ const pathwayHeadingParts = pathwayBlock
 	lead={headerBlock?.lead || programShowcaseBlock?.intro || null}
 	theme={headerBlock?.theme ?? "charcoal"}
 	backgroundImage={bannerImage}
+	imagePosition="center 18%"
 />
 
 <Band id="daftar-program" surface="grey" labelledBy="programs-list-heading">
@@ -134,6 +136,7 @@ const pathwayHeadingParts = pathwayBlock
 					</thead>
 					<tbody>
 						{programs.map((program) => {
+							const comingSoon = isProgramComingSoon(program);
 							const prospects = (program.data.career_prospects ?? [])
 								.slice(0, 2)
 								.map((item) => item.role)
@@ -172,7 +175,7 @@ const pathwayHeadingParts = pathwayBlock
 									</td>
 									<td class="whitespace-nowrap p-4 text-end align-middle leading-[var(--leading-normal)] text-ink-secondary">
 										<a href={programHref} class={textLinkClass}>
-											{ui.program.viewDetail}
+											{comingSoon ? ui.program.comingSoonCardCta : ui.program.viewDetail}
 											<svg
 												viewBox="0 0 24 24"
 												fill="none"

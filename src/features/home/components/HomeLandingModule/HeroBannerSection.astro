@@ -2,24 +2,38 @@
 import { Image } from "emdash/ui";
 import type { PageSectionsHeroBannerBlock } from "@emdash-env";
 import ButtonGroup from "@/components/ui/ButtonGroup.astro";
+import type { ProgramEntry } from "@/features/home/types";
+import { normalizeLocale } from "@/i18n/index";
 import {
 	DEFAULT_IMAGE_PLACEHOLDER,
 	DEFAULT_IMAGE_PLACEHOLDER_HEIGHT,
 	DEFAULT_IMAGE_PLACEHOLDER_WIDTH,
 	hasCmsImage,
 } from "@/utils/media-placeholder";
+import {
+	syncHeroProgramButtons,
+	syncHeroProgramFacts,
+} from "@/utils/program-navigation";
 
 interface Props {
 	priority: boolean;
 	block: PageSectionsHeroBannerBlock;
+	programs?: ProgramEntry[];
 	registrationUrl: string;
 	whatsappNumber: string;
 }
 
-const { priority, block, registrationUrl, whatsappNumber } = Astro.props;
+const {
+	priority,
+	block,
+	programs = [],
+	registrationUrl,
+	whatsappNumber,
+} = Astro.props;
+const locale = normalizeLocale(Astro.currentLocale);
 
-const buttons = block.buttons ?? [];
-const quickFacts = (block.quick_facts ?? []).slice(0, 4);
+const buttons = syncHeroProgramButtons(block.buttons, programs, locale);
+const quickFacts = syncHeroProgramFacts(block.quick_facts, programs, locale);
 ---
 
 <section

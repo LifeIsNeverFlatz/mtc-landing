@@ -6072,10 +6072,9 @@
               "_version": 1,
               "_key": "home-programs",
               "eyebrow": "Program Kami",
-              "heading": "Empat Program Pelatihan Vokasi Siap Kerja",
+              "heading": "Program Pelatihan Vokasi Siap Kerja",
               "intro": "Dirancang dengan porsi praktik laboratorium intensif, persiapan wawancara, dan standar operasional industri perhotelan maupun perkebunan global.",
               "only_featured": true,
-              "limit": 5,
               "buttons": [
                 {
                   "label": "Bandingkan semua program",
@@ -6300,9 +6299,8 @@
               "_version": 1,
               "_key": "about-programs",
               "eyebrow": "Program Kami",
-              "heading": "Empat Jalur Kompetensi Vokasi",
+              "heading": "Jalur Kompetensi Vokasi",
               "only_featured": false,
-              "limit": 5,
               "buttons": [
                 {
                   "label": "Lihat perbandingan program",
@@ -6641,10 +6639,9 @@
               "_version": 1,
               "_key": "home-programs",
               "eyebrow": "Our Programs",
-              "heading": "Four Job-Ready Vocational Training Programs",
+              "heading": "Job Ready Vocational Training Programs",
               "intro": "Designed with intensive laboratory practice, interview preparation, and operational standards for the global hospitality and plantation industries.",
               "only_featured": true,
-              "limit": 5,
               "buttons": [
                 {
                   "label": "Compare all programs",
@@ -6871,9 +6868,8 @@
               "_version": 1,
               "_key": "about-programs",
               "eyebrow": "Our Programs",
-              "heading": "Four Vocational Competency Tracks",
+              "heading": "Vocational Competency Tracks",
               "only_featured": false,
-              "limit": 5,
               "buttons": [
                 {
                   "label": "View program comparison",

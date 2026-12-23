@@ -1,8 +1,12 @@
 import { fileURLToPath } from "node:url";
 import node from "@astrojs/node";
 import react from "@astrojs/react";
-import { defineConfig, fontProviders } from "astro/config";
-import emdash from "emdash/astro";
+import {
+	defineConfig,
+	fontProviders,
+	memoryCache as astroMemoryCache,
+} from "astro/config";
+import emdash, { memoryCache as emdashMemoryCache } from "emdash/astro";
 import { sqlite } from "emdash/db";
 import "./scripts/load-env.mjs";
 import { resolveStorageMode } from "./scripts/storage-env.mjs";
@@ -43,6 +47,13 @@ export default defineConfig({
 	adapter: node({
 		mode: "standalone",
 	}),
+	cache: {
+		provider: astroMemoryCache({ max: 250 }),
+	},
+	prefetch: {
+		prefetchAll: false,
+		defaultStrategy: "hover",
+	},
 	image: {
 		layout: "constrained",
 		responsiveStyles: true,
@@ -52,6 +63,10 @@ export default defineConfig({
 		emdash({
 			database: sqlite({ url: "file:./data.db" }),
 			storage,
+			objectCache: emdashMemoryCache({
+				defaultTtl: 600,
+				maxEntries: 1000,
+			}),
 			maxUploadSize: 2 * 1024 * 1024, // 2 MB max upload size
 		}),
 	],
@@ -62,14 +77,16 @@ export default defineConfig({
 			cssVariable: "--font-heading",
 			weights: [400, 500, 600],
 			styles: ["normal", "italic"],
+			subsets: ["latin"],
 			fallbacks: ["Georgia", "serif"],
 		},
 		{
 			provider: fontProviders.google(),
 			name: "Onest",
 			cssVariable: "--font-body",
-			weights: [400, 500, 600, 700, 900],
-			fallbacks: ["sans-serif"],
+			weights: [400, 500, 600, 700],
+			subsets: ["latin"],
+			fallbacks: ["system-ui", "sans-serif"],
 		},
 	],
 	devToolbar: { enabled: false },

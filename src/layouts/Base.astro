@@ -24,8 +24,20 @@ import {
 	buildProgramMenuItems,
 	injectDynamicProgramMenu,
 } from "@/utils/program-navigation";
+import { resolvePublicOrigin } from "@/utils/public-origin";
 import { resolveSiteConfig } from "@/utils/site-config";
-import { resolveBlogSiteIdentity } from "@/utils/site-identity";
+import {
+	DEFAULT_OG_BANNER_ALT,
+	DEFAULT_OG_BANNER_HEIGHT,
+	DEFAULT_OG_BANNER_PATH,
+	DEFAULT_OG_BANNER_WIDTH,
+	resolveBlogSiteIdentity,
+} from "@/utils/site-identity";
+import {
+	buildOrganizationJsonLd,
+	safeJsonLdSerialize,
+	type JsonLdGraph,
+} from "@/utils/structured-data";
 import SiteHeader from "@/components/layout/SiteHeader.astro";
 import SiteFooter from "@/components/layout/SiteFooter.astro";
 import FloatingWhatsapp from "@/components/layout/FloatingWhatsapp.astro";
@@ -39,6 +51,9 @@ interface Props {
 	pageTitle?: string | null;
 	description?: string | null;
 	image?: string | null;
+	imageAlt?: string | null;
+	imageWidth?: number | null;
+	imageHeight?: number | null;
 	canonical?: string | null;
 	robots?: string | null;
 	type?: "website" | "article";
@@ -47,6 +62,8 @@ interface Props {
 	author?: string | null;
 	/** Pass content reference for plugin page contributions on content pages */
 	content?: { collection: string; id: string; slug?: string | null };
+	/** Additional JSON-LD structured data graphs rendered safely in <head> */
+	jsonLd?: Array<JsonLdGraph | null | undefined>;
 }
 
 const {
@@ -54,6 +71,9 @@ const {
 	pageTitle,
 	description,
 	image,
+	imageAlt,
+	imageWidth,
+	imageHeight,
 	canonical,
 	robots,
 	type = "website",
@@ -61,10 +81,12 @@ const {
 	modifiedTime,
 	author,
 	content,
+	jsonLd = [],
 } = Astro.props;
 
 const locale = normalizeLocale(Astro.currentLocale);
 const ui = getUiCopy(locale);
+const isLoggedIn = !!Astro.locals.user;
 
 const [
 	settingsResult,
@@ -86,17 +108,21 @@ const [
 ]);
 
 if (Astro.cache?.enabled) {
-	const cacheHints = [
-		settingsResult.cacheHint,
-		primaryMenuResult.cacheHint,
-		footerExploreResult.cacheHint,
-		footerProgramsResult.cacheHint,
-		programsResult.cacheHint,
-		siteConfigResult.cacheHint,
-	];
-	for (const hint of cacheHints) {
-		if (hint) {
-			Astro.cache.set(hint);
+	if (isLoggedIn) {
+		Astro.cache.set(false);
+	} else {
+		const cacheHints = [
+			settingsResult.cacheHint,
+			primaryMenuResult.cacheHint,
+			footerExploreResult.cacheHint,
+			footerProgramsResult.cacheHint,
+			programsResult.cacheHint,
+			siteConfigResult.cacheHint,
+		];
+		for (const hint of cacheHints) {
+			if (hint) {
+				Astro.cache.set(hint);
+			}
 		}
 	}
 }
@@ -123,33 +149,82 @@ const footerProgramItems =
 		? dynamicProgramMenuItems
 		: (footerProgramsResult.data?.items ?? []);
 
-// Build public page context for plugin contributions
-// SEO data is passed here and rendered securely by EmDashHead
-const pageCtx = createPublicPageContext({
-	Astro,
-	kind: content ? "content" : "custom",
-	pageType: type,
-	title: fullTitle,
-	pageTitle: pageTitle ?? title,
-	description: description ?? siteTagline,
-	canonical,
-	image,
-	content,
-	seo: { ogImage: image, robots },
-	articleMeta: { publishedTime, modifiedTime, author },
-	siteName: siteTitle,
-});
-
 const TRAILING_SLASH = /\/$/;
 const currentPath = Astro.url.pathname.replace(TRAILING_SLASH, "") || "/";
 const currentSearch = Astro.url.search;
 const currentOrigin = Astro.url.origin;
-const idAlternateUrl = `${currentOrigin}${switchLocalePath(currentPath, "id")}`;
-const enAlternateUrl = `${currentOrigin}${switchLocalePath(currentPath, "en")}`;
+const publicOrigin = resolvePublicOrigin(Astro.url, settingsResult.data?.url);
+
+const isNoIndex = Boolean(robots && /\bnoindex\b/i.test(robots));
+const SPECIAL_ROOT_PAGE_SLUGS = new Set([
+	"home",
+	"about-us",
+	"gallery",
+	"contact-us",
+	"not-found",
+]);
+// Special root pages are mounted outside `/pages/{slug}` and already pass their
+// resolved `getSeoMeta()` values; omitting `content` prevents EmDashHead from
+// emitting conflicting `/pages/{slug}` hreflang alternates.
+const effectiveContent =
+	content?.collection === "pages" &&
+	content.slug &&
+	SPECIAL_ROOT_PAGE_SLUGS.has(content.slug)
+		? undefined
+		: content;
+
+const resolvedCanonical =
+	canonical ?? (isNoIndex ? null : `${publicOrigin}${currentPath}`);
+const defaultBannerUrl = `${publicOrigin}${DEFAULT_OG_BANNER_PATH}`;
+const resolvedImage = image || defaultBannerUrl;
+const usesDefaultBanner = !image;
+const resolvedImageAlt =
+	imageAlt ?? (usesDefaultBanner ? DEFAULT_OG_BANNER_ALT : (pageTitle ?? title));
+const resolvedImageWidth =
+	imageWidth ?? (usesDefaultBanner ? DEFAULT_OG_BANNER_WIDTH : null);
+const resolvedImageHeight =
+	imageHeight ?? (usesDefaultBanner ? DEFAULT_OG_BANNER_HEIGHT : null);
+
+// Build public page context for plugin contributions
+// SEO data is passed here and rendered securely by EmDashHead
+const pageCtx = createPublicPageContext({
+	Astro,
+	kind: effectiveContent ? "content" : "custom",
+	pageType: type,
+	title: fullTitle,
+	pageTitle: pageTitle ?? title,
+	description: description ?? siteTagline,
+	canonical: resolvedCanonical,
+	image: resolvedImage,
+	content: effectiveContent,
+	seo: { ogImage: resolvedImage, robots },
+	articleMeta: { publishedTime, modifiedTime, author },
+	siteName: siteTitle,
+	siteUrl: publicOrigin,
+});
+
+const emitManualHreflang = !effectiveContent && !isNoIndex;
+const idAlternateUrl = `${publicOrigin}${switchLocalePath(currentPath, "id")}`;
+const enAlternateUrl = `${publicOrigin}${switchLocalePath(currentPath, "en")}`;
+const ogLocale = locale === "en" ? "en_US" : "id_ID";
+const ogLocaleAlternate = locale === "en" ? "id_ID" : "en_US";
+
+const structuredDataGraphs: JsonLdGraph[] = [
+	...(!isNoIndex
+		? [
+				buildOrganizationJsonLd({
+					origin: publicOrigin,
+					siteTitle,
+					siteTagline,
+					siteConfig,
+				}),
+			]
+		: []),
+	...jsonLd.filter((graph): graph is JsonLdGraph => Boolean(graph)),
+];
 
 const lang = locale;
 const monogram = [...siteTitle.trim()][0]?.toUpperCase() ?? "M";
-const isLoggedIn = !!Astro.locals.user;
 const year = new Date().getFullYear();
 const homeHref = localizePath("/", locale);
 ---
@@ -160,6 +235,7 @@ const homeHref = localizePath("/", locale);
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<meta name="color-scheme" content="light" />
+		<meta name="theme-color" content="#234783" />
 		<script is:inline>
 			// Enable progressive page-load and scroll-reveal animations only when motion is allowed,
 			// and preserve scroll position when clicking [data-preserve-scroll] links (e.g. locale/filter tabs).
@@ -196,17 +272,50 @@ const homeHref = localizePath("/", locale);
 			})();
 		</script>
 		<ClientRouter />
-		<Font cssVariable="--font-heading" />
-		<Font cssVariable="--font-body" preload />
+		<Font
+			cssVariable="--font-heading"
+			preload={[{ style: "normal", subset: "latin" }]}
+		/>
+		<Font
+			cssVariable="--font-body"
+			preload={[{ style: "normal", subset: "latin" }]}
+		/>
 		<title>{fullTitle}</title>
-		<link rel="alternate" hreflang="id" href={idAlternateUrl} />
-		<link rel="alternate" hreflang="en" href={enAlternateUrl} />
-		<link rel="alternate" hreflang="x-default" href={idAlternateUrl} />
+		{
+			emitManualHreflang && (
+				<>
+					<link rel="alternate" hreflang="id" href={idAlternateUrl} />
+					<link rel="alternate" hreflang="en" href={enAlternateUrl} />
+					<link rel="alternate" hreflang="x-default" href={idAlternateUrl} />
+				</>
+			)
+		}
+		<meta property="og:locale" content={ogLocale} />
+		<meta property="og:locale:alternate" content={ogLocaleAlternate} />
+		<meta property="og:image:alt" content={resolvedImageAlt} />
+		<meta name="twitter:image:alt" content={resolvedImageAlt} />
+		{
+			resolvedImageWidth && resolvedImageHeight && (
+				<>
+					<meta property="og:image:width" content={String(resolvedImageWidth)} />
+					<meta property="og:image:height" content={String(resolvedImageHeight)} />
+				</>
+			)
+		}
 		<EmDashHead page={pageCtx} />
+		{
+			structuredDataGraphs.map((graph) => (
+				<script type="application/ld+json" set:html={safeJsonLdSerialize(graph)} />
+			))
+		}
 		<link rel="icon" href="/favicon.ico" sizes="any" />
+		<link rel="icon" type="image/png" href="/favicon-16x16.png" sizes="16x16" />
 		<link rel="icon" type="image/png" href="/favicon-32x32.png" sizes="32x32" />
+		<link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
 		<link rel="icon" type="image/png" href="/favicon-192x192.png" sizes="192x192" />
-		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+		<link rel="manifest" href="/site.webmanifest" />
+		<meta name="msapplication-TileColor" content="#234783" />
 		<meta name="msapplication-TileImage" content="/msapplication-icon.png" />
 		<link
 			rel="alternate"

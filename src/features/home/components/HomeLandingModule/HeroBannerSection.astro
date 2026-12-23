@@ -45,6 +45,8 @@ const quickFacts = syncHeroProgramFacts(block.quick_facts, programs, locale);
 			<Image
 				image={block.hero_image}
 				priority={priority}
+				fetchpriority={priority ? "high" : undefined}
+				quality={78}
 				sizes="100vw"
 			/>
 		) : (
@@ -72,7 +74,7 @@ const quickFacts = syncHeroProgramFacts(block.quick_facts, programs, locale);
 			}
 			<h1
 				id="home-hero-title"
-				class="break-words font-heading font-title text-[clamp(2.25rem,1.55rem+2.4vw,3.65rem)] leading-[1.06] tracking-[-0.03em] motion-safe:[html.reveal-enabled_&]:animate-hero [--delay:80ms] text-on-charcoal"
+				class="break-words font-heading font-title text-[clamp(2.25rem,1.55rem+2.4vw,3.65rem)] leading-[1.06] tracking-[-0.03em] text-on-charcoal"
 			>
 				<span class="block">{block.heading}</span>
 				{

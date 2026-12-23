@@ -132,7 +132,11 @@ const aboutHeadingParts = splitHeadingAccent(
 			>
 				<Image
 					image={program.data.featured_image}
-					sizes={featuredImageSizes}
+					alt=""
+					width={160}
+					quality={35}
+					sizes="160px"
+					fetchpriority="low"
 				/>
 				<div class="bg-[image:linear-gradient(rgb(var(--overlay-navy-rgb)_/_0.56),rgb(var(--overlay-navy-rgb)_/_0.56)),linear-gradient(180deg,rgb(var(--overlay-navy-rgb)_/_0.45)_0%,rgb(var(--overlay-navy-rgb)_/_0.25)_45%,rgb(var(--overlay-navy-rgb)_/_0.9)_100%)] absolute inset-0" />
 			</div>
@@ -230,6 +234,8 @@ const aboutHeadingParts = splitHeadingAccent(
 					<Image
 						image={program.data.featured_image}
 						priority
+						fetchpriority="high"
+						quality={80}
 						sizes={featuredImageSizes}
 					/>
 				) : (

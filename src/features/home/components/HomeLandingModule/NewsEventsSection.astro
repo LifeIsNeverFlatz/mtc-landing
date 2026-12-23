@@ -48,7 +48,7 @@ const visiblePosts = posts.slice(0, newsBlock?.limit && newsBlock.limit > 0 ? ne
 const visibleEvents = events.slice(0, eventBlock?.limit && eventBlock.limit > 0 ? eventBlock.limit : 3);
 ---
 
-<Band id="berita-agenda" surface="white" labelledBy="news-events-heading">
+<Band id="berita-agenda" surface="white" labelledBy="news-events-heading" deferRender>
 	{
 		newsBlock && (
 			<div class="grid">

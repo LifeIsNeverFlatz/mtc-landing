@@ -10,15 +10,19 @@ import Base from "@/layouts/Base.astro";
 import GalleryModule, {
 	type GalleryPageItem,
 } from "@/features/gallery/components/GalleryModule/index.astro";
-import { localizePath, normalizeLocale } from "@/i18n/index";
+import { getUiCopy, localizePath, normalizeLocale } from "@/i18n/index";
 import {
 	getLocalizedCollection,
 	getLocalizedTaxonomyTerms,
 } from "@/utils/localized-content";
+import { resolveOgImageUrl } from "@/utils/og-image";
+import { resolvePublicOrigin } from "@/utils/public-origin";
 import { resolveSiteConfig } from "@/utils/site-config";
 import { resolveBlogSiteIdentity } from "@/utils/site-identity";
+import { buildBreadcrumbJsonLd } from "@/utils/structured-data";
 
 const locale = normalizeLocale(Astro.currentLocale);
+const ui = getUiCopy(locale);
 
 const [
 	galleryPageResult,
@@ -113,17 +117,27 @@ const { siteTitle, siteTagline } = resolveBlogSiteIdentity(
 	siteSettingsResult.data,
 );
 
+const publicOrigin = resolvePublicOrigin(Astro.url, siteSettingsResult.data?.url);
+const defaultOgImage = resolveOgImageUrl(bannerImage, publicOrigin);
+const canonicalPath = localizePath("/gallery", locale);
+
 const seo = galleryPage
 	? getSeoMeta(galleryPage, {
 			siteTitle,
-			siteUrl: Astro.url.origin,
-			path: localizePath("/gallery", locale),
+			siteUrl: publicOrigin,
+			path: canonicalPath,
 			defaultTitle: activeAlbum
 				? `Galeri ${activeAlbum.label} — ${galleryPage.data.title}`
 				: galleryPage.data.title || "Gallery",
 			defaultDescription: galleryPage.data.subtitle || siteTagline,
+			defaultOgImage,
 		})
 	: null;
+
+const breadcrumbJsonLd = buildBreadcrumbJsonLd(publicOrigin, [
+	{ name: ui.nav.home, path: localizePath("/", locale) },
+	{ name: ui.nav.gallery, path: canonicalPath },
+]);
 ---
 
 <Base
@@ -132,11 +146,13 @@ const seo = galleryPage
 	description={seo?.description ??
 		galleryPage?.data.subtitle ??
 		"Dokumentasi kegiatan praktik laboratorium perhotelan dan perkebunan di kampus MTC Internasional Bali."}
-	canonical={seo?.canonical ?? null}
+	image={seo?.ogImage ?? defaultOgImage ?? null}
+	canonical={seo?.canonical ?? `${publicOrigin}${canonicalPath}`}
 	robots={seo?.robots ?? null}
 	content={galleryPage
 		? { collection: "pages", id: galleryPage.data.id, slug: "gallery" }
 		: undefined}
+	jsonLd={[breadcrumbJsonLd]}
 >
 	<GalleryModule
 		items={visibleItems}

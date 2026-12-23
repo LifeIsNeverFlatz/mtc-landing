@@ -1,5 +1,10 @@
 import { defineMiddleware } from "astro:middleware";
 import { sql, type Kysely } from "kysely";
+import {
+	clearTransformedImageCache,
+	DIRECT_MEDIA_CACHE_CONTROL,
+	handleCachedImageTransform,
+} from "@/utils/image-cache";
 
 const DEFAULT_LOCALE = "id";
 const COLLECTION_SLUG_RE = /^[a-z][a-z0-9_]*$/;
@@ -362,12 +367,115 @@ async function deleteOrphanMedia(
 	}
 }
 
+const STATIC_PUBLIC_ASSET_RE =
+	/^\/(?:images\/|favicon(?:-\d+x\d+)?\.(?:ico|png)$|apple-touch-icon\.png$|msapplication-icon\.png$|site\.webmanifest$)/i;
+
+function applyPublicPerformanceAndSecurityHeaders(
+	context: Parameters<Parameters<typeof defineMiddleware>[0]>[0],
+	response: Response,
+): Response {
+	const { request, url, cookies, locals } = context;
+	const { pathname } = url;
+
+	if (pathname.startsWith("/_emdash/") || pathname.startsWith("/api/")) {
+		return response;
+	}
+
+	const headers = new Headers(response.headers);
+	let changed = false;
+
+	if (!headers.has("X-Content-Type-Options")) {
+		headers.set("X-Content-Type-Options", "nosniff");
+		changed = true;
+	}
+	if (!headers.has("Referrer-Policy")) {
+		headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
+		changed = true;
+	}
+
+	const isReadMethod = request.method === "GET" || request.method === "HEAD";
+	if (isReadMethod && response.status === 200) {
+		if (STATIC_PUBLIC_ASSET_RE.test(pathname) && !headers.has("Cache-Control")) {
+			headers.set(
+				"Cache-Control",
+				"public, max-age=604800, stale-while-revalidate=86400",
+			);
+			changed = true;
+		} else {
+			const contentType = headers.get("Content-Type") ?? "";
+			const existingCache = headers.get("Cache-Control") ?? "";
+			const isHtml = contentType.includes("text/html");
+			const isLoggedIn = Boolean((locals as { user?: unknown }).user);
+			const isEditOrPreview =
+				url.searchParams.has("_preview") ||
+				url.searchParams.has("_edit") ||
+				cookies.get("emdash-edit-mode")?.value === "true";
+
+			if (
+				isHtml &&
+				!isLoggedIn &&
+				!isEditOrPreview &&
+				!existingCache.includes("private") &&
+				!existingCache.includes("no-store")
+			) {
+				const isSearchPage =
+					pathname === "/search" || pathname === "/en/search";
+				headers.set(
+					"Cache-Control",
+					isSearchPage
+						? "public, max-age=0, must-revalidate"
+						: "public, max-age=0, s-maxage=300, stale-while-revalidate=600",
+				);
+				changed = true;
+			}
+		}
+	}
+
+	if (!changed) return response;
+	return new Response(response.body, {
+		status: response.status,
+		statusText: response.statusText,
+		headers,
+	});
+}
+
 export const onRequest = defineMiddleware(async (context, next) => {
 	const { request, url } = context;
 	const { pathname } = url;
 
+	if (pathname === "/_image") {
+		return handleCachedImageTransform(request, url, next);
+	}
+
 	if (!pathname.startsWith("/_emdash/api/")) {
-		return next();
+		const response = await next();
+		return applyPublicPerformanceAndSecurityHeaders(context, response);
+	}
+
+	// Allow browsers and CDN to cache anonymous read-only media file downloads
+	if (
+		(request.method === "GET" || request.method === "HEAD") &&
+		pathname.startsWith("/_emdash/api/media/file/")
+	) {
+		const response = await next();
+		const isEditOrPreview =
+			url.searchParams.has("_preview") ||
+			url.searchParams.has("_edit") ||
+			context.cookies.get("emdash-edit-mode")?.value === "true";
+		if (
+			response.status === 200 &&
+			!isEditOrPreview &&
+			!(response.headers.get("cache-control") ?? "").includes("private")
+		) {
+			const headers = new Headers(response.headers);
+			headers.set("Cache-Control", DIRECT_MEDIA_CACHE_CONTROL);
+			return new Response(response.body, {
+				status: response.status,
+				statusText: response.statusText,
+				headers,
+			});
+		}
+		return response;
 	}
 
 	const emdash = (context.locals as { emdash?: EmDashLocalsRuntime }).emdash;
@@ -380,10 +488,24 @@ export const onRequest = defineMiddleware(async (context, next) => {
 		) {
 			const rejected = await validateMultipartImageUpload(request);
 			if (rejected) return rejected;
+			if (/^\/_emdash\/api\/media\/[^/]+\/replace$/.test(pathname)) {
+				const response = await next();
+				if (response.ok) clearTransformedImageCache();
+				return response;
+			}
 		} else if (pathname === "/_emdash/api/media/upload-url") {
 			const rejected = await validateSignedUrlImageUpload(request);
 			if (rejected) return rejected;
 		}
+	}
+
+	if (
+		request.method === "DELETE" &&
+		/^\/_emdash\/api\/media\/[^/]+$/.test(pathname)
+	) {
+		const response = await next();
+		if (response.ok) clearTransformedImageCache();
+		return response;
 	}
 
 	// 2. Duplicate slug protection (Create -> auto-differentiate; Edit/Draft -> reject with 409)

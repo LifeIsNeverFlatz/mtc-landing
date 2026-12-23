@@ -42,7 +42,7 @@ const Heading = headingTag;
 const headingParts = splitHeadingAccent(siteConfig.institutionName);
 ---
 
-<Band id={id} surface="mist" labelledBy={headingId}>
+<Band id={id} surface="mist" labelledBy={headingId} deferRender>
 	<div class="grid grid-cols-1 min-[60rem]:grid-cols-[minmax(0,0.92fr)_minmax(0,1.18fr)] items-stretch gap-[clamp(1.5rem,3vw,3rem)]">
 		<div class="grid gap-4 content-start">
 			<p class="inline-flex items-center font-body text-label font-semibold uppercase tracking-[0.14em] text-brand [.bg-surface-charcoal_&]:text-[color:var(--on-charcoal-link)]">

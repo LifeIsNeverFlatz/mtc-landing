@@ -10,8 +10,11 @@ import EditorialPageHeader from "@/components/shared/EditorialPageHeader/index.a
 import Band from "@/components/ui/Band.astro";
 import SectionHeader from "@/components/ui/SectionHeader.astro";
 import Base from "@/layouts/Base.astro";
-import { localizePath, normalizeLocale } from "@/i18n/index";
+import { getUiCopy, localizePath, normalizeLocale } from "@/i18n/index";
+import { resolveOgImageUrl } from "@/utils/og-image";
+import { resolvePublicOrigin } from "@/utils/public-origin";
 import { resolveBlogSiteIdentity } from "@/utils/site-identity";
+import { buildBreadcrumbJsonLd } from "@/utils/structured-data";
 import "@/styles/prose.css";
 
 const CANONICAL_PAGE_REDIRECTS: Record<string, string> = {
@@ -22,10 +25,11 @@ const CANONICAL_PAGE_REDIRECTS: Record<string, string> = {
 };
 
 const locale = normalizeLocale(Astro.currentLocale);
+const ui = getUiCopy(locale);
 const slug = decodeSlug(Astro.params.slug);
 
 if (!slug) {
-	return Astro.rewrite("/404");
+	return Astro.rewrite(locale === "en" ? "/en/404" : "/404");
 }
 
 const canonicalTarget = CANONICAL_PAGE_REDIRECTS[slug];
@@ -40,7 +44,7 @@ const [pageResult, siteSettingsResult] = await Promise.all([
 
 const page = pageResult.entry;
 if (!page) {
-	return Astro.rewrite("/404");
+	return Astro.rewrite(locale === "en" ? "/en/404" : "/404");
 }
 
 if (Astro.cache?.enabled) {
@@ -56,27 +60,42 @@ if (Astro.cache?.enabled) {
 }
 
 const { siteTitle } = resolveBlogSiteIdentity(siteSettingsResult.data);
-const seo = getSeoMeta(page, {
-	siteTitle,
-	siteUrl: Astro.url.origin,
-	path: Astro.url.pathname.replace(/\/$/, ""),
-	defaultTitle: page.data.title,
-	defaultDescription: page.data.subtitle || undefined,
-});
-
+const publicOrigin = resolvePublicOrigin(Astro.url, siteSettingsResult.data?.url);
+const canonicalPath = localizePath(`/pages/${slug}`, locale);
 const sections = page.data.sections ?? [];
 const headerBlock = sections.find((s) => s._type === "page_header");
 const bodySections = sections.filter((s) => s._type !== "page_header");
 const hasContent = Boolean(page.data.content && page.data.content.length > 0);
+const headerImg =
+	headerBlock && headerBlock._type === "page_header"
+		? headerBlock.background_image
+		: null;
+const defaultOgImage = resolveOgImageUrl(headerImg, publicOrigin);
+
+const seo = getSeoMeta(page, {
+	siteTitle,
+	siteUrl: publicOrigin,
+	path: canonicalPath,
+	defaultTitle: page.data.title,
+	defaultDescription: page.data.subtitle || undefined,
+	defaultOgImage,
+});
+
+const breadcrumbJsonLd = buildBreadcrumbJsonLd(publicOrigin, [
+	{ name: ui.nav.home, path: localizePath("/", locale) },
+	{ name: page.data.title, path: canonicalPath },
+]);
 ---
 
 <Base
 	title={seo.title}
 	pageTitle={seo.ogTitle}
 	description={seo.description}
+	image={seo.ogImage ?? defaultOgImage ?? null}
 	canonical={seo.canonical}
 	robots={seo.robots}
 	content={{ collection: "pages", id: page.data.id, slug }}
+	jsonLd={[breadcrumbJsonLd]}
 >
 	<EditorialPageHeader
 		breadcrumbs={[{ label: "Home", href: "/" }, { label: page.data.title }]}

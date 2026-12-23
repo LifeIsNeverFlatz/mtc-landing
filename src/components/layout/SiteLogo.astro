@@ -1,23 +1,79 @@
 ---
-import { Image } from "astro:assets";
-import defaultLogo from "../../../public/images/branding/mtc-internasional.png";
-import { DEFAULT_SITE_LOGO, type MediaReference } from "@/utils/site-identity";
+import {
+	DEFAULT_BRAND_EMBLEM_PATH,
+	isDefaultSiteLogo,
+	type MediaReference,
+} from "@/utils/site-identity";
 
 interface Props {
 	logo: MediaReference;
 	siteTitle: string;
 	loading: "eager" | "lazy";
-	class: string;
+	variant?: "header" | "footer";
+	class?: string;
 }
 
-const { logo, siteTitle, loading, class: className } = Astro.props;
+const {
+	logo,
+	siteTitle,
+	loading,
+	variant = "header",
+	class: className = "",
+} = Astro.props;
+
 const alt = logo.alt || siteTitle;
+const useDefaultEmblem = isDefaultSiteLogo(logo.url);
+const isFooter = variant === "footer";
+const emblemSize = isFooter ? 44 : 34;
 ---
 
 {
-	logo.url === DEFAULT_SITE_LOGO.url ? (
-		<Image src={defaultLogo} alt={alt} layout="none" loading={loading} class={className} />
+	useDefaultEmblem ? (
+		<span class="inline-flex items-center gap-2.5 min-w-0">
+			<img
+				src={DEFAULT_BRAND_EMBLEM_PATH}
+				alt=""
+				width={emblemSize}
+				height={emblemSize}
+				loading={loading}
+				decoding="async"
+				class:list={[
+					"block shrink-0 object-contain",
+					isFooter
+						? "size-11"
+						: "size-[34px] [@media(min-width:1121px)_and_(max-width:1280px)]:size-[30px] [@media(max-width:640px)]:size-[30px]",
+				]}
+			/>
+			<span class="grid gap-[0.06rem] leading-[1.1] min-w-0">
+				<span
+					class:list={[
+						"font-body font-bold tracking-[0.01em] uppercase whitespace-nowrap overflow-hidden text-ellipsis",
+						isFooter
+							? "text-[0.95rem] text-[color:var(--on-footer)] print:text-ink"
+							: "text-[0.8rem] text-brand [@media(min-width:1121px)_and_(max-width:1280px)]:text-[0.74rem] [@media(max-width:640px)]:text-[0.74rem]",
+					]}
+				>
+					{siteTitle}
+				</span>
+				<span
+					class:list={[
+						"font-body font-medium tracking-[0.02em] whitespace-nowrap overflow-hidden text-ellipsis",
+						isFooter
+							? "text-[0.68rem] text-[color:var(--on-footer-muted)] print:text-ink"
+							: "text-[0.625rem] text-ink-secondary [@media(max-width:420px)]:hidden",
+					]}
+				>
+					Innovates Knowledge &amp; Skills
+				</span>
+			</span>
+		</span>
 	) : (
-		<img src={logo.url} alt={alt} loading={loading} decoding="async" class={className} />
+		<img
+			src={logo.url}
+			alt={alt}
+			loading={loading}
+			decoding="async"
+			class={className}
+		/>
 	)
 }

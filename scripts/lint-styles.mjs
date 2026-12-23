@@ -119,12 +119,12 @@ for (const absPath of walk(SRC_DIR)) {
 			// 4. Forbid non-design-system font-family declarations outside token files
 			if (
 				prop === "font-family" &&
-				!/^(?:var\(--font-(?:heading|body|mono)\)(?:\s*!important)?|inherit(?:\s*!important)?)$/i.test(
+				!/^(?:var\(--font-(?:heading|body)\)(?:\s*!important)?|inherit(?:\s*!important)?)$/i.test(
 					value,
 				)
 			) {
 				errors.push(
-					`${relPath}:${line}: Non-standard font-family (${value}); use var(--font-heading), var(--font-body), or var(--font-mono)`,
+					`${relPath}:${line}: Non-standard font-family (${value}); use var(--font-heading) or var(--font-body)`,
 				);
 			}
 		}

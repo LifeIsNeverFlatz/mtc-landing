@@ -118,7 +118,7 @@ const eventImage = hasCmsImage(event.data.image) ? event.data.image : null;
 			<div class="grid gap-5 rounded-xl border border-solid border-border bg-surface p-6 shadow-card">
 				<dl class="m-0 grid gap-4">
 					<div class="grid gap-1 border-0 border-b border-solid border-border pb-3 last:border-b-0 last:pb-0">
-						<dt class="font-mono text-xs uppercase tracking-wider tabular-nums text-muted">{ui.events.dateLabel}</dt>
+						<dt class="font-body text-xs uppercase tracking-wider text-muted">{ui.events.dateLabel}</dt>
 						<dd class="m-0 text-sm font-medium text-ink">
 							<time datetime={dateParts.isoAttr}>{dateParts.fullDate}</time>
 						</dd>
@@ -126,7 +126,7 @@ const eventImage = hasCmsImage(event.data.image) ? event.data.image : null;
 					{
 						event.data.time_label && (
 							<div class="grid gap-1 border-0 border-b border-solid border-border pb-3 last:border-b-0 last:pb-0">
-								<dt class="font-mono text-xs uppercase tracking-wider tabular-nums text-muted">{ui.events.timeLabel}</dt>
+								<dt class="font-body text-xs uppercase tracking-wider text-muted">{ui.events.timeLabel}</dt>
 								<dd
 									class="m-0 text-sm font-medium text-ink"
 									{...event.edit.time_label}
@@ -139,7 +139,7 @@ const eventImage = hasCmsImage(event.data.image) ? event.data.image : null;
 					{
 						event.data.location && (
 							<div class="grid gap-1 border-0 border-b border-solid border-border pb-3 last:border-b-0 last:pb-0">
-								<dt class="font-mono text-xs uppercase tracking-wider tabular-nums text-muted">{ui.events.locationLabel}</dt>
+								<dt class="font-body text-xs uppercase tracking-wider text-muted">{ui.events.locationLabel}</dt>
 								<dd
 									class="m-0 text-sm font-medium text-ink"
 									{...event.edit.location}
@@ -150,7 +150,7 @@ const eventImage = hasCmsImage(event.data.image) ? event.data.image : null;
 						)
 					}
 					<div class="grid gap-1 border-0 border-b border-solid border-border pb-3 last:border-b-0 last:pb-0">
-						<dt class="font-mono text-xs uppercase tracking-wider tabular-nums text-muted">{ui.events.categoryLabel}</dt>
+						<dt class="font-body text-xs uppercase tracking-wider text-muted">{ui.events.categoryLabel}</dt>
 						<dd class="m-0 text-sm font-medium text-ink">
 							{typeLabel}
 						</dd>
@@ -234,7 +234,7 @@ const eventImage = hasCmsImage(event.data.image) ? event.data.image : null;
 							: ui.events.navLabel);
 					return (
 						<article class="grid content-start gap-2 rounded-xl border border-solid border-border bg-surface p-5 shadow-card transition-[transform,border-color,box-shadow] duration-200 ease-out hover:-translate-y-[0.125rem] hover:border-surface-mist-border hover:shadow-card-hover motion-reduce:transition-none motion-reduce:hover:transform-none">
-							<span class="font-mono text-xs uppercase tracking-wider tabular-nums font-semibold text-brand">
+							<span class="font-body text-xs uppercase tracking-wider font-semibold text-brand">
 								{otherType} · {otherDate.fullDate}
 							</span>
 							<h3 class="break-words text-balance font-heading font-title text-h3 leading-[1.22] tracking-[-0.02em] m-0">

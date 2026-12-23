@@ -102,12 +102,12 @@ const extraContent = notFoundPage?.data.content ?? [];
 		<div class="bg-[radial-gradient(circle,var(--color-border-strong)_1px,transparent_0.1rem)] bg-center bg-[length:1rem_1rem] [mask-image:radial-gradient(ellipse_closest-side_at_center,black_15%,transparent_100%)] pointer-events-none absolute inset-0" aria-hidden="true"></div>
 		<div class="mx-auto w-frame relative flex flex-col items-center text-center">
 			<p
-				class="m-0 mb-3 font-heading text-[clamp(4.5rem,3rem+6vw,8rem)] font-medium leading-[0.95] tracking-[-0.04em] tabular-nums text-brand"
+				class="m-0 mb-3 font-heading text-[clamp(4.5rem,3rem+6vw,8rem)] font-medium leading-[0.95] tracking-[-0.04em] text-brand"
 				aria-hidden="true"
 			>
 				404
 			</p>
-			<p class="font-mono text-label font-medium uppercase leading-[var(--leading-snug)] tracking-[var(--tracking-wider)] before:content-[''] before:size-1.5 before:rounded-full before:bg-brand mb-4 inline-flex min-h-[1.75rem] items-center gap-2 rounded-sharp border border-solid border-border bg-surface px-[0.75rem] py-[0.125rem] text-ink-secondary">
+			<p class="font-body text-label font-medium uppercase leading-[var(--leading-snug)] tracking-[var(--tracking-wider)] before:content-[''] before:size-1.5 before:rounded-full before:bg-brand mb-4 inline-flex min-h-[1.75rem] items-center gap-2 rounded-sharp border border-solid border-border bg-surface px-[0.75rem] py-[0.125rem] text-ink-secondary">
 				{eyebrow}
 			</p>
 			<h1 class="mt-4 max-w-[22ch] text-display leading-[1.05]" {...notFoundPage?.edit.title}>

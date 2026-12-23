@@ -6,8 +6,8 @@ import { OptionsRepository } from "emdash";
 import { runMigrations } from "emdash/db";
 import { createDialect } from "emdash/db/sqlite";
 import { applySeed, validateSeed } from "emdash/seed";
-import { createStorage as createLocalStorage } from "emdash/storage/local";
 import { Kysely } from "kysely";
+import { createStorage as createLocalStorage } from "./local-dated-storage.mjs";
 import { createStorage as createS3Storage } from "./s3-dated-storage.mjs";
 import { resolveStorageMode } from "./storage-env.mjs";
 

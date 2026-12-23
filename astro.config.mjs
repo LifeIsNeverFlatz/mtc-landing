@@ -2,21 +2,27 @@ import { fileURLToPath } from "node:url";
 import node from "@astrojs/node";
 import react from "@astrojs/react";
 import { defineConfig, fontProviders } from "astro/config";
-import emdash, { local } from "emdash/astro";
+import emdash from "emdash/astro";
 import { sqlite } from "emdash/db";
 import "./scripts/load-env.mjs";
 import { resolveStorageMode } from "./scripts/storage-env.mjs";
 
 const storageMode = resolveStorageMode();
+const datedLocalEntrypoint = fileURLToPath(
+	new URL("./scripts/local-dated-storage.mjs", import.meta.url),
+).replace(/\\/g, "/");
 const datedS3Entrypoint = fileURLToPath(
 	new URL("./scripts/s3-dated-storage.mjs", import.meta.url),
 ).replace(/\\/g, "/");
 const storage =
 	storageMode.driver === "local"
-		? local({
-				directory: "./uploads",
-				baseUrl: "/_emdash/api/media/file",
-			})
+		? {
+				entrypoint: datedLocalEntrypoint,
+				config: {
+					directory: "./uploads",
+					baseUrl: "/_emdash/api/media/file",
+				},
+			}
 		: {
 				entrypoint: datedS3Entrypoint,
 				config: {},
@@ -64,13 +70,6 @@ export default defineConfig({
 			cssVariable: "--font-body",
 			weights: [400, 500, 600, 700, 900],
 			fallbacks: ["sans-serif"],
-		},
-		{
-			provider: fontProviders.google(),
-			name: "JetBrains Mono",
-			cssVariable: "--font-mono",
-			weights: [400, 500, 600],
-			fallbacks: ["monospace"],
 		},
 	],
 	devToolbar: { enabled: false },

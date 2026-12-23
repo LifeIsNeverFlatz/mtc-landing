@@ -15,7 +15,7 @@ COPY --from=build /app/package.json /app/package.json
 COPY --from=build /app/node_modules /app/node_modules
 COPY --from=build /app/dist /app/dist
 COPY --from=build /app/seed /app/seed
-COPY --from=build /app/scripts/migrate-excerpt.mjs /app/scripts/seed.mjs /app/scripts/load-env.mjs /app/scripts/storage-env.mjs /app/scripts/s3-dated-storage.mjs /app/scripts/
+COPY --from=build /app/scripts/migrate-excerpt.mjs /app/scripts/seed.mjs /app/scripts/load-env.mjs /app/scripts/storage-env.mjs /app/scripts/dated-media-key.mjs /app/scripts/local-dated-storage.mjs /app/scripts/s3-dated-storage.mjs /app/scripts/
 
 RUN install -d -o node -g node /var/lib/emdash
 WORKDIR /var/lib/emdash

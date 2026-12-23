@@ -284,7 +284,6 @@ export interface Program {
   registration_url?: string;
   display_order?: number;
   is_featured?: boolean;
-  is_coming_soon?: boolean;
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;
@@ -365,7 +364,6 @@ export interface Event {
   image?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
   registration_url?: string;
   is_featured?: boolean;
-  is_coming_soon?: boolean;
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;

@@ -154,7 +154,7 @@ const visibleEvents = events.slice(0, eventBlock?.limit && eventBlock.limit > 0 
 									class="hover:bg-[color-mix(in_srgb,var(--surface-mist)_55%,transparent)] group grid grid-cols-1 items-center gap-4 rounded-lg border-0 border-b border-solid border-border px-0 py-6 transition-colors duration-200 ease-out min-[54rem]:grid-cols-[minmax(10.5rem,12.5rem)_minmax(0,1fr)_auto] min-[54rem]:gap-6 min-[54rem]:px-4 motion-reduce:transition-none"
 									data-reveal
 								>
-									<div class="grid gap-[0.35rem] tabular-nums">
+									<div class="grid gap-[0.35rem]">
 										<time
 											datetime={dateParts.isoAttr}
 											class="flex items-baseline gap-2"
@@ -162,13 +162,13 @@ const visibleEvents = events.slice(0, eventBlock?.limit && eventBlock.limit > 0 
 											<span class="font-heading text-[clamp(1.75rem,1.35rem+0.9vw,2.25rem)] font-medium leading-none tracking-[-0.02em] text-brand">
 												{dateParts.day}
 											</span>
-											<span class="font-mono text-xs uppercase tracking-wider tabular-nums whitespace-nowrap font-semibold text-ink">
+											<span class="font-body text-xs uppercase tracking-wider whitespace-nowrap font-semibold text-ink">
 												{dateParts.monthYear}
 											</span>
 										</time>
 										{event.data.time_label && (
 											<span
-												class="font-mono text-xs uppercase tracking-wider tabular-nums inline-flex items-center gap-[0.35rem] whitespace-nowrap text-muted"
+												class="font-body text-xs uppercase tracking-wider inline-flex items-center gap-[0.35rem] whitespace-nowrap text-muted"
 												{...event.edit.time_label}
 											>
 												<svg
@@ -191,7 +191,7 @@ const visibleEvents = events.slice(0, eventBlock?.limit && eventBlock.limit > 0 
 
 									<div class="grid min-w-0 gap-[0.35rem]">
 										<div class="flex flex-wrap items-center gap-[0.45rem]">
-											<span class="font-mono text-xs uppercase tracking-wider tabular-nums font-semibold text-brand">
+											<span class="font-body text-xs uppercase tracking-wider font-semibold text-brand">
 												{typeLabel}
 											</span>
 											{event.data.location && (

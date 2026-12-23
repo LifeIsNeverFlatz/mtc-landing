@@ -75,13 +75,13 @@ const ui = getUiCopy(locale);
 									<span class="font-heading text-[clamp(1.75rem,2.5vw,2.25rem)] font-medium leading-none text-brand">
 										{dateParts.day}
 									</span>
-									<span class="font-mono text-xs uppercase tracking-wider tabular-nums font-semibold text-ink-secondary">
+									<span class="font-body text-xs uppercase tracking-wider font-semibold text-ink-secondary">
 										{dateParts.monthYear}
 									</span>
 								</time>
 								{event.data.time_label && (
 									<span
-										class="font-mono text-xs uppercase tracking-wider tabular-nums text-muted"
+										class="font-body text-xs uppercase tracking-wider text-muted"
 										{...event.edit.time_label}
 									>
 										{event.data.time_label}
@@ -91,7 +91,7 @@ const ui = getUiCopy(locale);
 
 							<div class="grid min-w-0 gap-2">
 								<div class="flex flex-wrap items-center gap-[0.45rem] text-xs text-ink-secondary">
-									<span class="font-mono text-xs uppercase tracking-wider tabular-nums font-semibold text-brand">
+									<span class="font-body text-xs uppercase tracking-wider font-semibold text-brand">
 										{typeLabel}
 									</span>
 									{event.data.location && (

@@ -253,7 +253,7 @@ const aboutHeadingParts = splitHeadingAccent(
 				>
 					{keyFacts.map((fact) => (
 						<div class="border-0 border-solid border-white/[0.14] max-[35rem]:border-b max-[35rem]:last:!border-b-0 border-e max-[35rem]:border-e-0 last:border-e-0 max-[60rem]:even:border-e-0 max-[60rem]:[&:nth-child(-n+2)]:border-b grid gap-2 p-5 max-[35rem]:p-4">
-							<dt class="font-mono text-label uppercase tracking-[0.08em] text-on-charcoal-accent">
+							<dt class="font-body text-label uppercase tracking-[0.08em] text-on-charcoal-accent">
 								{fact.label}
 							</dt>
 							<dd
@@ -302,7 +302,7 @@ const aboutHeadingParts = splitHeadingAccent(
 						>
 							{requirements.map((req, index) => (
 								<li class="grid grid-cols-[2.5rem_minmax(0,1fr)] items-baseline gap-3 border-0 border-b border-solid border-border py-4 text-sm leading-[var(--leading-relaxed)] text-ink-secondary">
-									<span class="font-mono text-xs uppercase tracking-wider tabular-nums font-semibold text-brand">
+									<span class="font-body text-xs uppercase tracking-wider font-semibold text-brand">
 										{String(index + 1).padStart(2, "0")}
 									</span>
 									<span>{req.item}</span>
@@ -319,7 +319,7 @@ const aboutHeadingParts = splitHeadingAccent(
 			aria-labelledby="program-sticky-title"
 		>
 			<div class:list={[cardClass, "border-t-[3px] border-t-brand gap-4 p-6"]}>
-				<p class="font-mono text-xs uppercase tracking-wider tabular-nums font-semibold text-brand">
+				<p class="font-body text-xs uppercase tracking-wider font-semibold text-brand">
 					{comingSoon ? ui.program.comingSoonStatusEyebrow : ui.program.registrationInfoEyebrow}
 				</p>
 				<h3 id="program-sticky-title" class="break-words text-balance font-heading font-title text-h3 leading-[1.22] tracking-[-0.02em]">
@@ -330,7 +330,7 @@ const aboutHeadingParts = splitHeadingAccent(
 					{
 						comingSoon ? (
 							<div class="grid gap-[0.2rem]">
-								<dt class="font-mono text-xs uppercase tracking-wider tabular-nums text-muted">{ui.program.comingSoonStatusLabel}</dt>
+								<dt class="font-body text-xs uppercase tracking-wider text-muted">{ui.program.comingSoonStatusLabel}</dt>
 								<dd class="m-0 text-sm font-medium leading-[var(--leading-normal)] text-ink">
 									{ui.program.comingSoonStatusValue}
 								</dd>
@@ -338,7 +338,7 @@ const aboutHeadingParts = splitHeadingAccent(
 						) : (
 							keyFacts.map((fact) => (
 								<div class="grid gap-[0.2rem]">
-									<dt class="font-mono text-xs uppercase tracking-wider tabular-nums text-muted">{fact.label}</dt>
+									<dt class="font-body text-xs uppercase tracking-wider text-muted">{fact.label}</dt>
 									<dd class="m-0 text-sm leading-[var(--leading-normal)] text-ink">
 										{fact.value}
 									</dd>
@@ -349,7 +349,7 @@ const aboutHeadingParts = splitHeadingAccent(
 					{
 						siteConfig.address && (
 							<div class="grid gap-[0.2rem]">
-								<dt class="font-mono text-xs uppercase tracking-wider tabular-nums text-muted">{ui.program.campusLocationLabel}</dt>
+								<dt class="font-body text-xs uppercase tracking-wider text-muted">{ui.program.campusLocationLabel}</dt>
 								<dd class="m-0 text-sm leading-[var(--leading-normal)] text-ink">
 									{siteConfig.address}
 								</dd>
@@ -359,7 +359,7 @@ const aboutHeadingParts = splitHeadingAccent(
 					{
 						siteConfig.officeHours && (
 							<div class="grid gap-[0.2rem]">
-								<dt class="font-mono text-xs uppercase tracking-wider tabular-nums text-muted">{ui.program.consultHoursLabel}</dt>
+								<dt class="font-body text-xs uppercase tracking-wider text-muted">{ui.program.consultHoursLabel}</dt>
 								<dd class="m-0 text-sm leading-[var(--leading-normal)] text-ink">
 									{siteConfig.officeHours}
 								</dd>
@@ -506,7 +506,7 @@ const aboutHeadingParts = splitHeadingAccent(
 											</svg>
 										)}
 									</span>
-									<span class="font-mono text-xs uppercase tracking-wider tabular-nums font-semibold text-muted transition-colors duration-[220ms] ease-out group-hover:text-brand motion-reduce:transition-none">
+									<span class="font-body text-xs uppercase tracking-wider font-semibold text-muted transition-colors duration-[220ms] ease-out group-hover:text-brand motion-reduce:transition-none">
 										{String(index + 1).padStart(2, "0")}
 									</span>
 								</div>
@@ -568,7 +568,7 @@ const aboutHeadingParts = splitHeadingAccent(
 										: "min-[53.8125rem]:flex-row min-[53.8125rem]:gap-3",
 								]} aria-hidden="true">
 									<span class:list={[
-										"font-mono text-xs uppercase tracking-wider tabular-nums inline-flex shrink-0 size-10 items-center justify-center rounded-full border border-solid border-surface-mist-border bg-surface font-semibold text-brand shadow-card transition-[background-color,color,border-color,transform] duration-[220ms] ease-out group-hover:scale-[1.06] group-hover:border-brand group-hover:bg-brand group-hover:text-on-brand motion-reduce:transition-none motion-reduce:group-hover:transform-none",
+										"font-body text-xs uppercase tracking-wider inline-flex shrink-0 size-10 items-center justify-center rounded-full border border-solid border-surface-mist-border bg-surface font-semibold text-brand shadow-card transition-[background-color,color,border-color,transform] duration-[220ms] ease-out group-hover:scale-[1.06] group-hover:border-brand group-hover:bg-brand group-hover:text-on-brand motion-reduce:transition-none motion-reduce:group-hover:transform-none",
 										wideTimeline
 											? "min-[64.0625rem]:size-[2.65rem]"
 											: "min-[53.8125rem]:size-[2.65rem]",

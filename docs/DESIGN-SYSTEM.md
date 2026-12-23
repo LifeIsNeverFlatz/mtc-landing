@@ -7,7 +7,7 @@
 
 ## 1. Identitas Visual & Prinsip Desain
 
-**Arah Desain:** *Swiss Editorial Hospitality* — memadukan ketenangan dan kewibawaan institusi perhotelan Swiss (*EHL*, *Les Roches*) dengan presisi *framed editorial grid* bawaan EmDash (`mx-auto w-frame`, `.band`, hairline rails, kanvas netral, kartu putih berbingkai halus, dan tipografi **Inter + JetBrains Mono**).
+**Arah Desain:** *Swiss Editorial Hospitality* — memadukan ketenangan dan kewibawaan institusi perhotelan Swiss (*EHL*, *Les Roches*) dengan presisi *framed editorial grid* bawaan EmDash (`mx-auto w-frame`, `.band`, hairline rails, kanvas netral, kartu putih berbingkai halus, dan tipografi **Lora + Onest**).
 
 ### 5 Prinsip Inti
 1. **Tenang, Presisi, Berwibawa (*Editorial Poise*):** Kepercayaan orang tua dan calon siswa dibangun lewat struktur yang rapi, ruang napas lega, dan bukti nyata—bukan lewat warna mencolok atau banner promosi agresif.
@@ -75,7 +75,7 @@ Semua token warna menggunakan fungsi CSS `light-dark(<light>, <dark>)` sehingga 
 | `--color-fill-strong` | `#e8e8e8` | `#2a2a2a` | Highlight pencarian, hover fill kuat |
 | `--color-text` | `#171717` | `#ededed` | Judul, teks utama, ikon aktif |
 | `--color-text-secondary` | `#525252` | `#a3a3a3` | Paragraf pendukung, deskripsi kartu, tautan footer |
-| `--color-muted` | `#6b6b6b` | `#8f8f8f` | Label `font-mono text-label`, tanggal, metadata, caption |
+| `--color-muted` | `#6b6b6b` | `#8f8f8f` | Label `font-body text-label`, tanggal, metadata, caption |
 | `--color-border` | `#e5e5e5` | `#262626` | Hairline rails, garis batas `.band`, border input |
 | `--color-border-subtle` | `#efefef` | `#1c1c1c` | Garis pemisah tipis di dalam kartu |
 | `--color-border-strong` | `#d4d4d4` | `#3a3a3a` | Crosshairs pada rail, hover border input/chip |
@@ -128,8 +128,8 @@ Mengacu pada `AGENTS.md`, seluruh identitas warna di EmDash digerakkan melalui s
 ## 4. Sistem Tipografi
 
 ### 4.1. Keluarga Font & Pipeline (`astro.config.mjs` & `Base.astro`)
-- **Utama & Judul (`--font-body`, `--font-heading`):** `Inter` (`weights: [400, 500, 600, 700]`, `fallbacks: ["sans-serif"]`) — bersih, netral, tinggi keterbacaan pada layar desktop & mobile. Dimuat dengan `<Font cssVariable="--font-body" preload />` di `src/layouts/Base.astro`.
-- **Label, Meta & Kode (`--font-mono`):** `JetBrains Mono` (`weights: [400, 500]`, `fallbacks: ["monospace"]`) — dipakai khusus untuk `font-mono text-label`, indeks angka langkah (`01`, `02`), durasi/chip meta teknis, tanggal agenda, dan shortcut `⌘K`. Dimuat dengan `<Font cssVariable="--font-mono" />` di `src/layouts/Base.astro`.
+- **Judul (`--font-heading`):** `Lora` (`weights: [400, 500, 600]`, `styles: ["normal", "italic"]`, `fallbacks: ["Georgia", "serif"]`) — dimuat dengan `<Font cssVariable="--font-heading" />` di `src/layouts/Base.astro`.
+- **Body, Label, Meta & Kode (`--font-body`):** `Onest` (`weights: [400, 500, 600, 700, 900]`, `fallbacks: ["sans-serif"]`) — dipakai untuk teks isi, `font-body text-label`, indeks angka langkah (`01`, `02`), durasi/chip meta, tanggal agenda, dan kode. Dimuat dengan `<Font cssVariable="--font-body" preload />` di `src/layouts/Base.astro`.
 - **Pipeline Pemuatan:** Webfont dikonfigurasi melalui Astro Font API (`fontProviders.google()`) pada blok `fonts:` di `astro.config.mjs` (bukan `<link>` Google Fonts manual di `Base.astro`).
 
 ### 4.2. Aturan Penggantian & Kustomisasi Font (Mengacu ke `AGENTS.md`)
@@ -150,11 +150,10 @@ Mengacu pada `AGENTS.md`, seluruh identitas warna di EmDash digerakkan melalui s
 | **Lead / Editorial Quote** | `text-lg text-ink-secondary` | `--font-size-lg` (`1.125rem`) | `400` | `1.5`–`1.7` | normal | Paragraf pembuka hero/section & kutipan testimoni utama |
 | **Body / Artikel** | `body` / `.prose` | `--font-size-base` (`1rem`) / `.prose`: `1.125rem` (`1.0625rem` mobile) | `400` | `1.5` / `.prose`: `1.75` | normal | Deskripsi program, isi artikel berita, jawaban FAQ |
 | **UI / Secondary Copy** | — | `--font-size-sm` (`0.875rem`) | `400` / `500` | `1.5` | normal | Deskripsi kartu, navigasi, tombol `Button`, link footer |
-| **Eyebrow / Mono Label** | `font-mono text-label` | `--font-size-label` (`0.75rem`) | `500` | `1.3` | `0.08em` (`--tracking-wider`), `uppercase` | Label atas section (`KULIAH SINGKAT, CEPAT KERJA`), nomor urutan, status |
+| **Eyebrow / Label** | `font-body text-label` | `--font-size-label` (`0.75rem`) | `500` | `1.3` | `0.08em` (`--tracking-wider`), `uppercase` | Label atas section (`KULIAH SINGKAT, CEPAT KERJA`), nomor urutan, status |
 | **Meta / Chip** | `.chip`, `.post__meta` | `--font-size-xs` (`0.8125rem`) | `500` | `1.375rem` | normal | Tanggal, durasi program, tag negara penempatan, estimasi baca |
 
 ### 4.4. Aturan Tipografi Tambahan
-- **Angka Tabular:** Terapkan `font-variant-numeric: tabular-nums` pada angka statistik (`120+`), tanggal agenda (`20 Jan 2026`), nomor urutan (`01`–`04`), dan nomor telepon.
 - **Panjang Baris Baca:** Batasi paragraf pengantar pada `max-width: 60ch`, judul display pada `max-width: 22ch`, dan badan artikel `.prose` pada `--content-width` (`680px`).
 - **Konsistensi Suara Teks (*Content Voice Guardrail*):** Seluruh copy UI dan konten CMS menggunakan sapaan **"kamu"** secara konsisten (menghilangkan pencampuran *"kamu"* vs *"Anda"* dari website lama).
 
@@ -241,7 +240,7 @@ $$\text{Radius Kartu} = \text{Radius Media} + \text{Card Padding} \quad (18\text
 | **Button** | `variant` untuk `primary`, `outline`, `outline-light`, atau `ghost`. Gunakan `size="icon"` untuk ikon saja. | Beri nama aksesibel pada tombol ikon. |
 | **Chip / Tag (`.chip`)** | Pill 1px border dalam `<ul class="chips">` | Untuk tag berita, label durasi (`3 Bulan`), negara penempatan (`Turki`), dan jenis mitra (`P3MI Resmi`). Maksimal 2–3 chip per kartu agar tidak penuh. |
 | **Section Head (`SectionHeader`)** | Judul di kiri + `.arrow-link` di kanan | Standar pembuka semua section daftar (`Program Kami` + `Lihat semua`, `MTC Event & News` + `Semua berita`). |
-| **Eyebrow (`font-mono text-label`)** | Mono uppercase `12px`, `--color-muted` | Maksimal 2–5 kata di atas judul utama/section. |
+| **Eyebrow (`font-body text-label`)** | Uppercase `12px` (`Onest`), `--color-muted` | Maksimal 2–5 kata di atas judul utama/section. |
 | **Empty State (`.empty-state`)** | Terpusat, maks `420px` | Wajib dipakai jika koleksi (`events`, `posts`, `gallery_items`, hasil search) sedang kosong. |
 
 ### 7.2. Komponen Pengecualian Template (Wajib Reuse)
@@ -259,7 +258,7 @@ Penempatan mengikuti aturan kepemilikan `AGENTS.md` (*1–2 fitur → di owning 
 | **ProgramCard** | `src/features/programs/components/ProgramCard/index.astro` *(dipakai oleh `programs`, `home`, `about` → jika 3 fitur aktif, promosikan ke `src/components/shared/ProgramCard/index.astro`)* | Kartu putih `.card` (`--radius-xl`, `--card-padding`, `--shadow-card`), foto `16/10` inset `--radius-lg`, baris meta mono (`duration`), judul `h3`, deskripsi 2 baris, maks 2 chip prospek karir, dan `.arrow-link` (`Pelajari program`). |
 | **TestimonialCard** | `src/components/shared/TestimonialCard/index.astro` *(dipakai 3 fitur: `home`, `about`, `programs`)* | Kartu putih berbingkai halus dengan padding `var(--spacing-6)`, kutipan berukuran `--font-size-base`/`--font-size-lg` tanpa tanda kutip dekoratif berlebihan, garis pemisah `--color-border-subtle`, lalu footer profil: avatar bulat `40px`, nama alumni (`600`), label program (`--color-muted`), dan chip hasil penempatan (`Turki • 3 Bulan`). |
 | **PartnerStrip** | `src/features/home/` atau `src/components/shared/PartnerStrip/index.astro` | Baris/grid logo dalam kotak netral halus (`--color-surface`, border `--color-border-subtle`, padding `var(--spacing-4)`), menampilkan logo `contain` + nama/negara kecil di bawahnya (atau label `partner_type`) sehingga mitra tidak lagi anonim. |
-| **StatMetricGrid** | `src/features/home/components/StatsCtaSection.astro` | Grid angka dalam kotak berbatas hairline (`border-top`/`border-inline` `--color-border`), angka besar `Inter 600 tabular-nums` (`clamp(2rem, 1.5rem + 2vw, 3rem)`), label jelas, serta catatan kecil periode (`--color-muted`) agar metrik terasa kredibel. |
+| **StatMetricGrid** | `src/features/home/components/StatsCtaSection.astro` | Grid angka dalam kotak berbatas hairline (`border-top`/`border-inline` `--color-border`), angka besar (`clamp(2rem, 1.5rem + 2vw, 3rem)`), label jelas, serta catatan kecil periode (`--color-muted`) agar metrik terasa kredibel. |
 | **EventListRow** | `src/features/home/components/EventShowcaseSection.astro` | Daftar baris dipisah hairline `--color-border-subtle`: kolom kiri blok tanggal mono (`20 JAN` / `2026`), kolom tengah chip `event_type` + judul + deskripsi singkat + jam & lokasi, kolom kanan opsional tombol `variant="ghost" size="sm"` bila ada link RSVP. |
 | **FaqAccordion** | `src/components/shared/FaqAccordion/index.astro` *(atau di `contact` jika baru 1–2 fitur)* | Memakai elemen HTML native `<details>` & `<summary>` (0 KB JS!), tiap item dipisah hairline `--color-border`, ikon `+` berputar halus saat terbuka, jawaban dirender lewat `<PortableText />` dalam `.prose`. |
 | **ContactForm Controls** | `src/features/contact/components/ContactForm.astro` | Input & textarea konsisten dengan `.site-search-input`: `min-height: 44px`, `border: 1px solid var(--color-border)`, `border-radius: var(--radius)`, `background: var(--color-surface)`, fokus `box-shadow: 0 0 0 3px var(--color-brand-ring)`, label selalu terlihat di atas input (bukan mengandalkan placeholder saja), plus status error/sukses yang jelas. |
@@ -278,7 +277,7 @@ Setiap block dari [schema EmDash](../seed/seed.json) memiliki aturan layout dan 
 | 4 | `vision_mission` | Grid 2 kolom (`1fr : 1.2fr`): kiri kartu Visi, kanan daftar Misi bernomor mono (`01`, `02`, `03`) | Stack 1 kolom | Visi 1 paragraf ringkas; Misi 3–5 poin terukur |
 | 5 | `program_showcase` | `SectionHeader` + grid 3 kolom (`repeat(auto-fill, minmax(min(100%, 300px), 1fr))`) — untuk 5 program, tampil rapi 3 + 2 atau 2 + 3 | 1 kolom | Deskripsi kartu `<= 130 karakter` |
 | 6 | `testimonial_showcase` | `SectionHeader` + grid 2 atau 3 kolom kartu kutipan editorial (atau 1 kutipan sorotan + 2 kartu sejajar) | 1 kolom | Kutipan ideal `<= 240 karakter` |
-| 7 | `stats_cta` | Panel permukaan putih `--radius-xl` berbingkai ring: baris angka metrik (`tabular-nums`) + blok CTA WhatsApp/Daftar di sisi kanan | Stack vertikal | 2–4 metrik; wajib punya label & konteks jelas |
+| 7 | `stats_cta` | Panel permukaan putih `--radius-xl` berbingkai ring: baris angka metrik + blok CTA WhatsApp/Daftar di sisi kanan | Stack vertikal | 2–4 metrik; wajib punya label & konteks jelas |
 | 8 | `news_showcase` | `SectionHeader` + `grid gap-6` menggunakan `PostCard variant="card"` (3 artikel terbaru) | 1 kolom | Selalu 3 kartu di Home |
 | 9 | `event_showcase` | `SectionHeader` + daftar vertikal `EventListRow` dipisah hairline | Tanggal pindah ke atas judul | Tampilkan maks 3–4 agenda terdekat |
 | 10 | `partner_showcase` | Mode Trust Strip (Home): flex/grid 4–6 kolom kompak. Mode Lengkap (About): dikelompokkan per `partner_type` | Grid 2 kolom | Wajib isi `name` & `alt` pada setiap logo |

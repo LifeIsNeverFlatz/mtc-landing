@@ -149,7 +149,7 @@ function getBentoSpanClasses(spanType: BentoSpanType): string {
 						</a>
 					))}
 				</FilterTabBar>
-				<p class="font-mono text-xs uppercase tracking-wider tabular-nums m-0 text-ink-secondary [.bg-surface-charcoal_&]:text-on-charcoal-muted">
+				<p class="font-body text-xs uppercase tracking-wider m-0 text-ink-secondary [.bg-surface-charcoal_&]:text-on-charcoal-muted">
 					{activeAlbum
 						? ui.gallery.showingAlbum(items.length, activeAlbum.label)
 						: ui.gallery.showingDocs(items.length)}
@@ -296,12 +296,12 @@ function getBentoSpanClasses(spanType: BentoSpanType): string {
 							<div class="grid gap-1">
 								<div class="flex flex-wrap items-center gap-2">
 									<span
-										class="font-mono text-xs uppercase tracking-wider tabular-nums text-muted"
+										class="font-body text-xs uppercase tracking-wider text-muted"
 										data-lightbox-counter
 									>
 										01 / {String(items.length).padStart(2, "0")}
 									</span>
-									<p class="font-mono text-xs uppercase tracking-wider tabular-nums text-brand" data-lightbox-album />
+									<p class="font-body text-xs uppercase tracking-wider text-brand" data-lightbox-album />
 								</div>
 								<h3
 									id="gallery-page-lightbox-title"
@@ -376,7 +376,7 @@ function getBentoSpanClasses(spanType: BentoSpanType): string {
 		) : (
 			<div class:list={[cardClass, "p-[clamp(1.75rem,3vw,2.75rem)] gap-5 items-start"]}>
 				<div class="grid gap-2 max-w-[40rem]">
-					<p class="font-mono text-xs uppercase tracking-wider tabular-nums text-brand font-semibold">
+					<p class="font-body text-xs uppercase tracking-wider text-brand font-semibold">
 						{ui.gallery.emptyAlbumKicker}
 					</p>
 					<h3 class="break-words text-balance font-heading font-title text-h3 leading-[1.22] tracking-[-0.02em]">

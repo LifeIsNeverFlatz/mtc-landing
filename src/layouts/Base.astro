@@ -19,6 +19,11 @@ import {
 	normalizeLocale,
 	switchLocalePath,
 } from "@/i18n/index";
+import { getLocalizedCollection } from "@/utils/localized-content";
+import {
+	buildProgramMenuItems,
+	injectDynamicProgramMenu,
+} from "@/utils/program-navigation";
 import { resolveSiteConfig } from "@/utils/site-config";
 import { resolveBlogSiteIdentity } from "@/utils/site-identity";
 import SiteHeader from "@/components/layout/SiteHeader.astro";
@@ -66,12 +71,17 @@ const [
 	primaryMenuResult,
 	footerExploreResult,
 	footerProgramsResult,
+	programsResult,
 	siteConfigResult,
 ] = await Promise.all([
 	getSiteSettingsWithCacheHint(),
 	getMenuWithCacheHint("primary", { locale }),
 	getMenuWithCacheHint("footer_explore", { locale }),
 	getMenuWithCacheHint("footer_programs", { locale }),
+	getLocalizedCollection("programs", {
+		locale,
+		orderBy: { display_order: "asc" },
+	}),
 	getEmDashEntry("site_config", "main", { locale }),
 ]);
 
@@ -81,6 +91,7 @@ if (Astro.cache?.enabled) {
 		primaryMenuResult.cacheHint,
 		footerExploreResult.cacheHint,
 		footerProgramsResult.cacheHint,
+		programsResult.cacheHint,
 		siteConfigResult.cacheHint,
 	];
 	for (const hint of cacheHints) {
@@ -101,9 +112,16 @@ const titleIncludesSiteName =
 	title.endsWith(` — ${siteTitle}`);
 const fullTitle = titleIncludesSiteName ? title : `${title} — ${siteTitle}`;
 
-const primaryMenuItems = primaryMenuResult.data?.items ?? [];
+const dynamicProgramMenuItems = buildProgramMenuItems(programsResult.entries);
+const primaryMenuItems = injectDynamicProgramMenu(
+	primaryMenuResult.data?.items ?? [],
+	dynamicProgramMenuItems,
+);
 const footerExploreItems = footerExploreResult.data?.items ?? [];
-const footerProgramItems = footerProgramsResult.data?.items ?? [];
+const footerProgramItems =
+	dynamicProgramMenuItems.length > 0
+		? dynamicProgramMenuItems
+		: (footerProgramsResult.data?.items ?? []);
 
 // Build public page context for plugin contributions
 // SEO data is passed here and rendered securely by EmDashHead

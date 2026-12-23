@@ -7,6 +7,12 @@ import {
 	normalizeLocale,
 	type AppLocale,
 } from "@/i18n/index";
+import {
+	DEFAULT_IMAGE_PLACEHOLDER,
+	DEFAULT_IMAGE_PLACEHOLDER_HEIGHT,
+	DEFAULT_IMAGE_PLACEHOLDER_WIDTH,
+	hasCmsImage,
+} from "@/utils/media-placeholder";
 import { isProgramComingSoon } from "@/utils/program-status";
 
 interface Props {
@@ -26,6 +32,9 @@ const {
 
 const ui = getUiCopy(locale);
 const comingSoon = isProgramComingSoon(program);
+const featuredImage = hasCmsImage(program.data.featured_image)
+	? program.data.featured_image
+	: null;
 const Heading = `h${headingLevel}` as const;
 const href = localizePath(`/programs/${program.id}`, locale);
 const rawEyebrow = program.data.eyebrow?.trim() ?? "";
@@ -54,11 +63,18 @@ const imageSizes = featured
 			]}
 			{...program.edit.featured_image}
 		>
-			{
-				program.data.featured_image && (
-					<Image image={program.data.featured_image} sizes={imageSizes} />
-				)
-			}
+			{featuredImage ? (
+				<Image image={featuredImage} sizes={imageSizes} />
+			) : (
+				<img
+					src={DEFAULT_IMAGE_PLACEHOLDER}
+					alt=""
+					width={DEFAULT_IMAGE_PLACEHOLDER_WIDTH}
+					height={DEFAULT_IMAGE_PLACEHOLDER_HEIGHT}
+					loading="lazy"
+					decoding="async"
+				/>
+			)}
 		</div>
 	</div>
 

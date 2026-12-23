@@ -2707,7 +2707,7 @@
                 {
                   "_type": "span",
                   "_key": "ws0s",
-                  "text": "Ingin tahu jadwal gelombang terdekat, persiapan CV & wawancara kerja, atau informasi peluang kerja di website Dream Career? Hubungi tim konsultan MTC Internasional melalui WhatsApp 0823-4249-6889."
+                  "text": "Ingin tahu jadwal gelombang terdekat atau persiapan wawancara kerja? Hubungi tim konsultan MTC Internasional melalui WhatsApp 0823-4249-6889."
                 }
               ]
             }
@@ -5657,7 +5657,7 @@
                 {
                   "_type": "span",
                   "_key": "fq1s",
-                  "text": "LPK Mitra Training Center Internasional memiliki izin resmi dengan NIB 1408230021705 dan Sertifikat Standar 14082300217050002. Sebagai LPK, MTC berfokus pada pelatihan vokasi, penyusunan CV, persiapan interview, dan rekomendasi kerja ke mitra industri. Untuk informasi peluang kerja luar negeri dapat dilihat di website Dream Career, dan proses penempatannya ditangani oleh P3MI resmi yaitu PT Dwi Citra Putra Mandiri dan PT Genta Gumi Selapawis."
+                  "text": "LPK Mitra Training Center Internasional memiliki izin resmi dengan NIB 1408230021705 dan Sertifikat Standar 14082300217050002. Sebagai LPK, MTC berfokus pada pelatihan vokasi, persiapan interview, dan rekomendasi kerja ke mitra industri, sementara proses penempatan kerja luar negeri ditangani oleh P3MI resmi yaitu PT Dwi Citra Putra Mandiri dan PT Genta Gumi Selapawis."
                 }
               ]
             }
@@ -5686,7 +5686,7 @@
                 {
                   "_type": "span",
                   "_key": "fq2s",
-                  "text": "Sejalan dengan visi Innovating Knowledge and Skills for a Global Dream Career, program pelatihan vokasi dirancang padat dan fokus praktik nyata mulai dari 3 bulan intensif, dilengkapi persiapan CV dan simulasi interview agar siap menghadapi seleksi mitra industri."
+                  "text": "Sejalan dengan visi Innovating Knowledge and Skills for a Global Dream Career, program pelatihan vokasi dirancang padat dan fokus praktik nyata mulai dari 3 bulan intensif, dilengkapi simulasi interview agar siap menghadapi seleksi mitra industri."
                 }
               ]
             }
@@ -5804,7 +5804,7 @@
                 {
                   "_type": "span",
                   "_key": "fq1s",
-                  "text": "LPK Mitra Training Center Internasional is officially licensed with NIB 1408230021705 and Standard Certificate 14082300217050002. As an LPK, MTC focuses on vocational training, CV preparation, interview preparation, and job recommendations to industry partners. For information about overseas job opportunities, please visit the Dream Career website; the placement process is handled by official P3MI partners, namely PT Dwi Citra Putra Mandiri and PT Genta Gumi Selapawis."
+                  "text": "LPK Mitra Training Center Internasional is officially licensed with NIB 1408230021705 and Standard Certificate 14082300217050002. As an LPK, MTC focuses on vocational training, interview preparation, and job recommendations to industry partners, while overseas job placement is handled by official P3MI partners, namely PT Dwi Citra Putra Mandiri and PT Genta Gumi Selapawis."
                 }
               ]
             }
@@ -5835,7 +5835,7 @@
                 {
                   "_type": "span",
                   "_key": "fq2s",
-                  "text": "In line with the vision of Innovating Knowledge and Skills for a Global Dream Career, the vocational training program is designed to be intensive and focused on real practice from a 3-month intensive program, complemented by CV preparation and interview simulations to prepare you for industry partner selection."
+                  "text": "In line with the vision of Innovating Knowledge and Skills for a Global Dream Career, the vocational training program is designed to be intensive and focused on real practice from a 3-month intensive program, complemented by interview simulations to prepare you for industry partner selection."
                 }
               ]
             }
@@ -5960,7 +5960,7 @@
               "eyebrow": "Innovating Knowledge and Skills for a Global Dream Career • Denpasar, Bali",
               "heading": "Gerbang Karir Global",
               "heading_accent": "Perhotelan & Perkebunan",
-              "description": "LPK MTC Internasional membentuk kamu menjadi tenaga terampil siap kerja melalui pelatihan vokasi praktik intensif, persiapan CV dan interview kerja, serta rekomendasi peluang karir ke mitra industri.",
+              "description": "MTC Internasional adalah lembaga pelatihan vokasi terdepan yang berfokus mencetak tenaga kerja profesional di industri perhotelan. Kami tidak hanya mengajarkan keterampilan teknis, tetapi juga membentuk karakter dan mentalitas juara.",
               "hero_image": {
                 "$media": {
                   "file": "media/home/home-hero.webp",
@@ -5975,7 +5975,7 @@
                 },
                 {
                   "value": "250+ Alumni",
-                  "label": "Terlatih di bidang perhotelan & perkebunan"
+                  "label": "Terlatih di bidang perhotelan"
                 },
                 {
                   "value": "4 Negara",
@@ -6020,7 +6020,7 @@
                     {
                       "_type": "span",
                       "_key": "home-intro-s1",
-                      "text": "Melalui kurikulum berstandar industri dan kemitraan strategis hingga ke luar negeri (seperti Casa College, Cyprus), kami berkomitmen mewujudkan visi \"Innovating Knowledge and Skills for a Global Dream Career\". Kami hadir mempersiapkan talenta muda Indonesia dengan kompetensi praktik, CV, dan kesiapan wawancara kerja."
+                      "text": "Melalui kurikulum berstandar industri dan kemitraan strategis hingga ke luar negeri (seperti Casa College, Cyprus), kami berkomitmen mewujudkan visi \"Innovating Knowledge and Skills for a Global Dream Career\". Kami hadir untuk menjembatani talenta muda Indonesia menuju kesuksesan karir di kancah internasional."
                     }
                   ]
                 }
@@ -6039,7 +6039,7 @@
                 {
                   "code": "03",
                   "title": "Rekomendasi Karir",
-                  "description": "Pendampingan penyusunan CV, rekomendasi mitra industri, serta rujukan ke website Dream Career (diproses oleh P3MI resmi PT Dwicitra dan GGS)."
+                  "description": "Jalur penempatan kerja resmi ke hotel bintang lima internasional."
                 },
                 {
                   "code": "04",
@@ -6072,10 +6072,9 @@
               "_version": 1,
               "_key": "home-programs",
               "eyebrow": "Program Kami",
-              "heading": "Empat Program Pelatihan Vokasi Siap Kerja",
+              "heading": "Program Pelatihan Vokasi Siap Kerja",
               "intro": "Dirancang dengan porsi praktik laboratorium intensif, persiapan wawancara, dan standar operasional industri perhotelan maupun perkebunan global.",
               "only_featured": true,
-              "limit": 5,
               "buttons": [
                 {
                   "label": "Bandingkan semua program",
@@ -6154,7 +6153,7 @@
               "_key": "home-testimonials",
               "eyebrow": "Cerita Alumni",
               "heading": "Mereka Telah Membuktikan",
-              "intro": "Kisah nyata para alumni MTC Internasional di industri perhotelan dan perkebunan global.",
+              "intro": "Kesuksesan sejati kami adalah pencapaian para alumni. Dengarkan langsung kisah inspiratif dari mereka yang telah membuktikan bahwa visi \"Innovating Knowledge and Skills for a Global Dream Career\" benar-benar terwujud. Mereka adalah bukti nyata bagaimana MTC Internasional menjadi jembatan untuk meraih karir impian di panggung global.",
               "only_featured": false,
               "limit": 5
             },
@@ -6226,7 +6225,7 @@
               "_version": 1,
               "_key": "about-intro",
               "eyebrow": "Innovating Knowledge and Skills",
-              "heading": "Gerbang Karir Global untuk Talenta Muda Indonesia",
+              "heading": "MTC Internasional : Gerbang Karir Global",
               "body": [
                 {
                   "_type": "block",
@@ -6236,7 +6235,7 @@
                     {
                       "_type": "span",
                       "_key": "ab0s",
-                      "text": "Mitra Training Center (MTC) Internasional didukung oleh para instruktur terampil yang berpengalaman kerja di industri perhotelan dan perkebunan dalam maupun luar negeri. Melalui kurikulum praktik intensif, persiapan wawancara kerja, dan kemitraan internasional, peserta didik dibekali kompetensi siap bersaing di panggung global."
+                      "text": "Mitra Training Center (MTC) Internasional adalah Lembaga Pelatihan Kerja (LPK) yang berspesialisasi di bidang Perhotelan, yang resmi didirikan pada 15 September 2023 dan berlokasi di Jalan Pulau Moyo, Gang Taman Suci, Pedungan, Denpasar Selatan. MTC Internasional didukung oleh para instruktur yang terampil dan ahli di bidangnya masing-masing yang juga memiliki pengalaman kerja baik di dalam maupun luar negeri, sehingga memungkinkan peserta didik kami dibekali secara kompetitif untuk industri internasional."
                     }
                   ]
                 }
@@ -6256,12 +6255,12 @@
                 {
                   "code": "03",
                   "title": "Rekomendasi Karir",
-                  "description": "Persiapan CV, rekomendasi ke mitra industri, serta rujukan ke website Dream Career (diproses oleh P3MI resmi PT Dwicitra dan GGS)."
+                  "description": "Jalur penempatan kerja resmi ke hotel bintang lima internasional."
                 },
                 {
                   "code": "04",
                   "title": "Interview Preparation",
-                  "description": "Hospitality English dan simulasi wawancara."
+                  "description": "Pembinaan bahasa Inggris praktis dan simulasi wawancara kerja."
                 }
               ],
               "buttons": []
@@ -6272,17 +6271,17 @@
               "_key": "about-vm",
               "eyebrow": "Visi & Misi MTC Internasional",
               "vision_heading": "Visi",
-              "vision_text": "Menjadi Lembaga Pelatihan Kerja (LPK) profesional yang unggul dalam mewujudkan Innovating Knowledge and Skills for a Global Dream Career di industri perhotelan dan perkebunan.",
+              "vision_text": "Menjadi Lembaga Pelatihan Kerja (LPK) yang mampu menyelenggarakan Program Belajar Singkat untuk Penempatan Kerja Cepat secara profesional, yang unggul baik dari segi kualitas maupun kuantitas sesuai standar nasional, dengan mengembangkan kompetensi di bidang informasi dan teknologi internasional.",
               "mission_heading": "Misi",
               "mission_items": [
                 {
-                  "text": "Turut membantu pemerintah menekan tingkat pengangguran dengan mencetak tenaga kerja vokasi yang kompeten dan siap bersaing."
+                  "text": "Turut membantu pemerintah menekan tingkat pengangguran dan mengurangi kesenjangan sosial."
                 },
                 {
-                  "text": "Membentuk lulusan yang beriman, berkarakter kebangsaan, disiplin, dan berwawasan global sesuai standar pelayanan industri perhotelan dan perkebunan internasional."
+                  "text": "Mencetak lulusan yang beriman, berkarakter kebangsaan, dan berwawasan global, serta peka terhadap kemajuan teknologi dan informasi internasional, terutama dalam industri Perhotelan."
                 },
                 {
-                  "text": "Menyelenggarakan sistem pendidikan praktik yang efektif serta pendampingan persiapan CV, simulasi wawancara, dan rekomendasi karir."
+                  "text": "Menyelenggarakan sistem pendidikan dan pengajaran yang efektif untuk pengembangan sumber daya manusia berintelektual yang memiliki pola pikir kritis dan mampu memberikan kontribusi positif kepada masyarakat, khususnya yang berkaitan dengan kompetensi di bidang informasi dan teknologi internasional."
                 }
               ]
             },
@@ -6300,9 +6299,8 @@
               "_version": 1,
               "_key": "about-programs",
               "eyebrow": "Program Kami",
-              "heading": "Empat Jalur Kompetensi Vokasi",
+              "heading": "Jalur Kompetensi Vokasi",
               "only_featured": false,
-              "limit": 5,
               "buttons": [
                 {
                   "label": "Lihat perbandingan program",
@@ -6529,7 +6527,7 @@
               "eyebrow": "Innovating Knowledge and Skills for a Global Dream Career • Denpasar, Bali",
               "heading": "Gateway to a Global Career",
               "heading_accent": "Hospitality & Plantation",
-              "description": "LPK MTC Internasional shapes you into a skilled, job-ready professional through intensive hands-on vocational training, CV and job interview preparation, and career opportunity recommendations to industry partners.",
+              "description": "MTC Internasional is a leading vocational training institution focused on producing professional workers in the hospitality industry. We do not only teach technical skills, but also shape strong character and a winning mentality.",
               "hero_image": {
                 "$media": {
                   "file": "media/home/home-hero.webp",
@@ -6544,7 +6542,7 @@
                 },
                 {
                   "value": "250+ Alumni",
-                  "label": "Trained in hospitality & plantation"
+                  "label": "Trained in hospitality"
                 },
                 {
                   "value": "4 Countries",
@@ -6589,7 +6587,7 @@
                     {
                       "_type": "span",
                       "_key": "home-intro-s1",
-                      "text": "Through industry-standard curriculum and strategic partnerships extending abroad (such as Casa College, Cyprus), we are committed to realizing the vision \"Innovating Knowledge and Skills for a Global Dream Career\". We prepare young Indonesian talent with practical competence, CV readiness, and job interview readiness."
+                      "text": "Through industry-standard curriculum and strategic partnerships extending abroad (such as Casa College, Cyprus), we are committed to realizing the vision \"Innovating Knowledge and Skills for a Global Dream Career\". We are here to bridge young Indonesian talent toward career success on the international stage."
                     }
                   ]
                 }
@@ -6608,7 +6606,7 @@
                 {
                   "code": "03",
                   "title": "Career Recommendations",
-                  "description": "CV preparation support, industry partner recommendations, and referral to the Dream Career website (processed by official P3MI partners PT Dwicitra and GGS)."
+                  "description": "Official job placement pathways to international five-star hotels."
                 },
                 {
                   "code": "04",
@@ -6641,10 +6639,9 @@
               "_version": 1,
               "_key": "home-programs",
               "eyebrow": "Our Programs",
-              "heading": "Four Job-Ready Vocational Training Programs",
+              "heading": "Job Ready Vocational Training Programs",
               "intro": "Designed with intensive laboratory practice, interview preparation, and operational standards for the global hospitality and plantation industries.",
               "only_featured": true,
-              "limit": 5,
               "buttons": [
                 {
                   "label": "Compare all programs",
@@ -6723,7 +6720,7 @@
               "_key": "home-testimonials",
               "eyebrow": "Alumni Stories",
               "heading": "They Have Proven It",
-              "intro": "Real stories of MTC Internasional alumni in the global hospitality and plantation industries.",
+              "intro": "Our true success is the achievement of our alumni. Hear firsthand inspiring stories from those who have proven that the vision \"Innovating Knowledge and Skills for a Global Dream Career\" truly comes to life. They are real proof of how MTC Internasional serves as a bridge to achieving a dream career on the global stage.",
               "only_featured": false,
               "limit": 5
             },
@@ -6797,7 +6794,7 @@
               "_version": 1,
               "_key": "about-intro",
               "eyebrow": "Innovating Knowledge and Skills",
-              "heading": "A Gateway to a Global Career for Young Indonesian Talent",
+              "heading": "MTC Internasional: Gateway to a Global Career",
               "body": [
                 {
                   "_type": "block",
@@ -6807,7 +6804,7 @@
                     {
                       "_type": "span",
                       "_key": "ab0s",
-                      "text": "Mitra Training Center (MTC) Internasional is supported by skilled instructors with work experience in the hospitality and plantation industries both domestically and abroad. Through an intensive practical curriculum, job interview preparation, and international partnerships, students are equipped with competencies ready to compete on the global stage."
+                      "text": "Mitra Training Center (MTC) Internasional is a Vocational Training Institution (LPK) specializing in Hospitality, officially established on September 15, 2023, and located at Jalan Pulau Moyo, Gang Taman Suci, Pedungan, South Denpasar. MTC Internasional is supported by skilled instructors who are experts in their respective fields with work experience both domestically and abroad, enabling our students to be competitively equipped for the international industry."
                     }
                   ]
                 }
@@ -6827,12 +6824,12 @@
                 {
                   "code": "03",
                   "title": "Career Recommendations",
-                  "description": "CV preparation, recommendations to industry partners, and referral to the Dream Career website (processed by official P3MI partners PT Dwicitra and GGS)."
+                  "description": "Official job placement pathways to international five-star hotels."
                 },
                 {
                   "code": "04",
                   "title": "Interview Preparation",
-                  "description": "Hospitality English and interview simulations."
+                  "description": "Practical English coaching and job interview simulations."
                 }
               ],
               "buttons": []
@@ -6843,17 +6840,17 @@
               "_key": "about-vm",
               "eyebrow": "Vision & Mission of MTC Internasional",
               "vision_heading": "Vision",
-              "vision_text": "To become a professional Vocational Training Institution (LPK) that excels in realizing Innovating Knowledge and Skills for a Global Dream Career in the hospitality and plantation industries.",
+              "vision_text": "To become a Vocational Training Institution (LPK) capable of professionally delivering Short-Term Learning Programs for Fast Job Placement that excel in both quality and quantity in accordance with national standards, by developing competencies in international information and technology.",
               "mission_heading": "Mission",
               "mission_items": [
                 {
-                  "text": "Help the government reduce unemployment by producing competent and competitive vocational workers."
+                  "text": "Help the government reduce unemployment and narrow social inequality."
                 },
                 {
-                  "text": "Shape graduates who are faithful, nationally minded, disciplined, and globally minded in accordance with international hospitality and plantation service standards."
+                  "text": "Produce graduates who are faithful, nationally minded, and globally minded, as well as responsive to advances in international information and technology, especially in the Hospitality industry."
                 },
                 {
-                  "text": "Deliver an effective practical education system along with CV preparation support, interview simulations, and career recommendations."
+                  "text": "Deliver an effective education and teaching system for developing intellectual human resources with critical thinking who can make positive contributions to society, particularly in relation to competencies in international information and technology."
                 }
               ]
             },
@@ -6871,9 +6868,8 @@
               "_version": 1,
               "_key": "about-programs",
               "eyebrow": "Our Programs",
-              "heading": "Four Vocational Competency Tracks",
+              "heading": "Vocational Competency Tracks",
               "only_featured": false,
-              "limit": 5,
               "buttons": [
                 {
                   "label": "View program comparison",

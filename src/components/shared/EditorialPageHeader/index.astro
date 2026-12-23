@@ -78,6 +78,8 @@ const headingParts = splitHeadingAccent(heading);
 					<Image
 						image={backgroundImage}
 						priority={priority}
+						fetchpriority={priority ? "high" : undefined}
+						quality={78}
 						sizes="100vw"
 					/>
 				) : (

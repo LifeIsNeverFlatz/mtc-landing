@@ -25,7 +25,10 @@ import {
 	hasCmsImage,
 } from "@/utils/media-placeholder";
 import { formatReadingTime, getReadingTime } from "@/utils/reading-time";
+import { resolveOgImageUrl } from "@/utils/og-image";
+import { resolvePublicOrigin } from "@/utils/public-origin";
 import { resolveBlogSiteIdentity } from "@/utils/site-identity";
+import { buildBreadcrumbJsonLd } from "@/utils/structured-data";
 import "@/styles/prose.css";
 
 const locale = normalizeLocale(Astro.currentLocale);
@@ -67,35 +70,25 @@ if (Astro.cache?.enabled) {
 	}
 }
 
-function getImageUrl(img: unknown): string | undefined {
-	if (!img || typeof img !== "object") return undefined;
-	const image = img as Record<string, unknown>;
-	if (typeof image.src === "string" && image.src) {
-		return image.src.startsWith("http")
-			? image.src
-			: `${Astro.url.origin}${image.src}`;
-	}
-	const meta = image.meta as Record<string, unknown> | undefined;
-	const storageKey =
-		(typeof meta?.storageKey === "string" ? meta.storageKey : undefined) ||
-		(typeof image.id === "string" ? image.id : undefined);
-	if (storageKey) {
-		return `${Astro.url.origin}/_emdash/api/media/file/${storageKey}`;
-	}
-	return undefined;
-}
-
-const featuredImageUrl = getImageUrl(post.data.featured_image);
+const publicOrigin = resolvePublicOrigin(Astro.url, siteSettingsResult.data?.url);
+const canonicalPath = localizePath(`/posts/${slug}`, locale);
+const featuredImageUrl = resolveOgImageUrl(post.data.featured_image, publicOrigin);
 const { siteTitle } = resolveBlogSiteIdentity(siteSettingsResult.data);
 
 const seo = getSeoMeta(post, {
 	siteTitle,
-	siteUrl: Astro.url.origin,
-	path: Astro.url.pathname.replace(/\/$/, ""),
+	siteUrl: publicOrigin,
+	path: canonicalPath,
 	defaultOgImage: featuredImageUrl,
 });
 
 const bylines = post.data.bylines ?? [];
+const primaryAuthor = bylines[0]?.byline.displayName ?? siteTitle;
+const breadcrumbJsonLd = buildBreadcrumbJsonLd(publicOrigin, [
+	{ name: ui.nav.home, path: localizePath("/", locale) },
+	{ name: ui.posts.kicker, path: localizePath("/posts", locale) },
+	{ name: post.data.title, path: canonicalPath },
+]);
 const readingTime = getReadingTime(post.data.content);
 const categories = post.data.terms?.category ?? [];
 const tags = post.data.terms?.tag ?? [];
@@ -160,19 +153,28 @@ const featuredImageSizes = "(min-width: 1356px) 1260px, 92vw";
 	type="article"
 	publishedTime={post.data.publishedAt?.toISOString() ?? null}
 	modifiedTime={post.data.updatedAt.toISOString()}
+	author={primaryAuthor}
 	content={{ collection: "posts", id: post.data.id, slug }}
+	jsonLd={[breadcrumbJsonLd]}
 >
 	<article>
 		<header class="relative overflow-hidden bg-surface-charcoal bg-[image:radial-gradient(ellipse_70%_60%_at_78%_24%,var(--hero-tint-soft),transparent_70%),var(--hero-gradient)] pt-[calc(var(--header-height,5rem)+clamp(2rem,2.5vw,3rem))] pb-[clamp(2.5rem,2rem+2.5vw,3.75rem)] text-on-charcoal [&_:is(h1,h2,h3,h4)]:text-on-charcoal [--heading-accent-color:var(--on-charcoal-accent)]">
 			{
 				featuredImage && (
-					<div class="pointer-events-none absolute inset-0 z-0 [&_:is(picture,img)]:block [&_:is(picture,img)]:size-full [&_:is(picture,img)]:max-h-none [&_:is(picture,img)]:max-w-none [&_:is(picture,img)]:object-cover [&_:is(picture,img)]:object-[center_35%] [&_:is(picture,img)]:blur-[18px] [&_:is(picture,img)]:saturate-[1.05] [&_:is(picture,img)]:scale-[1.08] [&_:is(picture,img)]:opacity-[0.34]" aria-hidden="true">
-						<Image
-							image={featuredImage}
-							sizes={featuredImageSizes}
-						/>
-						<div class="absolute inset-0 bg-[image:linear-gradient(rgb(var(--overlay-navy-rgb)/0.56),rgb(var(--overlay-navy-rgb)/0.56)),linear-gradient(180deg,rgb(var(--overlay-navy-rgb)/0.45),rgb(var(--overlay-navy-rgb)/0.25)_45%,rgb(var(--overlay-navy-rgb)/0.92))]" />
-					</div>
+				<div
+					class="pointer-events-none absolute inset-0 z-0 [&_:is(picture,img)]:block [&_:is(picture,img)]:size-full [&_:is(picture,img)]:max-h-none [&_:is(picture,img)]:max-w-none [&_:is(picture,img)]:object-cover [&_:is(picture,img)]:object-[center_35%] [&_:is(picture,img)]:blur-[18px] [&_:is(picture,img)]:saturate-[1.05] [&_:is(picture,img)]:scale-[1.08] [&_:is(picture,img)]:opacity-[0.34]"
+					aria-hidden="true"
+				>
+					<Image
+						image={featuredImage}
+						alt=""
+						width={160}
+						quality={35}
+						sizes="160px"
+						fetchpriority="low"
+					/>
+					<div class="absolute inset-0 bg-[image:linear-gradient(rgb(var(--overlay-navy-rgb)/0.56),rgb(var(--overlay-navy-rgb)/0.56)),linear-gradient(180deg,rgb(var(--overlay-navy-rgb)/0.45),rgb(var(--overlay-navy-rgb)/0.25)_45%,rgb(var(--overlay-navy-rgb)/0.92))]" />
+				</div>
 				)
 			}
 
@@ -273,8 +275,10 @@ const featuredImageSizes = "(min-width: 1356px) 1260px, 92vw";
 					{featuredImage ? (
 						<Image
 							image={featuredImage}
+							quality={80}
 							sizes={featuredImageSizes}
 							priority
+							fetchpriority="high"
 						/>
 					) : (
 						<img

@@ -1,6 +1,6 @@
 ---
 import { buttonVariants, filterButtonClass } from "@/components/ui/buttonVariants";
-import { getTermsForEntries } from "emdash";
+import { getSiteSettingsWithCacheHint, getTermsForEntries } from "emdash";
 import Base from "@/layouts/Base.astro";
 import Breadcrumbs from "@/components/shared/Breadcrumbs/index.astro";
 import FilterTabBar from "@/components/ui/FilterTabBar.astro";
@@ -11,6 +11,8 @@ import {
 	getLocalizedCollection,
 	getLocalizedTaxonomyTerms,
 } from "@/utils/localized-content";
+import { resolvePublicOrigin } from "@/utils/public-origin";
+import { buildBreadcrumbJsonLd } from "@/utils/structured-data";
 
 const locale = normalizeLocale(Astro.currentLocale);
 const ui = getUiCopy(locale);
@@ -19,7 +21,7 @@ const ui = getUiCopy(locale);
 // published_at and avoids a full-table scan on the client.
 const cursor = Astro.url.searchParams.get("cursor") || undefined;
 
-const [postsResult, categoriesResult] = await Promise.all([
+const [postsResult, categoriesResult, siteSettingsResult] = await Promise.all([
 	getLocalizedCollection("posts", {
 		locale,
 		orderBy: { published_at: "desc" },
@@ -27,6 +29,7 @@ const [postsResult, categoriesResult] = await Promise.all([
 		cursor,
 	}),
 	getLocalizedTaxonomyTerms("category", { locale, includeCounts: false }),
+	getSiteSettingsWithCacheHint(),
 ]);
 
 const { entries: posts, cacheHint, nextCursor } = postsResult;
@@ -35,6 +38,7 @@ const categories = categoriesResult.data;
 if (Astro.cache?.enabled) {
 	if (cacheHint) Astro.cache.set(cacheHint);
 	if (categoriesResult.cacheHint) Astro.cache.set(categoriesResult.cacheHint);
+	if (siteSettingsResult.cacheHint) Astro.cache.set(siteSettingsResult.cacheHint);
 }
 
 // Single batched query for tags across all posts, instead of one
@@ -50,11 +54,21 @@ const postsWithTags = posts.map((post) => ({
 	post,
 	tags: tagsByEntry.get(post.data.id) ?? [],
 }));
+
+const publicOrigin = resolvePublicOrigin(Astro.url, siteSettingsResult.data?.url);
+const canonicalPath = localizePath("/posts", locale);
+const breadcrumbJsonLd = buildBreadcrumbJsonLd(publicOrigin, [
+	{ name: ui.nav.home, path: localizePath("/", locale) },
+	{ name: ui.posts.kicker, path: canonicalPath },
+]);
 ---
 
 <Base
 	title={ui.posts.kicker}
 	description={ui.posts.lead}
+	canonical={`${publicOrigin}${canonicalPath}`}
+	robots={cursor ? "noindex, follow" : undefined}
+	jsonLd={[breadcrumbJsonLd]}
 >
 	<header class="band pt-[calc(var(--header-height,5rem)+clamp(2rem,1.5rem+2.5vw,3.25rem))] pb-[clamp(2.5rem,1.75rem+2.5vw,3.5rem)]">
 		<div class="mx-auto w-frame">

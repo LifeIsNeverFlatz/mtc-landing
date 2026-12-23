@@ -2,10 +2,10 @@ import type { APIRoute } from "astro";
 import { getEmDashCollection, getSiteSettingsWithCacheHint } from "emdash";
 
 import { getSiteLocale } from "@/utils/locale";
+import { resolvePublicOrigin } from "@/utils/public-origin";
 import { resolveBlogSiteIdentity } from "@/utils/site-identity";
 
 export const GET: APIRoute = async ({ site, url, cache }) => {
-	const siteUrl = site ?? new URL(url.origin);
 	const [siteSettingsResult, postsResult] = await Promise.all([
 		getSiteSettingsWithCacheHint(),
 		getEmDashCollection("posts", {
@@ -13,6 +13,10 @@ export const GET: APIRoute = async ({ site, url, cache }) => {
 			limit: 20,
 		}),
 	]);
+
+	const siteUrl =
+		site ??
+		new URL(resolvePublicOrigin(url, siteSettingsResult.data?.url));
 
 	if (cache?.enabled) {
 		if (siteSettingsResult.cacheHint) {

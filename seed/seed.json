@@ -11,7 +11,7 @@
     "title": "MTC Internasional",
     "tagline": "Innovating Knowledge and Skills for a Global Dream Career",
     "logo": {
-      "url": "/images/branding/mtc-internasional.png",
+      "url": "/images/branding/mtc-logo.webp",
       "alt": "MTC Internasional"
     },
     "timezone": "Asia/Makassar",
@@ -1228,6 +1228,7 @@
       "labelSingular": "Site Config",
       "group": "Halaman & Pengaturan",
       "sortOrder": 2,
+      "routable": false,
       "titleField": "institution_name",
       "supports": [
         "revisions"

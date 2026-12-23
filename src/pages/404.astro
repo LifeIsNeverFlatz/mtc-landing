@@ -20,6 +20,7 @@ import {
 	resolveSiteConfig,
 	type CmsButtonItem,
 } from "@/utils/site-config";
+import { resolvePublicOrigin } from "@/utils/public-origin";
 import { resolveBlogSiteIdentity } from "@/utils/site-identity";
 
 Astro.response.status = 404;
@@ -54,10 +55,11 @@ const { siteTitle, siteTagline } = resolveBlogSiteIdentity(
 	siteSettingsResult.data,
 );
 
+const publicOrigin = resolvePublicOrigin(Astro.url, siteSettingsResult.data?.url);
 const seoMeta = notFoundPage
 	? getSeoMeta(notFoundPage, {
 			siteTitle,
-			siteUrl: Astro.url.origin,
+			siteUrl: publicOrigin,
 			path: "/404",
 			defaultTitle: notFoundPage.data.title || "Halaman Tidak Ditemukan (404)",
 			defaultDescription: notFoundPage.data.subtitle || siteTagline,
@@ -93,10 +95,7 @@ const extraContent = notFoundPage?.data.content ?? [];
 <Base
 	title={pageTitle}
 	description={pageDescription}
-	robots={seoMeta?.robots || "noindex, nofollow"}
-	content={notFoundPage
-		? { collection: "pages", id: notFoundPage.data.id, slug: "not-found" }
-		: undefined}
+	robots="noindex, nofollow"
 >
 	<section class="band pt-[calc(var(--header-height,5rem)+clamp(3rem,2rem+4vw,5.5rem))] pb-[clamp(4rem,2.5rem+6vw,7.5rem)]">
 		<div class="bg-[radial-gradient(circle,var(--color-border-strong)_1px,transparent_0.1rem)] bg-center bg-[length:1rem_1rem] [mask-image:radial-gradient(ellipse_closest-side_at_center,black_15%,transparent_100%)] pointer-events-none absolute inset-0" aria-hidden="true"></div>

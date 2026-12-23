@@ -1,11 +1,10 @@
 ---
 /**
  * Same-origin interactive campus map powered by Leaflet + OpenStreetMap tiles.
- * Renders directly in the host document DOM (no cross-origin iframe) so HiDPI /
- * Wayland Chromium display scaling and Astro ClientRouter transitions never
- * shrink the map viewport.
+ * Leaflet JS and CSS are dynamically imported only when the map container nears
+ * the viewport via IntersectionObserver, avoiding ~150KB JS/CSS and tile
+ * network contention during initial page load.
  */
-import "leaflet/dist/leaflet.css";
 
 interface Props {
 	embedUrl?: string | null;
@@ -99,31 +98,64 @@ const { lat, lng } = parseCoordinates(embedUrl, directionsUrl);
 			data-directions-url={directionsUrl ?? ""}
 			data-directions-label={directionsLabel ?? ""}
 		>
-			<noscript>
-				<div class="absolute inset-0 grid place-content-center gap-2 p-6 text-center text-ink-secondary bg-surface">
-					<p class="m-0 font-body text-sm font-semibold text-ink">
-						{fallbackLabel}
-					</p>
-					<p class="m-0 text-sm leading-[var(--leading-relaxed)]">
-						{address}
-					</p>
-				</div>
-			</noscript>
+			<div
+				class="absolute inset-0 grid place-content-center gap-2 p-6 text-center text-ink-secondary bg-surface-grey"
+				data-mtc-map-placeholder
+			>
+				<p class="m-0 font-body text-sm font-semibold text-ink">
+					{fallbackLabel}
+				</p>
+				<p class="m-0 max-w-[36ch] text-xs leading-[var(--leading-relaxed)]">
+					{address}
+				</p>
+			</div>
 		</div>
 	</div>
 </div>
 
 <script>
-	import L from "leaflet";
+	import leafletCssUrl from "leaflet/dist/leaflet.css?url";
+
+	type LeafletModule = typeof import("leaflet");
 
 	interface MapInstanceRecord {
-		map: L.Map;
+		map: import("leaflet").Map;
 		ro: ResizeObserver | null;
 	}
 
 	const instances = new Map<HTMLElement, MapInstanceRecord>();
+	let pendingObserver: IntersectionObserver | null = null;
+	let leafletPromise: Promise<LeafletModule> | null = null;
 
-	function buildMarkerIcon(): L.DivIcon {
+	function ensureLeafletStylesheet(): Promise<void> {
+		if (document.querySelector('link[data-mtc-leaflet-css="1"]')) {
+			return Promise.resolve();
+		}
+		return new Promise((resolve) => {
+			const link = document.createElement("link");
+			link.rel = "stylesheet";
+			link.href = leafletCssUrl;
+			link.dataset.mtcLeafletCss = "1";
+			link.onload = () => resolve();
+			link.onerror = () => resolve();
+			document.head.appendChild(link);
+		});
+	}
+
+	function loadLeaflet(): Promise<LeafletModule> {
+		if (!leafletPromise) {
+			leafletPromise = Promise.all([
+				import("leaflet"),
+				ensureLeafletStylesheet(),
+			]).then(([mod]) => {
+				const withDefault = mod as LeafletModule & { default?: LeafletModule };
+				return withDefault.default ?? mod;
+			});
+		}
+		return leafletPromise;
+	}
+
+	function buildMarkerIcon(L: LeafletModule): import("leaflet").DivIcon {
 		return L.divIcon({
 			className: "border-0 bg-transparent",
 			iconSize: [34, 42],
@@ -170,7 +202,72 @@ const { lat, lng } = parseCoordinates(embedUrl, directionsUrl);
 		return wrap;
 	}
 
+	async function mountMap(el: HTMLElement) {
+		if (el.dataset.mapBound === "1" || !el.isConnected) return;
+		el.dataset.mapBound = "1";
+
+		const L = await loadLeaflet();
+		if (!el.isConnected) {
+			delete el.dataset.mapBound;
+			return;
+		}
+
+		const placeholder = el.querySelector("[data-mtc-map-placeholder]");
+		placeholder?.remove();
+
+		const lat = Number.parseFloat(el.dataset.lat || "-8.7077666");
+		const lng = Number.parseFloat(el.dataset.lng || "115.2173201");
+		const zoom = Number.parseInt(el.dataset.zoom || "16", 10);
+		const label = el.dataset.label || "";
+		const address = el.dataset.address || "";
+		const directionsUrl = el.dataset.directionsUrl || "";
+		const directionsLabel = el.dataset.directionsLabel || "";
+
+		const map = L.map(el, {
+			center: [lat, lng],
+			zoom: Number.isFinite(zoom) ? zoom : 16,
+			scrollWheelZoom: false,
+			attributionControl: true,
+		});
+
+		L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+			maxZoom: 19,
+			attribution:
+				'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>',
+		}).addTo(map);
+
+		const marker = L.marker([lat, lng], {
+			icon: buildMarkerIcon(L),
+			title: label,
+			alt: label,
+		}).addTo(map);
+
+		marker.bindPopup(
+			buildPopupElement(label, address, directionsUrl, directionsLabel),
+			{ maxWidth: 260, autoPanPadding: [24, 24] },
+		);
+
+		let ro: ResizeObserver | null = null;
+		if (typeof ResizeObserver !== "undefined") {
+			ro = new ResizeObserver(() => {
+				map.invalidateSize({ animate: false });
+			});
+			ro.observe(el);
+		}
+
+		requestAnimationFrame(() => {
+			map.invalidateSize({ animate: false });
+			marker.openPopup();
+		});
+
+		instances.set(el, { map, ro });
+	}
+
 	function destroyAllMaps() {
+		if (pendingObserver) {
+			pendingObserver.disconnect();
+			pendingObserver = null;
+		}
 		for (const [el, rec] of instances.entries()) {
 			rec.ro?.disconnect();
 			rec.map.remove();
@@ -180,58 +277,35 @@ const { lat, lng } = parseCoordinates(embedUrl, directionsUrl);
 	}
 
 	function initMaps() {
-		const targets = document.querySelectorAll<HTMLElement>("[data-mtc-map]");
-		targets.forEach((el) => {
-			if (el.dataset.mapBound === "1") return;
-			el.dataset.mapBound = "1";
+		if (pendingObserver) {
+			pendingObserver.disconnect();
+			pendingObserver = null;
+		}
 
-			const lat = Number.parseFloat(el.dataset.lat || "-8.7077666");
-			const lng = Number.parseFloat(el.dataset.lng || "115.2173201");
-			const zoom = Number.parseInt(el.dataset.zoom || "16", 10);
-			const label = el.dataset.label || "";
-			const address = el.dataset.address || "";
-			const directionsUrl = el.dataset.directionsUrl || "";
-			const directionsLabel = el.dataset.directionsLabel || "";
+		const targets = Array.from(
+			document.querySelectorAll<HTMLElement>("[data-mtc-map]"),
+		).filter((el) => el.dataset.mapBound !== "1");
 
-			const map = L.map(el, {
-				center: [lat, lng],
-				zoom: Number.isFinite(zoom) ? zoom : 16,
-				scrollWheelZoom: false,
-				attributionControl: true,
-			});
+		if (targets.length === 0) return;
 
-			L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-				maxZoom: 19,
-				attribution:
-					'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>',
-			}).addTo(map);
+		if (!("IntersectionObserver" in window)) {
+			targets.forEach((el) => void mountMap(el));
+			return;
+		}
 
-			const marker = L.marker([lat, lng], {
-				icon: buildMarkerIcon(),
-				title: label,
-				alt: label,
-			}).addTo(map);
+		pendingObserver = new IntersectionObserver(
+			(entries) => {
+				for (const entry of entries) {
+					if (!entry.isIntersecting) continue;
+					const el = entry.target as HTMLElement;
+					pendingObserver?.unobserve(el);
+					void mountMap(el);
+				}
+			},
+			{ rootMargin: "320px 0px" },
+		);
 
-			marker.bindPopup(
-				buildPopupElement(label, address, directionsUrl, directionsLabel),
-				{ maxWidth: 260, autoPanPadding: [24, 24] },
-			);
-
-			let ro: ResizeObserver | null = null;
-			if (typeof ResizeObserver !== "undefined") {
-				ro = new ResizeObserver(() => {
-					map.invalidateSize({ animate: false });
-				});
-				ro.observe(el);
-			}
-
-			requestAnimationFrame(() => {
-				map.invalidateSize({ animate: false });
-				marker.openPopup();
-			});
-
-			instances.set(el, { map, ro });
-		});
+		targets.forEach((el) => pendingObserver?.observe(el));
 	}
 
 	if (!(window as unknown as Record<string, boolean>).__mtcLeafletHooksBound) {

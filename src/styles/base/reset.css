@@ -51,6 +51,7 @@
 		min-height: 100vh;
 		font-family: var(--font-body);
 		font-size: var(--font-size-base);
+		font-size-adjust: from-font;
 		line-height: var(--leading-normal);
 		color: var(--color-text);
 		background: var(--color-bg);

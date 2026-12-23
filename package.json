@@ -17,7 +17,8 @@
     "lint:styles": "node scripts/lint-styles.mjs",
     "verify": "node scripts/lint-styles.mjs && astro check",
     "db:migrate:excerpt": "node scripts/migrate-excerpt.mjs",
-    "db:seed": "node scripts/seed.mjs"
+    "db:seed": "node scripts/seed.mjs",
+    "media:optimize": "node scripts/optimize-seed-media.mjs"
   },
   "dependencies": {
     "@astrojs/node": "^11.1.5",

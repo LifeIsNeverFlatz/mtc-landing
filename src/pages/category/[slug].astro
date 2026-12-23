@@ -14,7 +14,9 @@ import {
 	getLocalizedCollection,
 	getLocalizedTaxonomyTerms,
 } from "@/utils/localized-content";
+import { resolvePublicOrigin } from "@/utils/public-origin";
 import { resolveBlogSiteIdentity } from "@/utils/site-identity";
+import { buildBreadcrumbJsonLd } from "@/utils/structured-data";
 
 const locale = normalizeLocale(Astro.currentLocale);
 const ui = getUiCopy(locale);
@@ -63,12 +65,23 @@ const filteredPosts = posts.map((post) => ({
 	post,
 	tags: tagsByEntry.get(post.data.id) ?? [],
 }));
+
+const publicOrigin = resolvePublicOrigin(Astro.url, siteSettingsResult.data?.url);
+const canonicalPath = localizePath(`/category/${term.slug}`, locale);
+const breadcrumbJsonLd = buildBreadcrumbJsonLd(publicOrigin, [
+	{ name: ui.nav.home, path: localizePath("/", locale) },
+	{ name: ui.posts.kicker, path: localizePath("/posts", locale) },
+	{ name: term.label, path: canonicalPath },
+]);
 ---
 
 <Base
 	title={ui.posts.categoryPageTitle(term.label)}
 	description={term.description ||
 		ui.posts.categoryDescriptionFallback(term.label, siteTitle)}
+	canonical={`${publicOrigin}${canonicalPath}`}
+	robots={cursor ? "noindex, follow" : undefined}
+	jsonLd={[breadcrumbJsonLd]}
 >
 	<header class="band pt-[calc(var(--header-height,5rem)+clamp(2rem,1.5rem+2.5vw,3.25rem))] pb-[clamp(2.5rem,1.75rem+2.5vw,3.5rem)]">
 		<div class="mx-auto w-frame flex flex-wrap items-end [align-items:last_baseline] justify-between gap-x-10 gap-y-5">

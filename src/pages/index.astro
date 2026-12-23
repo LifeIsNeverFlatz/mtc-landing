@@ -18,9 +18,11 @@ import {
 	getLocalizedCollection,
 	getLocalizedTaxonomyTerms,
 } from "@/utils/localized-content";
+import { resolvePublicOrigin } from "@/utils/public-origin";
 import { resolveSiteConfig } from "@/utils/site-config";
 import { resolveOgImageUrl } from "@/utils/og-image";
 import { resolveBlogSiteIdentity } from "@/utils/site-identity";
+import { buildFaqPageJsonLd } from "@/utils/structured-data";
 
 const locale = normalizeLocale(Astro.currentLocale);
 
@@ -124,22 +126,30 @@ const { siteTitle, siteTagline } = resolveBlogSiteIdentity(
 	siteSettingsResult.data,
 );
 
+const publicOrigin = resolvePublicOrigin(Astro.url, siteSettingsResult.data?.url);
 const sections = homePage?.data.sections ?? [];
 const heroSection = sections.find((s) => s._type === "hero_banner");
 const heroImg =
 	heroSection && "hero_image" in heroSection ? heroSection.hero_image : null;
 
-const defaultOgImage = resolveOgImageUrl(heroImg, Astro.url.origin);
+const defaultOgImage = resolveOgImageUrl(heroImg, publicOrigin);
 const seo = homePage
 	? getSeoMeta(homePage, {
 			siteTitle,
-			siteUrl: Astro.url.origin,
+			siteUrl: publicOrigin,
 			path: localizePath("/", locale),
 			defaultTitle: homePage.data.title,
 			defaultDescription: homePage.data.subtitle || siteTagline,
 			defaultOgImage,
 		})
 	: null;
+
+const featuredFaqs = faqsResult.entries.filter((f) => f.data.is_featured !== false);
+const faqJsonLd = buildFaqPageJsonLd(
+	(featuredFaqs.length > 0 ? featuredFaqs : faqsResult.entries)
+		.slice(0, 5)
+		.map((f) => ({ question: f.data.question, answer: f.data.answer })),
+);
 
 const rawPageTitle = seo?.ogTitle || homePage?.data.title || siteTitle;
 const escapedSiteTitle = siteTitle.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -162,6 +172,7 @@ const baseTitle =
 	content={homePage
 		? { collection: "pages", id: homePage.data.id, slug: "home" }
 		: undefined}
+	jsonLd={[faqJsonLd]}
 >
 	<HomeLandingModule
 		sections={sections}

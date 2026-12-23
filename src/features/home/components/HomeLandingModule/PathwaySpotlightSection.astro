@@ -25,7 +25,7 @@ const mediaCaption = block.image?.caption || block.image?.alt || null;
 const headingParts = splitHeadingAccent(block.heading);
 ---
 
-<Band id="pathway" surface="mist" labelledBy="pathway-heading">
+<Band id="pathway" surface="mist" labelledBy="pathway-heading" deferRender>
 	<div class="grid grid-cols-1 items-center gap-[clamp(2rem,4vw,4rem)] min-[60rem]:grid-cols-[minmax(0,1.12fr)_minmax(0,0.88fr)]">
 		<div class="grid gap-6">
 			<div class="grid gap-3" data-reveal>

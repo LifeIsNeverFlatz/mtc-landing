@@ -7,16 +7,19 @@ import {
 } from "emdash";
 import Base from "@/layouts/Base.astro";
 import AboutModule from "@/features/about/components/AboutModule/index.astro";
-import { localizePath, normalizeLocale } from "@/i18n/index";
+import { getUiCopy, localizePath, normalizeLocale } from "@/i18n/index";
 import {
 	getLocalizedCollection,
 	getLocalizedTaxonomyTerms,
 } from "@/utils/localized-content";
+import { resolvePublicOrigin } from "@/utils/public-origin";
 import { resolveSiteConfig } from "@/utils/site-config";
 import { resolveOgImageUrl } from "@/utils/og-image";
 import { resolveBlogSiteIdentity } from "@/utils/site-identity";
+import { buildBreadcrumbJsonLd } from "@/utils/structured-data";
 
 const locale = normalizeLocale(Astro.currentLocale);
+const ui = getUiCopy(locale);
 
 const [
 	aboutPageResult,
@@ -83,17 +86,24 @@ const headerImg =
 		? headerSection.background_image
 		: null;
 
-const defaultOgImage = resolveOgImageUrl(headerImg ?? homeHeroImage, Astro.url.origin);
+const publicOrigin = resolvePublicOrigin(Astro.url, siteSettingsResult.data?.url);
+const defaultOgImage = resolveOgImageUrl(headerImg ?? homeHeroImage, publicOrigin);
+const canonicalPath = localizePath("/about-us", locale);
 const seo = aboutPage
 	? getSeoMeta(aboutPage, {
 			siteTitle,
-			siteUrl: Astro.url.origin,
-			path: localizePath("/about-us", locale),
+			siteUrl: publicOrigin,
+			path: canonicalPath,
 			defaultTitle: aboutPage.data.title || "About Us",
 			defaultDescription: aboutPage.data.subtitle || siteTagline,
 			defaultOgImage,
 		})
 	: null;
+
+const breadcrumbJsonLd = buildBreadcrumbJsonLd(publicOrigin, [
+	{ name: ui.nav.home, path: localizePath("/", locale) },
+	{ name: aboutPage?.data.title || "About Us", path: canonicalPath },
+]);
 ---
 
 <Base
@@ -103,11 +113,12 @@ const seo = aboutPage
 		aboutPage?.data.subtitle ??
 		"Profil LPK Mitra Training Center Internasional Bali, visi & misi, keunggulan pelatihan, serta kemitraan global."}
 	image={seo?.ogImage ?? defaultOgImage ?? null}
-	canonical={seo?.canonical ?? null}
+	canonical={seo?.canonical ?? `${publicOrigin}${canonicalPath}`}
 	robots={seo?.robots ?? null}
 	content={aboutPage
 		? { collection: "pages", id: aboutPage.data.id, slug: "about-us" }
 		: undefined}
+	jsonLd={[breadcrumbJsonLd]}
 >
 	<AboutModule
 		sections={aboutPage?.data.sections ?? []}

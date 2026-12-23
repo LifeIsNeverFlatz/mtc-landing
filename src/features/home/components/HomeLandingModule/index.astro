@@ -216,7 +216,7 @@ function getVisibleFaqs(
 					block.limit,
 				);
 				return (
-					<Band id="program" surface="white" labelledBy="programs-heading">
+					<Band id="program" surface="white" labelledBy="programs-heading" deferRender>
 						<SectionHeader
 							kicker={block.eyebrow}
 							title={block.heading}
@@ -285,6 +285,7 @@ function getVisibleFaqs(
 						id="testimoni"
 						surface="grey"
 						labelledBy="testimonials-heading"
+						deferRender
 					>
 						<SectionHeader
 							kicker={block.eyebrow}

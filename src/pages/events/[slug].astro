@@ -8,16 +8,23 @@ import {
 } from "emdash";
 import Base from "@/layouts/Base.astro";
 import EventDetailModule from "@/features/events/components/EventDetailModule/index.astro";
-import { localizePath, normalizeLocale } from "@/i18n/index";
+import { getUiCopy, localizePath, normalizeLocale } from "@/i18n/index";
 import {
 	buildEntryTaxonomyLabelMap,
 	getLocalizedCollection,
 	getLocalizedTaxonomyTerms,
 } from "@/utils/localized-content";
+import { resolveOgImageUrl } from "@/utils/og-image";
+import { resolvePublicOrigin } from "@/utils/public-origin";
 import { resolveSiteConfig } from "@/utils/site-config";
 import { resolveBlogSiteIdentity } from "@/utils/site-identity";
+import {
+	buildBreadcrumbJsonLd,
+	buildEventJsonLd,
+} from "@/utils/structured-data";
 
 const locale = normalizeLocale(Astro.currentLocale);
+const ui = getUiCopy(locale);
 const slug = decodeSlug(Astro.params.slug);
 if (!slug) {
 	return Astro.rewrite(locale === "en" ? "/en/404" : "/404");
@@ -93,21 +100,51 @@ const { siteTitle, siteTagline } = resolveBlogSiteIdentity(
 	siteSettingsResult.data,
 );
 
+const publicOrigin = resolvePublicOrigin(Astro.url, siteSettingsResult.data?.url);
+const canonicalPath = localizePath(`/events/${event.id}`, locale);
+const defaultOgImage = resolveOgImageUrl(
+	event.data.image ?? fallbackBannerImage,
+	publicOrigin,
+);
+
 const seo = getSeoMeta(event, {
 	siteTitle,
-	siteUrl: Astro.url.origin,
-	path: localizePath(`/events/${event.id}`, locale),
+	siteUrl: publicOrigin,
+	path: canonicalPath,
 	defaultTitle: event.data.title,
 	defaultDescription: event.data.summary || siteTagline,
+	defaultOgImage,
 });
+
+const eventCanonical = seo.canonical || `${publicOrigin}${canonicalPath}`;
+const eventJsonLd = buildEventJsonLd({
+	origin: publicOrigin,
+	url: eventCanonical,
+	locale,
+	name: event.data.title,
+	description: seo.description || event.data.summary || siteTagline,
+	startDate: event.data.event_date,
+	locationName: event.data.location,
+	fallbackAddress: siteConfig.address,
+	image: seo.ogImage || defaultOgImage,
+	institutionName: siteConfig.institutionName,
+});
+const breadcrumbJsonLd = buildBreadcrumbJsonLd(publicOrigin, [
+	{ name: ui.nav.home, path: localizePath("/", locale) },
+	{ name: ui.events.navLabel, path: localizePath("/events", locale) },
+	{ name: event.data.title, path: canonicalPath },
+]);
 ---
 
 <Base
 	title={seo.title || event.data.title}
+	pageTitle={seo.ogTitle || event.data.title}
 	description={seo.description || event.data.summary || siteTagline}
-	canonical={seo.canonical}
+	image={seo.ogImage ?? defaultOgImage ?? null}
+	canonical={eventCanonical}
 	robots={seo.robots}
 	content={{ collection: "events", id: event.data.id, slug: event.id }}
+	jsonLd={[eventJsonLd, breadcrumbJsonLd]}
 >
 	<EventDetailModule
 		event={event}

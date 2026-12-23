@@ -83,8 +83,8 @@ const eventImage = hasCmsImage(event.data.image) ? event.data.image : null;
 				{eventImage ? (
 					<Image
 						image={eventImage}
-						sizes="100vw"
-						priority
+						quality={80}
+						sizes="(min-width: 60rem) 720px, 92vw"
 					/>
 				) : (
 					<img
@@ -92,7 +92,7 @@ const eventImage = hasCmsImage(event.data.image) ? event.data.image : null;
 						alt=""
 						width={DEFAULT_IMAGE_PLACEHOLDER_WIDTH}
 						height={DEFAULT_IMAGE_PLACEHOLDER_HEIGHT}
-						fetchpriority="high"
+						loading="lazy"
 						decoding="async"
 					/>
 				)}

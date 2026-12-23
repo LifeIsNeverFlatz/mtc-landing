@@ -9,13 +9,19 @@ import {
 import type { Program } from "@emdash-env";
 import Base from "@/layouts/Base.astro";
 import ProgramDetailModule from "@/features/programs/components/ProgramDetailModule/index.astro";
-import { normalizeLocale } from "@/i18n/index";
+import { getUiCopy, localizePath, normalizeLocale } from "@/i18n/index";
 import { getLocalizedCollection } from "@/utils/localized-content";
+import { resolvePublicOrigin } from "@/utils/public-origin";
 import { resolveSiteConfig } from "@/utils/site-config";
 import { resolveOgImageUrl } from "@/utils/og-image";
 import { resolveBlogSiteIdentity } from "@/utils/site-identity";
+import {
+	buildBreadcrumbJsonLd,
+	buildCourseJsonLd,
+} from "@/utils/structured-data";
 
 const locale = normalizeLocale(Astro.currentLocale);
+const ui = getUiCopy(locale);
 const slug = decodeSlug(Astro.params.slug);
 if (!slug) {
 	return Astro.rewrite(locale === "en" ? "/en/404" : "/404");
@@ -95,15 +101,36 @@ const otherPrograms = allProgramsResult.entries
 const siteConfig = resolveSiteConfig(siteConfigResult.entry?.data);
 const { siteTitle } = resolveBlogSiteIdentity(siteSettingsResult.data);
 
-const featuredImageUrl = resolveOgImageUrl(program.data.featured_image, Astro.url.origin);
+const publicOrigin = resolvePublicOrigin(Astro.url, siteSettingsResult.data?.url);
+const canonicalPath = localizePath(`/programs/${slug}`, locale);
+const featuredImageUrl = resolveOgImageUrl(program.data.featured_image, publicOrigin);
 const seo = getSeoMeta(program, {
 	siteTitle,
-	siteUrl: Astro.url.origin,
-	path: `/programs/${slug}`,
-	defaultTitle: `${program.data.title} — Program Pelatihan Vokasi`,
+	siteUrl: publicOrigin,
+	path: canonicalPath,
+	defaultTitle: `${program.data.title} — ${ui.nav.programs}`,
 	defaultDescription: program.data.short_description,
 	defaultOgImage: featuredImageUrl,
 });
+
+const programCanonical = seo.canonical || `${publicOrigin}${canonicalPath}`;
+const courseJsonLd = buildCourseJsonLd({
+	origin: publicOrigin,
+	url: programCanonical,
+	locale,
+	name: program.data.title,
+	description: seo.description || program.data.short_description,
+	image: seo.ogImage || featuredImageUrl,
+	duration: program.data.duration,
+	learningMode: program.data.learning_mode,
+	certification: program.data.certification,
+	institutionName: siteConfig.institutionName,
+});
+const breadcrumbJsonLd = buildBreadcrumbJsonLd(publicOrigin, [
+	{ name: ui.nav.home, path: localizePath("/", locale) },
+	{ name: ui.nav.programs, path: localizePath("/programs", locale) },
+	{ name: program.data.title, path: canonicalPath },
+]);
 ---
 
 <Base
@@ -111,9 +138,10 @@ const seo = getSeoMeta(program, {
 	pageTitle={seo.ogTitle}
 	description={seo.description}
 	image={seo.ogImage}
-	canonical={seo.canonical}
+	canonical={programCanonical}
 	robots={seo.robots}
 	content={{ collection: "programs", id: program.data.id, slug }}
+	jsonLd={[courseJsonLd, breadcrumbJsonLd]}
 >
 	<ProgramDetailModule
 		program={program}

@@ -59,7 +59,7 @@ const formatIndex = (n: number) => String(n + 1).padStart(2, "0");
 							<div
 								class:list={[
 									"group/card absolute inset-0 origin-bottom overflow-hidden rounded-xl border border-solid border-ring bg-surface-mist shadow-lg",
-									"will-change-[transform,opacity] motion-safe:[transition:transform_520ms_cubic-bezier(0.22,1,0.36,1),_opacity_420ms_cubic-bezier(0.22,1,0.36,1),_filter_420ms_ease]",
+									"motion-safe:[transition:transform_520ms_cubic-bezier(0.22,1,0.36,1),_opacity_420ms_cubic-bezier(0.22,1,0.36,1),_filter_420ms_ease]",
 									"data-[deck-offset=0]:z-[30] data-[deck-offset=0]:opacity-[1] data-[deck-offset=0]:brightness-[1] data-[deck-offset=0]:[transform:translate3d(0,0,0)_scale(1)_rotate(0deg)]",
 									"data-[deck-offset=1]:z-[20] data-[deck-offset=1]:opacity-[0.86] data-[deck-offset=1]:brightness-[0.92] data-[deck-offset=1]:[transform:translate3d(1.25rem,0.625rem,-2.5rem)_scale(0.94)_rotate(5deg)]",
 									"data-[deck-offset=2]:z-[15] data-[deck-offset=2]:opacity-[0.68] data-[deck-offset=2]:brightness-[0.84] data-[deck-offset=2]:[transform:translate3d(-1.125rem,1rem,-5rem)_scale(0.89)_rotate(-6deg)]",
@@ -325,165 +325,256 @@ const formatIndex = (n: number) => String(n + 1).padStart(2, "0");
 }
 
 <script>
-	function initTestimonials() {
-	const decks = document.querySelectorAll<HTMLElement>(
-		"[data-stacked-testimonials]",
-	);
+	let testimonialsCleanup: Array<() => void> = [];
 
-	decks.forEach((root) => {
-		if (root.dataset.deckBound === "1") return;
-		root.dataset.deckBound = "1";
-		const cards = Array.from(root.querySelectorAll<HTMLElement>("[data-at-card]"));
-		const stories = Array.from(
-			root.querySelectorAll<HTMLElement>("[data-at-story]"),
-		);
-		const dots = Array.from(
-			root.querySelectorAll<HTMLButtonElement>("[data-at-dot]"),
-		);
-		const deckEl = root.querySelector<HTMLElement>("[data-at-deck]");
-		const prevBtn = root.querySelector<HTMLButtonElement>("[data-at-prev]");
-		const nextBtn = root.querySelector<HTMLButtonElement>("[data-at-next]");
-		const currentEl = root.querySelector<HTMLElement>("[data-at-current]");
-
-		const total = stories.length;
-		if (total <= 1) return;
-
-		let activeIndex = 0;
-		let autoTimer: number | undefined;
-		let isHovered = false;
-		let isFocusedInside = false;
-		const AUTO_INTERVAL_MS = 3000;
-		const motionMql = window.matchMedia?.("(prefers-reduced-motion: reduce)");
-
-		function stopAuto() {
-			if (autoTimer !== undefined) {
-				window.clearInterval(autoTimer);
-				autoTimer = undefined;
-			}
-		}
-
-		function startAuto() {
-			stopAuto();
-			if (motionMql?.matches || document.hidden || isHovered || isFocusedInside) {
-				return;
-			}
-			autoTimer = window.setInterval(() => {
-				setActive(activeIndex + 1);
-			}, AUTO_INTERVAL_MS);
-		}
-
-		function setActive(nextIdx: number, focusDot = false, resetAuto = false) {
-			const normalized = ((nextIdx % total) + total) % total;
-			activeIndex = normalized;
-
-			cards.forEach((card, i) => {
-				const offset = (i - normalized + total) % total;
-				const active = offset === 0;
-				card.dataset.deckOffset = String(Math.min(offset, 4));
-				card.setAttribute("aria-hidden", active ? "false" : "true");
-			});
-
-			stories.forEach((story, i) => {
-				const active = i === normalized;
-				story.setAttribute("aria-hidden", active ? "false" : "true");
-			});
-
-			dots.forEach((dot, i) => {
-				const active = i === normalized;
-				dot.setAttribute("aria-selected", active ? "true" : "false");
-				dot.tabIndex = active ? 0 : -1;
-				if (active && focusDot) {
-					dot.focus();
-				}
-			});
-
-			if (currentEl) {
-				currentEl.textContent = String(normalized + 1).padStart(2, "0");
-			}
-
-			if (resetAuto) {
-				startAuto();
-			}
-		}
-
-		prevBtn?.addEventListener("click", () => setActive(activeIndex - 1, false, true));
-		nextBtn?.addEventListener("click", () => setActive(activeIndex + 1, false, true));
-
-		deckEl?.addEventListener("click", () => {
-			setActive(activeIndex + 1, false, true);
-		});
-
-		dots.forEach((dot, index) => {
-			dot.addEventListener("click", () => setActive(index, false, true));
-			dot.addEventListener("keydown", (e) => {
-				if (e.key === "ArrowRight") {
-					e.preventDefault();
-					setActive(index + 1, true, true);
-				} else if (e.key === "ArrowLeft") {
-					e.preventDefault();
-					setActive(index - 1, true, true);
-				} else if (e.key === "Home") {
-					e.preventDefault();
-					setActive(0, true, true);
-				} else if (e.key === "End") {
-					e.preventDefault();
-					setActive(total - 1, true, true);
-				}
-			});
-		});
-
-		root.addEventListener("keydown", (e) => {
-			const target = e.target as HTMLElement | null;
-			if (target?.matches("[data-at-dot]")) return;
-			if (e.key === "ArrowRight") {
-				setActive(activeIndex + 1, false, true);
-			} else if (e.key === "ArrowLeft") {
-				setActive(activeIndex - 1, false, true);
-			}
-		});
-
-		root.addEventListener("mouseenter", () => {
-			isHovered = true;
-			stopAuto();
-		});
-
-		root.addEventListener("mouseleave", () => {
-			isHovered = false;
-			startAuto();
-		});
-
-		root.addEventListener("focusin", () => {
-			isFocusedInside = true;
-			stopAuto();
-		});
-
-		root.addEventListener("focusout", (e) => {
-			const nextTarget = e.relatedTarget as Node | null;
-			if (!nextTarget || !root.contains(nextTarget)) {
-				isFocusedInside = false;
-				startAuto();
-			}
-		});
-
-		document.addEventListener("visibilitychange", () => {
-			if (document.hidden) {
-				stopAuto();
-			} else {
-				startAuto();
-			}
-		});
-
-		motionMql?.addEventListener?.("change", () => {
-			if (motionMql.matches) {
-				stopAuto();
-			} else {
-				startAuto();
-			}
-		});
-
-		startAuto();
-	});
+	function teardownTestimonials() {
+		for (const fn of testimonialsCleanup) fn();
+		testimonialsCleanup = [];
 	}
 
-	document.addEventListener("astro:page-load", initTestimonials);
+	function initTestimonials() {
+		teardownTestimonials();
+		const decks = document.querySelectorAll<HTMLElement>(
+			"[data-stacked-testimonials]",
+		);
+
+		decks.forEach((root) => {
+			const cards = Array.from(
+				root.querySelectorAll<HTMLElement>("[data-at-card]"),
+			);
+			const stories = Array.from(
+				root.querySelectorAll<HTMLElement>("[data-at-story]"),
+			);
+			const dots = Array.from(
+				root.querySelectorAll<HTMLButtonElement>("[data-at-dot]"),
+			);
+			const deckEl = root.querySelector<HTMLElement>("[data-at-deck]");
+			const prevBtn = root.querySelector<HTMLButtonElement>("[data-at-prev]");
+			const nextBtn = root.querySelector<HTMLButtonElement>("[data-at-next]");
+			const currentEl = root.querySelector<HTMLElement>("[data-at-current]");
+
+			const total = stories.length;
+			if (total <= 1) return;
+
+			const ac = new AbortController();
+			const { signal } = ac;
+
+			let activeIndex = 0;
+			let autoTimer: number | undefined;
+			let isHovered = false;
+			let isFocusedInside = false;
+			let isInViewport = false;
+			const AUTO_INTERVAL_MS = 3000;
+			const motionMql = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+
+			function stopAuto() {
+				if (autoTimer !== undefined) {
+					window.clearInterval(autoTimer);
+					autoTimer = undefined;
+				}
+			}
+
+			function startAuto() {
+				stopAuto();
+				if (
+					!isInViewport ||
+					motionMql?.matches ||
+					document.hidden ||
+					isHovered ||
+					isFocusedInside
+				) {
+					return;
+				}
+				autoTimer = window.setInterval(() => {
+					setActive(activeIndex + 1);
+				}, AUTO_INTERVAL_MS);
+			}
+
+			function setActive(nextIdx: number, focusDot = false, resetAuto = false) {
+				const normalized = ((nextIdx % total) + total) % total;
+				activeIndex = normalized;
+
+				cards.forEach((card, i) => {
+					const offset = (i - normalized + total) % total;
+					const active = offset === 0;
+					card.dataset.deckOffset = String(Math.min(offset, 4));
+					card.setAttribute("aria-hidden", active ? "false" : "true");
+				});
+
+				stories.forEach((story, i) => {
+					const active = i === normalized;
+					story.setAttribute("aria-hidden", active ? "false" : "true");
+				});
+
+				dots.forEach((dot, i) => {
+					const active = i === normalized;
+					dot.setAttribute("aria-selected", active ? "true" : "false");
+					dot.tabIndex = active ? 0 : -1;
+					if (active && focusDot) {
+						dot.focus();
+					}
+				});
+
+				if (currentEl) {
+					currentEl.textContent = String(normalized + 1).padStart(2, "0");
+				}
+
+				if (resetAuto) {
+					startAuto();
+				}
+			}
+
+			prevBtn?.addEventListener(
+				"click",
+				() => setActive(activeIndex - 1, false, true),
+				{ signal },
+			);
+			nextBtn?.addEventListener(
+				"click",
+				() => setActive(activeIndex + 1, false, true),
+				{ signal },
+			);
+
+			deckEl?.addEventListener(
+				"click",
+				() => setActive(activeIndex + 1, false, true),
+				{ signal },
+			);
+
+			dots.forEach((dot, index) => {
+				dot.addEventListener("click", () => setActive(index, false, true), {
+					signal,
+				});
+				dot.addEventListener(
+					"keydown",
+					(e) => {
+						if (e.key === "ArrowRight") {
+							e.preventDefault();
+							setActive(index + 1, true, true);
+						} else if (e.key === "ArrowLeft") {
+							e.preventDefault();
+							setActive(index - 1, true, true);
+						} else if (e.key === "Home") {
+							e.preventDefault();
+							setActive(0, true, true);
+						} else if (e.key === "End") {
+							e.preventDefault();
+							setActive(total - 1, true, true);
+						}
+					},
+					{ signal },
+				);
+			});
+
+			root.addEventListener(
+				"keydown",
+				(e) => {
+					const target = e.target as HTMLElement | null;
+					if (target?.matches("[data-at-dot]")) return;
+					if (e.key === "ArrowRight") {
+						setActive(activeIndex + 1, false, true);
+					} else if (e.key === "ArrowLeft") {
+						setActive(activeIndex - 1, false, true);
+					}
+				},
+				{ signal },
+			);
+
+			root.addEventListener(
+				"mouseenter",
+				() => {
+					isHovered = true;
+					stopAuto();
+				},
+				{ signal },
+			);
+
+			root.addEventListener(
+				"mouseleave",
+				() => {
+					isHovered = false;
+					startAuto();
+				},
+				{ signal },
+			);
+
+			root.addEventListener(
+				"focusin",
+				() => {
+					isFocusedInside = true;
+					stopAuto();
+				},
+				{ signal },
+			);
+
+			root.addEventListener(
+				"focusout",
+				(e) => {
+					const nextTarget = e.relatedTarget as Node | null;
+					if (!nextTarget || !root.contains(nextTarget)) {
+						isFocusedInside = false;
+						startAuto();
+					}
+				},
+				{ signal },
+			);
+
+			document.addEventListener(
+				"visibilitychange",
+				() => {
+					if (document.hidden) {
+						stopAuto();
+					} else {
+						startAuto();
+					}
+				},
+				{ signal },
+			);
+
+			motionMql?.addEventListener?.(
+				"change",
+				() => {
+					if (motionMql.matches) {
+						stopAuto();
+					} else {
+						startAuto();
+					}
+				},
+				{ signal },
+			);
+
+			let io: IntersectionObserver | null = null;
+			if ("IntersectionObserver" in window) {
+				io = new IntersectionObserver(
+					(entries) => {
+						const entry = entries[0];
+						isInViewport = Boolean(entry?.isIntersecting);
+						if (isInViewport) {
+							startAuto();
+						} else {
+							stopAuto();
+						}
+					},
+					{ threshold: 0.15 },
+				);
+				io.observe(root);
+			} else {
+				isInViewport = true;
+				startAuto();
+			}
+
+			testimonialsCleanup.push(() => {
+				stopAuto();
+				io?.disconnect();
+				ac.abort();
+			});
+		});
+	}
+
+	if (!(window as unknown as Record<string, boolean>).__mtcTestimonialsBound) {
+		(window as unknown as Record<string, boolean>).__mtcTestimonialsBound = true;
+		document.addEventListener("astro:before-swap", teardownTestimonials);
+		document.addEventListener("astro:page-load", initTestimonials);
+	}
+	initTestimonials();
 </script>

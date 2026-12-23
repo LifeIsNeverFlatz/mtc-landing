@@ -117,7 +117,7 @@ const marqueePartners = partners.filter((p) =>
 
 const marqueeRepeatCount =
 	marqueePartners.length > 0
-		? Math.max(3, Math.ceil(16 / marqueePartners.length))
+		? Math.max(1, Math.ceil(10 / marqueePartners.length))
 		: 0;
 
 const marqueeTrackItems = Array.from(
@@ -347,7 +347,10 @@ const sectionSurfaceClass =
 		<section
 			id="kemitraan"
 			aria-labelledby="partners-heading"
-			class:list={["relative py-section text-ink", sectionSurfaceClass, "overflow-x-clip"]}
+			class:list={[
+				"relative py-section text-ink overflow-x-clip [content-visibility:auto] [contain-intrinsic-block-size:auto_34rem]",
+				sectionSurfaceClass,
+			]}
 		>
 			<div class="mx-auto w-frame">
 				<div class="grid grid-cols-1 items-start gap-[clamp(2rem,4vw,4rem)] min-[60rem]:grid-cols-[minmax(0,0.9fr)_minmax(0,1.35fr)]">
@@ -502,7 +505,7 @@ const sectionSurfaceClass =
 						style={`--marquee-duration: ${marqueeDurationSeconds}s;`}
 					>
 						<div class="group/strip relative w-full max-w-full py-2 motion-safe:overflow-hidden motion-safe:[mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)]">
-							<div class="flex motion-safe:w-max motion-safe:will-change-transform motion-safe:animate-marquee group-hover/strip:[animation-play-state:paused] group-focus-within/strip:[animation-play-state:paused]">
+							<div class="flex motion-safe:w-max motion-safe:animate-marquee group-hover/strip:[animation-play-state:paused] group-focus-within/strip:[animation-play-state:paused]">
 								<ul class="m-0 flex list-none items-stretch gap-4 p-0 motion-safe:pe-4 motion-reduce:flex-wrap">
 									{marqueeTrackItems.map(({ partner, cycleIdx }) => (
 										<li

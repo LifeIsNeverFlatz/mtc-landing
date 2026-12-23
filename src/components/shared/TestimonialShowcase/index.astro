@@ -100,7 +100,7 @@ const formatIndex = (n: number) => String(n + 1).padStart(2, "0");
 								</div>
 								{badgeText && (
 									<span class:list={[
-										"font-mono uppercase tabular-nums opacity-0 translate-y-1.5 group-aria-[hidden=false]/card:opacity-100 group-aria-[hidden=false]/card:translate-y-0",
+										"font-body uppercase opacity-0 translate-y-1.5 group-aria-[hidden=false]/card:opacity-100 group-aria-[hidden=false]/card:translate-y-0",
 										"motion-safe:[transition:opacity_320ms_cubic-bezier(0.22,1,0.36,1),_transform_320ms_cubic-bezier(0.22,1,0.36,1)] absolute bottom-4 start-4 z-[2]",
 										"rounded-full border border-solid border-[color:color-mix(in_srgb,var(--color-accent-gold)_40%,transparent)] bg-[rgb(var(--overlay-navy-rgb)/0.78)] px-[0.75rem] py-[0.35rem] text-[0.68rem] tracking-[var(--tracking-wider)]",
 										"text-on-charcoal backdrop-blur-[8px]",
@@ -114,7 +114,7 @@ const formatIndex = (n: number) => String(n + 1).padStart(2, "0");
 				</div>
 				{isInteractive && (
 					<p
-						class="font-mono uppercase tracking-wider tabular-nums m-0 text-center text-[0.68rem] text-muted"
+						class="font-body uppercase tracking-wider m-0 text-center text-[0.68rem] text-muted"
 						aria-hidden="true"
 					>
 						{ui.testimonials.deckHint}
@@ -145,11 +145,11 @@ const formatIndex = (n: number) => String(n + 1).padStart(2, "0");
 								</svg>
 							))}
 						</div>
-						<span class="font-mono text-xs uppercase tracking-wider tabular-nums text-muted">5.0 • {ui.testimonials.verifiedAlumni}</span>
+						<span class="font-body text-xs uppercase tracking-wider text-muted">5.0 • {ui.testimonials.verifiedAlumni}</span>
 					</div>
 
 					<p
-						class="font-mono text-xs uppercase tracking-wider text-muted tabular-nums m-0 inline-flex items-baseline gap-[0.3rem]"
+						class="font-body text-xs uppercase tracking-wider text-muted m-0 inline-flex items-baseline gap-[0.3rem]"
 						aria-live="polite"
 						aria-atomic="true"
 					>
@@ -210,7 +210,7 @@ const formatIndex = (n: number) => String(n + 1).padStart(2, "0");
 											</Badge>
 										)}
 										{testimonial.data.placement_duration && (
-											<Badge variant="mono">
+											<Badge variant="label">
 												{testimonial.data.placement_duration}
 											</Badge>
 										)}

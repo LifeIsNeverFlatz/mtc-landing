@@ -1,6 +1,6 @@
 ---
 interface Props {
-	variant?: "neutral" | "mist" | "mono";
+	variant?: "neutral" | "mist" | "label";
 	class?: string;
 }
 
@@ -8,7 +8,7 @@ const { variant = "neutral", class: className } = Astro.props;
 const variants = {
 	neutral: "bg-surface-grey text-xs text-ink-secondary",
 	mist: "bg-surface-mist text-xs text-ink",
-	mono: "bg-surface-mist font-mono text-[0.7rem] uppercase tracking-[0.06em] text-ink",
+	label: "bg-surface-mist font-body text-[0.7rem] uppercase tracking-[0.06em] text-ink",
 };
 ---
 

@@ -79,7 +79,6 @@ export default {
 			fontFamily: {
 				heading: ["var(--font-heading)", "Georgia", "serif"],
 				body: ["var(--font-body)", "system-ui", "sans-serif"],
-				mono: ["var(--font-mono)", "ui-monospace", "monospace"],
 			},
 			borderRadius: {
 				sharp: "var(--radius-sharp)",

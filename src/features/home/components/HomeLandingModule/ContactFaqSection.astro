@@ -60,7 +60,7 @@ const faqHeadingParts = splitHeadingAccent(ui.home.faqHeading);
 							href={fallbackWaHref}
 							target={isExternalHref(fallbackWaHref) ? "_blank" : undefined}
 							rel={isExternalHref(fallbackWaHref) ? "noopener noreferrer" : undefined}
-							class="font-mono text-xs uppercase tracking-wider tabular-nums text-ink-secondary no-underline hover:text-brand hover:underline"
+							class="font-body text-xs uppercase tracking-wider text-ink-secondary no-underline hover:text-brand hover:underline"
 						>
 							WA: {siteConfig.phoneDisplay}
 						</a>
@@ -68,7 +68,7 @@ const faqHeadingParts = splitHeadingAccent(ui.home.faqHeading);
 					{siteConfig.email && (
 						<a
 							href={`mailto:${siteConfig.email}`}
-							class="font-mono text-xs uppercase tracking-wider tabular-nums text-ink-secondary no-underline hover:text-brand hover:underline"
+							class="font-body text-xs uppercase tracking-wider text-ink-secondary no-underline hover:text-brand hover:underline"
 						>
 							{siteConfig.email}
 						</a>

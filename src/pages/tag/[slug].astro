@@ -83,12 +83,12 @@ const filteredPosts = posts.map((post) => ({
 					tone="light"
 					class="mb-4"
 				/>
-				<p class="font-mono text-label font-medium uppercase leading-[var(--leading-snug)] tracking-[var(--tracking-wider)] text-muted">{ui.posts.tagLabel}</p>
+				<p class="font-body text-label font-medium uppercase leading-[var(--leading-snug)] tracking-[var(--tracking-wider)] text-muted">{ui.posts.tagLabel}</p>
 				<h1 class="mt-4 max-w-[22ch] text-display leading-[1.05]">{term.label}</h1>
 				<p class="mt-5 break-words text-lg leading-[var(--leading-normal)] text-ink-secondary max-w-[60ch]">
 					{term.description || ui.posts.tagLeadFallback(term.label)}
 				</p>
-				<p class="mt-3 font-mono text-label tracking-[0.06em] uppercase text-muted tabular-nums">
+				<p class="mt-3 font-body text-label tracking-[0.06em] uppercase text-muted">
 					{ui.posts.articlesShown(filteredPosts.length)}
 				</p>
 			</div>

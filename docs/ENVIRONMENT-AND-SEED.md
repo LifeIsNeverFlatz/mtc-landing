@@ -6,9 +6,9 @@ Salin `.env.example` ke file yang diperlukan. Isi setiap file secara lengkap dan
 
 | APP_ENV | File | STORAGE_DRIVER | Lokasi media |
 | --- | --- | --- | --- |
-| development (default) | `.env.development` | `local` | `./uploads` |
-| staging | `.env.staging` | `s3` | Bucket SILO staging |
-| production | `.env.production` | `s3` | Bucket SILO production |
+| development (default) | `.env.development` | `local` | `./uploads/assets/YYYY/MM/DD/` (fallback baca flat lama di `./uploads/`) |
+| staging | `.env.staging` | `s3` | Bucket SILO staging (`assets/YYYY/MM/DD/`) |
+| production | `.env.production` | `s3` | Bucket SILO production (`assets/YYYY/MM/DD/`) |
 
 Simpan pilihan di `.env` pada root proyek. Contoh untuk server staging.
 
@@ -61,7 +61,7 @@ bun run db:seed
 
 | STORAGE_DRIVER | Tujuan file baru |
 | --- | --- |
-| `local` | File dari `seed/media/` ditulis ke `./uploads/`. |
+| `local` | File dari `seed/media/` ditulis ke `./uploads/assets/YYYY/MM/DD/<key>` (WITA, selaras dengan S3). |
 | `s3` | File dari `seed/media/` diunggah langsung ke SILO melalui adapter yang sama dengan aplikasi. Tidak ada salinan perantara di `./uploads/`. |
 
 - `--validate` memeriksa JSON dan path file media lokal tanpa membuka database atau menghubungi S3. Ini tidak menguji kredensial.

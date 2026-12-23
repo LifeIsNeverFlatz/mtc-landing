@@ -252,7 +252,7 @@ const featuredImageSizes = "(min-width: 1356px) 1260px, 92vw";
 
 					<div class="[--avatar-ring:var(--surface-charcoal-deep)] flex flex-wrap items-center gap-x-5 gap-y-3 pt-2 text-on-charcoal min-[68.75rem]:hidden">
 						<Byline bylines={bylines} layout="inline" max={2} size="md" wrap />
-						<p class="[&>*+*]:before:content-['·'/''] [&>*+*]:before:me-2 flex flex-wrap gap-x-2 font-mono text-xs tabular-nums text-on-charcoal-muted">
+						<p class="[&>*+*]:before:content-['·'/''] [&>*+*]:before:me-2 flex flex-wrap gap-x-2 font-body text-xs text-on-charcoal-muted">
 							{
 								publishedAt && (
 									<time datetime={publishedAt.toISOString()}>
@@ -300,10 +300,10 @@ const featuredImageSizes = "(min-width: 1356px) 1260px, 92vw";
 						{
 							bylines.length > 0 && (
 								<div class="border-0 border-t border-solid border-border-subtle pt-3 first:border-t-0 first:pt-0">
-									<dt class="font-mono text-xs uppercase tracking-wider tabular-nums mb-2 font-semibold text-brand">
+									<dt class="font-body text-xs uppercase tracking-wider mb-2 font-semibold text-brand">
 										{bylines.length === 1 ? "Penulis" : "Tim Penulis"}
 									</dt>
-									<dd class="m-0 text-xs leading-[var(--leading-normal)] tabular-nums text-ink">
+									<dd class="m-0 text-xs leading-[var(--leading-normal)] text-ink">
 										<Byline bylines={bylines} layout="list" />
 									</dd>
 								</div>
@@ -312,10 +312,10 @@ const featuredImageSizes = "(min-width: 1356px) 1260px, 92vw";
 						{
 							publishedAt && (
 								<div class="border-0 border-t border-solid border-border-subtle pt-3 first:border-t-0 first:pt-0">
-									<dt class="font-mono text-xs uppercase tracking-wider tabular-nums mb-2 font-semibold text-brand">
+									<dt class="font-body text-xs uppercase tracking-wider mb-2 font-semibold text-brand">
 										{ui.posts.publishedLabel}
 									</dt>
-									<dd class="m-0 text-xs leading-[var(--leading-normal)] tabular-nums text-ink">
+									<dd class="m-0 text-xs leading-[var(--leading-normal)] text-ink">
 										<time datetime={publishedAt.toISOString()}>
 											{publishDate}
 										</time>
@@ -324,20 +324,20 @@ const featuredImageSizes = "(min-width: 1356px) 1260px, 92vw";
 							)
 						}
 						<div class="border-0 border-t border-solid border-border-subtle pt-3 first:border-t-0 first:pt-0">
-							<dt class="font-mono text-xs uppercase tracking-wider tabular-nums mb-2 font-semibold text-brand">
+							<dt class="font-body text-xs uppercase tracking-wider mb-2 font-semibold text-brand">
 								{ui.posts.readingTimeLabel}
 							</dt>
-							<dd class="m-0 text-xs leading-[var(--leading-normal)] tabular-nums text-ink">
+							<dd class="m-0 text-xs leading-[var(--leading-normal)] text-ink">
 								{formatReadingTime(readingTime, locale)}
 							</dd>
 						</div>
 						{
 							categories.length > 0 && (
 								<div class="border-0 border-t border-solid border-border-subtle pt-3 first:border-t-0 first:pt-0">
-									<dt class="font-mono text-xs uppercase tracking-wider tabular-nums mb-2 font-semibold text-brand">
+									<dt class="font-body text-xs uppercase tracking-wider mb-2 font-semibold text-brand">
 										{ui.posts.categoryLabel}
 									</dt>
-									<dd class="m-0 flex flex-wrap gap-[0.35rem] text-xs leading-[var(--leading-normal)] tabular-nums text-ink">
+									<dd class="m-0 flex flex-wrap gap-[0.35rem] text-xs leading-[var(--leading-normal)] text-ink">
 										{categories.map((cat) => (
 											<a
 												href={localizePath(`/category/${cat.slug}`, locale)}
@@ -353,11 +353,11 @@ const featuredImageSizes = "(min-width: 1356px) 1260px, 92vw";
 						{
 							eventLocation && (
 								<div class="border-0 border-t border-solid border-border-subtle pt-3 first:border-t-0 first:pt-0">
-									<dt class="font-mono text-xs uppercase tracking-wider tabular-nums mb-2 font-semibold text-brand">
+									<dt class="font-body text-xs uppercase tracking-wider mb-2 font-semibold text-brand">
 										{ui.posts.locationLabel}
 									</dt>
 									<dd
-										class="m-0 text-xs leading-[var(--leading-normal)] tabular-nums text-ink"
+										class="m-0 text-xs leading-[var(--leading-normal)] text-ink"
 										{...post.edit.event_location}
 									>
 										{eventLocation}
@@ -368,11 +368,11 @@ const featuredImageSizes = "(min-width: 1356px) 1260px, 92vw";
 						{
 							partnerCountry && (
 								<div class="border-0 border-t border-solid border-border-subtle pt-3 first:border-t-0 first:pt-0">
-									<dt class="font-mono text-xs uppercase tracking-wider tabular-nums mb-2 font-semibold text-brand">
+									<dt class="font-body text-xs uppercase tracking-wider mb-2 font-semibold text-brand">
 										{ui.posts.partnerCountryLabel}
 									</dt>
 									<dd
-										class="m-0 text-xs leading-[var(--leading-normal)] tabular-nums text-ink"
+										class="m-0 text-xs leading-[var(--leading-normal)] text-ink"
 										{...post.edit.partner_country}
 									>
 										{partnerCountry}
@@ -466,7 +466,6 @@ const featuredImageSizes = "(min-width: 1356px) 1260px, 92vw";
 							String.raw`[&_:is(.widget-categories\_\_count,.widget-archives\_\_count,.widget-tags\_\_count)]:font-medium`,
 							String.raw`[&_:is(.widget-categories\_\_count,.widget-archives\_\_count,.widget-tags\_\_count)]:leading-[1.2]`,
 							String.raw`[&_:is(.widget-categories\_\_count,.widget-archives\_\_count,.widget-tags\_\_count)]:text-muted`,
-							String.raw`[&_:is(.widget-categories\_\_count,.widget-archives\_\_count,.widget-tags\_\_count)]:tabular-nums`,
 							String.raw`[&_:is(.widget-categories\_\_empty,.widget-tags\_\_empty)]:text-muted`,
 							String.raw`[&_.widget-tags\_\_cloud]:flex [&_.widget-tags\_\_cloud]:flex-wrap [&_.widget-tags\_\_cloud]:items-center [&_.widget-tags\_\_cloud]:gap-x-2`,
 							String.raw`[&_.widget-tags\_\_cloud]:gap-y-[0.35rem]`,
@@ -493,8 +492,7 @@ const featuredImageSizes = "(min-width: 1356px) 1260px, 92vw";
 							String.raw`[&_.widget-recent-posts\_\_link]:leading-[var(--leading-snug)] [&_.widget-recent-posts\_\_link]:text-ink [&_.widget-recent-posts\_\_link]:underline`,
 							String.raw`[&_.widget-recent-posts\_\_link]:decoration-transparent`,
 							String.raw`[&_.widget-recent-posts\_\_link:hover]:text-brand [&_.widget-recent-posts\_\_link:hover]:decoration-current`,
-							String.raw`[&_.widget-recent-posts\_\_date]:font-mono [&_.widget-recent-posts\_\_date]:text-[0.69rem] [&_.widget-recent-posts\_\_date]:text-muted`,
-							String.raw`[&_.widget-recent-posts\_\_date]:tabular-nums`,
+							String.raw`[&_.widget-recent-posts\_\_date]:font-body [&_.widget-recent-posts\_\_date]:text-[0.69rem] [&_.widget-recent-posts\_\_date]:text-muted`,
 						]}
 						aria-labelledby="widgets-title"
 					>

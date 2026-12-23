@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import sharp from "sharp";
+import { toDatedMediaKey } from "./dated-media-key.mjs";
 import { createStorage } from "./s3-dated-storage.mjs";
 import "./load-env.mjs";
 import { resolveStorageMode } from "./storage-env.mjs";
@@ -42,6 +43,10 @@ async function readStreamToBuffer(stream) {
 }
 
 async function loadSourceBytes(storageKey, storage) {
+	const datedPath = path.join(UPLOADS_DIR, toDatedMediaKey(storageKey));
+	if (fs.existsSync(datedPath) && fs.statSync(datedPath).isFile()) {
+		return fs.readFileSync(datedPath);
+	}
 	const localPath = path.join(UPLOADS_DIR, storageKey);
 	if (fs.existsSync(localPath) && fs.statSync(localPath).isFile()) {
 		return fs.readFileSync(localPath);
@@ -278,12 +283,17 @@ async function main() {
 				.webp({ quality: 85, effort: 4 })
 				.toBuffer({ resolveWithObject: true });
 
-			const newLocalPath = path.join(UPLOADS_DIR, newKey);
+			const newLocalPath = path.join(UPLOADS_DIR, toDatedMediaKey(newKey));
+			fs.mkdirSync(path.dirname(newLocalPath), { recursive: true });
 			fs.writeFileSync(newLocalPath, webpBuffer);
 
-			const oldLocalPath = path.join(UPLOADS_DIR, oldKey);
-			if (oldLocalPath !== newLocalPath && fs.existsSync(oldLocalPath)) {
-				fs.unlinkSync(oldLocalPath);
+			for (const oldLocalPath of [
+				path.join(UPLOADS_DIR, toDatedMediaKey(oldKey)),
+				path.join(UPLOADS_DIR, oldKey),
+			]) {
+				if (oldLocalPath !== newLocalPath && fs.existsSync(oldLocalPath)) {
+					fs.unlinkSync(oldLocalPath);
+				}
 			}
 
 			if (storage) {

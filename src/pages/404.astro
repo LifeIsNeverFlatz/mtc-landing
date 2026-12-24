@@ -1,5 +1,4 @@
 ---
-import { buttonVariants } from "@/components/ui/buttonVariants";
 import {
 	getEmDashEntry,
 	getSeoMeta,
@@ -153,55 +152,6 @@ const extraContent = notFoundPage?.data.content ?? [];
 					</div>
 				)
 			}
-			<form
-				method="get"
-				action={localizePath("/search", locale)}
-				role="search"
-				aria-label={ui.notFound.searchLabel}
-				class="relative mt-6 w-[min(100%,23.75rem)]"
-			>
-				<label for="not-found-query" class="sr-only">
-					{ui.notFound.searchLabel}
-				</label>
-				<svg
-					class="pointer-events-none absolute start-[1rem] top-1/2 h-[1rem] w-[1rem] -translate-y-1/2 text-muted"
-					viewBox="0 0 24 24"
-					fill="none"
-					stroke="currentColor"
-					stroke-width="1.75"
-					stroke-linecap="round"
-					stroke-linejoin="round"
-					aria-hidden="true"
-				>
-					<circle cx="11" cy="11" r="7"></circle>
-					<path d="m20 20-3.5-3.5"></path>
-				</svg>
-				<input
-					id="not-found-query"
-					class="[&::-webkit-search-cancel-button]:grayscale [&::-webkit-search-cancel-button]:cursor-pointer focus:shadow-[0_0_0_0.2rem_var(--color-brand-ring)] block h-[2.875rem] w-full appearance-none rounded-sharp border border-solid border-border-strong bg-surface py-0 ps-[2.625rem] pe-[3.25rem] [font:inherit] text-base text-ink transition-[border-color,box-shadow] duration-150 placeholder:text-muted hover:border-ink-secondary focus:border-brand focus:outline focus:outline-2 focus:outline-transparent"
-					type="search"
-					name="q"
-					placeholder={ui.notFound.searchPlaceholder}
-				/>
-				<button
-					type="submit"
-					class={buttonVariants({ size: "icon", className: "rtl:[&_svg]:[scale:-1_1] absolute end-[0.375rem] top-[0.375rem]" })}
-					aria-label={ui.notFound.searchSubmit}
-				>
-					<svg
-						viewBox="0 0 24 24"
-						fill="none"
-						stroke="currentColor"
-						stroke-width="1.75"
-						stroke-linecap="round"
-						stroke-linejoin="round"
-						aria-hidden="true"
-					>
-						<path d="M5 12h14"></path>
-						<path d="m12 5 7 7-7 7"></path>
-					</svg>
-				</button>
-			</form>
 		</div>
 	</section>
 </Base>

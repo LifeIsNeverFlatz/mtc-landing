@@ -57,11 +57,17 @@ const surfaceClass =
 			: "bg-surface text-ink border-0 border-b border-solid border-border pt-[calc(var(--header-height,5.5rem)+clamp(1.75rem,2.5vw,2.75rem))] pb-[clamp(2.5rem,1.8rem+3vw,4.25rem)]";
 const hasSlot = Astro.slots.has("default");
 const headingParts = splitHeadingAccent(heading);
+const bgMedia = hasCmsImage(backgroundImage) ? backgroundImage : null;
+const bgWidth = bgMedia?.width ? Math.min(bgMedia.width, 960) : undefined;
+const bgHeight =
+	bgMedia?.width && bgMedia?.height && bgWidth
+		? Math.round((bgMedia.height / bgMedia.width) * bgWidth)
+		: undefined;
 ---
 
 <header
 	class:list={[
-		"relative overflow-hidden [--enter-distance:0.875rem]",
+		"relative overflow-hidden",
 		surfaceClass,
 		className,
 	]}
@@ -74,12 +80,14 @@ const headingParts = splitHeadingAccent(heading);
 				style={`--header-bg-pos: ${imagePosition};`}
 				aria-hidden="true"
 			>
-				{hasCmsImage(backgroundImage) ? (
+				{bgMedia ? (
 					<Image
-						image={backgroundImage}
+						image={bgMedia}
+						width={bgWidth}
+						height={bgHeight}
 						priority={priority}
 						fetchpriority={priority ? "high" : undefined}
-						quality={78}
+						quality={75}
 						sizes="100vw"
 					/>
 				) : (
@@ -106,13 +114,12 @@ const headingParts = splitHeadingAccent(heading);
 						<Breadcrumbs
 							items={breadcrumbs}
 							tone={isCharcoal ? "charcoal" : "light"}
-							class="motion-safe:[html.reveal-enabled_&]:animate-editorial"
 						/>
 					)}
 					{watermark && (
 						<p
 							class:list={[
-								"motion-safe:[html.reveal-enabled_&]:animate-editorial [--delay:40ms] text-[color:color-mix(in_srgb,var(--color-text)_18%,transparent)]",
+								"text-[color:color-mix(in_srgb,var(--color-text)_18%,transparent)]",
 								"[.bg-surface-charcoal_&]:text-white/[0.28] pointer-events-none m-0 ms-0 select-none font-heading text-[clamp(1.45rem,1.05rem+1.6vw,2.25rem)]",
 								"font-normal italic leading-[1.05] tracking-[-0.02em] min-[60rem]:ms-auto",
 							]}
@@ -126,7 +133,7 @@ const headingParts = splitHeadingAccent(heading);
 		}
 
 		<div class="relative grid min-w-0 gap-6">
-			<div class="motion-safe:[html.reveal-enabled_&>*]:animate-editorial [&>:nth-child(1)]:[--delay:60ms] [&>:nth-child(2)]:[--delay:120ms] [&>:nth-child(3)]:[--delay:180ms] grid max-w-[48rem] gap-4">
+			<div class="grid max-w-[48rem] gap-4">
 				{eyebrow && (
 					<p class="inline-flex items-center font-body text-label font-semibold uppercase tracking-[0.14em] text-brand [.bg-surface-charcoal_&]:text-[color:var(--on-charcoal-link)]">
 						{eyebrow}
@@ -161,7 +168,7 @@ const headingParts = splitHeadingAccent(heading);
 
 			{
 				hasSlot && (
-					<div class="motion-safe:[html.reveal-enabled_&]:animate-editorial [--delay:240ms] min-w-0 pt-2">
+					<div class="min-w-0 pt-2">
 						<slot />
 					</div>
 				)

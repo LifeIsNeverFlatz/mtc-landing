@@ -237,21 +237,8 @@ const homeHref = localizePath("/", locale);
 		<meta name="color-scheme" content="light" />
 		<meta name="theme-color" content="#234783" />
 		<script is:inline>
-			// Enable progressive page-load and scroll-reveal animations only when motion is allowed,
-			// and preserve scroll position when clicking [data-preserve-scroll] links (e.g. locale/filter tabs).
+			// Preserve scroll position when clicking [data-preserve-scroll] links (e.g. locale/filter tabs).
 			(function () {
-				function syncAnimClass() {
-					try {
-						if (
-							!window.matchMedia ||
-							!window.matchMedia("(prefers-reduced-motion: reduce)").matches
-						) {
-							document.documentElement.classList.add("reveal-enabled");
-						}
-					} catch (e) {}
-				}
-				syncAnimClass();
-
 				if (!window.__mtcClientHooksBound) {
 					window.__mtcClientHooksBound = true;
 					document.addEventListener("click", function (e) {
@@ -261,7 +248,6 @@ const homeHref = localizePath("/", locale);
 						}
 					});
 					document.addEventListener("astro:after-swap", function () {
-						syncAnimClass();
 						if (typeof window.__mtcSavedScrollY === "number") {
 							var y = window.__mtcSavedScrollY;
 							window.__mtcSavedScrollY = null;
@@ -375,69 +361,84 @@ const homeHref = localizePath("/", locale);
 		/>
 
 		<script is:inline>
+			// UI-first deferred animation orchestrator:
+			// Above-the-fold content is always visible at opacity: 1 from first paint.
+			// Decorative motion (marquee) and below-the-fold scroll reveals activate only
+			// after the initial page load finishes (with a safety cap for stalled assets).
 			(function () {
 				if (window.__mtcRevealBound) return;
 				window.__mtcRevealBound = true;
-				var activeObserver = null;
 
-				function initReveal() {
+				var activeObserver = null;
+				var fallbackTimer = null;
+				var initialLoadSettled = document.readyState === "complete";
+
+				function prefersReducedMotion() {
+					try {
+						return Boolean(
+							window.matchMedia &&
+								window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+						);
+					} catch (e) {
+						return false;
+					}
+				}
+
+				function cleanupObserver() {
 					if (activeObserver) {
 						activeObserver.disconnect();
 						activeObserver = null;
 					}
+				}
+
+				function clearPendingReveals() {
+					cleanupObserver();
+					var nodes = document.querySelectorAll("[data-reveal]");
+					for (var i = 0; i < nodes.length; i++) {
+						nodes[i].classList.remove("is-reveal-pending");
+					}
+				}
+
+				function armBelowFoldReveals() {
+					cleanupObserver();
 					var root = document.documentElement;
+
+					if (prefersReducedMotion() || !("IntersectionObserver" in window)) {
+						clearPendingReveals();
+						return;
+					}
+
 					var nodes = Array.prototype.slice.call(
 						document.querySelectorAll("[data-reveal]"),
 					);
 					if (!nodes.length) return;
 
-					function revealAll() {
-						for (var i = 0; i < nodes.length; i++) {
-							nodes[i].classList.add("is-revealed");
+					// Batch DOM reads before any style/class writes to prevent layout thrashing.
+					var vh = window.innerHeight || root.clientHeight || 800;
+					var thresholdY = vh * 0.96;
+					var belowFold = [];
+
+					for (var i = 0; i < nodes.length; i++) {
+						var node = nodes[i];
+						if (node.hidden || node.classList.contains("is-revealed")) continue;
+						var rect = node.getBoundingClientRect();
+						if (rect.top >= thresholdY) {
+							belowFold.push(node);
 						}
 					}
 
-					if (!root.classList.contains("reveal-enabled")) {
-						revealAll();
-						return;
-					}
+					if (!belowFold.length) return;
 
+					// Batch DOM writes: arm only elements that are strictly off-screen below.
 					var siblingMap = new Map();
-					for (var i = 0; i < nodes.length; i++) {
-						var el = nodes[i];
+					for (var j = 0; j < belowFold.length; j++) {
+						var el = belowFold[j];
 						var parent = el.parentElement;
 						var idx = siblingMap.get(parent) || 0;
 						siblingMap.set(parent, idx + 1);
-						var delay = Math.min(idx * 65, 320);
+						var delay = Math.min(idx * 65, 260);
 						el.style.setProperty("--reveal-delay", delay + "ms");
-					}
-
-					var vh = window.innerHeight || root.clientHeight || 800;
-					var pending = [];
-					for (var j = 0; j < nodes.length; j++) {
-						var node = nodes[j];
-						if (node.hidden) {
-							pending.push(node);
-							continue;
-						}
-						var rect = node.getBoundingClientRect();
-						if (rect.top < vh * 0.98) {
-							if (rect.bottom < 0) {
-								node.style.setProperty("--reveal-delay", "0ms");
-							}
-							node.classList.add("is-revealed");
-						} else {
-							pending.push(node);
-						}
-					}
-
-					if (!pending.length) return;
-
-					if (!("IntersectionObserver" in window)) {
-						for (var k = 0; k < pending.length; k++) {
-							pending[k].classList.add("is-revealed");
-						}
-						return;
+						el.classList.add("is-reveal-pending");
 					}
 
 					activeObserver = new IntersectionObserver(
@@ -445,42 +446,90 @@ const homeHref = localizePath("/", locale);
 							for (var m = 0; m < entries.length; m++) {
 								var entry = entries[m];
 								if (entry.isIntersecting) {
+									entry.target.classList.remove("is-reveal-pending");
 									entry.target.classList.add("is-revealed");
 									activeObserver.unobserve(entry.target);
 								}
 							}
 						},
 						{
-							threshold: 0.06,
-							rootMargin: "0px 0px -32px 0px",
+							threshold: 0.05,
+							rootMargin: "0px 0px -24px 0px",
 						},
 					);
 
-					for (var p = 0; p < pending.length; p++) {
-						activeObserver.observe(pending[p]);
-					}
-
-					if (window.matchMedia && !window.__mtcMotionWatched) {
-						window.__mtcMotionWatched = true;
-						var motionMql = window.matchMedia("(prefers-reduced-motion: reduce)");
-						var onMotionChange = function (e) {
-							if (e.matches) {
-								root.classList.remove("reveal-enabled");
-								var all = document.querySelectorAll("[data-reveal]");
-								for (var q = 0; q < all.length; q++) {
-									all[q].classList.add("is-revealed");
-								}
-								if (activeObserver) activeObserver.disconnect();
-							}
-						};
-						if (motionMql.addEventListener) {
-							motionMql.addEventListener("change", onMotionChange);
-						}
+					for (var p = 0; p < belowFold.length; p++) {
+						activeObserver.observe(belowFold[p]);
 					}
 				}
 
-				document.addEventListener("astro:page-load", initReveal);
-				if (document.readyState !== "loading") initReveal();
+				function activateAnimations() {
+					if (fallbackTimer !== null) {
+						window.clearTimeout(fallbackTimer);
+						fallbackTimer = null;
+					}
+					var root = document.documentElement;
+					if (prefersReducedMotion()) {
+						root.classList.remove("anim-ready");
+						clearPendingReveals();
+						return;
+					}
+					root.classList.add("anim-ready");
+					armBelowFoldReveals();
+					try {
+						document.dispatchEvent(new CustomEvent("mtc:anim-ready"));
+					} catch (e) {}
+				}
+
+				function onInitialReady() {
+					if (initialLoadSettled && document.documentElement.classList.contains("anim-ready")) {
+						return;
+					}
+					initialLoadSettled = true;
+					requestAnimationFrame(activateAnimations);
+				}
+
+				function scheduleFallbackCap() {
+					if (initialLoadSettled || fallbackTimer !== null) return;
+					fallbackTimer = window.setTimeout(onInitialReady, 6000);
+				}
+
+				if (initialLoadSettled) {
+					requestAnimationFrame(activateAnimations);
+				} else {
+					window.addEventListener("load", onInitialReady, { once: true });
+					if (document.readyState === "loading") {
+						document.addEventListener("DOMContentLoaded", scheduleFallbackCap, { once: true });
+					} else {
+						scheduleFallbackCap();
+					}
+				}
+
+				document.addEventListener("astro:before-swap", function () {
+					cleanupObserver();
+				});
+
+				document.addEventListener("astro:page-load", function () {
+					if (initialLoadSettled) {
+						requestAnimationFrame(activateAnimations);
+					}
+				});
+
+				if (window.matchMedia && !window.__mtcMotionWatched) {
+					window.__mtcMotionWatched = true;
+					var motionMql = window.matchMedia("(prefers-reduced-motion: reduce)");
+					var onMotionChange = function (e) {
+						if (e.matches) {
+							document.documentElement.classList.remove("anim-ready");
+							clearPendingReveals();
+						} else if (initialLoadSettled) {
+							activateAnimations();
+						}
+					};
+					if (motionMql.addEventListener) {
+						motionMql.addEventListener("change", onMotionChange);
+					}
+				}
 			})();
 		</script>
 

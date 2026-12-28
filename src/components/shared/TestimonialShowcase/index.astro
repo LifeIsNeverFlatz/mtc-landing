@@ -86,6 +86,7 @@ const formatIndex = (n: number) => String(n + 1).padStart(2, "0");
 											width={480}
 											height={600}
 											sizes="(min-width: 960px) 384px, 300px"
+											fetchpriority={index > 0 ? "low" : undefined}
 										/>
 									) : (
 										<img
@@ -94,6 +95,7 @@ const formatIndex = (n: number) => String(n + 1).padStart(2, "0");
 											width={DEFAULT_IMAGE_PLACEHOLDER_WIDTH}
 											height={DEFAULT_IMAGE_PLACEHOLDER_HEIGHT}
 											loading="lazy"
+											fetchpriority={index > 0 ? "low" : undefined}
 											decoding="async"
 										/>
 									)}
@@ -377,6 +379,7 @@ const formatIndex = (n: number) => String(n + 1).padStart(2, "0");
 			function startAuto() {
 				stopAuto();
 				if (
+					!document.documentElement.classList.contains("anim-ready") ||
 					!isInViewport ||
 					motionMql?.matches ||
 					document.hidden ||
@@ -518,6 +521,8 @@ const formatIndex = (n: number) => String(n + 1).padStart(2, "0");
 				},
 				{ signal },
 			);
+
+			document.addEventListener("mtc:anim-ready", startAuto, { signal });
 
 			document.addEventListener(
 				"visibilitychange",

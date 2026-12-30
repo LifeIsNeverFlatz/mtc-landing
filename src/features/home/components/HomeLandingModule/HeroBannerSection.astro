@@ -34,6 +34,12 @@ const locale = normalizeLocale(Astro.currentLocale);
 
 const buttons = syncHeroProgramButtons(block.buttons, programs, locale);
 const quickFacts = syncHeroProgramFacts(block.quick_facts, programs, locale);
+const heroMedia = hasCmsImage(block.hero_image) ? block.hero_image : null;
+const heroWidth = heroMedia?.width ? Math.min(heroMedia.width, 960) : undefined;
+const heroHeight =
+	heroMedia?.width && heroMedia?.height && heroWidth
+		? Math.round((heroMedia.height / heroMedia.width) * heroWidth)
+		: undefined;
 ---
 
 <section
@@ -41,12 +47,14 @@ const quickFacts = syncHeroProgramFacts(block.quick_facts, programs, locale);
 	aria-labelledby="home-hero-title"
 >
 	<div class="[&_:is(picture,img)]:block [&_:is(picture,img)]:size-full [&_:is(picture,img)]:max-h-none [&_:is(picture,img)]:max-w-none [&_:is(picture,img)]:object-cover [&_:is(picture,img)]:object-[center_35%] absolute inset-0 z-0">
-		{hasCmsImage(block.hero_image) ? (
+		{heroMedia ? (
 			<Image
-				image={block.hero_image}
+				image={heroMedia}
+				width={heroWidth}
+				height={heroHeight}
 				priority={priority}
 				fetchpriority={priority ? "high" : undefined}
-				quality={78}
+				quality={75}
 				sizes="100vw"
 			/>
 		) : (
@@ -67,7 +75,7 @@ const quickFacts = syncHeroProgramFacts(block.quick_facts, programs, locale);
 		<div class="grid max-w-[60rem] gap-5">
 			{
 				block.eyebrow && (
-					<p class="inline-flex items-center gap-3 font-body text-label font-semibold uppercase tracking-[0.14em] [.bg-surface-charcoal_&]:text-[color:var(--on-charcoal-link)] motion-safe:[html.reveal-enabled_&]:animate-hero text-on-charcoal-accent">
+					<p class="inline-flex items-center gap-3 font-body text-label font-semibold uppercase tracking-[0.14em] [.bg-surface-charcoal_&]:text-[color:var(--on-charcoal-link)] text-on-charcoal-accent">
 						<span>{block.eyebrow}</span>
 					</p>
 				)
@@ -90,7 +98,7 @@ const quickFacts = syncHeroProgramFacts(block.quick_facts, programs, locale);
 			</h1>
 			{
 				block.description && (
-					<p class="text-lead leading-[1.65] [.bg-surface-charcoal_&]:text-on-charcoal-muted motion-safe:[html.reveal-enabled_&]:animate-hero [--delay:160ms] max-w-[56ch] text-on-charcoal-secondary">
+					<p class="text-lead leading-[1.65] [.bg-surface-charcoal_&]:text-on-charcoal-muted max-w-[56ch] text-on-charcoal-secondary">
 						{block.description}
 					</p>
 				)
@@ -98,7 +106,7 @@ const quickFacts = syncHeroProgramFacts(block.quick_facts, programs, locale);
 
 			{
 				buttons.length > 0 && (
-					<div class="[&_:is(a,button):focus-visible]:outline [&_:is(a,button):focus-visible]:outline-[0.125rem] [&_:is(a,button):focus-visible]:outline-on-charcoal [&_:is(a,button):focus-visible]:outline-offset-[0.2rem] motion-safe:[html.reveal-enabled_&]:animate-hero [--delay:240ms] flex flex-wrap items-center gap-3 pt-2">
+					<div class="[&_:is(a,button):focus-visible]:outline [&_:is(a,button):focus-visible]:outline-[0.125rem] [&_:is(a,button):focus-visible]:outline-on-charcoal [&_:is(a,button):focus-visible]:outline-offset-[0.2rem] flex flex-wrap items-center gap-3 pt-2">
 						<ButtonGroup
 							buttons={buttons}
 							registrationUrl={registrationUrl}
@@ -113,7 +121,7 @@ const quickFacts = syncHeroProgramFacts(block.quick_facts, programs, locale);
 		{
 			quickFacts.length > 0 && (
 				<dl
-					class="max-[35rem]:grid-cols-1 max-[60rem]:grid-cols-2 grid-cols-[repeat(var(--facts-count,4),minmax(0,1fr))] motion-safe:[html.reveal-enabled_&]:animate-facts m-0 grid border-0 border-t border-solid border-[color:color-mix(in_srgb,var(--color-accent-gold)_45%,transparent)] bg-[rgb(var(--overlay-navy-rgb)/0.6)] backdrop-blur-[8px]"
+					class="max-[35rem]:grid-cols-1 max-[60rem]:grid-cols-2 grid-cols-[repeat(var(--facts-count,4),minmax(0,1fr))] m-0 grid border-0 border-t border-solid border-[color:color-mix(in_srgb,var(--color-accent-gold)_45%,transparent)] bg-[rgb(var(--overlay-navy-rgb)/0.6)] backdrop-blur-[8px]"
 					style={`--facts-count: ${quickFacts.length}`}
 					aria-label="Ringkasan fakta MTC Internasional"
 				>
@@ -121,8 +129,7 @@ const quickFacts = syncHeroProgramFacts(block.quick_facts, programs, locale);
 						<div class:list={[
 							"border-0 border-solid border-white/[0.14] max-[35rem]:border-b max-[35rem]:last:!border-b-0 border-e max-[35rem]:border-e-0",
 							"last:border-e-0 max-[60rem]:even:border-e-0 max-[60rem]:[&:nth-child(-n+2)]:border-b",
-							"motion-safe:[html.reveal-enabled_&]:animate-hero first:[--delay:300ms] [&:nth-child(2)]:[--delay:360ms] [&:nth-child(3)]:[--delay:420ms]",
-							"[&:nth-child(4)]:[--delay:480ms] flex flex-col-reverse justify-between gap-2 p-5 max-[35rem]:p-4",
+							"flex flex-col-reverse justify-between gap-2 p-5 max-[35rem]:p-4",
 						]}>
 							<dt class="text-xs leading-[1.45] text-on-charcoal-muted">
 								{fact.label}

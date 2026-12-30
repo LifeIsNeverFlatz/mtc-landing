@@ -13,20 +13,12 @@ export default {
 		},
 		extend: {
 			keyframes: {
-				enter: {
-					from: { opacity: "0", transform: "translate3d(0,var(--enter-distance,1rem),0)" },
-					to: { opacity: "1", transform: "translate3d(0,0,0)" },
-				},
-				fade: { from: { opacity: "0" }, to: { opacity: "1" } },
 				marquee: {
 					from: { transform: "translate3d(0,0,0)" },
 					to: { transform: "translate3d(-50%,0,0)" },
 				},
 			},
 			animation: {
-				hero: "enter 560ms cubic-bezier(0.22,1,0.36,1) var(--delay,0ms) both",
-				editorial: "enter 520ms cubic-bezier(0.22,1,0.36,1) var(--delay,0ms) both",
-				facts: "fade 480ms cubic-bezier(0.22,1,0.36,1) 300ms both",
 				marquee: "marquee var(--marquee-duration,42s) linear infinite",
 			},
 			fontSize: {

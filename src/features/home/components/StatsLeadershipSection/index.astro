@@ -22,6 +22,7 @@ interface Props {
 	introBlock?: PageSectionsInstitutionIntroBlock | null;
 	siteConfig: SiteConfigData;
 	surface?: "white" | "grey" | "mist";
+	priorityOwnerPhoto?: boolean;
 }
 
 const {
@@ -29,6 +30,7 @@ const {
 	introBlock,
 	siteConfig,
 	surface = "white",
+	priorityOwnerPhoto = false,
 } = Astro.props;
 
 const locale = normalizeLocale(Astro.currentLocale);
@@ -193,6 +195,9 @@ const LeadershipHeadingTag = statsBlock ? "h3" : "h2";
 								{hasCmsImage(siteConfig.ceoPhoto) ? (
 									<Image
 										image={siteConfig.ceoPhoto}
+										priority={priorityOwnerPhoto}
+										fetchpriority={priorityOwnerPhoto ? "high" : undefined}
+										quality={78}
 										sizes="(min-width: 960px) 420px, (min-width: 672px) 280px, 100vw"
 									/>
 								) : (
@@ -201,7 +206,8 @@ const LeadershipHeadingTag = statsBlock ? "h3" : "h2";
 										alt=""
 										width={DEFAULT_IMAGE_PLACEHOLDER_WIDTH}
 										height={DEFAULT_IMAGE_PLACEHOLDER_HEIGHT}
-										loading="lazy"
+										loading={priorityOwnerPhoto ? "eager" : "lazy"}
+										fetchpriority={priorityOwnerPhoto ? "high" : undefined}
 										decoding="async"
 									/>
 								)}

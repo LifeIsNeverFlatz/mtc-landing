@@ -398,6 +398,7 @@ const showVisitCampus = Boolean(block.show_visit_campus ?? true);
 				const match = slug === "all" || albums.includes(slug);
 				card.hidden = !match;
 				if (match) {
+					card.classList.remove("is-reveal-pending");
 					card.classList.add("is-revealed");
 					visibleCards.push(card);
 				}

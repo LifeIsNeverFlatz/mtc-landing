@@ -85,6 +85,7 @@ export default defineConfig({
 			name: "Onest",
 			cssVariable: "--font-body",
 			weights: [400, 500, 600, 700],
+			styles: ["normal"],
 			subsets: ["latin"],
 			fallbacks: ["system-ui", "sans-serif"],
 		},

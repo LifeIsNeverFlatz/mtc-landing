@@ -167,6 +167,7 @@ function getVisibleFaqs(
 				<StatsLeadershipSection
 					introBlock={item.introBlock}
 					siteConfig={siteConfig}
+					priorityOwnerPhoto
 				/>
 			);
 		}
@@ -323,7 +324,7 @@ function getVisibleFaqs(
 			case "faq_showcase": {
 				const extraFaqs = getVisibleFaqs(block.topic_filter, block.limit);
 				return (
-					<Band surface="white" labelledBy={`faq-extra-${block._key}`}>
+					<Band surface="white" labelledBy={`faq-extra-${block._key}`} deferRender>
 						<SectionHeader
 							kicker={block.eyebrow}
 							title={block.heading}
@@ -337,7 +338,7 @@ function getVisibleFaqs(
 
 			case "rich_text_section":
 				return (
-					<Band surface="white" labelledBy={block.heading ? `rt-${block._key}` : undefined}>
+					<Band surface="white" labelledBy={block.heading ? `rt-${block._key}` : undefined} deferRender>
 						{block.heading && (
 							<SectionHeader
 								kicker={block.eyebrow}

@@ -151,7 +151,7 @@ const sectionSurfaceClass =
 
 {
 	isGroupedMode ? (
-		<Band id="kemitraan" surface={surface} labelledBy="partners-heading" class="overflow-x-clip">
+		<Band id="kemitraan" surface={surface} labelledBy="partners-heading" class="overflow-x-clip" deferRender>
 				<SectionHeader
 					kicker={block.eyebrow}
 					title={block.heading}
@@ -505,7 +505,10 @@ const sectionSurfaceClass =
 						style={`--marquee-duration: ${marqueeDurationSeconds}s;`}
 					>
 						<div class="group/strip relative w-full max-w-full py-2 motion-safe:overflow-hidden motion-safe:[mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)]">
-							<div class="flex motion-safe:w-max motion-safe:animate-marquee group-hover/strip:[animation-play-state:paused] group-focus-within/strip:[animation-play-state:paused]">
+							<div
+								class="flex motion-safe:w-max motion-safe:animate-marquee group-hover/strip:[animation-play-state:paused] group-focus-within/strip:[animation-play-state:paused]"
+								data-defer-marquee
+							>
 								<ul class="m-0 flex list-none items-stretch gap-4 p-0 motion-safe:pe-4 motion-reduce:flex-wrap">
 									{marqueeTrackItems.map(({ partner, cycleIdx }) => (
 										<li
@@ -526,6 +529,7 @@ const sectionSurfaceClass =
 																: ""
 														}
 														sizes="160px"
+														fetchpriority={cycleIdx > 0 ? "low" : undefined}
 													/>
 												) : (
 													<img
@@ -534,6 +538,7 @@ const sectionSurfaceClass =
 														width={DEFAULT_IMAGE_PLACEHOLDER_WIDTH}
 														height={DEFAULT_IMAGE_PLACEHOLDER_HEIGHT}
 														loading="lazy"
+														fetchpriority={cycleIdx > 0 ? "low" : undefined}
 														decoding="async"
 													/>
 												)}
@@ -557,6 +562,7 @@ const sectionSurfaceClass =
 														image={partner.data.logo}
 														alt=""
 														sizes="160px"
+														fetchpriority="low"
 													/>
 												) : (
 													<img
@@ -565,6 +571,7 @@ const sectionSurfaceClass =
 														width={DEFAULT_IMAGE_PLACEHOLDER_WIDTH}
 														height={DEFAULT_IMAGE_PLACEHOLDER_HEIGHT}
 														loading="lazy"
+														fetchpriority="low"
 														decoding="async"
 													/>
 												)}

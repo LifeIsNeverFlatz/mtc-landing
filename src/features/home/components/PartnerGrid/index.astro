@@ -529,7 +529,7 @@ const sectionSurfaceClass =
 																: ""
 														}
 														sizes="160px"
-														fetchpriority="low"
+														fetchpriority={cycleIdx > 0 ? "low" : undefined}
 													/>
 												) : (
 													<img
@@ -538,7 +538,7 @@ const sectionSurfaceClass =
 														width={DEFAULT_IMAGE_PLACEHOLDER_WIDTH}
 														height={DEFAULT_IMAGE_PLACEHOLDER_HEIGHT}
 														loading="lazy"
-														fetchpriority="low"
+														fetchpriority={cycleIdx > 0 ? "low" : undefined}
 														decoding="async"
 													/>
 												)}
